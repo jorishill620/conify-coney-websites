@@ -11,6 +11,7 @@
    refinery  Evidant: messy source rows refined into an event log, lineage on hover
    chain     3rdRisk supply chain: concentration risk and incident simulation
    match     "Vind een match voor mij": six questions → the best-fitting product
+   desk      homepage hero: camera moves into the monitor, three acts on screen
    ============================================================= */
 (function () {
   'use strict';
@@ -1014,6 +1015,114 @@
       answers = { rol: ['audit'], doel: ['populatie', 'grc'], regels: ['ib'], data: ['erp'], wie: ['auditors'], nu: ['excel'] };
       step = Q.length - 1; finish();
     }
+  };
+
+  /* DESK — homepage hero -----------------------------------------------
+     Scrolling through the tall hero section moves the camera into the
+     monitor and plays three acts on the screen: raw data, workflow,
+     dashboard. Per frame this writes a handful of CSS variables on the
+     section; all movement is one transform on two elements, so the cost
+     stays low. Geometry is measured once per resize.
+
+     .hs__room + .hs__screen share the same transform, with the origin at
+     the centre of the screen, so the screen ends up exactly the size of
+     the stage. From that point .is-inside drops the transform and the
+     screen simply fills the stage (no oversized scaled layer).        */
+  modules.desk = function (root) {
+    var hs = root.closest('.hs'), stage = root.closest('.hs__stage');
+    if (!hs || !stage) return;
+    var counters = $$('.dk2__meters b', root);
+    var G = null, ticking = false, inside = false;
+
+    function measure() {
+      var sc = root.getBoundingClientRect(), st = stage.getBoundingClientRect();
+      if (!sc.width || !st.width || !st.height) { G = null; return; }
+      // The drawing keeps its 1200x760 shape inside the scene box (SVG "meet"),
+      // so work from that fitted rectangle, not from the box itself.
+      var u = Math.min(sc.width / 1400, sc.height / 480);
+      var ox = (sc.width - 1400 * u) / 2, oy = (sc.height - 480 * u) / 2;
+      var regW = 660 * u, regH = 296 * u, regBottom = oy + 320 * u;  // where the monitor lives
+      // The screen follows the shape of the stage, so at the end of the move it
+      // covers it exactly. On a portrait screen that would give a portrait
+      // monitor, so the shape is kept landscape and the crop opens up instead.
+      var a = Math.max(st.width / st.height, 1.5), mw, mh;
+      if (regW / regH > a) { mh = regH; mw = regH * a; } else { mw = regW; mh = regW / a; }
+      var mx = (sc.width - mw) / 2, my = Math.max(oy + 8 * u, regBottom - mh);
+      var bz = Math.max(5, 9 * u), sh = Math.max(6, oy + 332 * u - (my + mh + bz));
+      var S = st.width / mw;
+      G = {
+        S: S, mh: mh, mhEnd: st.height / S,
+        dx: (st.left + st.width / 2) - (sc.left + mx + mw / 2),
+        dy: (st.top + st.height / 2) - (sc.top + my + mh / 2)
+      };
+      var set = hs.style;
+      set.setProperty('--mx', mx + 'px'); set.setProperty('--my', my + 'px');
+      set.setProperty('--mw', mw + 'px'); set.setProperty('--mh', mh + 'px');
+      set.setProperty('--bz', bz + 'px'); set.setProperty('--sw', 30 * u + 'px');
+      set.setProperty('--sh', sh + 'px'); set.setProperty('--fw', 140 * u + 'px');
+      set.setProperty('--ox', (mx + mw / 2) + 'px'); set.setProperty('--oy', (my + mh / 2) + 'px');
+      set.setProperty('--fx', (st.left - sc.left) + 'px'); set.setProperty('--fy', (st.top - sc.top) + 'px');
+      set.setProperty('--uw', st.width + 'px'); set.setProperty('--uh', st.height + 'px');
+      set.setProperty('--kk', mw / st.width);
+    }
+
+    function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function smooth(v) { v = cl(v); return v * v * (3 - 2 * v); }
+
+    function frame() {
+      ticking = false;
+      if (!G) return;
+      var r = hs.getBoundingClientRect(), span = r.height - stage.offsetHeight;
+      var p = span > 0 ? cl(-r.top / span) : 0;
+      var ez = smooth(cl(p / 0.30)), crop = smooth(cl((p - 0.18) / 0.12));
+      var a1 = 1 - cl((p - 0.34) / 0.07);
+      var a2 = cl((p - 0.36) / 0.06) * (1 - cl((p - 0.68) / 0.06));
+      var a3 = cl((p - 0.70) / 0.07);
+      var g2 = smooth(cl((p - 0.40) / 0.26)), g3 = smooth(cl((p - 0.74) / 0.20));
+      var st = hs.style;
+      st.setProperty('--z', ez);
+      st.setProperty('--copy', 1 - cl((p - 0.02) / 0.12));
+      st.setProperty('--a1', a1); st.setProperty('--a2', a2); st.setProperty('--a3', a3);
+      st.setProperty('--g2', g2); st.setProperty('--g3', g3);
+      if (!inside) {
+        st.setProperty('--mh', (G.mh + (G.mhEnd - G.mh) * crop) + 'px');
+        st.setProperty('--t', 'translate(' + (G.dx * ez) + 'px,' + (G.dy * ez) + 'px) scale(' + (1 + (G.S - 1) * ez) + ')');
+      }
+      // Past the end of the move the geometry is identical, so switching to the
+      // plain full-stage screen is invisible and saves a huge scaled layer.
+      var want = p >= 0.30;
+      if (want !== inside) { inside = want; hs.classList.toggle('is-inside', inside); }
+      if (counters.length) {
+        count(counters[0], Math.round(48210 * g2));
+        count(counters[1], Math.round(312 * g2));
+        count(counters[2], Math.round(7 * g2));
+      }
+    }
+    function count(node, v) { if (node.dataset.v !== String(v)) { node.dataset.v = v; node.textContent = nl(v); } }
+
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+
+    var t;
+    function remeasure() {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        hs.classList.remove('is-inside'); inside = false;
+        measure(); if (!REDUCED) frame();
+      }, 120);
+    }
+
+    measure();
+    // The copy above the scene changes height while fonts load, which moves
+    // everything, so measure again whenever the scene or the stage resizes.
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(remeasure);
+      ro.observe(root); ro.observe(stage);
+    }
+    addEventListener('load', remeasure);
+    if (REDUCED) return;            // still hero: room, dashboard, no scrub
+    frame();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', remeasure);
   };
 
   $$('[data-viz]').forEach(function (root) {

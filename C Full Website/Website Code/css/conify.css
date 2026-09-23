@@ -1496,3 +1496,157 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .match-teaser__opts .glyph{width:20px;height:20px;color:var(--navy);flex:none}
 .match-teaser__opts .is-on{background:color-mix(in srgb,var(--yellow) 12%,#fff);box-shadow:inset 0 0 0 2px var(--navy)}
 @media (max-width:480px){.match-teaser__opts{grid-template-columns:1fr}}
+
+
+/* 31 HOMEPAGE HERO SCENE ------------------------------------------- */
+/* Someone at a desk; scrolling moves the camera into the monitor and plays
+   three acts on the screen: raw data, workflow, dashboard. Geometry (--mx…,
+   --uw/--uh, --kk) and progress (--z, --a1…--a3, --g2, --g3) come from
+   modules.desk in js/viz.js. Defaults below are the finished, still state, so
+   no-JS, ?qa and prefers-reduced-motion all get a normal hero. */
+.hs{overflow:visible;--z:0;--copy:1;--a1:0;--a2:0;--a3:1;--g2:1;--g3:1;--kk:1;--t:none;padding:0}
+.hs__stage{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;min-height:clamp(600px,52vw,760px);padding:clamp(34px,4vw,50px) var(--gutter) clamp(58px,8vh,84px);overflow:hidden}
+.hs__copy{display:flex;flex-direction:column;align-items:center;width:100%;z-index:2;opacity:var(--copy);transform:translate3d(0,calc((var(--copy) - 1) * 46px),0)}
+.hs.is-inside .hs__copy{pointer-events:none}
+.hs__scene{position:relative;z-index:1;flex:1 1 auto;width:100%;min-height:200px;margin-top:clamp(10px,1.8vw,26px)}
+.hs .tile__name{font-size:clamp(2.1rem,4.4vw,3.6rem)}
+.hs .tile__sub{font-size:clamp(1.05rem,1.7vw,1.35rem);max-width:44ch}
+.hs .proof{margin-top:clamp(18px,2.2vw,26px);padding-top:clamp(14px,1.8vw,20px)}
+/* The tall section and the sticky stage only exist with JS and with motion on. */
+@media (prefers-reduced-motion:no-preference){
+  .js .hs{height:340vh}
+  .js .hs__stage{position:sticky;top:var(--gn-h);height:calc(100svh - var(--gn-h));min-height:0}
+}
+.qa .hs{height:auto}
+.qa .hs__stage{position:relative;height:auto;min-height:clamp(600px,52vw,760px)}
+.no-js .hs__screen{display:none}
+
+/* Room: desk, person, monitor frame. Fades out once the camera is inside. */
+.hs__room{position:absolute;inset:0;transform:var(--t);transform-origin:var(--ox,50%) var(--oy,30%);opacity:calc(1 - clamp(0,(var(--z) - .45) * 2.4,1))}
+.hs.is-inside .hs__room{display:none}
+.hs__svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.hs__bezel{position:absolute;left:calc(var(--mx,30%) - var(--bz,10px));top:calc(var(--my,8%) - var(--bz,10px));width:calc(var(--mw,40%) + var(--bz,10px) * 2);height:calc(var(--mh,25%) + var(--bz,10px) * 2);border-radius:calc(var(--bz,10px) + 6px);background:#10162f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.5)}
+.hs__stand{position:absolute;left:calc(var(--mx,30%) + var(--mw,40%) / 2 - var(--sw,26px) / 2);top:calc(var(--my,8%) + var(--mh,25%) + var(--bz,10px));width:var(--sw,26px);height:var(--sh,60px);background:linear-gradient(#1b2346,#151c3c)}
+.hs__foot{position:absolute;left:calc(var(--mx,30%) + var(--mw,40%) / 2 - var(--fw,120px) / 2);top:calc(var(--my,8%) + var(--mh,25%) + var(--bz,10px) + var(--sh,60px) - 6px);width:var(--fw,120px);height:12px;border-radius:6px;background:#1b2346}
+
+/* The screen. At rest it is the monitor's glass; at the end of the camera move
+   it is exactly the size of the stage, and .is-inside drops the transform. */
+.hs__screen{position:absolute;left:var(--mx,30%);top:var(--my,8%);width:var(--mw,40%);height:var(--mh,25%);overflow:hidden;border-radius:4px;background:#0b1024;transform:var(--t);transform-origin:50% 50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.hs.is-inside .hs__screen{left:var(--fx,0);top:var(--fy,0);width:var(--uw,100%);height:var(--uh,100%);transform:none;border-radius:0}
+.hs.is-inside .hs__ui{transform:none}
+.hs__ui{position:absolute;left:50%;top:50%;width:var(--uw,100%);height:var(--uh,100%);margin-left:calc(var(--uw,100%) / -2);margin-top:calc(var(--uh,100%) / -2);transform:scale(var(--kk));color:#e8ebf7;font-size:16px;text-align:left}
+.hs__act{position:absolute;inset:0;pointer-events:none}
+.dk1{opacity:var(--a1)}
+.dk2{opacity:var(--a2)}
+.dk3{opacity:var(--a3)}
+
+/* Act 1: exports and spreadsheets, spread over the desktop. */
+.dks{position:absolute;width:var(--w);border-radius:10px;background:#141a33;box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09);overflow:hidden;transform:rotate(var(--r,0deg))}
+.dks__bar{display:flex;align-items:center;gap:8px;padding:9px 11px;font-family:var(--font-mono);font-size:12px;color:#aab3d8;background:rgba(255,255,255,.05);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dks__bar i{width:7px;height:7px;border-radius:50%;background:var(--yellow);flex:none}
+.dks__grid{position:relative;display:block;height:104px;background:repeating-linear-gradient(to bottom,transparent 0 15px,rgba(255,255,255,.09) 15px 16px),repeating-linear-gradient(to right,transparent 0 24%,rgba(255,255,255,.07) 24% calc(24% + 1px))}
+.dks__cell{position:absolute;left:calc(var(--x) * 24%);top:calc(var(--y) * 16px);width:22%;height:15px;background:rgba(229,71,61,.45);border-radius:2px}
+.dks__flag{position:absolute;right:9px;bottom:9px;padding:3px 9px;border-radius:999px;background:rgba(229,71,61,.26);color:#ffd2ce;font-family:var(--font-head);font-size:11px;font-weight:600}
+.dks__flag--warn{background:rgba(243,120,55,.24);color:#ffdcc6}
+.dks--1{--w:25%;--r:-2.5deg;left:5%;top:15%}
+.dks--2{--w:29%;--r:1.5deg;left:29%;top:7%}
+.dks--3{--w:27%;--r:-1.5deg;left:61%;top:15%}
+.dks--4{--w:27%;--r:2deg;left:10%;top:53%}
+.dks--5{--w:29%;--r:-2deg;left:41%;top:55%}
+.dks--6{--w:23%;--r:3deg;left:72%;top:50%}
+
+/* Act 2: the workflow that checks and transforms it. */
+.dk2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,46px);padding:4% 5% clamp(76px,11vh,120px)}
+.dk2__title{font-family:var(--font-mono);font-size:13px;color:#9aa4cc}
+.dk2__wires{display:none}
+.dk2__nodes{display:flex;align-items:stretch;justify-content:center;gap:clamp(14px,2.6vw,38px)}
+.dk2__node{--on:clamp(0,calc((var(--g2) - var(--i) * .15) * 7),1);--done:clamp(0,calc((var(--g2) - (var(--i) * .15 + .1)) * 7),1);position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:clamp(104px,12vw,180px);padding:clamp(12px,1.6vw,20px) 10px;border-radius:14px;background:#141a33;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);text-align:center;opacity:calc(.3 + .7 * var(--on));transform:translateY(calc((1 - var(--on)) * 12px))}
+.dk2__node .glyph{width:clamp(20px,2vw,26px);height:clamp(20px,2vw,26px);color:color-mix(in srgb,#3ddc97 calc(var(--done) * 100%),var(--yellow))}
+.dk2__node b{font-family:var(--font-head);font-size:clamp(.8rem,1.1vw,1rem);font-weight:600}
+.dk2__node span{font-size:clamp(.66rem,.85vw,.8rem);color:#98a1c8}
+.dk2__node::after{content:"";position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,#3ddc97 calc(var(--done) * 100%),var(--yellow));opacity:var(--on)}
+.dk2__node + .dk2__node::before{content:"";position:absolute;right:100%;top:50%;width:clamp(14px,2.6vw,38px);height:2px;background:linear-gradient(to right,color-mix(in srgb,var(--yellow) calc(var(--on) * 100%),rgba(255,255,255,.14)),color-mix(in srgb,var(--yellow) calc(var(--on) * 100%),rgba(255,255,255,.14)))}
+.dk2__meters{display:flex;gap:clamp(18px,3.4vw,52px)}
+.dk2__meters li{text-align:center}
+.dk2__meters b{display:block;font-family:var(--font-head);font-size:clamp(1.1rem,2vw,1.7rem);font-weight:600;letter-spacing:-.02em}
+.dk2__meters span{font-size:clamp(.68rem,.9vw,.85rem);color:#98a1c8}
+
+/* Act 3: the dashboard it all ends up in. */
+.dk3{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px);padding:clamp(16px,3vw,40px) clamp(16px,4vw,60px) clamp(76px,11vh,120px);justify-content:center}
+.dk3__title{display:flex;align-items:baseline;gap:12px;font-family:var(--font-head);font-size:clamp(1rem,1.7vw,1.5rem);font-weight:600;letter-spacing:-.02em}
+.dk3__title span{font-family:var(--font-body);font-size:clamp(.66rem,.85vw,.8rem);font-weight:400;color:#98a1c8}
+.dk3__kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
+.dk3__kpis li{--in:clamp(0,calc((var(--g3) - var(--i,0) * .06) * 6),1);padding:clamp(8px,1.1vw,16px) clamp(10px,1.2vw,18px);border-radius:12px;background:#141a33;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:var(--in);transform:translateY(calc((1 - var(--in)) * 10px))}
+.dk3__kpis li:nth-child(2){--i:1}
+.dk3__kpis li:nth-child(3){--i:2}
+.dk3__kpis li:nth-child(4){--i:3}
+.dk3__kpis b{display:block;font-family:var(--font-head);font-size:clamp(1.1rem,2.2vw,1.9rem);font-weight:600;letter-spacing:-.025em}
+.dk3__kpis span{font-size:clamp(.62rem,.8vw,.78rem);color:#98a1c8}
+.dk3__grid{flex:1;min-height:0;display:grid;grid-template-columns:1.4fr .85fr 1.15fr;grid-template-rows:1.25fr .75fr;gap:clamp(6px,.8vw,12px)}
+.dk3__card{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0;padding:clamp(10px,1.2vw,18px);border-radius:12px;background:#141a33;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dk3__card figcaption{font-size:clamp(.62rem,.8vw,.78rem);color:#98a1c8}
+.dk3__card--bars{grid-row:span 2}
+.dk3__card--list{grid-column:2 / span 2}
+.dk3__bars{flex:1;display:flex;align-items:flex-end;gap:clamp(5px,.7vw,11px);padding-bottom:18px}
+.dk3__bars i{position:relative;flex:1;height:100%}
+.dk3__bars i::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--v) * 100%);border-radius:6px 6px 2px 2px;background:linear-gradient(var(--yellow),#f3a712);transform:scaleY(var(--g3));transform-origin:50% 100%}
+.dk3__bars span{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-size:clamp(.55rem,.7vw,.7rem);color:#98a1c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk3__ring{position:relative;flex:1;aspect-ratio:1;max-height:100%;margin-inline:auto;border-radius:50%;background:conic-gradient(var(--yellow) calc(var(--g3) * .94turn),rgba(255,255,255,.1) 0);display:grid;place-items:center}
+.dk3__ring::before{content:"";position:absolute;inset:22%;border-radius:50%;background:#141a33}
+.dk3__ring span{position:relative;font-family:var(--font-head);font-size:clamp(.8rem,1.3vw,1.15rem);font-weight:600}
+.dk3__legend{display:flex;justify-content:center;gap:12px;font-size:clamp(.55rem,.72vw,.7rem);color:#98a1c8}
+.dk3__legend li{display:flex;align-items:center;gap:5px}
+.dk3__legend i{width:7px;height:7px;border-radius:2px;background:var(--yellow)}
+.dk3__legend i.is-open{background:rgba(255,255,255,.22)}
+.dk3__card--trend svg{flex:1;width:100%;height:100%;color:#3ddc97;overflow:visible}
+.dk3__line{stroke-dasharray:420;stroke-dashoffset:calc(420 * (1 - var(--g3)))}
+.dk3__list{display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-size:clamp(.62rem,.82vw,.82rem)}
+.dk3__list li{--in:clamp(0,calc((var(--g3) - .25 - var(--i) * .1) * 7),1);display:flex;align-items:center;gap:8px;padding:clamp(3px,.5vw,7px) 0;border-bottom:1px solid rgba(255,255,255,.07);opacity:var(--in)}
+.dk3__list li:last-child{border-bottom:0}
+.dk3__list i{width:7px;height:7px;border-radius:50%;flex:none;background:#3ddc97}
+.dk3__list i.is-high{background:#e5473d}
+.dk3__list i.is-mid{background:var(--orange)}
+.dk3__list b{margin-left:auto;font-family:var(--font-head);font-size:clamp(.55rem,.72vw,.7rem);font-weight:600;color:#98a1c8;text-transform:uppercase;letter-spacing:.04em}
+
+/* The three lines under the scene: the story in words. */
+.hs__caps{position:absolute;left:0;right:0;bottom:clamp(12px,2vh,22px);z-index:3;display:grid;justify-items:center;padding:0 var(--gutter);pointer-events:none}
+.hs__caps::before{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * clamp(12px,2vh,22px));height:calc(100% + clamp(40px,7vh,72px));background:linear-gradient(to top,color-mix(in srgb,var(--bg) 88%,transparent) 30%,transparent);z-index:-1}
+.hs__cap{grid-area:1/1;max-width:46ch;text-align:center;font-size:clamp(.95rem,1.4vw,1.15rem);color:var(--fg-2)}
+.hs__cap b{color:var(--fg);font-family:var(--font-head);font-weight:600}
+.hs__cap:nth-child(1){opacity:var(--a1)}
+.hs__cap:nth-child(2){opacity:var(--a2)}
+.hs__cap:nth-child(3){opacity:var(--a3)}
+/* Still state (no scrub): the caption sits under the scene instead of over it. */
+.qa .hs__caps,.no-js .hs__caps{position:static;margin-top:clamp(12px,2vh,22px)}
+.qa .hs__caps::before,.no-js .hs__caps::before{display:none}
+@media (prefers-reduced-motion:reduce){
+  .hs__caps{position:static;margin-top:clamp(12px,2vh,22px)}
+  .hs__caps::before{display:none}
+}
+
+@media (max-width:900px){
+  .dk3__grid{grid-template-columns:1fr 1fr;grid-template-rows:1.1fr .9fr}
+  .dk3__card--trend{display:none}
+  .dk3__card--list{grid-column:1 / span 2}
+}
+@media (max-width:734px){
+  /* On a phone the hero copy takes most of the screen, so the placeholder
+     partner badges make way for the scene. */
+  .hs .proof__logos{display:none}
+  .hs .proof{gap:10px 18px}
+  .hs__cap{font-size:.95rem}
+  .dks--4,.dks--5,.dks--6{display:none}
+  .dks--1{--w:54%;left:5%;top:11%}
+  .dks--2{--w:60%;left:30%;top:36%}
+  .dks--3{--w:56%;left:6%;top:62%}
+  .dks__grid{height:80px}
+  .dk2__nodes{flex-wrap:wrap;gap:10px}
+  .dk2__node{width:44%}
+  .dk2__node + .dk2__node::before{display:none}
+  .dk2__meters{flex-wrap:wrap;justify-content:center;gap:14px 24px}
+  .dk3__kpis{grid-template-columns:1fr 1fr}
+  .dk3__grid{grid-template-columns:1fr;grid-template-rows:1.2fr .8fr}
+  .dk3__card--bars{grid-row:auto}
+  .dk3__card--ring{display:none}
+  .dk3__card--list{grid-column:auto}
+}

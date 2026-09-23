@@ -10,11 +10,17 @@ featured: 3rdrisk   # knime · diligent · acl · process · evidant · 3rdrisk 
 
   <div class="tiles">
 
-    <!-- HERO TILE: the lineup ============================================= -->
-    <section class="tile tile--hero theme-navy" aria-labelledby="hero-h" style="--p:var(--yellow)">
+    <!-- HERO TILE: the desk scene ========================================= -->
+    <!-- The tile is taller than the screen: the stage inside it sticks while
+         you scroll, which drives the camera move into the monitor. Height and
+         stickiness only apply with JS and without prefers-reduced-motion, so
+         the fallback is a normal hero. Scene markup: _partials/viz/home-desk.html -->
+    <section class="tile tile--hero hs theme-navy" aria-labelledby="hero-h" style="--p:var(--yellow)">
+     <div class="hs__stage">
       <!-- Slow drifting light behind the hero. Decorative; frozen under ?qa and
            prefers-reduced-motion. Remove this div to switch it off. -->
       <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hs__copy">
       <p class="tile__eyebrow">Operate &middot; Comply &middot; Innovate</p>
       <h1 id="hero-h" class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h1>
       <p class="tile__sub">Conify levert, implementeert en traint de software voor audit, risk, compliance en data-analyse. Eén partner, onafhankelijk advies over zes platformen.</p>
@@ -37,13 +43,9 @@ featured: 3rdrisk   # knime · diligent · acl · process · evidant · 3rdrisk 
           <span class="proof__slot">Partnerbadge</span>
         </li>
       </ul>
-      <div class="fan" aria-hidden="true">
-        <!--#include renders/evidant.html-->
-        <!--#include renders/knime.html-->
-        <!--#include renders/diligent.html-->
-        <!--#include renders/process.html-->
-        <!--#include renders/acl.html-->
-      </div>
+      </div><!-- /hs__copy -->
+      <!--#include viz/home-desk.html-->
+     </div><!-- /hs__stage -->
     </section>
 
     <!-- FEATURED PRODUCT: set with "featured:" in the meta block above ======= -->
