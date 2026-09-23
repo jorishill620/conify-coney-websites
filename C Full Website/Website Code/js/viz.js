@@ -1036,7 +1036,7 @@
     var hs = root.closest('.hs'), stage = root.closest('.hs__stage');
     if (!hs || !stage) return;
     var counters = $$('.dk2__meters b', root);
-    var G = null, inside = false, ticking = false, frozen = false, frozenAt = 0;
+    var G = null, inside = false, ticking = 0, frozen = false, frozenAt = 0;
 
     function measure() {
       var sc = root.getBoundingClientRect(), st = stage.getBoundingClientRect();
@@ -1153,22 +1153,34 @@
     /* The loop runs on its own clock, only while the film is on screen. */
     var clock = 0, last = 0, running = false, visible = true;
 
-    var landed = false;
-    function tick(now) {
+    var landed = false, raf = 0, timer = 0;
+
+    // Animation frames are not delivered everywhere (a background tab, an
+    // embedded preview, some webviews). A timer runs alongside as a safety
+    // net, so the film plays even where requestAnimationFrame stays silent;
+    // whichever fires first advances the clock and cancels the other.
+    function schedule() {
+      if (!running) return;
+      raf = requestAnimationFrame(tick);
+      timer = setTimeout(tick, 100);
+    }
+    function tick() {
+      cancelAnimationFrame(raf); clearTimeout(timer);
       if (!running || frozen) return;
+      var now = performance.now();
       clock = (clock + Math.min(0.25, (now - last) / 1000)) % (landed ? CYCLE : WALK_END);
       last = now;
       acts(clock);
-      requestAnimationFrame(tick);
+      schedule();
     }
     function runLoop(on) {
       if (frozen || on === running) return;
       running = on;
-      if (on) { last = performance.now(); requestAnimationFrame(tick); }
+      if (on) { last = performance.now(); schedule(); }
+      else { cancelAnimationFrame(raf); clearTimeout(timer); }
     }
 
     function update() {
-      ticking = false;
       if (frozen) return;            // ?desk=… holds one frame
       var r = hs.getBoundingClientRect(), span = r.height - stage.offsetHeight;
       var p = span > 0 ? cl(-r.top / span) : 0;
@@ -1181,7 +1193,12 @@
       if (wasLanded && !landed) clock = 0;
       if (visible) runLoop(true);
     }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    function onScroll() {
+      var now = performance.now();
+      if (now - ticking < 16) return;   // at most one update per frame's worth of scrolling
+      ticking = now;
+      update();
+    }
 
     var tm;
     function remeasure() {
@@ -1221,8 +1238,10 @@
         if (!visible) runLoop(false); else update();
       }, { threshold: 0.1 }).observe(stage);
     }
-    // Browsers freeze animation in a background tab; pick up where we left off.
-    document.addEventListener('visibilitychange', function () { last = performance.now(); });
+    // Nothing to play in a background tab; pick up where we left off on return.
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) runLoop(false); else { last = performance.now(); update(); }
+    });
   };
 
   $$('[data-viz]').forEach(function (root) {

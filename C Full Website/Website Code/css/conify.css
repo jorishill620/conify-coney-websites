@@ -1546,26 +1546,30 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .dks{position:absolute;width:var(--w);border-radius:10px;background:#141a33;box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09);overflow:hidden;transform:rotate(var(--r,0deg));transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .dks__bar{display:flex;align-items:center;gap:8px;padding:9px 11px;font-family:var(--font-mono);font-size:12px;color:#aab3d8;background:rgba(255,255,255,.05);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dks__bar i{width:7px;height:7px;border-radius:50%;background:var(--yellow);flex:none}
-.dks__grid{position:relative;display:block;height:104px;background:repeating-linear-gradient(to bottom,transparent 0 15px,rgba(255,255,255,.09) 15px 16px),repeating-linear-gradient(to right,transparent 0 24%,rgba(255,255,255,.07) 24% calc(24% + 1px))}
-.dks__cell{position:absolute;left:calc(var(--x) * 24%);top:calc(var(--y) * 16px);width:22%;height:15px;background:rgba(229,71,61,.5);border-radius:2px;animation:dk-blink 2.4s ease-in-out infinite}
-.dks__cell:nth-of-type(2){animation-delay:.9s}
-.dks__cell--empty{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(243,120,55,.85);animation-name:dk-blink-empty;animation-duration:3s}
-@keyframes dk-blink{0%,52%{opacity:.22}60%,86%{opacity:1}100%{opacity:.22}}
-@keyframes dk-blink-empty{0%,46%{opacity:.25}56%,84%{opacity:1}100%{opacity:.25}}
+.dks__flag{position:absolute;right:9px;bottom:9px;padding:3px 9px;border-radius:999px;background:rgba(229,71,61,.26);color:#ffd2ce;font-family:var(--font-head);font-size:11px;font-weight:600}
+.dks__flag--warn{background:rgba(243,120,55,.24);color:#ffdcc6}
+.dks__grid{position:relative;display:block;padding-bottom:18px;font-family:var(--font-mono);font-size:10px;line-height:1.35;color:#b9c1e2}
+.dks__row{display:grid;grid-template-columns:1fr 1.7fr 1.2fr .8fr;border-top:1px solid rgba(255,255,255,.07)}
+.dks__row i{padding:4px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.dks__row i:nth-child(3){text-align:right}
+.dks__row--head{border-top:0;color:#7d87b4;background:rgba(255,255,255,.03)}
+.dks__row .is-bad{background:rgba(229,71,61,.4);color:#ffd9d6;border-radius:2px;animation:dk-blink 2.4s ease-in-out infinite}
+.dks__row .is-empty{box-shadow:inset 0 0 0 1.5px rgba(243,120,55,.85);border-radius:2px;animation:dk-blink-empty 3s ease-in-out infinite}
+.dks__row .is-empty::before{content:"\00a0"}
+@keyframes dk-blink{0%,52%{opacity:.3}60%,86%{opacity:1}100%{opacity:.3}}
+@keyframes dk-blink-empty{0%,46%{opacity:.3}56%,84%{opacity:1}100%{opacity:.3}}
 /* Two rows that turn out to be the same one. */
-.dks__dup{position:absolute;left:3%;right:3%;top:calc(var(--y) * 16px + 2px);height:13px;border-radius:2px;background:rgba(243,120,55,.3)}
-.dks__dup--copy{animation:dk-dup 3.6s ease-in-out infinite}
-@keyframes dk-dup{0%,14%{opacity:0;transform:translateY(-16px)}26%,68%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
+.dks__row.is-dup{background:rgba(243,120,55,.12);animation:dk-dup 3.2s ease-in-out infinite}
+.dks__row.is-copy{animation-delay:.28s}
+@keyframes dk-dup{0%,36%{background-color:rgba(243,120,55,.12)}52%,72%{background-color:rgba(243,120,55,.42)}100%{background-color:rgba(243,120,55,.12)}}
 /* A row being read, top to bottom. */
-.dks__scan{position:absolute;left:0;right:0;top:0;height:15px;background:linear-gradient(90deg,rgba(252,192,10,.26),rgba(252,192,10,.04));animation:dk-scan 3.4s linear infinite}
-@keyframes dk-scan{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(90px);opacity:0}}
+.dks__scan{position:absolute;left:0;right:0;top:22px;height:21px;background:linear-gradient(90deg,rgba(252,192,10,.22),rgba(252,192,10,.04));animation:dk-scan 3.4s steps(4,end) infinite}
+@keyframes dk-scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(84px);opacity:0}}
 /* The cursor, walking from file to file. */
 .dks__cursor{position:absolute;left:calc(var(--cx,34) * 1%);top:calc(var(--cy,40) * 1%);z-index:6;width:21px;height:21px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
 .dks__cursor svg{width:100%;height:100%;fill:#fff;stroke:#0b1024;stroke-width:1.1;stroke-linejoin:round}
 .dks__cursor::after{content:"";position:absolute;left:-12px;top:-10px;width:34px;height:34px;border-radius:50%;border:2px solid var(--yellow);opacity:var(--click,0);transform:scale(calc(.35 + (1 - var(--click,0)) * .85))}
 .dks.is-focus{z-index:5;transform:rotate(var(--r,0deg)) scale(1.035);box-shadow:0 28px 64px rgba(0,0,0,.5),inset 0 0 0 1.5px color-mix(in srgb,var(--yellow) 50%,transparent)}
-.dks__flag{position:absolute;right:9px;bottom:9px;padding:3px 9px;border-radius:999px;background:rgba(229,71,61,.26);color:#ffd2ce;font-family:var(--font-head);font-size:11px;font-weight:600}
-.dks__flag--warn{background:rgba(243,120,55,.24);color:#ffdcc6}
 .dks--1{--w:25%;--r:-2.5deg;left:5%;top:15%}
 .dks--2{--w:29%;--r:1.5deg;left:29%;top:7%}
 .dks--3{--w:27%;--r:-1.5deg;left:61%;top:15%}
@@ -1626,10 +1630,10 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .dk3__list i.is-mid{background:var(--orange)}
 .dk3__list b{margin-left:auto;font-family:var(--font-head);font-size:clamp(.55rem,.72vw,.7rem);font-weight:600;color:#98a1c8;text-transform:uppercase;letter-spacing:.04em}
 
-.qa .dks__cell,.qa .dks__dup--copy,.qa .dks__scan{animation:none}
+.qa .dks__row .is-bad,.qa .dks__row .is-empty,.qa .dks__row.is-copy,.qa .dks__scan{animation:none}
 .qa .dks__cursor{display:none}
 @media (prefers-reduced-motion:reduce){
-  .dks__cell,.dks__dup--copy,.dks__scan{animation:none}
+  .dks__row .is-bad,.dks__row .is-empty,.dks__row.is-copy,.dks__scan{animation:none}
   .dks__cursor{display:none}
   .dks{transition:none}
 }
@@ -1667,7 +1671,6 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
   .dks--1{--w:54%;left:5%;top:11%}
   .dks--2{--w:60%;left:30%;top:36%}
   .dks--3{--w:56%;left:6%;top:62%}
-  .dks__grid{height:80px}
   .dk2__nodes{flex-wrap:wrap;gap:10px}
   .dk2__node{width:44%}
   .dk2__node + .dk2__node::before{display:none}

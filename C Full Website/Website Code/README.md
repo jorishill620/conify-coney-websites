@@ -86,10 +86,18 @@ python3 _partials/build.py
      from there the three acts (raw data → workflow → dashboard) play on a
      15-second loop for as long as the section is on screen.
   In act 1 someone is at work: a cursor walks from file to file in four stops
-  (`WALK`, `STEP`, `TRAVEL` in the module; the lifted file gets `.is-focus`),
-  red cells and empty fields blink, duplicate rows drop in and a highlight
-  reads down the rows. That walk also runs on repeat while the camera is still
-  moving in, so the screen is never standing still.
+  (`WIDE` / `NARROW`, `STEP`, `TRAVEL` in the module; the file it lands on gets
+  `.is-focus`), red cells and empty fields blink, two identical supplier rows
+  pulse and a highlight reads down the rows. That walk also runs on repeat
+  while the camera is still moving in, so the screen is never standing still.
+  The six files hold invented data (ledger, purchase orders, suppliers,
+  journal entries, SAP authorisations, payments) — fictional company names,
+  no client data.
+
+  The film drives itself with `requestAnimationFrame` **plus a 100 ms timer as
+  a safety net**: some browsers and embedded previews never deliver animation
+  frames, and without that net the whole thing stands still. Scroll updates run
+  straight from the scroll handler for the same reason.
   Markup in `_partials/viz/home-desk.html`, behaviour in `modules.desk` in
   `js/viz.js`, styles in section 31 of `css/conify.css`. Both the phase
   boundaries (`ZOOM_TO`, `CARD_FROM`, `CARD_TO`) and the loop (`CYCLE` and the
