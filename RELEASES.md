@@ -25,6 +25,13 @@ removal"). Claude takes that `.zip` from the version history and hands it to you
 you upload it the same way. The Undo button on the setup screen stays available
 as well: it puts every page back on the old Beaver Builder design.
 
+## Where the versions are kept
+
+In the git history in this folder, and since 23 Sep 2026 also in the private
+GitHub repository `jorishill620/conify-coney-websites`. Every upload gets a save
+point plus a tag (`conify-<version>` / `coney-<version>`), so any earlier `.zip`
+can be handed back to you.
+
 ## Log
 
 Newest first. The version number is also the plugin version shown in WordPress.

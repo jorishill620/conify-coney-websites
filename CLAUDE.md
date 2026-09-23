@@ -27,6 +27,10 @@ Context for Claude when working in this folder. Joris is improving/rebuilding tw
 - `Style Guide/Example Style Guides/` — three explored directions: Editorial (A), Bold Geometric (B), Stripe-style (C).
 - Build plan and page drafts (homepage, Diensten overview, Advanced Analytics) were produced in the working session.
 
+## Where this project lives
+- Private GitHub repository: `https://github.com/jorishill620/conify-coney-websites` (off-site backup + access for colleagues). Clone it and work in the clone; push after every batch of changes.
+- The large archive folders (old-site backup, image library, screenshots) are deliberately not in it; see `.gitignore`.
+
 ## Deploying to WordPress (rule, Sept 2026)
 - **Claude does not log in to WordPress.** No wp-admin, not on staging, not on live.
 - Claude builds and tests the plugin `.zip`, then asks Joris to upload it and says what to check. Checking afterwards by reading the public staging pages is fine.
