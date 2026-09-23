@@ -84,7 +84,12 @@ python3 _partials/build.py
   2. *Landed.* At 42% of the section the screen fills the stage; between 46%
      and 62% it settles into a rounded card with the caption underneath, and
      from there the three acts (raw data → workflow → dashboard) play on a
-     12-second loop for as long as the section is on screen.
+     15-second loop for as long as the section is on screen.
+  In act 1 someone is at work: a cursor walks from file to file in four stops
+  (`WALK`, `STEP`, `TRAVEL` in the module; the lifted file gets `.is-focus`),
+  red cells and empty fields blink, duplicate rows drop in and a highlight
+  reads down the rows. That walk also runs on repeat while the camera is still
+  moving in, so the screen is never standing still.
   Markup in `_partials/viz/home-desk.html`, behaviour in `modules.desk` in
   `js/viz.js`, styles in section 31 of `css/conify.css`. Both the phase
   boundaries (`ZOOM_TO`, `CARD_FROM`, `CARD_TO`) and the loop (`CYCLE` and the

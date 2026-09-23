@@ -1036,7 +1036,7 @@
     var hs = root.closest('.hs'), stage = root.closest('.hs__stage');
     if (!hs || !stage) return;
     var counters = $$('.dk2__meters b', root);
-    var G = null, inside = false, ticking = false;
+    var G = null, inside = false, ticking = false, frozen = false, frozenAt = 0;
 
     function measure() {
       var sc = root.getBoundingClientRect(), st = stage.getBoundingClientRect();
@@ -1078,10 +1078,35 @@
     var ZOOM_TO = 0.42, CARD_FROM = 0.46, CARD_TO = 0.62;
 
     /* Phase 2: one turn of the film, in seconds. */
-    var CYCLE = 12.0,
-        A1_OUT = 2.2,
-        A2_IN = 2.4, A2_FROM = 2.8, A2_TO = 6.4, A2_OUT = 6.6,
-        A3_IN = 6.8, A3_FROM = 7.2, A3_TO = 10.4, A3_OUT = 11.6;
+    var CYCLE = 15.0,
+        A1_OUT = 4.4,
+        A2_IN = 4.6, A2_FROM = 5.0, A2_TO = 8.6, A2_OUT = 8.8,
+        A3_IN = 9.0, A3_FROM = 9.4, A3_TO = 12.6, A3_OUT = 14.6;
+
+    /* Act 1: someone clicking from file to file. Four stops, and while the
+       camera is still on its way in this is all that plays, on repeat. */
+    var STEP = 1.1, TRAVEL = 0.72, WALK_END = 4.4;
+    var WIDE = [{ x: 34, y: 40 }, { x: 43, y: 10, s: 2 }, { x: 57, y: 64, s: 5 },
+                { x: 73, y: 23, s: 3 }, { x: 23, y: 61, s: 4 }];
+    var NARROW = [{ x: 52, y: 26 }, { x: 56, y: 39, s: 2 }, { x: 30, y: 66, s: 3 },
+                  { x: 30, y: 14, s: 1 }, { x: 56, y: 45, s: 2 }];
+    var walk = WIDE, focused = null;
+
+    function pointer(t) {
+      var step = Math.min(walk.length - 1, Math.floor(t / STEP) + 1);
+      var from = walk[step - 1], to = walk[step], into = t - (step - 1) * STEP;
+      var f = smooth(cl(into / TRAVEL));
+      var st = hs.style;
+      st.setProperty('--cx', from.x + (to.x - from.x) * f);
+      st.setProperty('--cy', from.y + (to.y - from.y) * f);
+      st.setProperty('--click', into < TRAVEL ? 0 : 1 - cl((into - TRAVEL) / 0.5));
+      var want = into >= TRAVEL - 0.05 ? to.s : null;
+      if (want !== focused) {
+        if (focused) { var o = $('.dks--' + focused, root); if (o) o.classList.remove('is-focus'); }
+        focused = want;
+        if (focused) { var n = $('.dks--' + focused, root); if (n) n.classList.add('is-focus'); }
+      }
+    }
 
     function camera(p) {
       var z = smooth(p), st = hs.style;
@@ -1121,15 +1146,17 @@
         count(counters[1], Math.round(312 * g2));
         count(counters[2], Math.round(7 * g2));
       }
+      if (a1 > 0) pointer(t < WALK_END ? t : 0);
     }
     function count(node, v) { if (node.dataset.v !== String(v)) { node.dataset.v = v; node.textContent = nl(v); } }
 
     /* The loop runs on its own clock, only while the film is on screen. */
-    var clock = 0, last = 0, running = false, visible = true, frozen = false;
+    var clock = 0, last = 0, running = false, visible = true;
 
+    var landed = false;
     function tick(now) {
-      if (!running) return;
-      clock = (clock + Math.min(0.25, (now - last) / 1000)) % CYCLE;
+      if (!running || frozen) return;
+      clock = (clock + Math.min(0.25, (now - last) / 1000)) % (landed ? CYCLE : WALK_END);
       last = now;
       acts(clock);
       requestAnimationFrame(tick);
@@ -1142,12 +1169,17 @@
 
     function update() {
       ticking = false;
+      if (frozen) return;            // ?desk=… holds one frame
       var r = hs.getBoundingClientRect(), span = r.height - stage.offsetHeight;
       var p = span > 0 ? cl(-r.top / span) : 0;
       camera(cl(p / ZOOM_TO));
       shape(smooth(cl((p - CARD_FROM) / (CARD_TO - CARD_FROM))));
-      if (p >= ZOOM_TO && visible) runLoop(true);
-      else if (p < ZOOM_TO) { runLoop(false); clock = 0; acts(0); }
+      // Before the camera has arrived only act 1 plays, so the files on the
+      // screen are already busy while the visitor is scrolling in.
+      var wasLanded = landed;
+      landed = p >= ZOOM_TO;
+      if (wasLanded && !landed) clock = 0;
+      if (visible) runLoop(true);
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 
@@ -1156,9 +1188,14 @@
       clearTimeout(tm);
       tm = setTimeout(function () {
         hs.classList.remove('is-inside'); inside = false;
-        measure(); if (!REDUCED) update();
+        pickWalk(); measure();
+        if (REDUCED) return;
+        if (frozen) { camera(1); shape(1); acts(frozenAt); } else update();
       }, 120);
     }
+
+    function pickWalk() { walk = innerWidth <= 734 ? NARROW : WIDE; }
+    pickWalk();
 
     measure();
     // The copy above the scene changes height while fonts load, which moves
@@ -1175,7 +1212,7 @@
     update();
 
     var frameAt = new URLSearchParams(location.search).get('desk');
-    if (frameAt !== null) { frozen = true; camera(1); shape(1); acts(parseFloat(frameAt) || 0); return; }
+    if (frameAt !== null) { frozen = true; running = false; frozenAt = parseFloat(frameAt) || 0; camera(1); shape(1); acts(frozenAt); return; }
 
     addEventListener('scroll', onScroll, { passive: true });
     if ('IntersectionObserver' in window) {

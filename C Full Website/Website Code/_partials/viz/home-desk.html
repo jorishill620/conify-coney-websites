@@ -74,12 +74,14 @@
 
       <!-- ACT 1: raw data, scattered over systems and spreadsheets ---------- -->
       <div class="hs__act dk1">
-        <figure class="dks dks--1"><span class="dks__bar"><i></i>Grootboek_2026.xlsx</span><span class="dks__grid"></span></figure>
+        <figure class="dks dks--1"><span class="dks__bar"><i></i>Grootboek_2026.xlsx</span><span class="dks__grid"><b class="dks__scan"></b></span></figure>
         <figure class="dks dks--2"><span class="dks__bar"><i></i>Inkoop_orders.csv</span><span class="dks__grid"><b class="dks__cell" style="--x:1;--y:2"></b><b class="dks__cell" style="--x:3;--y:4"></b></span><span class="dks__flag">312 afwijkingen</span></figure>
-        <figure class="dks dks--3"><span class="dks__bar"><i></i>Leveranciers_export.xlsx</span><span class="dks__grid"><b class="dks__cell" style="--x:2;--y:1"></b></span><span class="dks__flag dks__flag--warn">dubbele regels</span></figure>
-        <figure class="dks dks--4"><span class="dks__bar"><i></i>Journaalposten_Q1.csv</span><span class="dks__grid"></span></figure>
-        <figure class="dks dks--5"><span class="dks__bar"><i></i>Autorisaties_SAP.csv</span><span class="dks__grid"><b class="dks__cell" style="--x:0;--y:3"></b></span><span class="dks__flag dks__flag--warn">lege velden</span></figure>
-        <figure class="dks dks--6"><span class="dks__bar"><i></i>Betalingen_maart.xlsx</span><span class="dks__grid"></span></figure>
+        <figure class="dks dks--3"><span class="dks__bar"><i></i>Leveranciers_export.xlsx</span><span class="dks__grid"><b class="dks__dup" style="--y:1"></b><b class="dks__dup dks__dup--copy" style="--y:2"></b></span><span class="dks__flag dks__flag--warn">dubbele regels</span></figure>
+        <figure class="dks dks--4"><span class="dks__bar"><i></i>Journaalposten_Q1.csv</span><span class="dks__grid"><b class="dks__cell dks__cell--empty" style="--x:2;--y:1"></b><b class="dks__cell dks__cell--empty" style="--x:2;--y:3"></b></span></figure>
+        <figure class="dks dks--5"><span class="dks__bar"><i></i>Autorisaties_SAP.csv</span><span class="dks__grid"><b class="dks__cell" style="--x:0;--y:3"></b><b class="dks__cell dks__cell--empty" style="--x:3;--y:1"></b></span><span class="dks__flag dks__flag--warn">lege velden</span></figure>
+        <figure class="dks dks--6"><span class="dks__bar"><i></i>Betalingen_maart.xlsx</span><span class="dks__grid"><b class="dks__scan" style="animation-delay:1.4s"></b></span></figure>
+        <!-- Someone clicking through the files; position comes from js/viz.js. -->
+        <span class="dks__cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 10-6.2.9L15.6 20l-2.9 1.2-2.7-6.6L5 18.7z"/></svg></span>
       </div>
 
       <!-- ACT 2: workflows that check and transform the data ---------------- -->
