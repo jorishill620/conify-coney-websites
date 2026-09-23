@@ -1035,8 +1035,11 @@
   modules.desk = function (root) {
     var hs = root.closest('.hs'), stage = root.closest('.hs__stage');
     if (!hs || !stage) return;
-    var counters = $$('.dk2__meters b', root);
+    var counters = $$('[data-count]', root).map(function (el) {
+      return { el: el, to: parseFloat(el.dataset.count) || 0, act: el.dataset.act || '2' };
+    });
     var G = null, inside = false, ticking = 0, frozen = false, frozenAt = 0;
+    var isHero = hs.classList.contains('tile--hero');   // only the hero glides
 
     function measure() {
       var sc = root.getBoundingClientRect(), st = stage.getBoundingClientRect();
@@ -1092,7 +1095,7 @@
                 { x: 73, y: 23, s: 3 }, { x: 23, y: 61, s: 4 }];
     var NARROW = [{ x: 52, y: 26 }, { x: 56, y: 39, s: 2 }, { x: 30, y: 66, s: 3 },
                   { x: 30, y: 14, s: 1 }, { x: 56, y: 45, s: 2 }];
-    var walk = WIDE, focused = null;
+    var walk = WIDE, focused = null, hasCursor = !!$('.dks__cursor', root);
 
     function pointer(t) {
       var step = Math.min(walk.length - 1, Math.floor(t / STEP) + 1);
@@ -1143,12 +1146,10 @@
       var st = hs.style;
       st.setProperty('--a1', a1); st.setProperty('--a2', a2); st.setProperty('--a3', a3);
       st.setProperty('--g2', g2); st.setProperty('--g3', g3);
-      if (counters.length) {
-        count(counters[0], Math.round(48210 * g2));
-        count(counters[1], Math.round(312 * g2));
-        count(counters[2], Math.round(7 * g2));
-      }
-      if (a1 > 0) pointer(t < WALK_END ? t : 0);
+      counters.forEach(function (c) {
+        count(c.el, Math.round(c.to * (c.act === '3' ? g3 : c.act === '1' ? 1 : g2)));
+      });
+      if (a1 > 0 && hasCursor) pointer(t < WALK_END ? t : 0);
     }
     function count(node, v) { if (node.dataset.v !== String(v)) { node.dataset.v = v; node.textContent = nl(v); } }
 
@@ -1202,7 +1203,7 @@
       if (now - ticking >= 16) { ticking = now; update(); }   // at most one update per frame
       // A gentle scroll gets the nudge; someone flinging the page past it is
       // left alone.
-      if (dy > 2 && dy < 40 && !nudged && !touching) {
+      if (isHero && dy > 2 && dy < 40 && !nudged && !touching) {
         var r = hs.getBoundingClientRect(), span = hs.offsetHeight - stage.offsetHeight;
         var p = span > 0 ? cl(-r.top / span) : 1;
         // The hero is at the top of the screen and the camera has hardly moved.

@@ -1,71 +1,12 @@
-<!-- Homepage hero scene: someone at a desk. Scrolling pins the stage and
-     moves the camera into the screen; once there it settles into a card and
-     the three acts (raw data → workflow → dashboard) play on a loop.
+<!-- Desk scene: raw data → workflow → dashboard.
+     Scrolling pins the stage and moves the camera into the screen; once there
+     it settles into a card and the three acts play on a loop.
      Driven by modules.desk in js/viz.js; styles are section 31 of conify.css.
      Without JS, under ?qa and under prefers-reduced-motion the scene stands
      still with the dashboard on the screen. -->
 <div class="hs__scene" data-viz="desk">
 
-  <!-- The room. Decorative; the story is told by the captions underneath. -->
-  <div class="hs__room" aria-hidden="true">
-    <svg class="hs__svg" viewBox="0 0 1400 480" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <radialGradient id="dk-spill" cx="50%" cy="42%" r="60%">
-          <stop offset="0" stop-color="#fcc00a" stop-opacity=".20"/>
-          <stop offset="1" stop-color="#fcc00a" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="dk-desk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#28325e"/>
-          <stop offset="1" stop-color="#1b2346"/>
-        </linearGradient>
-      </defs>
-
-      <!-- light from the screen -->
-      <ellipse cx="700" cy="300" rx="480" ry="200" fill="url(#dk-spill)"/>
-
-      <!-- desk -->
-      <rect x="30" y="330" width="1340" height="30" rx="8" fill="url(#dk-desk)"/>
-      <rect x="30" y="356" width="1340" height="20" rx="6" fill="#151c3c"/>
-      <!-- keyboard and mouse -->
-      <rect x="576" y="334" width="248" height="17" rx="5" fill="#2b3562"/>
-      <g stroke="#3d487a" stroke-width="1.2" opacity=".9">
-        <line x1="586" y1="340" x2="814" y2="340"/>
-        <line x1="586" y1="346" x2="814" y2="346"/>
-      </g>
-      <ellipse cx="862" cy="343" rx="13" ry="8" fill="#2b3562"/>
-      <!-- mug -->
-      <rect x="404" y="308" width="28" height="26" rx="6" fill="#2b3562"/>
-      <path d="M432 314h7a8 8 0 0 1 0 15h-7" fill="none" stroke="#2b3562" stroke-width="4"/>
-      <!-- notes on the desk -->
-      <rect x="264" y="330" width="74" height="20" rx="4" fill="#243057" transform="rotate(-6 301 340)"/>
-      <rect x="288" y="325" width="74" height="20" rx="4" fill="#2b3562" transform="rotate(4 325 335)"/>
-      <!-- plant -->
-      <path d="M1084 332h44l-6 24h-32z" fill="#2b3562"/>
-      <g fill="#2f7f6e" opacity=".85">
-        <ellipse cx="1093" cy="310" rx="8" ry="17" transform="rotate(-22 1093 310)"/>
-        <ellipse cx="1106" cy="303" rx="8" ry="21"/>
-        <ellipse cx="1119" cy="311" rx="8" ry="17" transform="rotate(22 1119 311)"/>
-      </g>
-
-      <!-- the person, seen from behind; cropped by the bottom of the frame -->
-      <g class="dk-person">
-        <rect x="536" y="466" width="328" height="110" rx="28" fill="#10152c" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
-        <path d="M556 548c9-60 34-99 65-114 45-22 103-22 148 0 31 15 56 54 65 114z" fill="#151b38" stroke="rgba(255,255,255,.16)" stroke-width="2.5"/>
-        <circle cx="700" cy="398" r="52" fill="#151b38" stroke="rgba(255,255,255,.16)" stroke-width="2.5"/>
-        <path d="M654 382a47 47 0 0 1 92 0" fill="none" stroke="#1f2749" stroke-width="11" stroke-linecap="round"/>
-        <path d="M618 486c-11-38-4-66 10-86" fill="none" stroke="#151b38" stroke-width="28" stroke-linecap="round"/>
-        <path d="M782 486c11-38 4-66-10-86" fill="none" stroke="#151b38" stroke-width="28" stroke-linecap="round"/>
-        <!-- rim light from the screen -->
-        <path d="M656 380a49 49 0 0 1 44-34" fill="none" stroke="#fcc00a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
-        <path d="M598 482c-6-30-1-54 9-70" fill="none" stroke="#fcc00a" stroke-opacity=".26" stroke-width="3" stroke-linecap="round"/>
-      </g>
-    </svg>
-
-    <!-- monitor frame and stand: HTML so they follow the viewport shape -->
-    <div class="hs__bezel"></div>
-    <div class="hs__stand"></div>
-    <div class="hs__foot"></div>
-  </div>
+  <!--#include viz/desk-room.html-->
 
   <!-- What is on the screen. Sized to the viewport, scaled down into the
        monitor until the camera has arrived. -->
@@ -150,7 +91,6 @@
 
     </div>
   </div>
-
 </div><!-- /hs__scene -->
 
   <!-- The story in words: readable on its own, also without the animation. -->

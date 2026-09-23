@@ -76,40 +76,37 @@ python3 _partials/build.py
   (one text for all nine product pages; each page passes its product name, the anchor on
   `training.html` and its own training line). The yellow label under each product hero is
   `_partials/incl-pill.html`.
-- **The hero scene on the homepage**: someone at a desk, in two phases (the
-  pattern mercury.com uses).
-  1. *Pinned.* `.hs` is 200vh tall (180vh on a phone) and the stage inside it
-     sticks, so scrolling scrubs the camera into the monitor: the visitor
-     controls the move, and scrolling back up reverses it. The first gentle
-     scroll down glides the page to `SNAP` (0.72) in `SNAP_MS`, so the camera
-     move costs a flick instead of a screenful of scrolling. It happens once
-     per page view; a hard fling (more than 40px in one scroll event), a scroll
-     up, a key press or a new touch hands control straight back.
-  2. *Landed.* At 45% of the section the screen fills the stage; between 50%
-     and 68% it settles into a rounded card with the caption underneath, and
-     from there the three acts (raw data → workflow → dashboard) play on a
-     15-second loop for as long as the section is on screen.
-  In act 1 someone is at work: a cursor walks from file to file in four stops
-  (`WIDE` / `NARROW`, `STEP`, `TRAVEL` in the module; the file it lands on gets
-  `.is-focus`), red cells and empty fields blink, two identical supplier rows
-  pulse and a highlight reads down the rows. That walk also runs on repeat
-  while the camera is still moving in, so the screen is never standing still.
-  The six files hold invented data (ledger, purchase orders, suppliers,
-  journal entries, SAP authorisations, payments) — fictional company names,
-  no client data.
+- **The desk film** (someone at a desk; scrolling moves the camera into the
+  monitor, after which the screen settles into a card and plays on a loop) runs
+  in two places, from the same machinery:
+  - homepage hero → `_partials/viz/desk-3rdrisk.html`: the featured product on
+    the screen. Act 1 is 3rdRisk at work, acts 2 and 3 are slides with the
+    points from `_partials/featured/3rdrisk.html`. **Change the featured
+    product and this scene has to be rewritten with it**; the captions name the
+    product too. Styles: section 32 of `css/conify.css`.
+  - Over ons → `_partials/viz/desk-data.html`: raw data → workflow → dashboard,
+    with the cursor at work in act 1 (`WIDE` / `NARROW`, `STEP`, `TRAVEL` in
+    the module; the file it lands on gets `.is-focus`). A temporary home for
+    this film. Styles: section 31.
+  Both include `_partials/viz/desk-room.html` (the desk and the monitor) and are
+  driven by `modules.desk` in `js/viz.js`.
 
-  The film drives itself with `requestAnimationFrame` **plus a 100 ms timer as
-  a safety net**: some browsers and embedded previews never deliver animation
+  How it runs: the section is taller than the screen (200vh, 150vh with
+  `.hs--short`, less on a phone) and the stage inside it sticks, so scrolling
+  scrubs the camera in and back out again. At 45% the screen fills the stage,
+  between 50% and 68% it settles into a card, and from there the three acts play
+  on a 15-second loop while the section is on screen. In the **hero only**, the
+  first gentle scroll glides the page to `SNAP` (0.72) so the camera move costs
+  a flick; a hard fling, a scroll up, a key press or a new touch cancels it.
+
+  The film drives itself with `requestAnimationFrame` **plus a 100 ms timer as a
+  safety net**: some browsers and embedded previews never deliver animation
   frames, and without that net the whole thing stands still. Scroll updates run
-  straight from the scroll handler for the same reason.
-  Markup in `_partials/viz/home-desk.html`, behaviour in `modules.desk` in
-  `js/viz.js`, styles in section 31 of `css/conify.css`. Both the phase
-  boundaries (`ZOOM_TO`, `CARD_FROM`, `CARD_TO`) and the loop (`CYCLE` and the
-  act times) sit in one block at the top of the module. The three captions under
-  the scene are the story in words and are what a screen reader gets.
-  `?desk=<seconds>` freezes the loop at that second, to check one frame.
-  Without JS, under `?qa` and under prefers-reduced-motion it is a still hero
-  with the dashboard on the screen.
+  straight from the scroll handler for the same reason. Counters are any element
+  with `data-count` (plus `data-act` for which act drives them).
+  `?desk=<seconds>` freezes the loop at that second, to check one frame. Without
+  JS, under `?qa` and under prefers-reduced-motion it is a still scene with the
+  last act on the screen.
 - **The keuzehulp "Vind een match voor mij"** → questions, answers and the scoring table are
   in `_src/vind-een-match.html` (the `match-data` block: each answer gives points per
   product; "why" is the reason shown in the result). The logic is module `match` in
@@ -230,10 +227,9 @@ autoplay; interactive visuals show their end result). Add `&y=1800` to shift the
 5. **Analytics.** None installed. Plausible is cookie-free; GA4 needs a consent banner.
 6. **Redirects.** `_redirects` maps the old WordPress paths. Check against Search Console.
 7. **Exclude `_src/` and `_partials/`** from the deploy.
-8. **Proof strip in the homepage hero.** `_src/index.html` holds a placeholder strip
-   ([jaar], [X]+ implementaties, [X] getrainde professionals, three "Partnerbadge" slots).
-   Replace it with real figures and badge images, or delete the `<ul class="proof">`.
-   Shipping the placeholders would be worse than having no strip.
+8. **Proof strip.** Removed from the hero (23 Sep 2026) because it held nothing but
+   placeholders. The `.proof` styles are still in section 09 of `css/conify.css`, so
+   a strip with real figures and partner badges can go back in when they exist.
 9. **Partner requirements.** The KNIME partner document asks for co-branding, a
    partner badge, social proof and a tracked download link. None of those assets
    exist yet; the download link points to knime.com.

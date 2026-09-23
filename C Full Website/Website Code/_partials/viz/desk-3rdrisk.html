@@ -1,0 +1,99 @@
+<!-- Desk scene, homepage: the featured product on the screen.
+     Act 1 is 3rdRisk at work, acts 2 and 3 are slides with the points from the
+     featured block (_partials/featured/3rdrisk.html — keep the two in step).
+     Swapping the featured product means writing a scene like this one for it.
+     Driven by modules.desk in js/viz.js; styles are section 32 of conify.css. -->
+<div class="hs__scene" data-viz="desk" style="--pp:var(--p-3rdrisk)">
+
+  <!--#include viz/desk-room.html-->
+
+  <div class="hs__screen" aria-hidden="true">
+    <div class="hs__ui">
+
+      <!-- ACT 1: 3rdRisk at work ------------------------------------------- -->
+      <div class="hs__act tr1">
+        <div class="tr__app">
+          <header class="tr__bar">
+            <span class="tr__logo">3rdRisk</span>
+            <span class="tr__crumb">Derde partijen · Q1 2026</span>
+            <span class="tr__chip">DORA</span><span class="tr__chip">NIS2</span>
+          </header>
+          <div class="tr__body">
+            <aside class="tr__side">
+              <b class="is-on">Overzicht</b><b>Onboarding</b><b>Due diligence</b><b>Monitoring</b><b>Rapportage</b>
+            </aside>
+            <div class="tr__list">
+              <p class="tr__listhead"><span>Leverancier</span><span>Land</span><span>Score</span><span>Status</span></p>
+              <ul>
+                <li style="--i:0"><span>Northwind Ltd</span><span>UK</span><i class="is-high">82</i><span class="tr__st is-alert">sanctiehit</span></li>
+                <li style="--i:1"><span>Vermeer BV</span><span>NL</span><i class="is-low">18</i><span class="tr__st">goedgekeurd</span></li>
+                <li style="--i:2"><span>Kramer Staal</span><span>NL</span><i class="is-mid">44</i><span class="tr__st">in beoordeling</span></li>
+                <li style="--i:3"><span>Nordic Parts AB</span><span>SE</span><i class="is-low">22</i><span class="tr__st">goedgekeurd</span></li>
+                <li style="--i:4"><span>Helix Cloud Inc</span><span>US</span><i class="is-mid">51</i><span class="tr__st">SOC 2 gelezen</span></li>
+                <li style="--i:5"><span>Hofman Logistiek</span><span>NL</span><i class="is-low">26</i><span class="tr__st">goedgekeurd</span></li>
+                <li style="--i:6"><span>Atlas Payments</span><span>US</span><i class="is-mid">47</i><span class="tr__st">contract in analyse</span></li>
+                <li style="--i:7"><span>Meridian BV</span><span>NL</span><i class="is-low">15</i><span class="tr__st">goedgekeurd</span></li>
+                <li style="--i:8"><span>Baltic Freight UAB</span><span>LT</span><i class="is-high">68</i><span class="tr__st is-alert">onderaannemer onbekend</span></li>
+              </ul>
+            </div>
+            <aside class="tr__ai">
+              <p class="tr__aihead"><svg class="glyph"><use href="#g-sparkles"/></svg>AI-documentanalyse</p>
+              <p class="tr__file">SOC 2 Type II · Helix Cloud Inc · 42 p.</p>
+              <span class="tr__progress"><i></i></span>
+              <ul class="tr__findings">
+                <li style="--i:0">Onderaannemers in scope</li>
+                <li style="--i:1">Exit-clausule ontbreekt</li>
+                <li style="--i:2">Herstel binnen 30 dagen</li>
+              </ul>
+              <p class="tr__kpi"><b data-count="148" data-act="1">148</b><span>derde partijen in beeld</span></p>
+            </aside>
+          </div>
+          <footer class="tr__foot">
+            <span><b data-count="12" data-act="1">12</b>hoog risico</span>
+            <span><b data-count="34" data-act="1">34</b>in beoordeling</span>
+            <span><b>92%</b>DORA-gereed</span>
+            <span class="tr__foot__note">Laatste scan: vandaag 06:00</span>
+          </footer>
+          <span class="tr__toast"><svg class="glyph"><use href="#g-alert"/></svg>Sanctielijst-hit: Northwind Ltd</span>
+        </div>
+      </div>
+
+      <!-- ACT 2: the points from the featured block, as a slide ------------- -->
+      <div class="hs__act tr2">
+        <div class="slide">
+          <p class="slide__eyebrow"><i aria-hidden="true"></i>Uitgelicht</p>
+          <h3 class="slide__title">3rdRisk</h3>
+          <p class="slide__sub">Grip op elke derde partij. AI-native third-party risk management, sinds 2026 onderdeel van Diligent.</p>
+          <ul class="slide__points">
+            <li style="--i:0"><svg class="glyph"><use href="#g-rocket"/></svg><b>Live in 10 dagen</b><span>Inrichting, koppelingen en livegang door Conify</span></li>
+            <li style="--i:1"><svg class="glyph"><use href="#g-sparkles"/></svg><b>AI leest SOC 2-rapporten en contracten</b><span>Bevindingen en clausules eruit, zonder handwerk</span></li>
+            <li style="--i:2"><svg class="glyph"><use href="#g-scale"/></svg><b>Klaar voor DORA en NIS2</b><span>Register, rapportage en bewijs op orde</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ACT 3: the closing slide ----------------------------------------- -->
+      <div class="hs__act tr3">
+        <div class="slide slide--end">
+          <p class="slide__eyebrow"><i aria-hidden="true"></i>Van aankoop tot livegang</p>
+          <h3 class="slide__title">Implementatie inbegrepen<span class="yellow-dot">.</span></h3>
+          <ol class="slide__steps">
+            <li style="--i:0"><b>Dag 1</b><span>Kick-off en scope</span></li>
+            <li style="--i:1"><b>Dag 3</b><span>Koppelingen en import leveranciers</span></li>
+            <li style="--i:2"><b>Dag 7</b><span>Risicomodel en workflows ingericht</span></li>
+            <li style="--i:3"><b>Dag 10</b><span>Training en live</span></li>
+          </ol>
+          <p class="slide__foot">Eén aanspreekpunt: licentie, implementatie en training via Conify.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /hs__scene -->
+
+  <!-- The story in words: readable on its own, also without the animation. -->
+  <ol class="hs__caps">
+    <li class="hs__cap" style="--i:1"><b>Uitgelicht product<span class="yellow-dot">.</span></b> 3rdRisk houdt elke leverancier, verwerker en onderaannemer in beeld: onboarding, due diligence en continue monitoring op één plek.</li>
+    <li class="hs__cap" style="--i:2"><b>Wat het je oplevert<span class="yellow-dot">.</span></b> AI leest SOC 2-rapporten en contracten, signaleert wat ontbreekt en houdt je register actueel. Klaar voor DORA en NIS2.</li>
+    <li class="hs__cap" style="--i:3"><b>Waarom via Conify<span class="yellow-dot">.</span></b> Implementatie inbegrepen: in tien dagen live, ingericht op jouw processen, met training voor je team. Illustratief voorbeeld.</li>
+  </ol>
