@@ -76,18 +76,23 @@ python3 _partials/build.py
   (one text for all nine product pages; each page passes its product name, the anchor on
   `training.html` and its own training line). The yellow label under each product hero is
   `_partials/incl-pill.html`.
-- **The hero scene on the homepage**: someone at a desk, and a short film that plays
-  by itself. The camera moves into the monitor, three acts play on the screen (raw
-  data → workflow → dashboard) and the camera pulls back out, leaving the dashboard
-  on the desk. It starts when the visitor scrolls down (or after 2.6 s of looking),
-  pauses while the hero is off screen, and plays once per page view. Markup in
-  `_partials/viz/home-desk.html`, behaviour in `modules.desk` in `js/viz.js`, styles
-  in section 31 of `css/conify.css`. The timings sit in one block (`IN`, `A2_FROM`,
-  `HOLD`, `OUT`, …) at the top of the module; the whole film is 14,3 s. The three
-  captions under the scene are the story in words and are what a screen reader gets.
-  `?desk=<seconds>` freezes the film at that second, to check a single frame.
-  Without JS, under `?qa` and under prefers-reduced-motion it is a still hero with
-  the dashboard on the screen.
+- **The hero scene on the homepage**: someone at a desk, in two phases (the
+  pattern mercury.com uses).
+  1. *Pinned.* `.hs` is 260vh tall (220vh on a phone) and the stage inside it
+     sticks, so scrolling scrubs the camera into the monitor: the visitor
+     controls the move, and scrolling back up reverses it.
+  2. *Landed.* At 42% of the section the screen fills the stage; between 46%
+     and 62% it settles into a rounded card with the caption underneath, and
+     from there the three acts (raw data → workflow → dashboard) play on a
+     12-second loop for as long as the section is on screen.
+  Markup in `_partials/viz/home-desk.html`, behaviour in `modules.desk` in
+  `js/viz.js`, styles in section 31 of `css/conify.css`. Both the phase
+  boundaries (`ZOOM_TO`, `CARD_FROM`, `CARD_TO`) and the loop (`CYCLE` and the
+  act times) sit in one block at the top of the module. The three captions under
+  the scene are the story in words and are what a screen reader gets.
+  `?desk=<seconds>` freezes the loop at that second, to check one frame.
+  Without JS, under `?qa` and under prefers-reduced-motion it is a still hero
+  with the dashboard on the screen.
 - **The keuzehulp "Vind een match voor mij"** → questions, answers and the scoring table are
   in `_src/vind-een-match.html` (the `match-data` block: each answer gives points per
   product; "why" is the reason shown in the result). The logic is module `match` in

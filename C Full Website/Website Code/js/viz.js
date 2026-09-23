@@ -1018,27 +1018,25 @@
   };
 
   /* DESK — homepage hero -----------------------------------------------
-     A short film that plays by itself: the camera moves into the monitor,
-     three acts play on the screen (raw data, workflow, dashboard) and the
-     camera pulls back out, leaving the dashboard on the desk. It starts
-     when the visitor scrolls down, or after a moment of looking at it,
-     pauses whenever the hero is off screen, and plays once per page view.
+     Two phases, the way mercury.com does it.
+
+     1. Pinned. The hero section is taller than the screen and the stage
+        inside it sticks. Scrolling scrubs the camera into the monitor:
+        the scroll position drives the move, so the visitor is in control.
+     2. Landed. Once inside, the screen settles into a card with the
+        caption under it (a section of its own) and the three acts — raw
+        data, workflow, dashboard — play there on a loop, on their own
+        clock, for as long as the section is on screen.
 
      Each frame writes a handful of CSS variables on the section; all
      movement is one transform on two elements, so the cost stays low.
-     Geometry is measured on resize and while fonts load.
 
-     .hs__room + .hs__screen share the same transform, with the origin at
-     the centre of the screen, so the screen ends up exactly the size of
-     the stage. From that point .is-inside drops the transform and the
-     screen simply fills the stage (no oversized scaled layer).
-
-     ?desk=<seconds> freezes the film at that second, to check one frame. */
+     ?desk=<seconds> freezes the loop at that second, to check one frame. */
   modules.desk = function (root) {
     var hs = root.closest('.hs'), stage = root.closest('.hs__stage');
     if (!hs || !stage) return;
     var counters = $$('.dk2__meters b', root);
-    var G = null, inside = false;
+    var G = null, inside = false, ticking = false;
 
     function measure() {
       var sc = root.getBoundingClientRect(), st = stage.getBoundingClientRect();
@@ -1057,7 +1055,7 @@
       var bz = Math.max(5, 9 * u), sh = Math.max(6, oy + 332 * u - (my + mh + bz));
       var S = st.width / mw;
       G = {
-        S: S, mh: mh, mhEnd: st.height / S,
+        S: S, mh: mh, mhEnd: st.height / S, uw: st.width, uh: st.height,
         dx: (st.left + st.width / 2) - (sc.left + mx + mw / 2),
         dy: (st.top + st.height / 2) - (sc.top + my + mh / 2)
       };
@@ -1075,41 +1073,49 @@
     function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function smooth(v) { v = cl(v); return v * v * (3 - 2 * v); }
 
-    /* The timeline, in seconds. Re-time the film here. */
-    var IN = 1.5,                               // camera moves in
-        A1_OUT = 3.4,                           // spreadsheets make way
-        A2_IN = 3.7, A2_FROM = 4.0, A2_TO = 7.6,    // workflow runs
-        A3_IN = 7.9, A3_FROM = 8.2, A3_TO = 11.2,   // dashboard builds
-        HOLD = 12.8,                            // dashboard stays put
-        OUT = 14.3;                             // camera pulls back to the desk
+    /* Phase 1, as a share of the scroll through the section: the camera is
+       inside at 0.42, and the screen has settled into a card at 0.62. */
+    var ZOOM_TO = 0.42, CARD_FROM = 0.46, CARD_TO = 0.62;
 
-    var at = 0;                                 // where the film stands, in seconds
+    /* Phase 2: one turn of the film, in seconds. */
+    var CYCLE = 12.0,
+        A1_OUT = 2.2,
+        A2_IN = 2.4, A2_FROM = 2.8, A2_TO = 6.4, A2_OUT = 6.6,
+        A3_IN = 6.8, A3_FROM = 7.2, A3_TO = 10.4, A3_OUT = 11.6;
 
-    function render(t) {
-      at = t;
+    function camera(p) {
+      var z = smooth(p), st = hs.style;
+      st.setProperty('--z', z);
+      st.setProperty('--copy', 1 - smooth(cl(p / 0.45)));
+      var want = z >= 1;
+      if (want !== inside) { inside = want; hs.classList.toggle('is-inside', inside); }
       if (!G) return;
-      var z = t < IN ? smooth(t / IN)
-            : t < HOLD ? 1
-            : 1 - smooth((t - HOLD) / (OUT - HOLD));
-      var crop = smooth(cl((z - 0.45) / 0.55));
-      var a1 = 1 - cl((t - A1_OUT) / 0.5);
-      var a2 = cl((t - A2_IN) / 0.4) * (1 - cl((t - (A3_IN - 0.2)) / 0.4));
-      var a3 = cl((t - A3_IN) / 0.4);
+      if (!inside) {
+        st.setProperty('--mh', (G.mh + (G.mhEnd - G.mh) * smooth(cl((z - 0.45) / 0.55))) + 'px');
+        st.setProperty('--t', 'translate(' + (G.dx * z) + 'px,' + (G.dy * z) + 'px) scale(' + (1 + (G.S - 1) * z) + ')');
+      }
+    }
+
+    // The screen shrinks into a card, which gives the caption room underneath.
+    function shape(c) {
+      if (!G) return;
+      var st = hs.style, pad = 26 * c, padt = 16 * c, padb = 96 * c;
+      st.setProperty('--card', c);
+      st.setProperty('--pad', pad + 'px');
+      st.setProperty('--padt', padt + 'px');
+      st.setProperty('--padb', padb + 'px');
+      st.setProperty('--kk2', Math.min((G.uw - pad * 2) / G.uw, (G.uh - padt - padb) / G.uh));
+    }
+
+    function acts(t) {
+      var a1 = t > A3_OUT ? cl((t - A3_OUT) / 0.4) : 1 - cl((t - A1_OUT) / 0.4);
+      var a2 = cl((t - A2_IN) / 0.4) * (1 - cl((t - A2_OUT) / 0.4));
+      var a3 = cl((t - A3_IN) / 0.4) * (1 - cl((t - A3_OUT) / 0.4));
       var g2 = smooth(cl((t - A2_FROM) / (A2_TO - A2_FROM)));
       var g3 = smooth(cl((t - A3_FROM) / (A3_TO - A3_FROM)));
       var st = hs.style;
-      st.setProperty('--z', z);
-      // The headline steps aside quickly at the start and only comes back
-      // right at the end, so it never sits on top of the dashboard.
-      st.setProperty('--copy', t < HOLD ? 1 - smooth(cl(t / 0.7)) : smooth(cl((t - (OUT - 0.55)) / 0.55)));
       st.setProperty('--a1', a1); st.setProperty('--a2', a2); st.setProperty('--a3', a3);
       st.setProperty('--g2', g2); st.setProperty('--g3', g3);
-      var want = z >= 1;
-      if (want !== inside) { inside = want; hs.classList.toggle('is-inside', inside); }
-      if (!inside) {
-        st.setProperty('--mh', (G.mh + (G.mhEnd - G.mh) * crop) + 'px');
-        st.setProperty('--t', 'translate(' + (G.dx * z) + 'px,' + (G.dy * z) + 'px) scale(' + (1 + (G.S - 1) * z) + ')');
-      }
       if (counters.length) {
         count(counters[0], Math.round(48210 * g2));
         count(counters[1], Math.round(312 * g2));
@@ -1118,30 +1124,39 @@
     }
     function count(node, v) { if (node.dataset.v !== String(v)) { node.dataset.v = v; node.textContent = nl(v); } }
 
-    /* Playback. Runs only while the hero is in view, and only once. */
-    var t0 = 0, playing = false, done = false, started = false, visible = true;
+    /* The loop runs on its own clock, only while the film is on screen. */
+    var clock = 0, last = 0, running = false, visible = true, frozen = false;
 
-    function step(now) {
-      if (!playing) return;
-      var t = at + Math.min(0.25, (now - t0) / 1000);   // a long pause never jumps
-      t0 = now;
-      if (t >= OUT) { playing = false; done = true; render(OUT); return; }
-      render(t);
-      requestAnimationFrame(step);
+    function tick(now) {
+      if (!running) return;
+      clock = (clock + Math.min(0.25, (now - last) / 1000)) % CYCLE;
+      last = now;
+      acts(clock);
+      requestAnimationFrame(tick);
     }
-    function play() {
-      if (playing || done || !started || !visible) return;
-      playing = true; t0 = performance.now();
-      requestAnimationFrame(step);
+    function runLoop(on) {
+      if (frozen || on === running) return;
+      running = on;
+      if (on) { last = performance.now(); requestAnimationFrame(tick); }
     }
-    function begin() { if (!started) { started = true; play(); } }
+
+    function update() {
+      ticking = false;
+      var r = hs.getBoundingClientRect(), span = r.height - stage.offsetHeight;
+      var p = span > 0 ? cl(-r.top / span) : 0;
+      camera(cl(p / ZOOM_TO));
+      shape(smooth(cl((p - CARD_FROM) / (CARD_TO - CARD_FROM))));
+      if (p >= ZOOM_TO && visible) runLoop(true);
+      else if (p < ZOOM_TO) { runLoop(false); clock = 0; acts(0); }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 
     var tm;
     function remeasure() {
       clearTimeout(tm);
       tm = setTimeout(function () {
         hs.classList.remove('is-inside'); inside = false;
-        measure(); if (!REDUCED) render(at);
+        measure(); if (!REDUCED) update();
       }, 120);
     }
 
@@ -1156,30 +1171,21 @@
     addEventListener('resize', remeasure);
     if (REDUCED) return;            // still hero: desk, dashboard, no film
 
-    render(0);
+    acts(0);
+    update();
 
     var frameAt = new URLSearchParams(location.search).get('desk');
-    if (frameAt !== null) { done = true; render(parseFloat(frameAt) || 0); return; }
+    if (frameAt !== null) { frozen = true; camera(1); shape(1); acts(parseFloat(frameAt) || 0); return; }
 
-    // Starts on the first scroll down, or for someone who simply keeps looking.
-    var lastY = window.pageYOffset;
-    addEventListener('scroll', function onScroll() {
-      var y = window.pageYOffset;
-      if (y > lastY + 4) { removeEventListener('scroll', onScroll); begin(); }
-      lastY = y;
-    }, { passive: true });
-    setTimeout(begin, 2600);
-
+    addEventListener('scroll', onScroll, { passive: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) {
         visible = e[0].isIntersecting;
-        if (visible) play(); else playing = false;
-      }, { threshold: 0.25 }).observe(stage);
+        if (!visible) runLoop(false); else update();
+      }, { threshold: 0.1 }).observe(stage);
     }
     // Browsers freeze animation in a background tab; pick up where we left off.
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) t0 = performance.now();
-    });
+    document.addEventListener('visibilitychange', function () { last = performance.now(); });
   };
 
   $$('[data-viz]').forEach(function (root) {
