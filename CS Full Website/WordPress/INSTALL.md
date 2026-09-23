@@ -4,6 +4,11 @@
 (Astra / onlineprecision), Beaver Builder or any page content. Everything it does
 can be undone with one button, and deactivating the plugin removes it entirely.
 
+> **Who uploads:** you do. Claude builds and tests the `.zip` and says what to
+> check; the upload in wp-admin is a human step. See `RELEASES.md` in the main
+> folder for the routine and the log of uploaded versions.
+
+
 Never edit the plugin files by hand; they are generated from the static site:
 
 ```bash

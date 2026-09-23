@@ -4,6 +4,10 @@
 (Astra / onlineprecision), Beaver Builder or any page content. Everything it does
 can be undone with one button, and deactivating the plugin removes it entirely.
 
+> **Who uploads:** you do. Claude builds and tests the `.zip` and says what to
+> check; the upload in wp-admin is a human step. See `RELEASES.md` in the main
+> folder for the routine and the log of uploaded versions.
+
 Never edit the plugin files by hand; they are generated from the static site:
 
 ```bash
@@ -18,7 +22,7 @@ Activate if needed.
 
 ## 2. Connect the pages (admin menu → Conify Site)
 
-The table lists the 16 pages of the new design and the WordPress page each one uses:
+The table lists the 17 pages of the new design and the WordPress page each one uses:
 
 - Existing pages are **reused**: same URL, same Yoast settings. Their old Beaver
   Builder content stays stored underneath and comes back with Undo.

@@ -1,0 +1,38 @@
+# Releases — what was uploaded, and when
+
+Claude no longer uploads anything to WordPress. Claude builds and tests, then
+hands over a `.zip`; **you do the upload**. Every upload is recorded here and
+saved in the version history, so any version can be put back.
+
+## Uploading a new version
+
+1. **Plugins → Plugin toevoegen → Plugin uploaden** in wp-admin.
+2. Choose the `.zip`:
+   - Conify: `C Full Website/WordPress/conify-site.zip`
+   - Coney: `CS Full Website/WordPress/coney-site.zip`
+3. **Nu installeren** → **Huidige vervangen door de geüploade**.
+4. Open the page that changed and check it. Claude says per release what to look at.
+
+Only when a release says *new page*: admin menu → **Conify Site** (or **Coney
+Site**) → **Verbind alle pagina's opnieuw**.
+
+Staging first, always. Live is the same steps, done by you when staging is approved.
+
+## Going back to an earlier version
+
+Ask Claude for the version you want ("put back the version from before the team
+removal"). Claude takes that `.zip` from the version history and hands it to you;
+you upload it the same way. The Undo button on the setup screen stays available
+as well: it puts every page back on the old Beaver Builder design.
+
+## Log
+
+Newest first. The version number is also the plugin version shown in WordPress.
+
+| Version | Date | Site | What changed | Uploaded to |
+|---|---|---|---|---|
+| 1.3.20260922.1745 | 22 Sep 2026 | Conify | "Ons team" removed from Over ons and from the navigation; /ons-team/ now goes to the top of Over ons | staging |
+| 1.0.20260922.0914 | 22 Sep 2026 | Coney | First version of the new Coney site | staging |
+
+Versions before these were uploaded by Claude during the build phase and are not
+listed individually; the plugin version in WordPress shows which one is running.
