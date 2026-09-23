@@ -27,6 +27,11 @@ Context for Claude when working in this folder. Joris is improving/rebuilding tw
 - `Style Guide/Example Style Guides/` — three explored directions: Editorial (A), Bold Geometric (B), Stripe-style (C).
 - Build plan and page drafts (homepage, Diensten overview, Advanced Analytics) were produced in the working session.
 
+## Deploying to WordPress (rule, Sept 2026)
+- **Claude does not log in to WordPress.** No wp-admin, not on staging, not on live.
+- Claude builds and tests the plugin `.zip`, then asks Joris to upload it and says what to check. Checking afterwards by reading the public staging pages is fine.
+- Every upload gets a commit + tag in the git repository in this folder and a row in `RELEASES.md`, which also holds the upload steps and how to roll back.
+
 ## Working preferences
 - **No emojis as icons.** Use inline line-style SVG icons (Feather/Lucide style: 2px rounded strokes).
 - Concise, direct communication; minimal fluff.
