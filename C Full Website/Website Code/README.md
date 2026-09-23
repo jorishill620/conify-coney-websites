@@ -76,12 +76,16 @@ python3 _partials/build.py
   (one text for all nine product pages; each page passes its product name, the anchor on
   `training.html` and its own training line). The yellow label under each product hero is
   `_partials/incl-pill.html`.
-- **The hero scene on the homepage** (someone at a desk; scrolling moves the camera
-  into the monitor and plays raw data → workflow → dashboard) → markup in
-  `_partials/viz/home-desk.html`, behaviour in `modules.desk` in `js/viz.js`,
-  styles in section 31 of `css/conify.css`. The three captions under the scene are
-  the story in words and are also what a screen reader gets. Length of the scroll:
-  `height:340vh` on `.hs`; the act timings sit in one block at the top of `frame()`.
+- **The hero scene on the homepage**: someone at a desk, and a short film that plays
+  by itself. The camera moves into the monitor, three acts play on the screen (raw
+  data → workflow → dashboard) and the camera pulls back out, leaving the dashboard
+  on the desk. It starts when the visitor scrolls down (or after 2.6 s of looking),
+  pauses while the hero is off screen, and plays once per page view. Markup in
+  `_partials/viz/home-desk.html`, behaviour in `modules.desk` in `js/viz.js`, styles
+  in section 31 of `css/conify.css`. The timings sit in one block (`IN`, `A2_FROM`,
+  `HOLD`, `OUT`, …) at the top of the module; the whole film is 14,3 s. The three
+  captions under the scene are the story in words and are what a screen reader gets.
+  `?desk=<seconds>` freezes the film at that second, to check a single frame.
   Without JS, under `?qa` and under prefers-reduced-motion it is a still hero with
   the dashboard on the screen.
 - **The keuzehulp "Vind een match voor mij"** → questions, answers and the scoring table are
