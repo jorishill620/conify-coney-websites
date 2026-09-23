@@ -1,0 +1,29 @@
+<div class="viz" data-viz="refinery">
+  <div class="viz__bar">
+    <span class="viz__title"><i></i>Refinery · Order-to-Cash</span>
+    <span class="er__status viz__hint" aria-live="polite"></span>
+    <button class="vbtn vbtn--primary" type="button" data-act="refine"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-play"/></svg> Raffineer</button>
+  </div>
+  <div class="er">
+    <div class="er__src">
+      <h4>Bronnen <span>SAP · bank</span></h4>
+      <table class="vtable"><thead><tr><th>Bron</th><th>ID</th><th>Code</th><th>Tijdstip</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="er__ref">
+      <h4>Node · O2C-events</h4>
+      <ol class="er__steps">
+        <li>Tijdstempels<small>Regel: alle formaten naar één standaard</small></li>
+        <li>Opschonen<small>Regel: dubbele records eruit</small></li>
+        <li>ID-matching<small>Regel: klant-ID's over bronnen gelijk</small></li>
+        <li>Activiteiten<small>Regel: systeemcodes naar activiteiten</small></li>
+        <li>Case &amp; Event Builder<small>Event log per case opbouwen</small></li>
+      </ol>
+    </div>
+    <div class="er__out">
+      <h4>Event log <span>analyseklaar</span></h4>
+      <table class="vtable"><thead><tr><th>Case</th><th>Activiteit</th><th>Tijdstip</th></tr></thead><tbody></tbody></table>
+      <div class="er__targets"><span class="chip" style="--c:var(--p)"><i></i>Celonis</span><span class="chip" style="--c:var(--p)"><i></i>Signavio</span><span class="chip" style="--c:var(--yellow)"><i></i>Power BI</span></div>
+    </div>
+  </div>
+</div>
+<p class="viz__note">Interactief voorbeeld met fictieve data. Beweeg na afloop over een event om de herkomst te zien.</p>

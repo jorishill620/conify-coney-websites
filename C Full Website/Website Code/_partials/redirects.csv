@@ -1,0 +1,212 @@
+﻿Old address;Type;Title;Action;Target;Goes to;Why
+/aanvraag-audit-management-live-demo/;page;Aanvraag Audit Management live demo;redirect;contact;Contact;Demo requests now via Contact
+/aanvraag-compliance-management-live-demo/;page;Aanvraag Compliance Management live demo;redirect;contact;Contact;Demo requests now via Contact
+/aanvraag-controlsbond-live-demo/;page;Aanvraag Controls Management live demo;redirect;contact;Contact;Demo requests now via Contact
+/aanvraag-data360-analyze-demo/;page;Aanvraag Data360 Analyze demo;redirect;technologie;Technologie;Product no longer offered
+/aanvraag-highbond-live-demo/;page;Aanvraag Diligent One GRC Platform live demo;redirect;contact;Contact;Demo requests now via Contact
+/aanvraag-incompany-webinar/;page;Aanvraag incompany webinar;redirect;training;Training;Webinar request
+/aanvraag-itrmbond-live-demo/;page;Aanvraag IT Risk Management live demo;redirect;contact;Contact;Demo requests now via Contact
+/aanvraag-minit-proeflicentie/;page;Aanvraag Minit proeflicentie;redirect;process-science;Process Science;Product no longer offered
+/aanvraag-riskbond-live-demo/;page;Aanvraag Risk Management live demo;redirect;contact;Contact;Demo requests now via Contact
+/aanvraag-thirdpartybond-live-demo/;page;Aanvraag Third-Party Management live demo;redirect;contact;Contact;Demo requests now via Contact
+/aanvraag-zypper-live-demo/;page;Aanvraag Zypper live demo;redirect;technologie;Technologie;Product no longer offered
+/acl-analytics-advanced/;page;ACL Analytics Advanced;redirect;training#training-acl;Training #training-acl;Training now on the Training page
+/acl-analytics-basics/;page;ACL Analytics Basics;redirect;training#training-acl;Training #training-acl;Training now on the Training page
+/acl-robotics-live-demo-aanvraag/;page;ACL Analytics live demo aanvraag;redirect;contact;Contact;Demo requests now via Contact
+/analytics-in-python-voor-internal-auditors/;page;Analytics in Python voor internal auditors;redirect;training#aanbod;Training #aanbod;
+/audit-management/;page;Audit management;redirect;audit-controls-management;Audit & Controls Management;Old Diligent module page
+/audit-management-diligent/;page;Audit Management;redirect;audit-controls-management;Audit & Controls Management;Old Diligent module page
+/bedankt-inschrijving-nieuwsbrief/;page;Bedankt inschrijving nieuwsbrief;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-intekenlijst-classroomtrainingen/;page;Bedankt intekenlijst classroomtrainingen;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-in-inschrijving-webinar/;page;Bedankt voor je inschrijving webinar;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-aanvraag/;page;Bedankt voor je aanvraag;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-aanvraag-brochure/;page;Bedankt voor je aanvraag brochure;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-aanvraag-code-snippet/;page;Bedankt voor je aanvraag code snippet;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-aanvraag-e-book/;page;Bedankt voor je aanvraag e-book;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-aanvraag-on-demand-webinar/;page;Bedankt voor je aanvraag on demand webinar;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-aanvraag-productsheet/;page;Bedankt voor je aanvraag document;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-inschrijving/;page;Bedankt voor je inschrijving;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/bedankt-voor-je-inzending/;page;Bedankt voor je inzending;keep (text page);;;"Thank-you page after a form; stays, in the new design"
+/blog/;page;Blog;redirect;index;Homepage;Blog left out of the new site
+/compliance-management/;page;Compliance Management;redirect;compliance-ethics;Compliance & Ethics;Old Diligent module page
+/conify-academy/;page;Conify Academy;redirect (already on);training;Training;Merged into the new page
+/control-automation-continuous-monitoring/;page;Control Automation & Continuous Monitoring;redirect;training#aanbod;Training #aanbod;Workshop
+/control-monitoring-met-process-mining/;page;Control monitoring met process mining;redirect;process-science;Process Science;
+/control-risk-monitoring/;page;Control & Risk Monitoring;redirect;use-cases#continuous-control-monitoring;Use cases #continuous-control-monitoring;Now a use case
+/controls-management/;page;Controls Management;redirect;audit-controls-management;Audit & Controls Management;Old Diligent module page
+/dab/;page;dab;redirect;technologie;Technologie;Product no longer offered
+/dab-analytic-suite/;page;dab AnalyticSuite;redirect;technologie;Technologie;Product no longer offered
+/dab-nexus/;page;dab Nexus;redirect;technologie;Technologie;Product no longer offered
+/data-analyse-process-mining/;page;Data-Analyse & Process mining;redirect;training#aanbod;Training #aanbod;Workshop
+/data-analytics/;page;Data-analytics;redirect;technologie;Technologie;Old service overview
+/data-analytics-met-data360-analyze/;page;Data-Analytics met Data360 Analyze;redirect;training#aanbod;Training #aanbod;Training for a product no longer offered
+/data2grc/;page;Data2GRC;redirect;use-cases#continuous-control-monitoring;Use cases #continuous-control-monitoring;Old concept page, now a use case
+/diligent-event-2026/;page;Diligent Event;redirect;diligent;Diligent One;Past event (March 2026)
+/diligent-event-confirmation/;page;Diligent Event – Confirmation;redirect;diligent;Diligent One;Past event
+/download-code-snippet/;page;Download code snippet;redirect;acl-analytics;ACL Analytics;Old download page
+/download-diligents-annual-grc-professionals-survey-2021/;page;Download Diligent’s Annual GRC Professionals Survey 2021;redirect;diligent;Diligent One;Old download page (2021)
+/download-e-book-agile-auditing-diligent/;page;Download E-book Agile Auditing – Diligent;redirect;diligent;Diligent One;Old download page
+/download-e-book-business-case-grc-technology-diligent/;page;Download E-book Business Case GRC technology – Diligent;redirect;diligent;Diligent One;Old download page
+/download-e-book-transfer-pricing-analytics/;page;Download e-book transfer pricing analytics;redirect;use-cases#transfer-pricing-analytics;Use cases #transfer-pricing-analytics;Old download page
+/download-e-book-vista-point/;page;Download E-book Vista Point;redirect;diligent;Diligent One;"Old download page; check the topic"
+/download-on-demand-webinar-acl16/;page;Download on demand webinar acl16;redirect;acl-analytics;ACL Analytics;Old webinar (ACL 16)
+/events/;page;Events;redirect;index;Homepage;No events page in the new site
+/future-proof/;page;Download E-book Future-proofing internal audit – Diligent;redirect;diligent;Diligent One;Old download page (e-book)
+/grc-solutions/;page;GRC solutions;redirect;diligent;Diligent One;Old overview of GRC products
+/hoe-wij-werken/;page;Hoe wij werken;redirect (already on);over-ons#werkwijze;Over ons #werkwijze;Merged into the new page
+/hopex/;page;Hopex;redirect;technologie;Technologie;Product no longer offered
+/html-test-homepage/;page;HTML Test Homepage;staging only;;;"Your test page; delete it on staging, it does not exist on live"
+/html-test-knime/;page;HTML Test KNIME;staging only;;;"Your test page; delete it on staging, it does not exist on live"
+/implementatie-ondersteuning/;page;Implementatie ondersteuning;redirect;implementatie;Implementatie;
+/inschrijving-acl-analytics-advanced/;page;Inschrijving ACL Analytics Advanced;redirect;training#training-acl;Training #training-acl;Sign-up form
+/inschrijving-acl-analytics-basics/;page;Inschrijving ACL Analytics Basics;redirect;training#training-acl;Training #training-acl;Sign-up form
+/inschrijving-data-analytics-met-data360-analyze/;page;Inschrijving Data-Analytics met Data360 Analyze;redirect;training#aanbod;Training #aanbod;Sign-up form
+/inschrijving-data-driven-grc/;page;Inschrijving Data-driven GRC;redirect;training#aanbod;Training #aanbod;Sign-up form
+/inschrijving-power-automate-process-mining/;page;Inschrijving Power Automate Process Mining;redirect;training#aanbod;Training #aanbod;Sign-up form
+/inschrijving-process-mining-inzetten-voor-interne-beheersing/;page;Inschrijving Process Mining inzetten voor Interne Beheersing;redirect;training#aanbod;Training #aanbod;Sign-up form
+/inschrijving-visual-analytics-met-power-bi/;page;Inschrijving Visual Analytics met Power BI;redirect;training#aanbod;Training #aanbod;Sign-up form
+/inschrijving-webinar/;page;Inschrijving webinar;redirect;index;Homepage;Webinars no longer on the site
+/intekenen-classroom-trainingen/;page;Intekenen classroom trainingen;redirect;training#aanbod;Training #aanbod;Sign-up list
+/it-risk-management/;page;IT Risk Management;redirect;risk-security-management;Risk & Security Management;Old Diligent module page
+/juridisch/;page;Juridisch;keep (text page);;;Stays, in the new design (text stays editable in WordPress)
+/knime-workflows/;page;KNIME Workflows;redirect;knime;KNIME;
+/kyp-ai/;page;KYP.ai;redirect;technologie;Technologie;Product no longer offered
+/maak-een-afspraak/;page;Maak een afspraak;redirect (already on);contact;Contact;Merged into the new page
+/nieuws/;page;Nieuws;redirect;index;Homepage;News left out of the new site
+/nieuwsbrief/;page;Nieuwsbrief;redirect (already on);contact#nieuwsbrief;Contact #nieuwsbrief;Merged into the new page
+/offerteaanvraag-acl-analytics-advanced/;page;Offerteaanvraag ACL Analytics Advanced;redirect;training#training-acl;Training #training-acl;Quote request form
+/offerteaanvraag-acl-analytics-basics/;page;Offerteaanvraag ACL Analytics Basics;redirect;training#training-acl;Training #training-acl;Quote request form
+/offerteaanvraag-analytics-in-python-voor-internal-auditors/;page;Offerteaanvraag Analytics in Python voor internal auditors;redirect;training#aanbod;Training #aanbod;Quote request form
+/offerteaanvraag-control-automation-continuous-monitoring/;page;Offerteaanvraag Control Automation & Continuous Monitoring;redirect;training#aanbod;Training #aanbod;Quote request form
+/offerteaanvraag-data-analyse-process-mining/;page;Offerteaanvraag Data-Analyse & Process Mining;redirect;training#aanbod;Training #aanbod;Quote request form
+/offerteaanvraag-data-analytics-met-data360-analyze/;page;Offerteaanvraag Data-Analytics met Data360 Analyze;redirect;training#aanbod;Training #aanbod;Quote request form
+/offerteaanvraag-minit-process-insights/;page;Offerteaanvraag Minit Process Insights;redirect;process-science;Process Science;Product no longer offered
+/offerteaanvraag-procesinzichten-voor-finance-en-operational-excellence/;page;Offerteaanvraag Procesinzichten voor finance en operational excellence;redirect;training#aanbod;Training #aanbod;Quote request form
+/offerteaanvraag-python-inspiratiesessie-2/;page;Offerteaanvraag Python inspiratiesessie;redirect;training#aanbod;Training #aanbod;Quote request form
+/offerteaanvraag-visual-analytics-met-power-bi/;page;Offerteaanvraag Visual Analytics met Power BI;redirect;training#aanbod;Training #aanbod;Quote request form
+/ons-team/;page;Ons team;redirect (already on);over-ons;Over ons;Merged into the new page
+/open-sollicitatie/;page;Open sollicitatie;redirect;over-ons#vacatures;Over ons #vacatures;Open application now via Over ons
+/power-automate-process-mining/;page;Power Automate Process Mining;redirect;process-science;Process Science;"Product no longer offered; closest current product"
+/power-automate-process-mining-training/;page;Power Automate Process Mining training;redirect;training#aanbod;Training #aanbod;Training for a product no longer offered
+/precisely-business-analytics/;page;Data360 Analyze by Precisely;redirect;technologie;Technologie;Product no longer offered (Data360 Analyze)
+/privacy-policy/;page;Privacy Policy;keep (text page);;;Stays, in the new design (text stays editable in WordPress)
+/procesinzichten-voor-finance-en-operational-excellence/;page;Procesinzichten voor finance en operational excellence;redirect;training#aanbod;Training #aanbod;Workshop
+/process-mining-inzetten-voor-interne-beheersing/;page;Process mining inzetten voor interne beheersing;redirect;training#aanbod;Training #aanbod;Workshop
+/process-mining-offerteaanvraag-process-mining-inzetten-voor-interne-beheersing/;page;Offerteaanvraag Process Mining Inzetten voor Interne Beheersing;redirect;training#aanbod;Training #aanbod;Quote request form
+/procesverbetering-met-process-mining/;page;Procesverbetering met process mining;redirect;process-science;Process Science;
+/python-inspiratiesessie/;page;Python inspiratiesessie;redirect;training#aanbod;Training #aanbod;
+/remote-analytics-support/;page;Remote Analytics Support;redirect;implementatie;Implementatie;Support now part of Implementatie
+/resources/;page;Resources;redirect;index;Homepage;Old downloads overview
+/risk-management/;page;Risk Management;redirect;risk-security-management;Risk & Security Management;Old Diligent module page
+/solliciteer-nu/;page;Solliciteer nu;redirect;over-ons#vacatures;Over ons #vacatures;Open application now via Over ons
+/third-party-risk-management/;page;Third-Party Risk Management;redirect;3rdrisk;3rdRisk;Third-party risk now = 3rdRisk
+/transfer-pricing-analytics/;page;Transfer Pricing Analytics;redirect;use-cases#transfer-pricing-analytics;Use cases #transfer-pricing-analytics;Now a use case
+/vacature-consultant-data-analyse/;page;Vacature consultant Data Analyse;redirect;over-ons#vacatures;Over ons #vacatures;No open vacancies
+/vacature-customer-success-manager/;page;Vacature Customer Success Manager;redirect;over-ons#vacatures;Over ons #vacatures;No open vacancies
+/vacature-grc-consultant/;page;Vacature GRC consultant;redirect;over-ons#vacatures;Over ons #vacatures;No open vacancies
+/vacatures/;page;Vacatures;redirect (already on);over-ons#vacatures;Over ons #vacatures;Merged into the new page
+/visual-analytics-met-power-bi/;page;Visual Analytics met Power BI;redirect;training#aanbod;Training #aanbod;
+/zypper/;page;Zypper;redirect;technologie;Technologie;Product no longer offered
+/process-mining-het-hoe-wat-en-waarom/;post 2020;Process mining: het hoe, wat en waarom;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/risico-aan-de-basis-van-internal-control-design/;post 2020;Risico aan de basis van internal control design;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/ontwikkelen-van-een-tech-aware-audit-function/;post 2020;Ontwikkelen van een tech-aware audit function;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/10-manieren-om-crediteurenfraude-te-identificeren/;post 2020;10 manieren om crediteurenfraude te identificeren;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/galvanize-door-forrester-research-genoemd-als-leider-onder-grc-platformen/;post 2020;Galvanize door Forrester Research genoemd als leider onder GRC platformen;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/update-three-lines-model/;post 2020;Update Three Lines Model;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/gratis-highbond-webinar/;post 2020;Gratis HighBond webinar;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/introductievideos-highbond-platform/;post 2020;Introductievideo’s HighBond platform;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/acl-robotics-basics-training-op-14-en-15-sept/;post 2020;ACL Robotics Basics training op 14 en 15 september;redirect;training#training-acl;Training #training-acl;"Blog left out; most relevant page"
+/acl-robotics-whats-new-in-acl-15/;post 2020;ACL Robotics release op 19 november: What’s new in ACL 15?;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/hoe-zorg-ik-voor-continuiteit-in-mijn-financiele-processen/;post 2020;Hoe zorg ik voor continuïteit in mijn financiële processen?;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/gratis-webinar-new-features-in-acl-robotics-incl-acl15/;post 2020;Gratis webinar: New features in ACL Robotics, inclusief ACL15;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/process-mining-en-beheersing-de-basis-van-elke-succesvolle-organisatie/;post 2020;Process Mining en beheersing: de basis van elke succesvolle organisatie;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/wil-je-vooral-rapporteren-of-echt-analyseren/;post 2020;Wil je vooral rapporteren of écht analyseren?;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/free-webinar-new-features-in-acl-robotics-including-acl15/;post 2020;Free webinar: New features in ACL Robotics, including ACL15;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/een-stevig-fundament-kan-ik-processtappen-missen/;post 2020;Een stevig fundament, kan ik processtappen missen?;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/data-analyseren-daar-word-je-beter-van/;post 2020;Data analyseren, daar word je beter van!;redirect;knime;KNIME;"Blog left out; most relevant page"
+/upcoming-webinar-auditbond/;post 2021;Upcoming webinar in februari 2021;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/webinar-how-to-effectively-use-combined-assurance-door-galvanize-iia-zweden/;post 2021;11 februari – Webinar: ‘How to effectively use combined assurance’;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/data-driven-technologie-helpt-je-bedrijf-vooruit/;post 2021;Data-driven technologie helpt je bedrijf vooruit;redirect;technologie;Technologie;"Blog left out; most relevant page"
+/rpa-ingewikkeld-oordeel-zelf/;post 2021;RPA ingewikkeld? Oordeel zelf…;redirect;knime;KNIME;"Blog left out; most relevant page"
+/galvanize-academic-network/;post 2021;Galvanize Academic Network;redirect;training;Training;"Blog left out; most relevant page"
+/we-are-hiring/;post 2021;Kom jij ons team versterken?;redirect;over-ons#vacatures;Over ons #vacatures;"Blog left out; most relevant page"
+/galvanize-en-diligent-sluiten-overeenkomst/;post 2021;Galvanize en Diligent sluiten overeenkomst;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/highpoint-virtueel-grc-event-van-het-jaar/;post 2021;HighPoint: Virtueel GRC-event van het jaar!;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/mijn-dag-een-als-ondernemer-en-dromen/;post 2021;Blog: Mijn dag één als ondernemer en dromen;redirect;over-ons;Over ons;"Blog left out; most relevant page"
+/extra-tijd-voor-innovatie-door-het-naleven-van-regelgeving/;post 2021;Extra tijd voor innovatie door het naleven van regelgeving?;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
+/5-redenen-waarom-compliance-vooral-een-businesskans-is/;post 2021;5 redenen waarom compliance vooral een businesskans is;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
+/compliance-wordt-pas-echt-leuk-als-je-het-volledig-automatiseert/;post 2021;Compliance wordt pas echt leuk als je het volledig automatiseert!;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
+/kies-je-voor-transparantie-of-transpiratie/;post 2021;Kies je voor transparantie of transpiratie?;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
+/galvanize-webinar-the-power-of-data-analytics-for-internal-audit/;post 2021;Galvanize Webinar: The Power of Data Analytics for Internal Audit;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/diligent-leader-in-2021-gartner-magic-quadrant-for-it-vendor-risk-management-tools/;post 2021;Diligent leader in 2021 Gartner Magic Quadrant for IT Vendor Risk Management Tools;redirect;3rdrisk;3rdRisk;"Blog left out; most relevant page"
+/avgonzin-stress-of-succes/;post 2021;AVG…onzin, stress of succes?;redirect;use-cases#avg-gdpr;Use cases #avg-gdpr;"Blog left out; most relevant page"
+/diligent-it-risk-management-leader/;post 2021;Diligent leader in 2021 Gartner Magic Quadrant for IT Risk Management;redirect;risk-security-management;Risk & Security Management;"Blog left out; most relevant page"
+/nieuwsbrief-september-2021/;post 2021;Nieuwsbrief september 2021;redirect;index;Homepage;"Blog left out; most relevant page"
+/zonder-snelheid-raak-je-veel-kwijt-je-klant-bijvoorbeeld/;post 2021;Zonder snelheid raak je veel kwijt, je klant bijvoorbeeld…;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/events-upcoming-webinars/;post 2021;Events – Upcoming webinars;redirect;index;Homepage;"Blog left out; most relevant page"
+/galvanize-is-nu-diligent/;post 2021;Galvanize is nu Diligent;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/iia-webinar-audit-management-systemen-auditbond/;post 2021;IIA Webinar: Audit Management Systemen – AuditBond;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/een-audit-betekent-dat-kauwen-op-data-of/;post 2021;Een audit, betekent dat kauwen op data of…?;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/een-grumpy-compliance-officer-of-denk-je-in-kansen/;post 2021;Een ‘grumpy’ compliance officer? Of denk je in kansen…;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
+/upcoming-webinars-2022/;post 2021;Upcoming webinars 2022;redirect;index;Homepage;"Blog left out; most relevant page"
+/apache-log4j-update/;post 2021;Apache Log4J Update  ;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/come-join-us/;post 2022;Come join us!;redirect;over-ons#vacatures;Over ons #vacatures;"Blog left out; most relevant page"
+/diligent-leader-in-categorie-audit-management-software/;post 2022;Diligent Leader in categorie Audit Management Software;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/whats-new-in-acl-16/;post 2022;What’s new in ACL 16.0?;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/process-mining-inzetten-voor-audit/;post 2022;Process mining inzetten voor audit;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/on-demand-webinar-acl-16-0/;post 2022;On demand webinar ACL 16.0;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/controls-automatiseren-dat-is-data2grc/;post 2022;Arbeidsintensieve controls automatiseren? Dat is Data2GRC;redirect;use-cases#continuous-control-monitoring;Use cases #continuous-control-monitoring;"Blog left out; most relevant page"
+/diligent-grc-networking-event/;post 2023;Diligent GRC Networking Event;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/nieuwe-training-visual-analytics-met-power-bi/;post 2023;Nieuwe training: Visual Analytics met Power BI;redirect;training#aanbod;Training #aanbod;"Blog left out; most relevant page"
+/conify-nieuwe-reseller-van-dab/;post 2023;Conify nieuwe reseller van dab;redirect;technologie;Technologie;"Blog left out; most relevant page"
+/diligent-modern-governance-summit/;post 2023;Diligent Modern Governance Summit;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/microsoft-lanceert-power-automate-process-mining/;post 2023;Microsoft lanceert Power Automate Process Mining;redirect;process-science;Process Science;"Blog left out; most relevant page"
+/conify-op-big-data-expo/;post 2023;Conify op Big Data Expo;redirect;index;Homepage;"Blog left out; most relevant page"
+/big-data-expo-2023/;post 2023;Big Data Expo 2023;redirect;index;Homepage;"Blog left out; most relevant page"
+/activiteiten-coney-solutions-belgie-voortgezet-vanuit-nederland/;post 2023;Activiteiten België voortgezet vanuit Nederland;redirect;over-ons;Over ons;"Blog left out; most relevant page"
+/release-acl-analytics-17-0/;post 2023;Release: ACL Analytics 17.0;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
+/conify-nieuwe-reseller-van-kyp-ai/;post 2023;Conify nieuwe reseller van KYP.ai;redirect;technologie;Technologie;"Blog left out; most relevant page"
+/nieuwsbrief-november-2023/;post 2023;Nieuwsbrief november 2023;redirect;index;Homepage;"Blog left out; most relevant page"
+/diligent-leader-in-forrester-wave-grc-software-q4-2023/;post 2024;Diligent Leader in Forrester Wave GRC Software Q4 2023;redirect;diligent;Diligent One;"Blog left out; most relevant page"
+/category/nieuws/;category;nieuws;redirect;index;Homepage;Blog archive
+/category/process-mining/;category;process-mining;redirect;process-science;Process Science;Blog archive
+/category/uncategorized/;category;uncategorized;redirect;index;Homepage;Blog archive
+/tag/academy/;tag;academy;redirect;training;Training;Blog archive
+/tag/acl-analytics/;tag;acl-analytics;redirect;acl-analytics;ACL Analytics;Blog archive
+/tag/acl-robotics/;tag;acl-robotics;redirect;acl-analytics;ACL Analytics;Blog archive
+/tag/advanced-analytics/;tag;advanced-analytics;redirect;technologie;Technologie;Blog archive
+/tag/audit/;tag;audit;redirect;audit-controls-management;Audit & Controls Management;Blog archive
+/tag/auditbond/;tag;auditbond;redirect;audit-controls-management;Audit & Controls Management;Blog archive
+/tag/big-data-expo/;tag;big-data-expo;redirect;index;Homepage;Blog archive
+/tag/dab/;tag;dab;redirect;technologie;Technologie;Blog archive
+/tag/data2grc/;tag;data2grc;redirect;use-cases#continuous-control-monitoring;Use cases #continuous-control-monitoring;Blog archive
+/tag/diligent/;tag;diligent;redirect;diligent;Diligent One;Blog archive
+/tag/featured/;tag;featured;redirect;index;Homepage;Blog archive
+/tag/galvanize/;tag;galvanize;redirect;diligent;Diligent One;Blog archive
+/tag/grc/;tag;grc;redirect;diligent;Diligent One;Blog archive
+/tag/highbond/;tag;highbond;redirect;diligent;Diligent One;Blog archive
+/tag/infogix/;tag;infogix;redirect;technologie;Technologie;Blog archive
+/tag/iso27001/;tag;iso27001;redirect;use-cases#iso27001;Use cases #iso27001;Blog archive
+/tag/itrmbond/;tag;itrmbond;redirect;risk-security-management;Risk & Security Management;Blog archive
+/tag/join-the-team/;tag;join-the-team;redirect;over-ons#vacatures;Over ons #vacatures;Blog archive
+/tag/kyp-ai/;tag;kyp-ai;redirect;technologie;Technologie;Blog archive
+/tag/microsoft/;tag;microsoft;redirect;process-science;Process Science;Blog archive
+/tag/minit/;tag;minit;redirect;process-science;Process Science;Blog archive
+/tag/power-bi/;tag;power-bi;redirect;training#aanbod;Training #aanbod;Blog archive
+/tag/precisely/;tag;precisely;redirect;technologie;Technologie;Blog archive
+/tag/process-diamond/;tag;process-diamond;redirect;process-science;Process Science;Blog archive
+/tag/process-mining/;tag;process-mining;redirect;process-science;Process Science;Blog archive
+/tag/thirdpartybond/;tag;thirdpartybond;redirect;3rdrisk;3rdRisk;Blog archive
+/tag/webinar/;tag;webinar;redirect;index;Homepage;Blog archive
+/tag/*;tag;(any other tag);redirect;index;Homepage;Blog archive
+/author/*;author;(all author pages);redirect;over-ons;Over ons;Blog author pages
+/feed/;feed;RSS feed;redirect;index;Homepage;Blog feed
+/comments/feed/;feed;Comments feed;redirect;index;Homepage;Blog feed
+/2019/*;date archive;Blog archive 2019;redirect;index;Homepage;Blog archive
+/2020/*;date archive;Blog archive 2020;redirect;index;Homepage;Blog archive
+/2021/*;date archive;Blog archive 2021;redirect;index;Homepage;Blog archive
+/2022/*;date archive;Blog archive 2022;redirect;index;Homepage;Blog archive
+/2023/*;date archive;Blog archive 2023;redirect;index;Homepage;Blog archive
+/2024/*;date archive;Blog archive 2024;redirect;index;Homepage;Blog archive
+/2025/*;date archive;Blog archive 2025;redirect;index;Homepage;Blog archive
+/2026/*;date archive;Blog archive 2026;redirect;index;Homepage;Blog archive

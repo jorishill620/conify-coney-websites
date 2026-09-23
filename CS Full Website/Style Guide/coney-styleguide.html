@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coney Solutions — Design System Style Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- The one design system stylesheet powering the whole site -->
+<link rel="stylesheet" href="coney-design-system.css">
+<style>
+  /* style-guide-only helpers */
+  .sg-head{background:var(--navy);color:#fff;padding:3rem 0;position:relative;overflow:hidden}
+  .sg-section{padding:3rem 0;border-bottom:1px solid var(--line)}
+  .sg-label{font-family:var(--font-head);font-weight:800;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem}
+  .sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+  .sw{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+  .sw .chip{height:70px}
+  .sw .meta{padding:.6rem .8rem;font-size:.8rem}
+  .sw .meta b{display:block;font-family:var(--font-head)}
+  .sw .meta span{color:var(--ink-soft);font-family:monospace}
+  .demo-row{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .demo-navy{background:var(--navy);padding:1.5rem;border-radius:var(--radius-sm)}
+  .type-row{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px dashed var(--line)}
+  .type-row .tag2{font-family:monospace;font-size:.75rem;color:var(--ink-soft);min-width:120px}
+  /* gradient CTA variant */
+  .final-cta{background:linear-gradient(120deg, var(--red), var(--orange));border-radius:28px;padding:64px;text-align:center;color:#fff;position:relative;overflow:hidden}
+  .final-cta h2{font-family:var(--font-head);font-size:34px;font-weight:800;color:#fff;margin:0 0 14px}
+  .final-cta p{font-family:var(--font-body);font-size:16.5px;opacity:.92;max-width:520px;margin:0 auto 30px}
+  .final-cta .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .final-cta .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:15px;padding:15px 28px;border-radius:100px;cursor:pointer;border:2px solid transparent;transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease}
+  .final-cta .btn:hover{transform:translateY(-3px)}
+  .final-cta .btn-primary{background:#fff;color:var(--red);box-shadow:0 14px 30px -10px rgba(0,0,0,.35)}
+  .final-cta .btn-primary:hover{background:var(--navy);color:#fff}
+  .final-cta .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .final-cta .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+</style>
+</head>
+<body>
+
+<div class="sg-head">
+  <div class="dots"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="eyebrow eyebrow--orange">Design System · v1.0</span>
+    <h1 style="color:#fff;margin:.6rem 0 .4rem">Coney Solutions <span class="grad-text">Style Guide</span></h1>
+    <p class="lead" style="color:#c4cbe6;max-width:60ch">Elke component en kleur op deze pagina komt uit één stylesheet: <code style="color:#fff">coney-design-system.css</code>. Wijzig een token daar en de hele site verandert mee.</p>
+  </div>
+</div>
+
+<!-- COLORS -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">01 · Kleuren</div>
+    <div class="sw-grid">
+      <div class="sw"><div class="chip" style="background:var(--navy)"></div><div class="meta"><b>Navy</b><span>#212c56</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--navy-900)"></div><div class="meta"><b>Navy 900</b><span>#141c39</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--red)"></div><div class="meta"><b>Rood accent</b><span>#b8131a</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--orange)"></div><div class="meta"><b>Oranje accent</b><span>#f37837</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--grad)"></div><div class="meta"><b>Gradient</b><span>red → orange</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--mist);border-bottom:1px solid var(--line)"></div><div class="meta"><b>Mist</b><span>#f4f6fb</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink-soft)"></div><div class="meta"><b>Ink soft</b><span>#4a5578</span></div></div>
+      <div class="sw"><div class="chip" style="background:#fff;border-bottom:1px solid var(--line)"></div><div class="meta"><b>Wit</b><span>#ffffff</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">02 · Typografie — Montserrat (koppen) &amp; IBM Plex Sans (tekst)</div>
+    <div class="type-row"><span class="tag2">Display</span><span style="font-size:var(--fs-display);font-family:var(--font-head);font-weight:800;letter-spacing:-.02em">Datagedreven in control</span></div>
+    <div class="type-row"><span class="tag2">H1 / 800</span><h1>Van data naar inzicht</h1></div>
+    <div class="type-row"><span class="tag2">H2 / 800</span><h2>Advies &amp; ondersteuning</h2></div>
+    <div class="type-row"><span class="tag2">H3 / 700</span><h3>Advanced Analytics</h3></div>
+    <div class="type-row"><span class="tag2">Lead</span><p class="lead" style="margin:0">Wij helpen finance-, audit- en complianceteams grip te krijgen op data.</p></div>
+    <div class="type-row"><span class="tag2">Body</span><p style="margin:0;max-width:60ch">Standaard bodytekst in IBM Plex Sans. Prettig leesbaar bij lange lappen tekst, met een neutrale, professionele uitstraling die past bij een B2B-publiek.</p></div>
+    <div class="type-row"><span class="tag2">Eyebrow</span><span class="eyebrow">Onze diensten</span></div>
+  </div>
+</section>
+
+<!-- BUTTONS -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">03 · Buttons</div>
+    <div class="demo-row" style="margin-bottom:1rem">
+      <a class="btn btn-primary">Plan een kennismaking →</a>
+      <a class="btn btn-ghost">Ontdek onze diensten</a>
+    </div>
+    <div class="demo-row demo-navy">
+      <a class="btn btn-light">Plan een kennismaking</a>
+      <a class="btn btn-outline-light">Bekijk use cases</a>
+    </div>
+  </div>
+</section>
+
+<!-- ICON CHIPS + TAGS -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">04 · Icon chips &amp; tags</div>
+    <div class="demo-row" style="margin-bottom:1.2rem">
+      <div class="icon-chip"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+      <div class="icon-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <div class="icon-chip icon-chip--solid"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    </div>
+    <div class="demo-row"><span class="tag">Datakwaliteit</span><span class="tag">Process mining</span><span class="tag">Continuous monitoring</span><span class="tag">GRC</span></div>
+  </div>
+</section>
+
+<!-- SERVICE CARDS -->
+<section class="sg-section bg-mist">
+  <div class="wrap">
+    <div class="sg-label">05 · Service cards (grid-2) — hover voor animatie</div>
+    <div class="grid grid-2">
+      <div class="card card--service">
+        <div class="icon-chip" style="margin-bottom:1.2rem"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+        <h3>Advanced Analytics ondersteuning</h3>
+        <p>Ondersteuning bij complexe datatrajecten: controles rond migraties, control frameworks en diepgaande analyses.</p>
+        <a class="card-link">Ontdek meer →</a>
+      </div>
+      <div class="card card--service">
+        <div class="icon-chip" style="margin-bottom:1.2rem"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l3 9M16 7l-3 9"/></svg></div>
+        <h3>Process Mining ondersteuning</h3>
+        <p>Zie hoe processen daadwerkelijk verlopen. Wij brengen afwijkingen, bottlenecks en rework in kaart.</p>
+        <a class="card-link">Ontdek meer →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICK LIST + STAT -->
+<section class="sg-section">
+  <div class="wrap grid grid-2" style="align-items:center">
+    <div>
+      <div class="sg-label">06 · Ticklist</div>
+      <ul class="ticklist">
+        <li><span class="tick">✓</span>Geautomatiseerde, herhaalbare controls</li>
+        <li><span class="tick">✓</span>Aantoonbaar grip op datakwaliteit</li>
+        <li><span class="tick">✓</span>Kennis geborgd in je eigen team</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sg-label">07 · Stat</div>
+      <div class="grid grid-2">
+        <div class="stat"><div class="n grad-text">20+</div><div class="c">jaar ervaring</div></div>
+        <div class="stat"><div class="n grad-text">24/7</div><div class="c">continuous monitoring</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">08 · Quote</div>
+    <div class="quote">
+      <div class="dots"></div>
+      <blockquote>“The team’s core competency is combining audit with data. They quickly implement an efficient tool that facilitates data validation.”</blockquote>
+      <div class="author"><div class="avatar">BB</div><div><div class="name">Benoit Bohy</div><div class="role">Project office manager, Shurgard</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">09 · CTA band (gradient)</div>
+    <div class="final-cta">
+      <h2>Zullen we kennismaken?</h2>
+      <p>Tijdens een vrijblijvend gesprek denken we graag met je mee over jouw data-, proces- of trainingsvraagstuk.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:info@coneysolutions.nl">Maak een afspraak</a>
+        <a class="btn btn-outline" href="tel:0031208519700">+31 (0)20 851 97 00</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA WINDOW -->
+<section class="sg-section bg-mist">
+  <div class="wrap">
+    <div class="sg-label">10 · Data window (computer window met live data)</div>
+    <div style="max-width:520px">
+      <div class="window">
+        <div class="window__bar">
+          <span class="dot" style="background:#ff5f57"></span>
+          <span class="dot" style="background:#febc2e"></span>
+          <span class="dot" style="background:#28c840"></span>
+        </div>
+        <div class="window__body">
+          <div class="window__row"><h4>Process &amp; control monitor</h4><span class="window__live">● live</span></div>
+          <div class="window__chart">
+            <div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:55%"></div><div class="bar" style="height:88%"></div>
+            <div class="bar" style="height:64%"></div><div class="bar" style="height:96%"></div>
+            <div class="bar" style="height:74%"></div>
+          </div>
+          <div class="window__list">
+            <div class="li"><span>Transacties geanalyseerd <span class="window__badge">volledig</span></span><b>100%</b></div>
+            <div class="li"><span>Geautomatiseerde controls</span><b>24/7</b></div>
+            <div class="li"><span>Afwijkingen gesignaleerd</span><b>37</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE + COPY -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">11 · Code &amp; copy</div>
+    <div class="grid grid-2" style="align-items:center;gap:3.5rem">
+      <div>
+        <span class="eyebrow">Herhaalbaar &amp; geborgd</span>
+        <h2 style="margin:.5rem 0 1rem">Analyses die je zelf blijft gebruiken</h2>
+        <p style="color:var(--ink-soft);margin-bottom:1.3rem">We bouwen geen black box. Onze workflows zijn herhaalbaar, gedocumenteerd en overdraagbaar — zodat inzicht ná onze inzet in je eigen team zit.</p>
+        <ul class="ticklist">
+          <li><span class="tick">✓</span>Schaalbare, herbruikbare data pipelines</li>
+          <li><span class="tick">✓</span>Geautomatiseerde controls &amp; continuous monitoring</li>
+          <li><span class="tick">✓</span>Kennisoverdracht als vast onderdeel van elk traject</li>
+        </ul>
+      </div>
+      <div class="codeblock">
+        <div class="tabs"><span class="on">workflow.py</span><span>controls.yaml</span><span>report.json</span></div>
+<pre><span class="tok-com"># herhaalbare datakwaliteitscontrole</span>
+<span class="tok-key">def</span> <span class="tok-fn">run_controls</span>(dataset):
+    checks = [
+        <span class="tok-str">"volledigheid"</span>,
+        <span class="tok-str">"duplicaten"</span>,
+        <span class="tok-str">"autorisatie"</span>,
+    ]
+    result = analytics.<span class="tok-fn">validate</span>(
+        data=dataset,
+        rules=checks,
+        monitor=<span class="tok-key">True</span>,   <span class="tok-com"># 24/7</span>
+    )
+    <span class="tok-key">return</span> result.<span class="tok-fn">flag_exceptions</span>()</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOW STAT BAND -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-label">12 · Stat band (navy + red glow)</div>
+    <div class="glowband">
+      <div class="glowband__glow"></div>
+      <div class="glowband__inner">
+        <div><div class="n"><em>20+</em></div><div class="c">jaar ervaring in data-analyse</div></div>
+        <div><div class="n"><em>100%</em></div><div class="c">populatie i.p.v. steekproef</div></div>
+        <div><div class="n"><em>24/7</em></div><div class="c">continuous monitoring</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--navy-900);color:#8b95bd;text-align:center;padding:2rem;font-size:.85rem">
+  Coney Solutions Design System · v1.0 · één stylesheet voor de hele site
+</div>
+
+</body>
+</html>

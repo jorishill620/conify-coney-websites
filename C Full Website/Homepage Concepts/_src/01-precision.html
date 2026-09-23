@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept 01 · Precision · Conify</title>
+<link rel="icon" href="{{icon}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  CONCEPT 01 — PRECISION
+  Inspired by linear.app: near-black canvas, hairline borders, headlines that
+  fade from white to grey, a tilted product screen that settles as you scroll,
+  and the story told as numbered chapters (1.0, 2.0 …). Yellow is used only as
+  a signal, never as decoration.
+-->
+<style>
+:root{
+  --bg:#07080c;--bg-2:#0b0d13;--surface:#0f121a;--surface-2:#141824;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --text:#f3f4f7;--muted:#8b90a0;--dim:#5b6072;
+  --yellow:#fcc00a;--orange:#f37837;
+  --knime:#f2b100;--diligent:#e5473d;--acl:#f37837;--process:#3b7ddd;--evidant:#14a39a;
+  --head:'Montserrat',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.25,.1,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.glyph{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.grad{background:linear-gradient(to right bottom,#fff 35%,rgba(255,255,255,.42));-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+
+/* Header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:64px;transition:background-color .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.is-stuck{background:rgba(7,8,12,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:var(--line)}
+.hdr .container{height:100%;display:flex;align-items:center;gap:28px}
+.hdr__logo img{height:20px;width:auto}
+.hdr nav{display:flex;gap:26px;margin-left:24px}
+.hdr nav a{font-size:13.5px;color:var(--muted);transition:color .2s}
+.hdr nav a:hover{color:var(--text)}
+.hdr__right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;font:500 14px/1 var(--body);white-space:nowrap;transition:background-color .2s,color .2s,box-shadow .2s}
+.btn--sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn--light{background:#f3f4f7;color:#08090c}
+.btn--light:hover{background:#fff}
+.btn--line{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--text)}
+.btn--line:hover{background:var(--surface-2)}
+.link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text)}
+.link span{transition:transform .2s var(--ease)}
+.link:hover span{transform:translateX(3px)}
+@media (max-width:900px){.hdr nav{display:none}}
+
+/* Hero */
+.hero{padding:170px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-240px;width:1400px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(252,192,10,.09),transparent 70%);pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:10px;height:30px;padding:0 12px 0 6px;border-radius:30px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:13px;color:var(--muted);transition:border-color .2s}
+.pill:hover{border-color:rgba(255,255,255,.28)}
+.pill b{font-weight:500;color:#08090c;background:var(--yellow);border-radius:20px;padding:2px 8px;font-size:11.5px}
+.hero h1{font-size:clamp(44px,6.6vw,84px);max-width:17ch;margin-top:26px}
+.hero__sub{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin-top:22px;color:var(--muted)}
+.hero__sub b{color:var(--text);font-weight:500}
+.hero__cta{display:flex;align-items:center;gap:22px;margin-top:34px}
+.shot{margin-top:84px;perspective:2200px}
+.shot__tilt{
+  position:relative;transform-origin:50% 0;
+  transform:rotateX(var(--tilt,22deg)) scale(var(--s,.94));
+  transition:transform .08s linear;
+}
+.shot__frame{position:relative;border-radius:16px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));box-shadow:0 0 0 1px var(--line-2),0 60px 160px -40px rgba(252,192,10,.16)}
+.shot__frame .device__screen{border-radius:10px;overflow:hidden}
+.shot__frame svg{width:100%;height:auto}
+.shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.shot{position:relative}
+
+/* Partner band */
+.band{padding:80px 0 40px;text-align:center}
+.band p{font-size:15px;color:var(--muted)}
+.band ul{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 56px;margin-top:30px}
+.band li{font-family:var(--head);font-weight:600;font-size:20px;letter-spacing:-.02em;color:#6f7486;transition:color .3s}
+.band li:hover{color:var(--text)}
+
+/* Sections */
+section{position:relative}
+.sec{padding:140px 0}
+.rule{border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}
+.intro h2{font-size:clamp(36px,4.6vw,58px)}
+.intro p{font-size:17px;color:var(--muted);max-width:44ch}
+.intro p b{color:var(--text);font-weight:500}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--line)}
+.trio > div{padding:34px 32px 0 0}
+.trio > div + div{padding-left:32px;border-left:1px solid var(--line)}
+.trio h3{font-size:17px;letter-spacing:-.01em;margin-top:22px}
+.trio p{font-size:14.5px;color:var(--muted);margin-top:6px;max-width:34ch}
+.fig{height:120px;border-radius:12px;background:radial-gradient(circle at 50% 120%,rgba(255,255,255,.06),transparent 60%);display:grid;place-items:center;border:1px solid var(--line)}
+@media (max-width:900px){.intro,.trio{grid-template-columns:1fr}.trio > div + div{border-left:0;padding-left:0}}
+
+/* Chapters */
+.chapter{padding:130px 0 40px}
+.chapter__label{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.chapter__label i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.chapter__label em{font-style:normal;color:var(--dim)}
+.chapter h2{font-size:clamp(34px,4.4vw,56px);max-width:17ch;margin-top:22px}
+.chapter__sub{margin-top:18px;font-size:17px;color:var(--muted);max-width:52ch}
+.chapter__sub b{color:var(--text);font-weight:500}
+.chapter__tags{display:flex;gap:8px;margin-top:22px}
+.tag{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;color:var(--text)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.panel{position:relative;margin-top:56px;height:clamp(320px,42vw,520px);border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg-2));overflow:hidden}
+.panel::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg-2));pointer-events:none}
+.panel .device{position:absolute;width:var(--w,86%);left:var(--x,7%);top:var(--y,10%)}
+.panel .device__screen{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 40px 80px -30px rgba(0,0,0,.8)}
+.panel .device svg{width:100%;height:auto}
+.dark-ui .device__screen{filter:invert(.93) hue-rotate(180deg) saturate(1.15) brightness(1.05)}
+.panel .device + .device{--w:52%;--x:44%;--y:34%}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:0}
+.feats > div{padding:30px 28px 10px 0}
+.feats > div + div{padding-left:28px;border-left:1px solid var(--line)}
+.feats span{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.feats h3{font-size:16px;letter-spacing:-.01em;margin-top:8px}
+.feats p{font-size:14px;color:var(--muted);margin-top:4px}
+@media (max-width:900px){.feats{grid-template-columns:1fr}.feats > div + div{border-left:0;padding-left:0}}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:64px}
+.card{
+  --mx:50%;--my:50%;
+  position:relative;grid-column:span 2;min-height:250px;padding:28px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.07),transparent 40%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card--wide{grid-column:span 3}
+.card h3{font-size:17px;letter-spacing:-.01em;margin-top:auto}
+.card p{font-size:14px;color:var(--muted);margin-top:6px;max-width:40ch}
+.card .big{font-family:var(--head);font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.card .glyph{width:22px;height:22px;color:var(--muted)}
+.kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);font:500 12px/1 var(--mono);color:var(--text)}
+@media (max-width:900px){.card,.card--wide{grid-column:1/-1}}
+
+/* List */
+.list{margin-top:56px;border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:1.2fr 1.4fr auto;gap:24px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);transition:background-color .2s,padding .3s var(--ease)}
+.list a:hover{background:rgba(255,255,255,.02);padding-left:14px}
+.list b{font-family:var(--head);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.list span{font-size:14px;color:var(--muted)}
+.list em{font-style:normal;display:flex;gap:6px}
+@media (max-width:760px){.list a{grid-template-columns:1fr}.list em{display:none}}
+
+/* Duo */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:64px}
+.duo .card{grid-column:auto;min-height:320px}
+.duo ul{margin-top:18px;display:grid;gap:8px}
+.duo li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.duo li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--yellow)}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+
+/* CTA + footer */
+.cta{padding:180px 0;text-align:center;overflow:hidden}
+.cta::before{content:"";position:absolute;left:50%;bottom:-420px;width:1200px;height:800px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(252,192,10,.12),transparent 70%)}
+.cta h2{position:relative;font-size:clamp(40px,6vw,76px)}
+.cta p{position:relative;margin:18px auto 0;max-width:46ch;font-size:17px;color:var(--muted)}
+.cta .hero__cta{position:relative;justify-content:center}
+footer{border-top:1px solid var(--line);padding:64px 0 40px;font-size:13px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.foot h4{font:500 13px/1 var(--body);color:var(--text);margin-bottom:16px}
+.foot li{margin-bottom:10px;color:var(--muted)}
+.foot a:hover{color:var(--text)}
+.foot__legal{display:flex;justify-content:space-between;margin-top:56px;color:var(--dim)}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+
+/* Motion */
+.js [data-in]{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.js [data-in].in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.js [data-in]{opacity:1;transform:none;filter:none}.shot__tilt{transform:none}}
+.qa [data-in]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.qa .shot__tilt{--tilt:0deg!important;--s:1!important}
+</style>
+</head>
+<body>
+<!--#include icons.html-->
+
+<header class="hdr" id="hdr">
+  <div class="container">
+    <a class="hdr__logo" href="#"><img src="{{logo-white}}" alt="Conify"></a>
+    <nav>
+      <a href="#ontsluiten">Technologie</a>
+      <a href="#motorkap">Implementatie</a>
+      <a href="#motorkap">Academy</a>
+      <a href="#toepassingen">Use cases</a>
+      <a href="#contact">Over ons</a>
+    </nav>
+    <div class="hdr__right">
+      <a class="link" href="#contact" style="font-size:13.5px;color:var(--muted)">Contact</a>
+      <a class="btn btn--light btn--sm" href="#contact">Maak een afspraak</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <a class="pill" href="#ontsluiten" data-in><b>Nieuw</b> Evidant Data Transform Refinery nu via Conify <span>→</span></a>
+      <h1 class="grad" data-in>Het systeem achter datagedreven control.</h1>
+      <p class="hero__sub" data-in>Conify levert, implementeert en ondersteunt de software voor <b>governance, risk &amp; compliance, data-analyse en process mining.</b> Van ruwe data tot aantoonbare beheersing.</p>
+      <div class="hero__cta" data-in>
+        <a class="btn btn--light" href="#contact">Maak een afspraak</a>
+        <a class="link" href="#ontsluiten">Bekijk de technologie <span>→</span></a>
+      </div>
+      <div class="shot" data-in>
+        <div class="shot__tilt" id="tilt">
+          <div class="shot__frame"><!--#include renders/acl.html--></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="band">
+    <div class="container">
+      <p data-in>Vijf platformen. Eén partner voor implementatie, training en support.</p>
+      <ul data-in>
+        <li>KNIME</li><li>Diligent One</li><li>ACL Analytics</li><li>Process Science</li><li>Evidant</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="sec">
+    <div class="container">
+      <div class="intro">
+        <h2 class="grad" data-in>Gemaakt voor control. Gebouwd op data.</h2>
+        <p data-in>Controls testen in spreadsheets, bevindingen die los staan van opvolging, steekproeven waar de hele populatie beschikbaar is. <b>Conify vervangt het met één samenhangende stack</b>, en zorgt dat je team hem zelf kan draaien.</p>
+      </div>
+      <div class="trio">
+        <div data-in>
+          <div class="fig"><svg class="glyph" style="width:46px;height:46px;color:#6f7486;stroke-width:1.2"><use href="#g-database"/></svg></div>
+          <h3>De hele populatie</h3>
+          <p>Analyses op alle transacties, niet op een greep eruit.</p>
+        </div>
+        <div data-in>
+          <div class="fig"><svg class="glyph" style="width:46px;height:46px;color:#6f7486;stroke-width:1.2"><use href="#g-refresh"/></svg></div>
+          <h3>Doorlopend, niet eenmalig</h3>
+          <p>Van ad-hoc controles naar continuous monitoring.</p>
+        </div>
+        <div data-in>
+          <div class="fig"><svg class="glyph" style="width:46px;height:46px;color:#6f7486;stroke-width:1.2"><use href="#g-diligent"/></svg></div>
+          <h3>Aantoonbaar</h3>
+          <p>Van bron tot rapport herleidbaar, richting management en toezicht.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 1 -->
+  <section class="chapter rule" id="ontsluiten">
+    <div class="container">
+      <p class="chapter__label" style="--c:var(--evidant)" data-in><i></i>1.0 Ontsluiten <em>→</em></p>
+      <h2 class="grad" data-in>Betrouwbare data onder elke analyse.</h2>
+      <p class="chapter__sub" data-in>Evidant zet complexe systeemdata om naar <b>analyseklare, herleidbare eventdata.</b> Geen maatwerkscripts meer, wel een datalaag die je kunt uitleggen.</p>
+      <div class="chapter__tags" data-in><span class="tag" style="--c:var(--evidant)"><i></i>Evidant</span></div>
+      <div class="panel" data-in style="--w:92%;--x:4%;--y:9%"><!--#include renders/evidant.html--></div>
+      <div class="feats">
+        <div data-in><span>1.1</span><h3>Gecontroleerde extractie</h3><p>Rechtstreeks uit SAP, Oracle en Salesforce, reproduceerbaar.</p></div>
+        <div data-in><span>1.2</span><h3>Businessregels, uniform</h3><p>Datadefinities één keer vastgelegd, overal toegepast.</p></div>
+        <div data-in><span>1.3</span><h3>Volledige lineage</h3><p>Elk getal terug te voeren tot zijn bron.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="chapter" id="analyseren">
+    <div class="container">
+      <p class="chapter__label" style="--c:var(--knime)" data-in><i></i>2.0 Analyseren <em>→</em></p>
+      <h2 class="grad" data-in>Analyses die je team zelf draait.</h2>
+      <p class="chapter__sub" data-in>Visuele workflows in <b>KNIME</b>, controles op volledige datasets in <b>ACL Analytics</b>. Herhaalbaar, gedocumenteerd en overdraagbaar.</p>
+      <div class="chapter__tags" data-in><span class="tag" style="--c:var(--knime)"><i></i>KNIME</span><span class="tag" style="--c:var(--acl)"><i></i>ACL Analytics</span><span class="tag" style="--c:var(--dim)"><i></i>Python</span></div>
+      <div class="panel dark-ui" data-in style="--w:92%;--x:4%;--y:9%">
+        <!--#include renders/knime.html-->
+      </div>
+      <div class="feats">
+        <div data-in><span>2.1</span><h3>No-code workflows</h3><p>Data combineren en analyseren zonder programmeerkennis.</p></div>
+        <div data-in><span>2.2</span><h3>Scriptbibliotheken</h3><p>Kant-en-klare tests voor P2P, SoD, grootboek en payroll.</p></div>
+        <div data-in><span>2.3</span><h3>In productie</h3><p>Workflows gepland en beheerd via KNIME Business Hub.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="chapter" id="doorgronden">
+    <div class="container">
+      <p class="chapter__label" style="--c:var(--process)" data-in><i></i>3.0 Doorgronden <em>→</em></p>
+      <h2 class="grad" data-in>Zie hoe processen écht verlopen.</h2>
+      <p class="chapter__sub" data-in>Process Science reconstrueert het werkelijke proces uit je event logs: <b>elke variant, elk knelpunt, elke afwijking.</b></p>
+      <div class="chapter__tags" data-in><span class="tag" style="--c:var(--process)"><i></i>Process Science</span></div>
+      <div class="panel dark-ui" data-in style="--w:92%;--x:4%;--y:9%"><!--#include renders/process.html--></div>
+      <div class="feats">
+        <div data-in><span>3.1</span><h3>Alle varianten</h3><p>Het proces zoals het loopt, niet zoals het beschreven staat.</p></div>
+        <div data-in><span>3.2</span><h3>Knelpunten</h3><p>Wachttijden en overdrachten per processtap.</p></div>
+        <div data-in><span>3.3</span><h3>Conformiteit</h3><p>Overgeslagen controles en doorbroken functiescheiding.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4 -->
+  <section class="chapter" id="verantwoorden">
+    <div class="container">
+      <p class="chapter__label" style="--c:var(--diligent)" data-in><i></i>4.0 Verantwoorden <em>→</em></p>
+      <h2 class="grad" data-in>Eén bron van assurance.</h2>
+      <p class="chapter__sub" data-in>Diligent One brengt <b>risk, audit, compliance en ESG</b> samen. Bevindingen, controls en acties op één plek, realtime zichtbaar voor bestuur en toezicht.</p>
+      <div class="chapter__tags" data-in><span class="tag" style="--c:var(--diligent)"><i></i>Diligent One</span></div>
+      <div class="panel dark-ui" data-in style="--w:92%;--x:4%;--y:9%"><!--#include renders/diligent.html--></div>
+      <div class="feats">
+        <div data-in><span>4.1</span><h3>Audit &amp; Controls</h3><p>Van auditplan tot action tracker, in één omgeving.</p></div>
+        <div data-in><span>4.2</span><h3>Risk &amp; Security</h3><p>Enterprise-, IT- en leveranciersrisico's in één beeld.</p></div>
+        <div data-in><span>4.3</span><h3>Compliance &amp; Ethics</h3><p>Beleid, due diligence en third parties centraal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO -->
+  <section class="sec rule" id="motorkap">
+    <div class="container">
+      <div class="intro">
+        <h2 class="grad" data-in>Meer dan software.</h2>
+        <p data-in>Licenties zijn het begin. <b>Implementatie, training en support</b> maken het verschil tussen een tool en een werkende control-omgeving.</p>
+      </div>
+      <div class="bento">
+        <div class="card card--wide" data-in>
+          <span class="big grad">5</span>
+          <h3>Platformen, één aanspreekpunt</h3>
+          <p>Licenties, implementatie en support voor de hele stack via Conify.</p>
+        </div>
+        <div class="card card--wide" data-in>
+          <span style="display:flex;gap:6px"><span class="kbd">⌘</span><span class="kbd">K</span></span>
+          <h3>Snel van start</h3>
+          <p>Een oplossing die in weken live staat, niet in maanden.</p>
+        </div>
+        <div class="card" data-in><svg class="glyph"><use href="#g-implement"/></svg><h3>Implementatie</h3><p>Inrichting passend bij je processen en risico's.</p></div>
+        <div class="card" data-in><svg class="glyph"><use href="#g-academy"/></svg><h3>Academy</h3><p>Trainingen vanuit de gedachte learn &amp; apply.</p></div>
+        <div class="card" data-in><svg class="glyph"><use href="#g-headset"/></svg><h3>Support</h3><p>Onderhoud, monitoring en doorontwikkeling na livegang.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="sec" id="toepassingen" style="padding-top:40px">
+    <div class="container">
+      <div class="intro">
+        <h2 class="grad" data-in>Toepassingen.</h2>
+        <p data-in>Vraagstukken waar we vaak bij helpen, met de technologie die we daarvoor inzetten.</p>
+      </div>
+      <div class="list" data-in>
+        <a href="#"><b>Audit Management</b><span>Bewijs op tijd, rapport met één klik</span><em><span class="tag" style="--c:var(--diligent)"><i></i>Diligent One</span></em></a>
+        <a href="#"><b>Continuous Control Monitoring</b><span>Van checks and balances naar continu</span><em><span class="tag" style="--c:var(--diligent)"><i></i>Diligent One</span><span class="tag" style="--c:var(--process)"><i></i>Process Science</span></em></a>
+        <a href="#"><b>IT Risk Management</b><span>IT-assets, risico's en controls in kaart</span><em><span class="tag" style="--c:var(--diligent)"><i></i>Diligent One</span></em></a>
+        <a href="#"><b>Migration Analytics</b><span>Volledig en juist migreren naar een nieuw ERP</span><em><span class="tag" style="--c:var(--acl)"><i></i>ACL Analytics</span></em></a>
+        <a href="#"><b>Data Quality Pipelines</b><span>Kwaliteitsproblemen vinden vóór de rapportage</span><em><span class="tag" style="--c:var(--knime)"><i></i>KNIME</span></em></a>
+        <a href="#"><b>Order-to-Cash</b><span>Kortere doorlooptijd, betere cashflow</span><em><span class="tag" style="--c:var(--process)"><i></i>Process Science</span></em></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta rule" id="contact">
+    <div class="container">
+      <h2 class="grad" data-in>Take control.</h2>
+      <p data-in>Een vrijblijvend gesprek over je data-, proces- of compliancevraagstuk. We laten zien wat het voor je organisatie oplevert.</p>
+      <div class="hero__cta" data-in>
+        <a class="btn btn--light" href="mailto:info@conify.nl">Maak een afspraak</a>
+        <a class="btn btn--line" href="tel:+31208519700">020 851 97 00</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div><img src="{{logo-white}}" alt="Conify" style="height:20px;width:auto"><p class="muted" style="margin-top:14px;max-width:26ch">Zusterbedrijf van Coney Solutions. Koepelplein 1E, Haarlem.</p></div>
+      <div><h4>Technologie</h4><ul><li><a href="#">KNIME</a></li><li><a href="#">Diligent One</a></li><li><a href="#">ACL Analytics</a></li><li><a href="#">Process Science</a></li><li><a href="#">Evidant</a></li></ul></div>
+      <div><h4>Diensten</h4><ul><li><a href="#">Implementatie</a></li><li><a href="#">Academy</a></li><li><a href="#">Use cases</a></li></ul></div>
+      <div><h4>Conify</h4><ul><li><a href="#">Over ons</a></li><li><a href="#">Team</a></li><li><a href="#">Vacatures</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:info@conify.nl">info@conify.nl</a></li><li><a href="tel:+31208519700">020 851 97 00</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Conify Technology B.V.</span><span>Privacy · Juridisch</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var qa = new URLSearchParams(location.search);
+  if (qa.has('qa')) {
+    document.documentElement.classList.add('qa');
+    if (qa.get('y')) { document.documentElement.style.overflow='hidden'; document.body.style.marginTop = -qa.get('y') + 'px'; }
+  }
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || qa.has('qa');
+  var hdr = document.getElementById('hdr');
+  var tilt = document.getElementById('tilt');
+  function onScroll(){
+    hdr.classList.toggle('is-stuck', scrollY > 10);
+    if (!reduced && tilt) {
+      var r = tilt.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .9)));
+      tilt.style.setProperty('--tilt', (22 - 22 * p).toFixed(2) + 'deg');
+      tilt.style.setProperty('--s', (.94 + .06 * p).toFixed(3));
+    }
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var els = document.querySelectorAll('[data-in]');
+  if (reduced || !('IntersectionObserver' in window)) els.forEach(function(e){e.classList.add('in')});
+  else {
+    var io = new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    els.forEach(function(e, i){ e.style.transitionDelay = (i % 3) * 60 + 'ms'; io.observe(e); });
+  }
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+})();
+</script>
+</body>
+</html>

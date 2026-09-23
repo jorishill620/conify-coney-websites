@@ -1,0 +1,150 @@
+<figure class="device" data-product="knime">
+  <div class="device__screen">
+    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een KNIME-workflow voor churnvoorspelling" class="r">
+      <defs>
+        <pattern id="kn-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#dfe2ea"/></pattern>
+      </defs>
+      <rect width="1200" height="760" fill="#fff"/>
+
+      <!-- title bar -->
+      <rect width="1200" height="44" fill="#f3f4f7"/>
+      <circle cx="24" cy="22" r="6" fill="#d7dae3"/><circle cx="44" cy="22" r="6" fill="#d7dae3"/><circle cx="64" cy="22" r="6" fill="#d7dae3"/>
+      <text class="r-title" x="600" y="27" text-anchor="middle">churn_voorspelling  —  KNIME Analytics Platform</text>
+      <rect y="43" width="1200" height="1" fill="#e3e5ec"/>
+
+      <!-- node repository -->
+      <rect y="44" width="232" height="716" fill="#f8f9fb"/>
+      <rect x="231" y="44" width="1" height="716" fill="#e3e5ec"/>
+      <text class="r-h" x="22" y="80">Node repository</text>
+      <rect x="22" y="94" width="188" height="32" rx="9" fill="#fff" stroke="#e1e4eb"/>
+      <circle cx="40" cy="110" r="5.5" fill="none" stroke="#9aa0b8" stroke-width="1.6"/><path d="M44 114l4 4" stroke="#9aa0b8" stroke-width="1.6" stroke-linecap="round"/>
+      <text class="r-s" x="56" y="114">Zoek nodes</text>
+      <g class="r-t">
+        <rect x="22" y="150" width="14" height="14" rx="3.5" fill="#f5a33b"/><text x="46" y="162">IO</text>
+        <rect x="22" y="184" width="14" height="14" rx="3.5" fill="#f7d55a"/><text x="46" y="196">Manipulation</text>
+        <rect x="22" y="218" width="14" height="14" rx="3.5" fill="#86c46e"/><text x="46" y="230">Analytics</text>
+        <rect x="22" y="252" width="14" height="14" rx="3.5" fill="#5fa3dd"/><text x="46" y="264">Views</text>
+        <rect x="22" y="286" width="14" height="14" rx="3.5" fill="#a3a9bd"/><text x="46" y="298">Workflow control</text>
+        <rect x="22" y="320" width="14" height="14" rx="3.5" fill="#c38fd8"/><text x="46" y="332">Integrations</text>
+      </g>
+      <rect x="22" y="364" width="188" height="1" fill="#e3e5ec"/>
+      <text class="r-h" x="22" y="398">Beschrijving</text>
+      <text class="r-s" x="22" y="424">Random Forest Predictor</text>
+      <rect x="22" y="440" width="176" height="7" rx="3.5" fill="#e6e8ef"/>
+      <rect x="22" y="456" width="150" height="7" rx="3.5" fill="#e6e8ef"/>
+      <rect x="22" y="472" width="164" height="7" rx="3.5" fill="#e6e8ef"/>
+      <rect x="22" y="488" width="120" height="7" rx="3.5" fill="#e6e8ef"/>
+
+      <!-- canvas -->
+      <rect x="232" y="44" width="968" height="520" fill="url(#kn-grid)"/>
+
+      <!-- connections -->
+      <g fill="none" stroke="#6b7188" stroke-width="1.7">
+        <path d="M322 166 C 362 166, 362 253, 400 253"/>
+        <path d="M322 356 C 362 356, 362 269, 400 269"/>
+        <path d="M452 261 H 520"/>
+        <path d="M572 261 H 640"/>
+        <path d="M692 253 C 728 253, 724 166, 760 166"/>
+        <path d="M692 269 C 780 269, 800 334, 880 334"/>
+        <path d="M812 166 C 850 166, 842 318, 880 318"/>
+        <path d="M932 326 C 970 326, 970 226, 1010 226"/>
+        <path d="M932 326 C 970 326, 970 416, 1010 416"/>
+      </g>
+
+      <!-- nodes: label, body, status lights -->
+      <g class="r-t" text-anchor="middle">
+        <text x="296" y="128">CSV Reader</text>
+        <text x="296" y="318">DB Query</text>
+        <text x="426" y="223">Joiner</text>
+        <text x="546" y="223">Missing Value</text>
+        <text x="666" y="223">Partitioning</text>
+        <text x="786" y="128">RF Learner</text>
+        <text x="906" y="288">RF Predictor</text>
+        <text x="1036" y="188">Scorer</text>
+        <text x="1036" y="378">Excel Writer</text>
+      </g>
+
+      <g stroke-width="1.4">
+        <rect x="270" y="140" width="52" height="52" rx="9" fill="#f5a33b" stroke="#d98a24"/>
+        <rect x="270" y="330" width="52" height="52" rx="9" fill="#f5a33b" stroke="#d98a24"/>
+        <rect x="400" y="235" width="52" height="52" rx="9" fill="#f7d55a" stroke="#d9b638"/>
+        <rect x="520" y="235" width="52" height="52" rx="9" fill="#f7d55a" stroke="#d9b638"/>
+        <rect x="640" y="235" width="52" height="52" rx="9" fill="#f7d55a" stroke="#d9b638"/>
+        <rect x="760" y="140" width="52" height="52" rx="9" fill="#86c46e" stroke="#67a650"/>
+        <rect x="880" y="300" width="52" height="52" rx="9" fill="#86c46e" stroke="#67a650"/>
+        <rect x="1010" y="200" width="52" height="52" rx="9" fill="#5fa3dd" stroke="#4588c2"/>
+        <rect x="1010" y="390" width="52" height="52" rx="9" fill="#f5a33b" stroke="#d98a24"/>
+      </g>
+
+      <!-- node glyphs -->
+      <g fill="none" stroke="#3b3f52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".72">
+        <path d="M287 153h12l6 6v20h-18z M292 166h9 M292 172h9"/>
+        <ellipse cx="296" cy="345" rx="10" ry="4"/><path d="M286 345v18c0 2.2 4.5 4 10 4s10-1.8 10-4v-18"/>
+        <path d="M412 252h12c4 0 6 3 6 9s2 9 6 9h4 M412 270h12c4 0 6-3 6-9"/>
+        <path d="M534 252h24v18h-24z M538 261h16" stroke-dasharray="3 3"/>
+        <path d="M652 261h10 M662 261l14-9 M662 261l14 9"/>
+        <path d="M786 153v8 M786 161l-9 8 M786 161l9 8 M777 169v9 M795 169v9"/>
+        <path d="M906 313v8 M906 321l-9 8 M906 321l9 8 M897 329v8 M915 329v8"/>
+        <path d="M1024 227l8 8 16-16"/>
+        <path d="M1024 403h24v26h-24z M1024 412h24 M1024 421h24 M1034 403v26"/>
+      </g>
+
+      <!-- selection on predictor -->
+      <rect x="870" y="276" width="72" height="110" rx="12" fill="none" stroke="#fcc00a" stroke-width="2"/>
+
+      <!-- status lights -->
+      <g>
+        <rect x="276" y="198" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="276" y="388" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="406" y="293" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="526" y="293" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="646" y="293" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="766" y="198" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="886" y="358" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="1016" y="258" width="40" height="12" rx="6" fill="#eceef3"/>
+        <rect x="1016" y="448" width="40" height="12" rx="6" fill="#eceef3"/>
+      </g>
+      <g fill="#d6d9e1">
+        <circle cx="286" cy="204" r="3.5"/><circle cx="296" cy="204" r="3.5"/>
+        <circle cx="286" cy="394" r="3.5"/><circle cx="296" cy="394" r="3.5"/>
+        <circle cx="416" cy="299" r="3.5"/><circle cx="426" cy="299" r="3.5"/>
+        <circle cx="536" cy="299" r="3.5"/><circle cx="546" cy="299" r="3.5"/>
+        <circle cx="656" cy="299" r="3.5"/><circle cx="666" cy="299" r="3.5"/>
+        <circle cx="776" cy="204" r="3.5"/><circle cx="786" cy="204" r="3.5"/>
+        <circle cx="896" cy="364" r="3.5"/><circle cx="906" cy="364" r="3.5"/>
+        <circle cx="1026" cy="264" r="3.5"/><circle cx="1036" cy="264" r="3.5"/>
+        <circle cx="1026" cy="454" r="3.5"/><circle cx="1036" cy="454" r="3.5"/>
+      </g>
+      <g fill="#3cb46e">
+        <circle cx="306" cy="204" r="3.5"/><circle cx="306" cy="394" r="3.5"/><circle cx="436" cy="299" r="3.5"/>
+        <circle cx="556" cy="299" r="3.5"/><circle cx="676" cy="299" r="3.5"/><circle cx="796" cy="204" r="3.5"/>
+        <circle cx="916" cy="364" r="3.5"/><circle cx="1046" cy="264" r="3.5"/><circle cx="1046" cy="454" r="3.5"/>
+      </g>
+
+      <!-- bottom panel -->
+      <rect x="232" y="564" width="968" height="1" fill="#e3e5ec"/>
+      <rect x="232" y="565" width="968" height="195" fill="#fbfbfd"/>
+      <text class="r-h" x="256" y="596">Node monitor</text>
+      <text class="r-s" x="372" y="596">Console</text>
+      <rect x="256" y="604" width="98" height="2" fill="#fcc00a"/>
+      <g class="r-s">
+        <text x="256" y="636">Klant-ID</text><text x="420" y="636">Contract</text><text x="580" y="636">Gebruik (30 d)</text><text x="760" y="636">Churnkans</text>
+      </g>
+      <rect x="256" y="646" width="920" height="1" fill="#e6e8ef"/>
+      <g class="r-t">
+        <text x="256" y="674">K-10482</text><text x="420" y="674">Maand</text><text x="580" y="674">−38%</text>
+        <text x="256" y="704">K-11927</text><text x="420" y="704">Jaar</text><text x="580" y="704">−21%</text>
+        <text x="256" y="734">K-09315</text><text x="420" y="734">Maand</text><text x="580" y="734">+4%</text>
+      </g>
+      <rect x="760" y="664" width="300" height="10" rx="5" fill="#eceef3"/><rect x="760" y="664" width="258" height="10" rx="5" fill="#f2b100"/>
+      <rect x="760" y="694" width="300" height="10" rx="5" fill="#eceef3"/><rect x="760" y="694" width="171" height="10" rx="5" fill="#f5c842"/>
+      <rect x="760" y="724" width="300" height="10" rx="5" fill="#eceef3"/><rect x="760" y="724" width="45" height="10" rx="5" fill="#f9e1a0"/>
+      <g class="r-t r-b" text-anchor="end"><text x="1176" y="674">86%</text><text x="1176" y="704">57%</text><text x="1176" y="734">15%</text></g>
+
+      <!-- status pill -->
+      <rect x="1004" y="62" width="176" height="30" rx="15" fill="#fff" stroke="#e1e4eb"/>
+      <circle cx="1024" cy="77" r="4.5" fill="#3cb46e"/>
+      <text class="r-s" x="1036" y="81">9 van 9 nodes klaar</text>
+    </svg>
+  </div>
+</figure>

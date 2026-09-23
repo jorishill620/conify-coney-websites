@@ -1,0 +1,23 @@
+# Cloudflare Pages / Netlify redirects.
+# Old WordPress paths on conify.nl -> new pages. 301 = permanent.
+
+/technologie/                 /technologie                301
+/knime/                       /knime                      301
+/diligent-one-grc/            /diligent                   301
+/acl-analytics/               /acl-analytics              301
+/audit-control-management/    /audit-controls-management  301
+/compliance-ethics/           /compliance-ethics          301
+/risk-security-management/    /risk-security-management   301
+/evidant/                     /evidant                    301
+/process-science/             /process-science            301
+/implementatie/               /implementatie              301
+/conify-academy/              /training                   301
+/academy                      /training                   301
+/use-cases/                   /use-cases                  301
+/over-ons/                    /over-ons                   301
+/ons-team/                    /over-ons#team              301
+/vacatures/                   /over-ons#vacatures         301
+/hoe-wij-werken/              /over-ons#werkwijze         301
+/maak-een-afspraak/           /contact                    301
+/contact/                     /contact                    301
+/nieuwsbrief/                 /contact#nieuwsbrief        301

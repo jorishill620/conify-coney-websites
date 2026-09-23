@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conify homepage concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141a33;--grey:#5f6480;--line:#dcdee6;--bg:#f4f5f8;--navy:#212c56;--yellow:#fcc00a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:56px clamp(16px,4vw,56px) 80px}
+a{color:inherit}
+h1{font:700 clamp(32px,4vw,52px)/1.05 'Montserrat',sans-serif;letter-spacing:-.03em}
+h1 span{color:var(--yellow)}
+.lead{color:var(--grey);max-width:60ch;margin-top:12px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px;max-width:1500px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:1440/900;overflow:hidden;background:#eee;border-bottom:1px solid var(--line)}
+.thumb iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.thumb a{position:absolute;inset:0}
+.body{padding:22px 24px 24px;display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.top b{font:600 22px/1.1 'Montserrat',sans-serif;letter-spacing:-.02em}
+.top span{font:500 12px/1 'IBM Plex Mono',monospace;color:var(--grey)}
+.body p{color:var(--grey)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px;font-size:14px}
+.meta h4{font:500 11px/1 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--grey);margin-bottom:6px}
+.meta ul{padding-left:16px;display:grid;gap:3px}
+.open{margin-top:8px;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:40px;background:var(--navy);color:#fff;text-decoration:none;font-weight:500;justify-self:start}
+.base{margin-top:28px;color:var(--grey)}
+.card--wide{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.card--wide .thumb{border-bottom:0;border-right:1px solid var(--line)}
+.card--wide .body{align-content:center;padding:28px 32px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.meta{grid-template-columns:1fr}.card--wide{grid-template-columns:1fr}.card--wide .thumb{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+  <h1>Conify homepage concepts<span>.</span></h1>
+  <p class="lead">Vijf richtingen: het origineel naar apple.com, plus vier alternatieven op basis van andere referentiesites. Zelfde content, zelfde merk (navy, geel, Montserrat, IBM Plex), andere houding. Klik een preview om de volledige pagina te openen.</p>
+
+  <div class="grid">
+    <article class="card card--wide">
+      <div class="thumb"><iframe src="00-original.html?qa" loading="lazy" title="Concept 00"></iframe><a href="00-original.html" aria-label="Open concept 00"></a></div>
+      <div class="body">
+        <div class="top"><b>00 · Original</b><span>ref: apple.com</span></div>
+        <p>Het eerste ontwerp, en de basis van de volledige site. Productblokken zoals op apple.com: naam, één zin, twee knoppen en een groot productscherm. Daarna een automatische use-case-slideshow en "Take control." als afsluiter.</p>
+        <div class="meta">
+          <div><h4>Sterk</h4><ul><li>Laat elk platform zien als een eigen product</li><li>Licht, toegankelijk en herkenbaar premium</li><li>Al uitgewerkt tot 16 pagina's</li></ul></div>
+          <div><h4>Let op</h4><ul><li>De Apple-vorm is bekend en daardoor minder onderscheidend</li><li>Leunt sterk op de productschermen</li></ul></div>
+        </div>
+        <a class="open" href="00-original.html">Open concept →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><iframe src="01-precision.html?qa" loading="lazy" title="Concept 01"></iframe><a href="01-precision.html" aria-label="Open concept 01"></a></div>
+      <div class="body">
+        <div class="top"><b>01 · Precision</b><span>ref: linear.app</span></div>
+        <p>Donker en precies. Grijs-naar-wit koppen, haarlijnen, een gekanteld productscherm dat rechttrekt bij scrollen, en het verhaal als genummerde hoofdstukken: 1.0 Ontsluiten tot 4.0 Verantwoorden.</p>
+        <div class="meta">
+          <div><h4>Sterk</h4><ul><li>Voelt als een modern softwarebedrijf</li><li>Laat de samenhang van de stack zien</li><li>Productschermen in dark mode</li></ul></div>
+          <div><h4>Let op</h4><ul><li>Donker is minder toegankelijk voor een breed publiek</li><li>Geel speelt een kleine rol</li></ul></div>
+        </div>
+        <a class="open" href="01-precision.html">Open concept →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><iframe src="02-editorial.html?qa" loading="lazy" title="Concept 02"></iframe><a href="02-editorial.html" aria-label="Open concept 02"></a></div>
+      <div class="body">
+        <div class="top"><b>02 · Editorial</b><span>ref: palantir.com</span></div>
+        <p>Zwart-wit, scherp en zelfverzekerd. Enorme typografie, mono-labels, de platformen als typografische index met een meebewegende preview, en grijstinten-beeld. Eén geel vlak.</p>
+        <div class="meta">
+          <div><h4>Sterk</h4><ul><li>Straalt autoriteit uit, past bij audit en risk</li><li>Onderscheidend in de GRC-markt</li><li>Weinig beeld nodig</li></ul></div>
+          <div><h4>Let op</h4><ul><li>Kan afstandelijk voelen</li><li>Minder ruimte voor productdetail</li></ul></div>
+        </div>
+        <a class="open" href="02-editorial.html">Open concept →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><iframe src="03-grid.html?qa" loading="lazy" title="Concept 03"></iframe><a href="03-grid.html" aria-label="Open concept 03"></a></div>
+      <div class="body">
+        <div class="top"><b>03 · Grid</b><span>ref: vercel.com</span></div>
+        <p>Wit, technisch en helder. Alles op een zichtbaar raster met +-markeringen, een hero waarin de Conify-kern splitst in vijf platformen, en een terminal-run die de stack laat samenwerken.</p>
+        <div class="meta">
+          <div><h4>Sterk</h4><ul><li>Rustig en overzichtelijk</li><li>Legt uit hoe de platformen samenwerken</li><li>Makkelijk uit te breiden naar productpagina's</li></ul></div>
+          <div><h4>Let op</h4><ul><li>Terminal-taal spreekt data-teams meer aan dan finance of bestuur</li></ul></div>
+        </div>
+        <a class="open" href="03-grid.html">Open concept →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><iframe src="04-catalogue.html?qa" loading="lazy" title="Concept 04"></iframe><a href="04-catalogue.html" aria-label="Open concept 04"></a></div>
+      <div class="body">
+        <div class="top"><b>04 · Catalogue</b><span>ref: teenage.engineering</span></div>
+        <p>Speels en tastbaar. De platformen als geïllustreerde hardware met modelnummers (k-1, d-1, a-1, p-1, e-1), een Conify control unit met vijf knoppen, en een specificatietabel.</p>
+        <div class="meta">
+          <div><h4>Sterk</h4><ul><li>Zeer onderscheidend en onthoudbaar</li><li>Maakt abstracte software concreet</li><li>Gebruikt de gele stip uit het logo</li></ul></div>
+          <div><h4>Let op</h4><ul><li>Speels kan botsen met een conservatieve audit-doelgroep</li><li>Illustraties vragen onderhoud</li></ul></div>
+        </div>
+        <a class="open" href="04-catalogue.html">Open concept →</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="base">De volledige site van het origineel (alle 16 pagina's) staat in <a href="../Website%20Code/index.html">Website Code</a>.</p>
+
+<script>
+  function fit(){ document.querySelectorAll('.thumb').forEach(function(t){ var f=t.querySelector('iframe'); f.style.transform='scale('+(t.clientWidth/1440)+')'; }); }
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

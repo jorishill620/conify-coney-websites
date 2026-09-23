@@ -1,0 +1,1023 @@
+/* =============================================================
+   CONIFY — interactive product visuals
+   One module per product page, each bound to [data-viz="…"].
+   Under prefers-reduced-motion or ?qa every visual jumps to its
+   finished state, so nothing important is hidden behind motion.
+
+   knime     workflow that K-AI builds, runs node by node, click a node for its output
+   riskmap   Diligent risk matrix: inherent vs residual risk, click a risk for detail
+   aclrun    ACL Analytics test runner: script, record counter, results / Benford chart
+   flow      Process Science map with flowing cases, variant slider, bottleneck toggle
+   refinery  Evidant: messy source rows refined into an event log, lineage on hover
+   chain     3rdRisk supply chain: concentration risk and incident simulation
+   match     "Vind een match voor mij": six questions → the best-fitting product
+   ============================================================= */
+(function () {
+  'use strict';
+
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var QA = new URLSearchParams(location.search).has('qa');
+  var REDUCED = QA || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function svg(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function html(tag, cls, inner) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (inner != null) n.innerHTML = inner;
+    return n;
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, REDUCED ? 0 : ms); }); }
+  function onView(node, cb, threshold) {
+    if (REDUCED || !('IntersectionObserver' in window)) { cb(); return; }
+    threshold = threshold || 0.35;
+    // Trigger when the given share of the element is visible, or when it fills
+    // 40% of the viewport (for visuals taller than the screen).
+    var io = new IntersectionObserver(function (e) {
+      var en = e[0], vh = window.innerHeight || 1;
+      if (en.isIntersecting && (en.intersectionRatio >= threshold || en.intersectionRect.height >= vh * 0.4)) { io.disconnect(); cb(); }
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    io.observe(node);
+  }
+  function nl(n) { return Math.round(n).toLocaleString('nl-NL'); }
+  function countTo(node, to, ms, fmt) {
+    fmt = fmt || nl;
+    if (REDUCED || document.hidden) { node.textContent = fmt(to); node.dataset.v = to; return Promise.resolve(); }
+    return new Promise(function (res) {
+      var from = parseFloat(node.dataset.v || 0), t0 = performance.now();
+      (function f(t) {
+        var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+        node.textContent = fmt(from + (to - from) * e);
+        if (p < 1) requestAnimationFrame(f); else { node.dataset.v = to; res(); }
+      })(t0);
+    });
+  }
+  function table(cols, rows, opts) {
+    opts = opts || {};
+    var t = html('table', 'vtable');
+    t.innerHTML = '<thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead>';
+    var tb = html('tbody');
+    rows.forEach(function (r, i) {
+      var tr = html('tr', REDUCED ? '' : 'in');
+      tr.style.animationDelay = (i * 60) + 'ms';
+      if (opts.hit && opts.hit(r, i)) tr.classList.add('hit');
+      tr.innerHTML = r.map(function (c, j) { return '<td' + (opts.num && opts.num.indexOf(j) > -1 ? ' class="num"' : '') + '>' + c + '</td>'; }).join('');
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    return t;
+  }
+
+  var modules = {};
+
+  /* ---------------------------------------------------------------
+     KNIME: build, run and inspect a workflow
+     --------------------------------------------------------------- */
+  modules.knime = function (root) {
+    var stage = $('.kviz__svg', root);
+    var promptText = $('.kviz__text', root);
+    var side = { title: $('.kviz__node', root), meta: $('.kviz__meta', root), out: $('.kviz__out', root) };
+    var btn = { build: $('[data-act="build"]', root), run: $('[data-act="run"]', root), reset: $('[data-act="reset"]', root) };
+    var COLORS = { io: ['#f5a33b', '#d98a24'], manip: ['#f7d55a', '#d9b638'], view: ['#5fa3dd', '#4588c2'] };
+    var ICONS = {
+      file: 'M22 15h13l6 6v24H22z M27 30h9 M27 36h9',
+      grid: 'M19 19h22v22H19z M19 27h22 M19 34h22 M30 19v22',
+      join: 'M17 23h11c5 0 7 3 7 7s2 7 7 7h3 M17 37h11c5 0 7-3 7-7',
+      filter: 'M19 20h22l-8.5 10.5v9l-5 3v-12z',
+      group: 'M19 19h9v9h-9z M32 19h9v9h-9z M19 32h9v9h-9z M32 32h9v9h-9z',
+      chart: 'M19 42V31 M26 42V23 M33 42V34 M40 42V18'
+    };
+    var NODES = [
+      { id: 'klanten', label: 'CSV Reader', note: 'klanten.csv', x: 40, y: 58, cat: 'io', ico: 'file', kai: 'klanten inlezen',
+        rows: 1248, cols: ['Klant-ID', 'Naam', 'Segment'],
+        data: [['K-10482', 'Van Dijk Logistiek', 'Zakelijk'], ['K-10517', 'Bakkerij Maas', 'MKB'], ['K-11203', 'Noord Energie', 'Zakelijk'], ['K-11927', 'Studio Veld', 'MKB']] },
+      { id: 'trans', label: 'Excel Reader', note: 'transacties.xlsx', x: 40, y: 258, cat: 'io', ico: 'grid', kai: 'transacties inlezen',
+        rows: 48210, cols: ['Klant-ID', 'Datum', 'Bedrag'],
+        data: [['K-11203', '03-06-2026', '€ 18.400'], ['K-10482', '04-06-2026', '€ 2.150'], ['K-11927', '04-06-2026', '€ 12.980'], ['K-10517', '05-06-2026', '€ 640']] },
+      { id: 'join', label: 'Joiner', note: 'op Klant-ID', x: 235, y: 158, cat: 'manip', ico: 'join', kai: 'koppelen op Klant-ID',
+        rows: 48210, cols: ['Naam', 'Segment', 'Bedrag'],
+        data: [['Noord Energie', 'Zakelijk', '€ 18.400'], ['Van Dijk Logistiek', 'Zakelijk', '€ 2.150'], ['Studio Veld', 'MKB', '€ 12.980'], ['Bakkerij Maas', 'MKB', '€ 640']] },
+      { id: 'filter', label: 'Row Filter', note: 'Bedrag > 10.000', x: 430, y: 158, cat: 'manip', ico: 'filter', kai: 'filteren op bedrag boven € 10.000',
+        rows: 1912, cols: ['Naam', 'Segment', 'Bedrag'],
+        data: [['Noord Energie', 'Zakelijk', '€ 18.400'], ['Studio Veld', 'MKB', '€ 12.980'], ['Havenbedrijf Oost', 'Zakelijk', '€ 41.200'], ['Groen Retail', 'MKB', '€ 10.450']] },
+      { id: 'group', label: 'GroupBy', note: 'per klant', x: 625, y: 158, cat: 'manip', ico: 'group', kai: 'groeperen per klant',
+        rows: 214, cols: ['Klant', 'Aantal', 'Totaal'],
+        data: [['Noord Energie', '38', '€ 812.400'], ['Van Dijk Logistiek', '29', '€ 544.900'], ['Studio Veld', '21', '€ 301.250'], ['Havenbedrijf Oost', '17', '€ 288.100'], ['Groen Retail', '12', '€ 196.700']] },
+      { id: 'chart', label: 'Bar Chart', note: 'top 5', x: 820, y: 158, cat: 'view', ico: 'chart', kai: 'de top 5 visualiseren', chart: true }
+    ];
+    var EDGES = [
+      { from: 'klanten', to: 'join', port: 0, count: '1.248 rijen' },
+      { from: 'trans', to: 'join', port: 1, count: '48.210 rijen' },
+      { from: 'join', to: 'filter', count: '48.210' },
+      { from: 'filter', to: 'group', count: '1.912' },
+      { from: 'group', to: 'chart', count: '214' }
+    ];
+    var LEVELS = [['klanten', 'trans'], ['join'], ['filter'], ['group'], ['chart']];
+    var byId = {}, runId = 0, busy = false, selected = null;
+    var gEdges = svg('g', {}, stage), gPackets, gNodes = svg('g', {}, stage);
+    gPackets = svg('g', {}, stage);
+
+    EDGES.forEach(function (e) {
+      var a = NODES.filter(function (n) { return n.id === e.from; })[0];
+      var b = NODES.filter(function (n) { return n.id === e.to; })[0];
+      var ox = a.x + 60, oy = a.y + 30, ix = b.x, iy = b.y + (e.port === 0 ? 21 : e.port === 1 ? 39 : 30);
+      var d = 'M' + ox + ' ' + oy + ' C' + (ox + 55) + ' ' + oy + ', ' + (ix - 55) + ' ' + iy + ', ' + ix + ' ' + iy;
+      e.path = svg('path', { d: d, class: 'kn-edge' }, gEdges);
+      e.len = e.path.getTotalLength();
+      var mid = e.path.getPointAtLength(e.len / 2);
+      e.label = svg('text', { x: mid.x, y: mid.y - 9, class: 'kn-count' }, gEdges);
+      e.label.textContent = e.count;
+    });
+
+    NODES.forEach(function (n) {
+      var c = COLORS[n.cat];
+      var outer = svg('g', { class: 'kn-node is-configured', tabindex: '0', role: 'button', 'aria-label': n.label + ', ' + n.note, transform: 'translate(' + n.x + ' ' + n.y + ')' }, gNodes);
+      var g = svg('g', { class: 'kn-pop' }, outer);
+      svg('rect', { class: 'kn-sel', x: -10, y: -30, width: 80, height: 150, rx: 14 }, g);
+      svg('text', { class: 'kn-label', x: 30, y: -12 }, g).textContent = n.label;
+      svg('circle', { class: 'kn-ring', cx: 30, cy: 30, r: 41 }, g);
+      svg('rect', { class: 'kn-body', x: 0, y: 0, width: 60, height: 60, rx: 11, fill: c[0], stroke: c[1] }, g);
+      svg('path', { class: 'kn-ico', d: ICONS[n.ico] }, g);
+      svg('rect', { x: 8, y: 67, width: 44, height: 14, rx: 7, fill: 'none', stroke: 'currentColor', 'stroke-opacity': '.14' }, g);
+      svg('circle', { class: 'kn-light r', cx: 18, cy: 74, r: 4 }, g);
+      svg('circle', { class: 'kn-light y', cx: 30, cy: 74, r: 4 }, g);
+      svg('circle', { class: 'kn-light g', cx: 42, cy: 74, r: 4 }, g);
+      svg('text', { class: 'kn-note', x: 30, y: 100 }, g).textContent = n.note;
+      n.g = outer; n.state = 'configured';
+      byId[n.id] = n;
+      outer.addEventListener('click', function () { select(n.id); });
+      outer.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); } });
+    });
+
+    function setState(n, s) {
+      n.state = s;
+      n.g.classList.remove('is-empty', 'is-configured', 'is-running', 'is-done');
+      n.g.classList.add('is-' + s);
+      if (selected === n.id) render(n);
+    }
+    function render(n) {
+      side.title.textContent = n.label + ' · ' + n.note;
+      side.out.innerHTML = '';
+      if (n.state !== 'done') {
+        side.meta.textContent = n.state === 'running' ? 'Bezig met uitvoeren…' : 'Nog niet uitgevoerd. Klik op Uitvoeren.';
+        return;
+      }
+      if (n.chart) {
+        side.meta.textContent = 'Top 5 klanten op totaalbedrag';
+        var data = byId.group.data, max = 812400, box = html('div', 'kbars');
+        data.forEach(function (r, i) {
+          var v = parseInt(r[2].replace(/\D/g, ''), 10);
+          var row = html('div', '', '<span>' + r[0] + '</span><i style="width:' + (v / max * 100) + '%;animation-delay:' + (i * 90) + 'ms"></i><b>' + r[2].replace(' ', ' ') + '</b>');
+          box.appendChild(row);
+        });
+        side.out.appendChild(box);
+        return;
+      }
+      side.meta.textContent = nl(n.rows) + ' rijen · ' + n.cols.length + ' kolommen';
+      side.out.appendChild(table(n.cols, n.data, { num: n.id === 'group' ? [1, 2] : [] }));
+    }
+    function select(id) {
+      selected = id;
+      NODES.forEach(function (n) { n.g.classList.toggle('is-selected', n.id === id); });
+      render(byId[id]);
+    }
+    function travel(e, id) {
+      if (REDUCED) return Promise.resolve();
+      return new Promise(function (res) {
+        var dots = [0, 1, 2].map(function () { return svg('rect', { width: 8, height: 8, rx: 2, class: 'kn-packet', opacity: 0 }, gPackets); });
+        var t0 = performance.now(), dur = 560;
+        (function f(t) {
+          if (id !== runId) { dots.forEach(function (d) { d.remove(); }); res(); return; }
+          var p = (t - t0) / dur;
+          dots.forEach(function (d, i) {
+            var q = Math.min(1, Math.max(0, p - i * 0.14));
+            var pt = e.path.getPointAtLength(q * e.len);
+            d.setAttribute('x', pt.x - 4); d.setAttribute('y', pt.y - 4);
+            d.setAttribute('opacity', q > 0 && q < 1 ? 1 : 0);
+          });
+          if (p < 1.3) requestAnimationFrame(f); else { dots.forEach(function (d) { d.remove(); }); res(); }
+        })(t0);
+      });
+    }
+    function lock(on) { busy = on; btn.build.disabled = on; btn.run.disabled = on; }
+
+    function run() {
+      var id = ++runId;
+      lock(true);
+      EDGES.forEach(function (e) { e.label.classList.remove('is-on'); e.path.classList.remove('is-live'); });
+      NODES.forEach(function (n) { setState(n, 'configured'); });
+      promptText.classList.remove('typing');
+      promptText.textContent = 'Workflow wordt uitgevoerd…';
+      var chain = Promise.resolve();
+      LEVELS.forEach(function (level) {
+        chain = chain.then(function () {
+          if (id !== runId) return;
+          level.forEach(function (nid) { setState(byId[nid], 'running'); });
+          return wait(560).then(function () {
+            if (id !== runId) return;
+            level.forEach(function (nid) { setState(byId[nid], 'done'); });
+            var out = EDGES.filter(function (e) { return level.indexOf(e.from) > -1; });
+            out.forEach(function (e) { e.path.classList.add('is-live'); });
+            return Promise.all(out.map(function (e) { return travel(e, id).then(function () { e.label.classList.add('is-on'); }); }));
+          });
+        });
+      });
+      return chain.then(function () {
+        if (id !== runId) return;
+        promptText.textContent = '6 van 6 nodes uitgevoerd. Klik op een node om de uitvoer te bekijken.';
+        select('chart');
+        lock(false);
+      });
+    }
+
+    function typeText(text, id) {
+      if (REDUCED) { promptText.textContent = text; return Promise.resolve(); }
+      promptText.textContent = '';
+      promptText.classList.add('typing');
+      return new Promise(function (res) {
+        var i = 0;
+        (function step() {
+          if (id !== runId) { res(); return; }
+          promptText.textContent = text.slice(0, ++i);
+          if (i < text.length) setTimeout(step, 24); else res();
+        })();
+      });
+    }
+    function drawEdge(e) {
+      if (REDUCED) return;
+      e.path.style.transition = 'none';
+      e.path.style.strokeDasharray = e.len;
+      e.path.style.strokeDashoffset = e.len;
+      e.path.getBoundingClientRect();
+      e.path.style.transition = 'stroke-dashoffset .5s ease';
+      e.path.style.strokeDashoffset = 0;
+      setTimeout(function () { e.path.style.strokeDasharray = ''; e.path.style.transition = ''; }, 600);
+    }
+
+    function build() {
+      var id = ++runId;
+      lock(true);
+      selected = null;
+      NODES.forEach(function (n) { n.g.classList.remove('is-selected'); n.g.classList.add('is-hidden'); setState(n, 'empty'); });
+      EDGES.forEach(function (e) { e.path.style.opacity = 0; e.label.classList.remove('is-on'); e.path.classList.remove('is-live'); });
+      side.title.textContent = 'K-AI bouwt je workflow';
+      side.meta.textContent = 'Beschrijf wat je wilt weten. K-AI kiest de nodes en verbindt ze.';
+      side.out.innerHTML = '';
+      return typeText('Toon de top 5 klanten met transacties boven € 10.000.', id).then(function () {
+        var chain = wait(400);
+        NODES.forEach(function (n) {
+          chain = chain.then(function () {
+            if (id !== runId) return;
+            promptText.classList.remove('typing');
+            promptText.textContent = 'K-AI voegt ' + n.label + ' toe: ' + n.kai + '.';
+            n.g.classList.remove('is-hidden');
+            EDGES.filter(function (e) { return e.to === n.id; }).forEach(function (e) { e.path.style.opacity = 1; drawEdge(e); });
+            return wait(340).then(function () { setState(n, 'configured'); return wait(200); });
+          });
+        });
+        return chain;
+      }).then(function () {
+        if (id !== runId) return;
+        promptText.textContent = 'Workflow klaar. K-AI voert hem uit.';
+        return wait(700).then(function () { if (id === runId) return run(); });
+      });
+    }
+
+    function reset() {
+      runId++;
+      NODES.forEach(function (n) { n.g.classList.remove('is-hidden', 'is-selected'); setState(n, 'configured'); });
+      EDGES.forEach(function (e) { e.path.style.opacity = 1; e.label.classList.remove('is-on'); e.path.classList.remove('is-live'); });
+      gPackets.innerHTML = '';
+      selected = null;
+      promptText.classList.remove('typing');
+      promptText.textContent = 'Vraag K-AI om een workflow, of voer deze direct uit.';
+      side.title.textContent = 'Selecteer een node';
+      side.meta.textContent = 'Voer de workflow uit en klik op een node om de uitvoer te zien.';
+      side.out.innerHTML = '';
+      lock(false);
+    }
+
+    btn.run.addEventListener('click', run);
+    btn.build.addEventListener('click', build);
+    btn.reset.addEventListener('click', reset);
+    reset();
+    if (REDUCED) { run(); } else onView(root, function () { setTimeout(build, 400); }, 0.45);
+  };
+
+  /* ---------------------------------------------------------------
+     DILIGENT: risk matrix, inherent vs residual
+     --------------------------------------------------------------- */
+  modules.riskmap = function (root) {
+    var RISKS = [
+      { n: 1, name: 'Cyberaanval op ERP', cat: 'IT', owner: 'CISO', inh: [4, 5], res: [2, 4], controls: ['MFA op alle accounts', '24/7 SOC-monitoring'] },
+      { n: 2, name: 'Uitval kritieke leverancier', cat: 'Keten', owner: 'Inkoop', inh: [3, 5], res: [2, 3], controls: ['Exitplan', 'Tweede leverancier'] },
+      { n: 3, name: 'Datalek persoonsgegevens', cat: 'Privacy', owner: 'FG', inh: [4, 4], res: [2, 3], controls: ['DLP-tooling', 'Awareness-training'] },
+      { n: 4, name: 'Fraude in crediteuren', cat: 'Finance', owner: 'CFO', inh: [3, 4], res: [1, 3], controls: ['Functiescheiding', 'ACL-test dubbele betalingen'] },
+      { n: 5, name: 'Niet tijdig CSRD-proof', cat: 'ESG', owner: 'Sustainability', inh: [4, 3], res: [3, 2], controls: ['ESG-datamodel', 'Kwartaalreview'] },
+      { n: 6, name: 'Sleutelpersoon vertrekt', cat: 'HR', owner: 'HR-directeur', inh: [3, 3], res: [2, 2], controls: ['Opvolgingsplan'] },
+      { n: 7, name: 'Fout in jaarrekening', cat: 'Finance', owner: 'Controller', inh: [2, 5], res: [1, 4], controls: ['Afsluitchecklist', 'Reconciliaties'] },
+      { n: 8, name: 'Ransomware op werkplekken', cat: 'IT', owner: 'CISO', inh: [4, 4], res: [3, 3], controls: ['EDR', 'Offline back-ups'] },
+      { n: 9, name: 'Boete toezichthouder', cat: 'Compliance', owner: 'Compliance officer', inh: [2, 4], res: [2, 2], controls: ['Compliance-monitoring'] },
+      { n: 10, name: 'Stijgende energiekosten', cat: 'Operationeel', owner: 'COO', inh: [5, 2], res: [4, 2], controls: ['Vaste contracten'] }
+    ];
+    var TOL = 12;
+    var grid = $('.rm__grid', root), dotsBox = $('.rm__dots', root), side = $('.rm__side', root);
+    var modeBtns = $$('[data-mode]', root);
+    var mode = 'inh', selected = null;
+
+    function color(s) { return s >= 15 ? '#e5473d' : s >= 10 ? '#f37837' : s >= 5 ? '#f2b100' : '#2f9e5f'; }
+    function cellColor(s) { return s >= 15 ? '#f4a184' : s >= 10 ? '#f9c9a3' : s >= 5 ? '#fdf0c9' : '#d6ecd9'; }
+    for (var imp = 5; imp >= 1; imp--) for (var k = 1; k <= 5; k++) {
+      var c = html('div', 'rm__cell'); c.style.background = cellColor(k * imp); grid.appendChild(c);
+    }
+    RISKS.forEach(function (r) {
+      var b = html('button', 'rm__dot', r.n);
+      b.type = 'button';
+      b.setAttribute('aria-label', r.name);
+      b.addEventListener('click', function () { selected = r.n; paintSide(); paintSel(); });
+      dotsBox.appendChild(b);
+      r.el = b;
+    });
+    function score(r) { var p = r[mode]; return p[0] * p[1]; }
+    function place() {
+      var cells = {};
+      RISKS.forEach(function (r) { var key = r[mode].join(); (cells[key] = cells[key] || []).push(r); });
+      Object.keys(cells).forEach(function (key) {
+        var list = cells[key];
+        list.forEach(function (r, i) {
+          var p = r[mode];
+          var dx = list.length === 1 ? 0 : (i - (list.length - 1) / 2) * 30;
+          r.el.style.left = 'calc(' + ((p[0] - 0.5) * 20) + '% + ' + dx + 'px)';
+          r.el.style.top = ((5 - p[1] + 0.5) * 20) + '%';
+          r.el.style.setProperty('--c', color(p[0] * p[1]));
+        });
+      });
+    }
+    function paintSel() { RISKS.forEach(function (r) { r.el.classList.toggle('is-selected', r.n === selected); }); }
+    function paintSide() {
+      side.innerHTML = '';
+      if (selected) {
+        var r = RISKS[selected - 1];
+        side.appendChild(html('p', 't-label', r.cat + ' · eigenaar: ' + r.owner));
+        side.appendChild(html('h3', '', r.name));
+        side.appendChild(html('div', 'rm__score', 'Inherent <i>' + (r.inh[0] * r.inh[1]) + '</i> → rest <i>' + (r.res[0] * r.res[1]) + '</i>'));
+        side.appendChild(html('p', 'viz__hint', 'Beheersmaatregelen'));
+        var ul = html('ul', 'rm__controls');
+        r.controls.forEach(function (c) { ul.appendChild(html('li', '', c)); });
+        side.appendChild(ul);
+        var back = html('button', 'vbtn', 'Terug naar overzicht');
+        back.type = 'button';
+        back.style.marginTop = '8px'; back.style.justifySelf = 'start'; back.style.alignSelf = 'flex-start';
+        back.addEventListener('click', function () { selected = null; paintSide(); paintSel(); });
+        side.appendChild(back);
+        return;
+      }
+      var above = RISKS.filter(function (r) { return score(r) >= TOL; }).length;
+      side.appendChild(html('p', 't-label', mode === 'inh' ? 'Inherent risico · zonder maatregelen' : 'Restrisico · na beheersmaatregelen'));
+      var wasAbove = RISKS.filter(function (r) { return r.inh[0] * r.inh[1] >= TOL; }).length;
+      var st = html('div', 'vstat', '<b>0</b><span>van 10 risico\'s boven de risicotolerantie' + (mode === 'res' ? ' (zonder maatregelen: ' + wasAbove + ')' : '') + '</span>');
+      side.appendChild(st);
+      countTo($('b', st), above, 700);
+      side.appendChild(html('p', 'viz__hint', 'Hoogste scores. Klik op een risico voor de maatregelen.'));
+      var list = html('div', 'rm__list');
+      RISKS.slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, 4).forEach(function (r) {
+        var b = html('button', '', '<em style="--c:' + color(score(r)) + '">' + r.n + '</em><span>' + r.name + '</span><small>' + score(r) + '</small>');
+        b.type = 'button';
+        b.addEventListener('click', function () { selected = r.n; paintSide(); paintSel(); });
+        list.appendChild(b);
+      });
+      side.appendChild(list);
+    }
+    function setMode(m) {
+      mode = m;
+      modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
+      place(); paintSide(); paintSel();
+    }
+    modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+    setMode(REDUCED ? 'res' : 'inh');
+    if (!REDUCED) onView(root, function () { setTimeout(function () { if (mode === 'inh' && !selected) setMode('res'); }, 1600); }, 0.5);
+  };
+
+  /* ---------------------------------------------------------------
+     ACL ANALYTICS: test runner
+     --------------------------------------------------------------- */
+  modules.aclrun = function (root) {
+    var KW = /\b(OPEN|DUPLICATES ON|PRESORT|TO|EXTRACT RECORD IF|AND|OR|BENFORD ON|LEADING|DOW|COMMENT)\b/g;
+    var TESTS = {
+      dup: { records: 4812339, lines: ['COMMENT Dubbele betalingen crediteuren', 'OPEN AP_Facturen', 'DUPLICATES ON Leverancier_ID Factuur_Nr Bedrag PRESORT TO "Dubbel"'],
+        sum: '<b>58 records</b> in 29 paren · € 412.380 mogelijk dubbel betaald',
+        cols: ['Leverancier', 'Factuur', 'Bedrag', 'Datum'],
+        rows: [['V-20417', 'F-2026-0381', '€ 12.480,00', '03-03-2026'], ['V-20417', 'F-2026-0381', '€ 12.480,00', '17-03-2026'], ['V-31175', 'F-2026-1152', '€ 3.215,50', '09-05-2026'], ['V-31175', 'F-2026-1152', '€ 3.215,50', '11-05-2026']] },
+      sod: { records: 4812339, lines: ['COMMENT Functiescheiding: aanmaker is goedkeurder', 'OPEN AP_Facturen', 'EXTRACT RECORD IF Aangemaakt_door = Goedgekeurd_door TO "FS_Uitzondering"'],
+        sum: '<b>23 facturen</b> aangemaakt én goedgekeurd door dezelfde medewerker',
+        cols: ['Factuur', 'Bedrag', 'Aangemaakt', 'Goedgekeurd'],
+        rows: [['F-2026-0917', '€ 48.900,00', 'm.devries', 'm.devries'], ['F-2026-1033', '€ 9.120,00', 'j.bakker', 'j.bakker'], ['F-2026-1208', '€ 27.450,00', 'm.devries', 'm.devries'], ['F-2026-1344', '€ 5.600,00', 's.koster', 's.koster']] },
+      benford: { records: 1204880, lines: ['COMMENT Benford-analyse op boekingsbedragen', 'OPEN Grootboek_2026', 'BENFORD ON Bedrag LEADING 1 TO "Benford_Bedrag"'],
+        sum: 'Beginsijfer <b>4 komt 36% vaker voor</b> dan Benford verwacht',
+        benford: [29.0, 17.1, 12.0, 13.2, 7.4, 6.1, 5.5, 4.7, 5.0] },
+      weekend: { records: 1204880, lines: ['COMMENT Boekingen in het weekend', 'OPEN Grootboek_2026', 'EXTRACT RECORD IF DOW(Boekdatum) = 1 OR DOW(Boekdatum) = 7 TO "Weekend"'],
+        sum: '<b>312 boekingen</b> in het weekend, waarvan 14 boven € 25.000',
+        cols: ['Boeking', 'Datum', 'Bedrag', 'Gebruiker'],
+        rows: [['JE-88120', 'za 07-03-2026', '€ 64.000,00', 'r.smit'], ['JE-90431', 'zo 22-03-2026', '€ 31.500,00', 'r.smit'], ['JE-91877', 'za 11-04-2026', '€ 2.140,00', 'l.visser'], ['JE-95002', 'zo 03-05-2026', '€ 27.900,00', 'a.jansen']] }
+    };
+    var buttons = $$('[data-test]', root), code = $('.ar__code', root), prog = $('.ar__prog', root), count = $('.ar__count', root), out = $('.ar__out', root);
+    var runId = 0;
+    function hl(line) {
+      if (/^COMMENT/.test(line)) return '<span class="c">' + line + '</span>';
+      return line.replace(/("[^"]*")/g, '$1').replace(KW, '<span class="k">$1</span>').replace(/("[^"]*")/g, '<span class="s">$1</span>');
+    }
+    function benford(actual) {
+      var exp = [30.1, 17.6, 12.5, 9.7, 7.9, 6.7, 5.8, 5.1, 4.6];
+      var W = 520, H = 200, bw = 38, gap = (W - 40 - bw * 9) / 8, max = 34;
+      var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + (H + 30), class: 'benford', role: 'img', 'aria-label': 'Benford-grafiek: verwachte en werkelijke verdeling van beginsijfers' });
+      var pts = [];
+      actual.forEach(function (v, i) {
+        var x = 30 + i * (bw + gap), h = v / max * H;
+        var r = svg('rect', { class: 'bar' + (i === 3 ? ' hit' : ''), x: x, y: H - h, width: bw, height: h, rx: 5 }, s);
+        r.style.animationDelay = (i * 60) + 'ms';
+        svg('text', { x: x + bw / 2, y: H + 20, 'text-anchor': 'middle' }, s).textContent = i + 1;
+        pts.push((x + bw / 2) + ',' + (H - exp[i] / max * H));
+      });
+      svg('polyline', { class: 'exp', points: pts.join(' ') }, s);
+      var legend = html('p', 'viz__hint', '<span style="color:var(--yellow)">- - -</span> verwacht volgens Benford &nbsp; ▮ werkelijk');
+      var wrap = html('div');
+      wrap.appendChild(s); wrap.appendChild(legend);
+      return wrap;
+    }
+    function run(key) {
+      var id = ++runId, t = TESTS[key];
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.test === key ? 'true' : 'false'); });
+      code.innerHTML = ''; out.innerHTML = ''; prog.style.setProperty('--pc', 0); count.textContent = '0 records';
+      var chain = Promise.resolve();
+      t.lines.forEach(function (line, li) {
+        chain = chain.then(function () {
+          if (id !== runId) return;
+          var row = html('div');
+          code.appendChild(row);
+          if (REDUCED) { row.innerHTML = hl(line); return; }
+          return new Promise(function (res) {
+            var i = 0;
+            (function step() {
+              if (id !== runId) { res(); return; }
+              row.textContent = line.slice(0, ++i);
+              if (i < line.length) setTimeout(step, li === 0 ? 8 : 14); else { row.innerHTML = hl(line); res(); }
+            })();
+          });
+        });
+      });
+      chain.then(function () {
+        if (id !== runId) return;
+        var t0 = performance.now(), dur = REDUCED ? 0 : 1100;
+        return new Promise(function (res) {
+          (function f(now) {
+            if (id !== runId) { res(); return; }
+            var p = dur ? Math.min(1, (now - t0) / dur) : 1;
+            prog.style.setProperty('--pc', p);
+            count.textContent = nl(t.records * p) + ' records';
+            if (p < 1) requestAnimationFrame(f); else res();
+          })(t0);
+        });
+      }).then(function () {
+        if (id !== runId) return;
+        count.textContent = nl(t.records) + ' records · 100% populatie';
+        out.appendChild(html('p', 'ar__sum', t.sum));
+        out.appendChild(t.benford ? benford(t.benford) : table(t.cols, t.rows, { hit: function (r, i) { return key === 'dup' && i < 2; } }));
+      });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { run(b.dataset.test); }); });
+    if (REDUCED) run('benford'); else onView(root, function () { run('dup'); }, 0.45);
+  };
+
+  /* ---------------------------------------------------------------
+     PROCESS SCIENCE: live process map
+     --------------------------------------------------------------- */
+  modules.flow = function (root) {
+    var s = $('.pf__svg', root), range = $('input[type="range"]', root), slowBtn = $('[data-act="slow"]', root);
+    var lab = $('.pf__level', root), kpi = { cov: $('[data-k="cov"]', root), var: $('[data-k="var"]', root), time: $('[data-k="time"]', root), rw: $('[data-k="rw"]', root) };
+    var LEVELS = [
+      { name: 'Hoofdroute', cov: 41, var: 1, time: 14.2, rw: 0 },
+      { name: '+ orderwijzigingen', cov: 55, var: 4, time: 15.8, rw: 12 },
+      { name: '+ factuurcorrecties', cov: 64, var: 12, time: 17.1, rw: 21 },
+      { name: '+ deelleveringen', cov: 71, var: 37, time: 17.9, rw: 21 },
+      { name: 'Alle varianten', cov: 100, var: 312, time: 18.4, rw: 21 }
+    ];
+    var W = 130, H = 40;
+    var NODES = {
+      A: { x: 60, y: 160, t: 'Order aangemaakt' }, B: { x: 250, y: 160, t: 'Order bevestigd' }, C: { x: 440, y: 160, t: 'Levering' },
+      D: { x: 630, y: 160, t: 'Factuur verstuurd' }, E: { x: 820, y: 160, t: 'Betaling ontvangen' },
+      W: { x: 155, y: 50, t: 'Order gewijzigd', lvl: 2, side: 1 }, X: { x: 630, y: 280, t: 'Factuur gecorrigeerd', lvl: 3, side: 1 },
+      P: { x: 345, y: 280, t: 'Deellevering', lvl: 4, side: 1 }, M: { x: 725, y: 50, t: 'Aanmaning', lvl: 5, side: 1 }
+    };
+    function R(n) { return { x: n.x + W, y: n.y + H / 2 }; }
+    function L(n) { return { x: n.x, y: n.y + H / 2 }; }
+    function T(n) { return { x: n.x + W / 2, y: n.y }; }
+    function Bt(n) { return { x: n.x + W / 2, y: n.y + H }; }
+    function curve(a, b, bend) {
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      return 'M' + a.x + ' ' + a.y + ' Q' + (mx + (bend ? bend[0] : 0)) + ' ' + (my + (bend ? bend[1] : 0)) + ' ' + b.x + ' ' + b.y;
+    }
+    var N = NODES;
+    var EDGES = [
+      { d: curve(R(N.A), L(N.B)), w: 10, dur: 1600, lvl: 1 },
+      { d: curve(R(N.B), L(N.C)), w: 9, dur: 1800, lvl: 1 },
+      { d: curve(R(N.C), L(N.D)), w: 9, dur: 1700, lvl: 1, slow: true },
+      { d: curve(R(N.D), L(N.E)), w: 8, dur: 1600, lvl: 1 },
+      { d: curve(T(N.A), L(N.W), [-40, -10]), w: 3, dur: 1300, lvl: 2, side: true },
+      { d: curve(R(N.W), T(N.B), [40, -10]), w: 3, dur: 1300, lvl: 2, side: true },
+      { d: curve({ x: N.D.x + 30, y: N.D.y + H }, { x: N.X.x + 30, y: N.X.y }, [-45, 0]), w: 4, dur: 1200, lvl: 3, side: true },
+      { d: curve({ x: N.X.x + W - 30, y: N.X.y }, { x: N.D.x + W - 30, y: N.D.y + H }, [45, 0]), w: 4, dur: 1200, lvl: 3, side: true, back: true },
+      { d: curve(Bt(N.B), L(N.P), [-30, 40]), w: 3, dur: 1400, lvl: 4, side: true },
+      { d: curve(R(N.P), Bt(N.C), [40, 20]), w: 3, dur: 1400, lvl: 4, side: true },
+      { d: curve(T(N.D), L(N.M), [-30, -20]), w: 3, dur: 1200, lvl: 5, side: true },
+      { d: curve(R(N.M), T(N.E), [30, -20]), w: 3, dur: 1200, lvl: 5, side: true }
+    ];
+    var gEdges = svg('g', {}, s), gTok = svg('g', {}, s), gNodes = svg('g', {}, s);
+    EDGES.forEach(function (e) {
+      e.g = svg('g', { class: 'pf-lvl' }, gEdges);
+      e.p = svg('path', { d: e.d, class: 'pf-edge' + (e.side ? ' side' : ''), 'stroke-width': e.w }, e.g);
+      e.len = e.p.getTotalLength();
+    });
+    var slowLab = svg('g', { class: 'pf-slowlab' }, gNodes);
+    svg('rect', { x: 580, y: 118, width: 104, height: 24, rx: 12, fill: '#e5473d' }, slowLab);
+    svg('text', { x: 632, y: 134, 'text-anchor': 'middle', style: 'font:600 11.5px var(--font-body);fill:#fff' }, slowLab).textContent = 'Ø 9,2 dagen';
+    Object.keys(NODES).forEach(function (k) {
+      var n = NODES[k];
+      n.g = svg('g', { class: 'pf-node pf-lvl' + (n.side ? ' side' : '') }, gNodes);
+      svg('rect', { x: n.x, y: n.y, width: W, height: H, rx: 20 }, n.g);
+      svg('text', { x: n.x + W / 2, y: n.y + 25 }, n.g).textContent = n.t;
+    });
+    svg('circle', { cx: 36, cy: 180, r: 7, fill: 'var(--p)' }, gNodes);
+    svg('path', { d: 'M43 180 H60', stroke: 'var(--p)', 'stroke-width': 3 }, gNodes);
+    svg('text', { class: 'pf-lab', x: 500, y: 350 }, gNodes).textContent = 'Schematisch voorbeeld · order-to-cash';
+
+    var level = REDUCED ? 5 : 1, slow = false, tokens = [], last = {}, running = false;
+    function setLevel(l) {
+      level = l;
+      var d = LEVELS[l - 1];
+      lab.textContent = d.name;
+      range.setAttribute('aria-valuetext', d.name);
+      EDGES.forEach(function (e) { e.g.classList.toggle('is-off', e.lvl > l); });
+      Object.keys(NODES).forEach(function (k) { var n = NODES[k]; if (n.lvl) n.g.classList.toggle('is-off', n.lvl > l); });
+      countTo(kpi.cov, d.cov, 500, function (v) { return Math.round(v) + '%'; });
+      countTo(kpi.var, d.var, 500);
+      countTo(kpi.time, d.time + (slow ? 0 : 0), 500, function (v) { return v.toFixed(1).replace('.', ',') + ' d'; });
+      countTo(kpi.rw, d.rw, 500, function (v) { return Math.round(v) + '%'; });
+    }
+    function setSlow(on) {
+      slow = on;
+      slowBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      EDGES.forEach(function (e) { if (e.slow) e.p.classList.toggle('slow', on); });
+      slowLab.classList.toggle('is-on', on);
+    }
+    function frame(now) {
+      if (!running) return;
+      EDGES.forEach(function (e, i) {
+        if (e.lvl > level) return;
+        var interval = 5200 / e.w;
+        if (!last[i] || now - last[i] > interval) {
+          last[i] = now + Math.random() * 120;
+          if (tokens.length < 90) tokens.push({ e: e, t0: now, c: svg('circle', { r: e.side ? 3.2 : 4.2, class: 'pf-token' + (e.side ? ' side' : '') }, gTok) });
+        }
+      });
+      tokens = tokens.filter(function (tk) {
+        var dur = tk.e.dur * (slow && tk.e.slow ? 3.2 : 1);
+        var p = (now - tk.t0) / dur;
+        if (p >= 1 || tk.e.lvl > level) { tk.c.remove(); return false; }
+        var pt = tk.e.p.getPointAtLength((tk.e.back ? 1 - p : p) * tk.e.len);
+        tk.c.setAttribute('cx', pt.x); tk.c.setAttribute('cy', pt.y);
+        tk.c.classList.toggle('slow', slow && !!tk.e.slow);
+        return true;
+      });
+      requestAnimationFrame(frame);
+    }
+    range.value = level;
+    range.addEventListener('input', function () { setLevel(+range.value); });
+    slowBtn.addEventListener('click', function () { setSlow(!slow); });
+    setLevel(level);
+    if (REDUCED) { setSlow(true); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        var was = running;
+        running = e[0].isIntersecting;
+        if (running && !was) requestAnimationFrame(frame);
+      }, { threshold: 0.1 }).observe(root);
+    } else { running = true; requestAnimationFrame(frame); }
+    onView(root, function () {
+      setTimeout(function () { range.value = 3; setLevel(3); }, 1800);
+      setTimeout(function () { setSlow(true); }, 3400);
+    }, 0.5);
+  };
+
+  /* ---------------------------------------------------------------
+     EVIDANT: refinery
+     --------------------------------------------------------------- */
+  modules.refinery = function (root) {
+    var src = $('.er__src tbody', root), steps = $$('.er__steps li', root), outBody = $('.er__out tbody', root), btn = $('[data-act="refine"]', root), status = $('.er__status', root);
+    var RAW = [
+      { id: 'r1', sys: 'SAP', obj: 'VBAK', key: '0000045', code: 'VA01', ts: '03.06.2026 14:02' },
+      { id: 'r2', sys: 'SAP', obj: 'LIKP', key: '0000045', code: 'VL01N', ts: '2026-06-05T09:30' },
+      { id: 'r3', sys: 'SAP', obj: 'LIKP', key: '0000045', code: 'VL01N', ts: '2026-06-05T09:30', dup: true },
+      { id: 'r4', sys: 'SAP', obj: 'VBRK', key: '0000045', code: 'VF01', ts: '05/06/26 16:40' },
+      { id: 'r5', sys: 'Bank', obj: 'CSV', key: 'KLT-45', code: 'BETALING', ts: '12-6-2026 10:12' }
+    ];
+    var CLEAN = {
+      r1: { ts: '2026-06-03 14:02', key: 'C-45', act: 'Order aangemaakt' },
+      r2: { ts: '2026-06-05 09:30', key: 'C-45', act: 'Levering' },
+      r3: { ts: '2026-06-05 09:30', key: 'C-45', act: 'Levering' },
+      r4: { ts: '2026-06-05 16:40', key: 'C-45', act: 'Factuur verstuurd' },
+      r5: { ts: '2026-06-12 10:12', key: 'C-45', act: 'Betaling ontvangen' }
+    };
+    var runId = 0;
+    function draw() {
+      src.innerHTML = '';
+      RAW.forEach(function (r) {
+        var tr = html('tr', '', '<td>' + r.sys + ' · ' + r.obj + '</td><td data-f="key">' + r.key + '</td><td data-f="code">' + r.code + '</td><td data-f="ts">' + r.ts + '</td>');
+        tr.dataset.id = r.id;
+        src.appendChild(tr);
+      });
+      outBody.innerHTML = '<tr><td colspan="3" class="viz__hint" style="white-space:normal">Nog leeg. Klik op Raffineer.</td></tr>';
+      steps.forEach(function (li) { li.classList.remove('is-active', 'is-done', 'is-lin'); });
+      status.textContent = '5 ruwe rijen uit 2 bronnen';
+    }
+    function swap(field, value, rowId) {
+      $$('tr', src).forEach(function (tr) {
+        if (rowId && tr.dataset.id !== rowId) return;
+        var td = $('[data-f="' + field + '"]', tr);
+        if (!td) return;
+        td.textContent = value(tr.dataset.id);
+        if (!REDUCED) { td.classList.remove('flash'); td.getBoundingClientRect(); td.classList.add('flash'); }
+      });
+    }
+    var ACTIONS = [
+      function () { swap('ts', function (id) { return CLEAN[id].ts; }); status.textContent = 'Tijdstempels in één formaat'; },
+      function () { var tr = $('tr[data-id="r3"]', src); tr.classList.add('dup'); status.textContent = '1 dubbel record gemarkeerd'; return wait(650).then(function () { tr.classList.add('gone'); }); },
+      function () { swap('key', function (id) { return CLEAN[id].key; }); status.textContent = '2 ID-formaten samengebracht tot case C-45'; },
+      function () { swap('code', function (id) { return CLEAN[id].act; }); status.textContent = 'Systeemcodes vertaald naar activiteiten'; },
+      function () {
+        outBody.innerHTML = '';
+        status.textContent = 'Event log opgebouwd: 4 events, volledig herleidbaar';
+        var chain = Promise.resolve();
+        ['r1', 'r2', 'r4', 'r5'].forEach(function (id, i) {
+          chain = chain.then(function () {
+            var c = CLEAN[id], srcIds = id === 'r2' ? 'r2,r3' : id;
+            var tr = html('tr', REDUCED ? '' : 'in', '<td>' + c.key + '</td><td>' + c.act + '</td><td>' + c.ts + '</td>');
+            tr.dataset.src = srcIds;
+            tr.tabIndex = 0;
+            tr.setAttribute('aria-label', c.act + ', herkomst tonen');
+            var lin = function (on) {
+              srcIds.split(',').forEach(function (s) { var r = $('tr[data-id="' + s + '"]', src); if (r) r.classList.toggle('is-lin', on); });
+              tr.classList.toggle('is-lin', on);
+              steps.forEach(function (li) { li.classList.toggle('is-lin', on); });
+            };
+            tr.addEventListener('mouseenter', function () { lin(true); });
+            tr.addEventListener('mouseleave', function () { lin(false); });
+            tr.addEventListener('focus', function () { lin(true); });
+            tr.addEventListener('blur', function () { lin(false); });
+            outBody.appendChild(tr);
+            return wait(220);
+          });
+        });
+        return chain;
+      }
+    ];
+    function refine() {
+      var id = ++runId;
+      btn.disabled = true;
+      draw();
+      var chain = wait(300);
+      steps.forEach(function (li, i) {
+        chain = chain.then(function () {
+          if (id !== runId) return;
+          steps.forEach(function (s) { s.classList.remove('is-active'); });
+          li.classList.add('is-active');
+          return wait(550).then(function () { return ACTIONS[i](); }).then(function () { return wait(700); }).then(function () { li.classList.remove('is-active'); li.classList.add('is-done'); });
+        });
+      });
+      chain.then(function () {
+        if (id !== runId) return;
+        btn.disabled = false;
+        btn.lastChild.textContent = ' Opnieuw';
+        status.textContent = 'Klaar. Beweeg over een event om de herkomst te zien.';
+      });
+    }
+    btn.addEventListener('click', refine);
+    draw();
+    if (REDUCED) refine(); else onView(root, function () { setTimeout(refine, 500); }, 0.45);
+  };
+
+  /* ---------------------------------------------------------------
+     3RDRISK: supply chain network
+     --------------------------------------------------------------- */
+  modules.chain = function (root) {
+    var s = $('.ch__svg', root), side = $('.ch__side', root);
+    var btn = { conc: $('[data-act="conc"]', root), inc: $('[data-act="incident"]', root), reset: $('[data-act="reset"]', root) };
+    var NODES = [
+      { id: 'org', name: 'Jouw organisatie', x: 380, y: 230, r: 36, tier: 0 },
+      { id: 'nimbus', name: 'Nimbus Cloud', x: 230, y: 110, r: 25, tier: 1, cat: 'ICT-dienstverlening', land: 'Nederland', score: 82, cert: 'ISO 27001 (verloopt)', acts: 2 },
+      { id: 'paylane', name: 'Paylane', x: 520, y: 100, r: 25, tier: 1, cat: 'Betalingen', land: 'België', score: 71, cert: 'PCI DSS, SOC 2', acts: 1 },
+      { id: 'hr', name: 'HR Online', x: 600, y: 260, r: 25, tier: 1, cat: 'HR-software (SaaS)', land: 'Ierland', score: 58, cert: 'ISO 27001', acts: 0 },
+      { id: 'logi', name: 'Logistiek Noord', x: 190, y: 330, r: 25, tier: 1, cat: 'Logistiek', land: 'Nederland', score: 44, cert: 'ISO 9001', acts: 1 },
+      { id: 'office', name: 'Office Supply', x: 400, y: 395, r: 25, tier: 1, cat: 'Inkoop', land: 'Duitsland', score: 25, cert: 'EcoVadis zilver', acts: 0 },
+      { id: 'core', name: 'CloudCore Hosting', x: 715, y: 200, r: 20, tier: 2, cat: 'Hosting (subverwerker)', land: 'Ierland', score: 76, cert: 'SOC 2 Type II', acts: 3, parents: ['nimbus', 'paylane', 'hr'] },
+      { id: 'mail', name: 'SecureMail', x: 70, y: 60, r: 18, tier: 2, cat: 'E-mail (subverwerker)', land: 'Verenigde Staten', score: 40, cert: 'SOC 2', acts: 0, parents: ['nimbus'] },
+      { id: 'fraud', name: 'FraudShield', x: 470, y: 20, r: 18, tier: 2, cat: 'Fraudedetectie', land: 'Verenigd Koninkrijk', score: 35, cert: 'ISO 27001', acts: 0, parents: ['paylane'] },
+      { id: 'trans', name: 'Transport Oost', x: 60, y: 420, r: 18, tier: 2, cat: 'Transport', land: 'Polen', score: 52, cert: '—', acts: 1, parents: ['logi'] },
+      { id: 'print', name: 'PrintPartners', x: 560, y: 440, r: 18, tier: 2, cat: 'Drukwerk', land: 'Nederland', score: 20, cert: 'FSC', acts: 0, parents: ['office'] }
+    ];
+    var byId = {};
+    NODES.forEach(function (n) { byId[n.id] = n; });
+    var EDGES = [];
+    NODES.forEach(function (n) {
+      if (n.tier === 1) EDGES.push({ a: 'org', b: n.id });
+      (n.parents || []).forEach(function (p) { EDGES.push({ a: p, b: n.id }); });
+    });
+    function col(sc) { return sc >= 70 ? '#e5473d' : sc >= 45 ? '#f37837' : '#2f9e5f'; }
+    var gE = svg('g', {}, s), gN = svg('g', {}, s);
+    EDGES.forEach(function (e) {
+      var a = byId[e.a], b = byId[e.b];
+      e.el = svg('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'ch-edge' }, gE);
+    });
+    NODES.forEach(function (n) {
+      var g = svg('g', { class: 'ch-node', tabindex: '0', role: 'button', 'aria-label': n.name + (n.score ? ', risicoscore ' + n.score : ''), transform: 'translate(' + n.x + ' ' + n.y + ')' }, gN);
+      svg('circle', { class: 'pulse-ring', r: n.r }, g);
+      svg('circle', { class: 'halo', r: n.r + 6 }, g);
+      svg('circle', { class: 'body', r: n.r, stroke: n.tier === 0 ? '#1d1838' : col(n.score) }, g);
+      if (n.tier === 0) {
+        svg('circle', { r: n.r - 8, fill: '#1d1838' }, g);
+        svg('circle', { r: 7, fill: '#fcc00a' }, g);
+      } else {
+        svg('text', { class: 'score', y: 4 }, g).textContent = n.score;
+      }
+      svg('text', { y: n.r + 16 }, g).textContent = n.name;
+      n.g = g;
+      g.addEventListener('click', function () { profile(n.id); });
+      g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); profile(n.id); } });
+    });
+    // On narrow screens the network scrolls sideways; start centred on the organisation.
+    var scroller = s.parentNode;
+    if (scroller.classList.contains('viz__scroll') && scroller.scrollWidth > scroller.clientWidth) {
+      scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) * 0.45;
+    }
+    var busy = 0;
+    function clear() {
+      busy++;
+      NODES.forEach(function (n) { n.g.classList.remove('is-dim', 'is-alert', 'is-selected'); });
+      EDGES.forEach(function (e) { e.el.classList.remove('is-dim', 'is-hot', 'is-alert'); });
+      btn.conc.setAttribute('aria-pressed', 'false');
+    }
+    function intro() {
+      side.innerHTML = '';
+      side.appendChild(html('p', 't-label', 'Keten · 11 partijen, 2 niveaus'));
+      side.appendChild(html('h3', '', 'Klik op een leverancier'));
+      side.appendChild(html('p', 'viz__hint', 'Of bekijk waar je keten kwetsbaar is: toon het concentratierisico, of simuleer een incident bij een subverwerker.'));
+      var legend = html('div', 'ch__meta', '<dt><span style="color:#e5473d">●</span></dt><dd>Hoog risico (70+)</dd><dt><span style="color:#f37837">●</span></dt><dd>Verhoogd (45 tot 70)</dd><dt><span style="color:#2f9e5f">●</span></dt><dd>Laag</dd>');
+      side.appendChild(legend);
+    }
+    function profile(id) {
+      var n = byId[id];
+      clear();
+      n.g.classList.add('is-selected');
+      side.innerHTML = '';
+      if (n.tier === 0) { intro(); n.g.classList.add('is-selected'); return; }
+      side.appendChild(html('p', 't-label', n.tier === 1 ? 'Directe leverancier' : 'Subverwerker · niveau 2'));
+      side.appendChild(html('h3', '', n.name));
+      side.appendChild(html('div', 'vstat', '<b>' + n.score + '</b><span>risicoscore</span>'));
+      side.appendChild(html('div', 'ch__bar', '<i style="width:' + n.score + '%;background:' + col(n.score) + '"></i>'));
+      var via = n.parents ? n.parents.map(function (p) { return byId[p].name; }).join(', ') : '—';
+      side.appendChild(html('dl', 'ch__meta', '<dt>Categorie</dt><dd>' + n.cat + '</dd><dt>Land</dt><dd>' + n.land + '</dd><dt>Certificering</dt><dd>' + n.cert + '</dd><dt>Open acties</dt><dd>' + n.acts + '</dd>' + (n.parents ? '<dt>Via</dt><dd>' + via + '</dd>' : '')));
+    }
+    function concentration() {
+      clear();
+      btn.conc.setAttribute('aria-pressed', 'true');
+      var keep = ['org', 'core', 'nimbus', 'paylane', 'hr'];
+      NODES.forEach(function (n) { n.g.classList.toggle('is-dim', keep.indexOf(n.id) < 0); });
+      EDGES.forEach(function (e) {
+        var on = keep.indexOf(e.a) > -1 && keep.indexOf(e.b) > -1;
+        e.el.classList.toggle('is-dim', !on);
+        e.el.classList.toggle('is-hot', on);
+      });
+      byId.core.g.classList.add('is-selected');
+      side.innerHTML = '';
+      side.appendChild(html('p', 't-label', 'Concentratierisico'));
+      side.appendChild(html('h3', '', '3 leveranciers, 1 hostingpartij'));
+      side.appendChild(html('p', 'viz__hint', 'Nimbus Cloud, Paylane en HR Online draaien alle drie op CloudCore Hosting. Valt die uit, dan raakt dat drie processen tegelijk. Precies het soort afhankelijkheid dat DORA zichtbaar wil hebben.'));
+      side.appendChild(html('div', 'vstat', '<b>3</b><span>kritieke processen afhankelijk van één subverwerker</span>'));
+    }
+    function incident() {
+      clear();
+      var id = busy;
+      side.innerHTML = '';
+      side.appendChild(html('p', 't-label', 'Realtime meldingen'));
+      side.appendChild(html('h3', '', 'Incident bij subverwerker'));
+      var feed = html('div', 'ch__feed');
+      side.appendChild(feed);
+      function post(text, time) { feed.insertBefore(html('div', '', '<span>' + text + '<small>' + time + '</small></span>'), feed.firstChild); }
+      byId.core.g.classList.add('is-alert');
+      post('Datalek gemeld bij CloudCore Hosting', 'zojuist');
+      var chain = wait(900);
+      ['nimbus', 'paylane', 'hr'].forEach(function (p) {
+        chain = chain.then(function () {
+          if (id !== busy) return;
+          EDGES.forEach(function (e) { if (e.a === p && e.b === 'core') e.el.classList.add('is-alert'); });
+          byId[p].g.classList.add('is-alert');
+          post(byId[p].name + ' geraakt via CloudCore', 'automatisch gekoppeld');
+          return wait(650);
+        });
+      });
+      chain.then(function () {
+        if (id !== busy) return;
+        EDGES.forEach(function (e) { if (e.a === 'org' && ['nimbus', 'paylane', 'hr'].indexOf(e.b) > -1) e.el.classList.add('is-alert'); });
+        byId.org.g.classList.add('is-alert');
+        post('Actieplan gestart · eigenaar CISO, vragenlijst naar 3 leveranciers', 'binnen 1 minuut');
+      });
+    }
+    btn.conc.addEventListener('click', concentration);
+    btn.inc.addEventListener('click', incident);
+    btn.reset.addEventListener('click', function () { clear(); intro(); });
+    intro();
+    if (REDUCED) concentration(); else onView(root, function () { setTimeout(concentration, 900); }, 0.5);
+  };
+
+
+  /* ---------------------------------------------------------------
+     MATCH: "Vind een match voor mij". Questions and scoring live in the
+     page (script#match-data); this only asks, adds up and explains.
+     --------------------------------------------------------------- */
+  modules.match = function (root) {
+    var data = JSON.parse($('#match-data').textContent);
+    var Q = data.questions, P = data.products;
+    var ORDER = ['acl', 'diligent', 'knime', 'process', 'evidant', '3rdrisk'];   // tie-break
+    var start = $('.match__start', root), quiz = $('.match__quiz', root), result = $('.match__result', root);
+    var links = {};
+    $$('.match__links a', root).forEach(function (a) { links[a.dataset.key] = a.getAttribute('href'); });
+    var answers = {}, step = 0;
+
+    function track(name, params) { if (window.gtag) window.gtag('event', name, params || {}); }
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    function icon(id) { return id ? '<svg class="glyph" aria-hidden="true"><use href="#' + id + '"/></svg>' : ''; }
+    function option(q, id) { return q.options.filter(function (o) { return o.id === id; })[0]; }
+    function show(panel) {
+      [start, quiz, result].forEach(function (p) { p.hidden = p !== panel; });
+      panel.classList.remove('is-entering'); panel.offsetWidth; panel.classList.add('is-entering');
+      var top = root.getBoundingClientRect().top + window.scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({ top: top, behavior: REDUCED ? 'auto' : 'smooth' });
+    }
+
+    /* One question per screen */
+    function render() {
+      var q = Q[step], chosen = answers[q.id] || [];
+      var many = q.type === 'many';
+      quiz.innerHTML =
+        '<div class="match__top">' +
+          '<button class="match__back" type="button"' + (step ? '' : ' hidden') + '>' + icon('g-chevron-left') + 'Terug</button>' +
+          '<span class="match__count" aria-live="polite">Vraag ' + (step + 1) + ' van ' + Q.length + '</span>' +
+        '</div>' +
+        '<div class="match__progress" aria-hidden="true"><span style="width:' + Math.round((step + 1) / Q.length * 100) + '%"></span></div>' +
+        '<h2 class="match__q" id="match-q" tabindex="-1">' + esc(q.q) + '</h2>' +
+        (q.hint ? '<p class="match__hint">' + esc(q.hint) + '</p>' : '') +
+        '<div class="match__options' + (q.chips ? ' match__options--chips' : '') + '" role="group" aria-labelledby="match-q">' +
+          q.options.map(function (o) {
+            return '<button type="button" class="match__opt" data-id="' + o.id + '" aria-pressed="' + (chosen.indexOf(o.id) > -1) + '">' +
+              icon(o.icon) + '<span>' + esc(o.label) + '</span></button>';
+          }).join('') +
+        '</div>' +
+        (many ? '<div class="match__next"><button class="btn" type="button" data-act="next"' + (chosen.length ? '' : ' disabled') + '>' +
+          (step === Q.length - 1 ? 'Bekijk mijn match' : 'Volgende') + '</button></div>' : '');
+
+      $$('.match__opt', quiz).forEach(function (b) {
+        b.addEventListener('click', function () { choose(q, b.dataset.id); });
+      });
+      var back = $('.match__back', quiz);
+      back.addEventListener('click', function () { step--; render(); });
+      var next = $('[data-act="next"]', quiz);
+      if (next) next.addEventListener('click', advance);
+      paint(q);
+      $('#match-q', quiz).focus({ preventScroll: true });
+    }
+
+    function choose(q, id) {
+      var o = option(q, id), list = answers[q.id] || [];
+      if (q.type === 'one') {
+        answers[q.id] = [id];
+        $$('.match__opt', quiz).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'); });
+        setTimeout(advance, REDUCED ? 0 : 260);       // one answer: straight on
+        return;
+      }
+      if (list.indexOf(id) > -1) list = list.filter(function (x) { return x !== id; });
+      else if (o.exclusive) list = [id];
+      else {
+        list = list.filter(function (x) { return !option(q, x).exclusive; });
+        if (q.max && list.length >= q.max) return;          // full: deselect one first
+        list.push(id);
+      }
+      answers[q.id] = list;
+      paint(q);
+    }
+
+    function paint(q) {
+      var list = answers[q.id] || [], full = q.max && list.length >= q.max;
+      $$('.match__opt', quiz).forEach(function (b) {
+        var on = list.indexOf(b.dataset.id) > -1;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.disabled = !!full && !on;                            // "Kies er maximaal twee"
+      });
+      var next = $('[data-act="next"]', quiz);
+      if (next) next.disabled = !list.length;
+    }
+
+    function advance() {
+      track('match_step', { step: step + 1, question: Q[step].id });
+      if (step < Q.length - 1) { step++; render(); } else finish();
+    }
+
+    /* Add up, pick the match, explain it */
+    function score() {
+      var total = {}, modules = {}, reasons = {};
+      ORDER.forEach(function (k) { total[k] = 0; reasons[k] = []; });
+      Q.forEach(function (q) {
+        (answers[q.id] || []).forEach(function (id) {
+          var o = option(q, id);
+          Object.keys(o.score || {}).forEach(function (k) {
+            total[k] += o.score[k];
+            if (o.why) reasons[k].push({ pts: o.score[k], why: o.why });
+          });
+          if (o.module) modules[o.module] = (modules[o.module] || 0) + 1;
+        });
+      });
+      var ranked = ORDER.slice().sort(function (a, b) { return total[b] - total[a] || ORDER.indexOf(a) - ORDER.indexOf(b); });
+      var mod = Object.keys(modules).sort(function (a, b) { return modules[b] - modules[a]; })[0];
+      return { total: total, ranked: ranked, module: mod, reasons: reasons };
+    }
+
+    function finish() {
+      var r = score(), win = r.ranked[0], second = r.ranked[1], p = P[win];
+      var why = r.reasons[win].sort(function (a, b) { return b.pts - a.pts; }).slice(0, 3);
+      var top = r.total[win] || 1;
+      var pairKey = [win, second].sort().join('+');
+      var pairText = data.pairs[pairKey] || (P[second].name + ' scoort ook hoog op jouw antwoorden.');
+      var showPair = r.total[second] >= top * 0.5;
+
+      result.innerHTML =
+        '<p class="t-eyebrow">Jouw match</p>' +
+        '<div class="match__winner" style="--c:' + p.color + '">' +
+          '<span class="match__badge">' + icon(p.icon) + '</span>' +
+          '<div><h2 class="match__name" id="match-name" tabindex="-1">' + esc(p.name) + '</h2><p class="match__line">' + esc(p.line) + '</p></div>' +
+        '</div>' +
+        (win === 'diligent' && r.module ? '<p class="match__module">Voor jou het meest relevant: <a href="' + links[r.module] + '">' + esc(data.modules[r.module]) + '</a></p>' : '') +
+        '<h3 class="match__sub">Waarom dit bij je past</h3>' +
+        '<ul class="match__why">' + why.map(function (w) { return '<li>' + icon('g-check-circle') + '<span>' + esc(w.why) + '</span></li>'; }).join('') + '</ul>' +
+        (showPair ? '<div class="match__pair" style="--c:' + P[second].color + '">' + icon(P[second].icon) +
+          '<p><strong>Past goed bij ' + esc(P[second].name) + '.</strong> ' + esc(pairText) + ' <a class="more" href="' + links[second] + '">Bekijk ' + esc(P[second].name) + '</a></p></div>' : '') +
+        '<h3 class="match__sub">Zo scoren de oplossingen op jouw antwoorden</h3>' +
+        '<ol class="match__rank">' + r.ranked.map(function (k) {
+          return '<li style="--c:' + P[k].color + '"' + (k === win ? ' class="is-win"' : '') + '><span>' + esc(P[k].name) + '</span>' +
+            '<i><b style="width:' + Math.max(3, Math.round(r.total[k] / top * 100)) + '%"></b></i></li>';
+        }).join('') + '</ol>' +
+        '<div class="match__included">' +
+          '<p>' + icon('g-check-circle') + '<span><strong>Implementatie inbegrepen.</strong> Ons eigen team richt ' + esc(p.name) + ' in en begeleidt de livegang.</span></p>' +
+          '<p>' + icon('g-training') + '<span><strong>Training erbij:</strong> ' + esc(p.training) + '. <a class="more" href="' + links.training + '#' + p.anchor + '">Bekijk de trainingen</a></span></p>' +
+        '</div>' +
+        '<div class="btn-row mt-3">' +
+          '<a class="btn" href="' + links.contact + '" data-act="contact">Bespreek dit advies</a>' +
+          '<a class="btn btn--ghost" href="' + links[win] + '">Bekijk ' + esc(p.name) + '</a>' +
+          '<button class="match__again" type="button" data-act="again">' + icon('g-refresh') + 'Doe de test opnieuw</button>' +
+        '</div>' +
+        '<p class="match__note">Dit is een eerste indicatie. In een gesprek maken we het concreet voor jouw organisatie.</p>';
+
+      // The contact form picks this up, so sales knows the context.
+      var summary = 'Mijn match uit de keuzehulp: ' + p.name + (showPair ? ' (past goed bij ' + P[second].name + ')' : '') + '.\n' +
+        Q.map(function (q) { return q.q + ' ' + (answers[q.id] || []).map(function (id) { return option(q, id).label; }).join(', '); }).join('\n') +
+        '\n\nMijn vraag: ';
+      try { sessionStorage.setItem('conify-match', summary); } catch (e) { /* private mode: no prefill */ }
+
+      $('[data-act="contact"]', result).addEventListener('click', function () { track('match_contact', { product: win }); });
+      $('[data-act="again"]', result).addEventListener('click', function () {
+        answers = {}; step = 0; show(quiz); render(); track('match_restart');
+      });
+      show(result);
+      $('#match-name', result).focus({ preventScroll: true });
+      track('match_result', { product: win, second: second });
+    }
+
+    $('[data-act="start"]', start).addEventListener('click', function () {
+      step = 0; answers = {}; show(quiz); render(); track('match_start');
+    });
+
+    // ?match=demo shows an example result (for checking the layout).
+    if (new URLSearchParams(location.search).get('match') === 'demo') {
+      answers = { rol: ['audit'], doel: ['populatie', 'grc'], regels: ['ib'], data: ['erp'], wie: ['auditors'], nu: ['excel'] };
+      step = Q.length - 1; finish();
+    }
+  };
+
+  $$('[data-viz]').forEach(function (root) {
+    var m = modules[root.dataset.viz];
+    if (m) m(root);
+  });
+})();

@@ -1,0 +1,37 @@
+<!-- =============================================================
+     CANONICAL <head> — reference only, NOT deployed.
+     Copy this block into every page's <head>. Replace the four
+     {{...}} placeholders per page; everything else stays identical.
+     When we migrate to Astro this becomes one layout component.
+     ============================================================= -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PER-PAGE (change these on every page) -->
+<title>{{TITLE}} · Coney Solutions</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<link rel="canonical" href="https://www.coneysolutions.nl/{{SLUG}}">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coney Solutions">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:image" content="https://www.coneysolutions.nl/assets/img/og-default.png">
+<meta property="og:locale" content="nl_NL">
+
+<!-- Icons — favicon.ico stays at the site root (browsers request /favicon.ico
+     directly); the PNG variants live in assets/icons/. -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<!-- Fonts — loaded from Google CDN during the build.
+     Self-host Montserrat + IBM Plex Sans before launch (speed + AVG/GDPR). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- The one design system stylesheet powering the whole site -->
+<link rel="stylesheet" href="css/coney-design-system.css">

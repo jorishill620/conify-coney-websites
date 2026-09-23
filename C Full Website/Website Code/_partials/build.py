@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""
+Conify — page assembler.
+
+Every page body lives once in _src/. The shared header, footer and the product
+renders live once in _partials/. This script stamps them together into the
+deployable .html files in the site root.
+
+    python3 _partials/build.py
+
+No dependencies. The output is ordinary static HTML.
+
+A page source in _src/ starts with a metadata block:
+
+    <!--meta
+    title: KNIME · Conify
+    desc:  One sentence for search results and link previews.
+    slug:  knime
+    nav:   technologie     # which top-level nav item is "current"
+    -->
+    <main id="main"> ... </main>
+
+Inside a page (or inside a partial) you can include another partial:
+
+    <!--#include renders/knime.html-->
+    <!--#include cta.html-->
+
+Includes are resolved recursively, relative to _partials/.
+"""
+
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PARTIALS = os.path.join(ROOT, "_partials")
+SRC = os.path.join(ROOT, "_src")
+
+SITE = "https://www.conify.nl"
+
+PAGE = """<!doctype html>
+<html lang="nl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Conify">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/conify.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body class="{body_class}">
+<a class="skip-link" href="#main">Naar de inhoud</a>
+
+<!-- HEADER: generated from _partials/header.html — do not edit here -->
+{header}
+
+{main}
+
+<!-- FOOTER: generated from _partials/footer.html — do not edit here -->
+{footer}
+
+<script src="js/conify.js"></script>
+<script src="js/viz.js"></script>
+</body>
+</html>
+"""
+
+META_RE = re.compile(r"^<!--meta\s*(.*?)-->\s*", re.S)
+# <!--#include path-->, optionally with values: <!--#include included.html product="KNIME"-->
+# Each key="value" fills {{key}} inside the partial.
+INCLUDE_RE = re.compile(r'<!--#include\s+([\w./-]+)((?:\s+[\w-]+="[^"]*")*)\s*-->')
+PARAM_RE = re.compile(r'([\w-]+)="([^"]*)"')
+NOTES_RE = re.compile(r"<!--notes\s*(.*?)-->", re.S)
+
+
+def crumbs_html(spec):
+    """meta  crumbs: Technologie=technologie.html > KNIME
+    renders the apple.com-style breadcrumb at the top of the footer."""
+    if not spec:
+        return ""
+    parts = ['<a href="index.html" aria-label="Conify"><img src="assets/icons/conify-icon.png" alt="" width="16" height="16"></a>']
+    for item in [p.strip() for p in spec.split(">")]:
+        parts.append('<i class="sep" aria-hidden="true"></i>')
+        if "=" in item:
+            label, href = item.split("=", 1)
+            parts.append('<a href="%s">%s</a>' % (href.strip(), label.strip()))
+        else:
+            parts.append("<span>%s</span>" % item)
+    return '<nav class="gf__crumbs" aria-label="Kruimelpad">%s</nav>' % "".join(parts)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def expand(text, depth=0):
+    if depth > 8:
+        raise SystemExit("include nesting too deep")
+
+    def sub(m):
+        path = os.path.join(PARTIALS, m.group(1))
+        if not os.path.exists(path):
+            raise SystemExit("missing include: " + m.group(1))
+        body = read(path).strip()
+        for key, value in PARAM_RE.findall(m.group(2) or ""):
+            body = body.replace("{{%s}}" % key, value)
+        return expand(body, depth + 1)
+
+    return INCLUDE_RE.sub(sub, text)
+
+
+def parse(path):
+    raw = read(path)
+    m = META_RE.match(raw)
+    if not m:
+        raise SystemExit("missing <!--meta ... --> block in " + path)
+    meta = {}
+    for line in m.group(1).strip().splitlines():
+        line = line.split(" #")[0]
+        if ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        meta[k.strip()] = v.strip()
+    return meta, raw[m.end():].strip()
+
+
+def mark_current(header, slug, nav):
+    """aria-current on the link to this page, and a data-current flag on the
+    top-level nav item the page belongs to."""
+    if slug != "index":
+        header = header.replace(
+            'href="%s.html"' % slug,
+            'href="%s.html" aria-current="page"' % slug,
+        )
+    if nav:
+        header = header.replace(
+            'data-nav="%s"' % nav,
+            'data-nav="%s" data-current' % nav,
+        )
+    return header
+
+
+TILE_RE = re.compile(r"<!--tile:([\w-]+)-->(.*?)<!--/tile:\1-->", re.S)
+FEATURED_KEYS = ("knime", "diligent", "acl", "process", "evidant", "3rdrisk")
+
+
+def apply_featured(main, key):
+    """Homepage "Featured product" slot.
+
+    meta  featured: evidant   (or knime, diligent, acl, process; empty = off)
+
+    <!--#featured--> becomes _partials/featured/<key>.html, and the product's
+    regular tile (wrapped in <!--tile:key--> … <!--/tile:key-->) is left out,
+    so a product never appears twice on the page."""
+    key = key.strip().lower()
+    if key and key not in FEATURED_KEYS:
+        raise SystemExit("unknown featured product: %s (use one of %s)" % (key, ", ".join(FEATURED_KEYS)))
+    main = TILE_RE.sub(lambda m: "" if m.group(1) == key else m.group(2), main)
+    return main.replace("<!--#featured-->", "<!--#include featured/%s.html-->" % key if key else "")
+
+
+def build():
+    header = expand(read(os.path.join(PARTIALS, "header.html")).strip())
+    footer = expand(read(os.path.join(PARTIALS, "footer.html")).strip())
+
+    names = sorted(f for f in os.listdir(SRC) if f.endswith(".html"))
+    for name in names:
+        meta, main = parse(os.path.join(SRC, name))
+        slug = meta.get("slug") or os.path.splitext(name)[0]
+        canonical = SITE + "/" if slug == "index" else "%s/%s" % (SITE, slug)
+
+        notes = ""
+        m = NOTES_RE.search(main)
+        if m:
+            notes = '<div class="gf__notes">%s</div>' % m.group(1).strip()
+            main = main[:m.start()] + main[m.end():]
+
+        main = apply_featured(main, meta.get("featured", ""))
+        page_footer = footer.replace("{notes}", notes).replace("{crumbs}", crumbs_html(meta.get("crumbs", "")))
+        html = PAGE.format(
+            title=meta["title"],
+            desc=meta["desc"],
+            canonical=canonical,
+            body_class=meta.get("body", "page"),
+            header=mark_current(header, slug, meta.get("nav", "")),
+            footer=page_footer,
+            main=expand(main),
+        )
+        out = os.path.join(ROOT, slug + ".html")
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(html)
+        print("built %-36s %7d bytes" % (slug + ".html", len(html)))
+
+
+if __name__ == "__main__":
+    build()

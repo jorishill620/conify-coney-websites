@@ -1,0 +1,32 @@
+<!-- SAMENWERKEN + ACADEMY PANEL
+     Included on every expertise page with three values: service (name), academy
+     (anchor on academy.html) and academy_text. Change the wording here once and
+     every expertise page follows. -->
+<section class="section theme-light together" id="samenwerken" aria-labelledby="sw-h">
+  <div class="wrap-wide">
+    <div class="together__panel theme-navy">
+      <div class="together__main" data-reveal>
+        <p class="together__badge"><svg class="glyph" aria-hidden="true"><use href="#g-transfer"/></svg>Kennis blijft bij jouw team</p>
+        <h2 id="sw-h" class="t-headline">{{service}}, op de manier die bij jou past<span class="brand-dot">.</span></h2>
+        <p class="t-intro mt-2">Eén afgebakend vraagstuk, of een vaste partner die jouw organisatie kent. We werken in onze beveiligde omgeving of bij jou op locatie, en we dragen onderweg over wat we bouwen. Zo kan je team daarna zelf verder.</p>
+        <ul class="together__models">
+          <li><a href="consultancy.html"><span class="ico"><svg class="glyph" aria-hidden="true"><use href="#g-target"/></svg></span><span><b>Consultancy</b><span>Eén vraagstuk, een afgebakend traject met een helder resultaat.</span></span><svg class="glyph chev" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></li>
+          <li><a href="adviespartner.html"><span class="ico"><svg class="glyph" aria-hidden="true"><use href="#g-compass"/></svg></span><span><b>Adviespartner</b><span>Een vast team dat meedenkt, vooruitkijkt en helpt uitvoeren.</span></span><svg class="glyph chev" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></li>
+          <li><a href="analyticspartner.html"><span class="ico"><svg class="glyph" aria-hidden="true"><use href="#g-analytics"/></svg></span><span><b>Analyticspartner</b><span>Doorlopend bouwen aan analyses, dashboards en controles.</span></span><svg class="glyph chev" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="contact.html">Plan een kennismaking</a>
+          <a class="more" href="aanpak.html">Zo werken wij</a>
+        </div>
+      </div>
+      <aside class="together__academy" data-reveal data-delay="1">
+        <svg class="glyph" aria-hidden="true"><use href="#g-academy"/></svg>
+        <p class="together__kicker">Academy</p>
+        <h3>Zelf aan de slag met {{service_lc}}.</h3>
+        <p>{{academy_text}}</p>
+        <ul class="together__formats"><li>Workshop</li><li>In&#8209;company</li><li>Online</li><li>On-the-job</li></ul>
+        <a class="more" href="academy.html#{{academy}}">Bekijk het aanbod</a>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "conify-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4321",
+        "--directory",
+        "C Full Website/Website Code"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "coney-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4322",
+        "--directory",
+        "CS Full Website/Website Code"
+      ],
+      "port": 4322
+    }
+  ]
+}

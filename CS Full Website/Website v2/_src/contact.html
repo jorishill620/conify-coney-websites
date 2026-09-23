@@ -1,0 +1,138 @@
+<!--meta
+title: Contact · Coney Solutions
+desc:  Neem contact op met Coney Solutions. Koepelplein 1E (cel 318), 2031 WL Haarlem. E-mail info@coneysolutions.nl of bel +31 (0)20 851 97 00.
+slug:  contact
+theme: dark
+-->
+
+<main id="main">
+
+  <!-- PAGE HERO ======================================================== -->
+  <section class="page-hero" data-theme="dark">
+    <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas class="hero-canvas ready" data-grid data-tint="warm" aria-hidden="true" style="opacity:1"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap-wide" style="position:relative;z-index:2">
+      <nav class="breadcrumb reveal" aria-label="Kruimelpad">
+        <a href="index.html">Home</a><span>/</span><span>Contact</span>
+      </nav>
+      <span class="eyebrow reveal">Coney Solutions</span>
+      <h1 class="fx-wipe reveal" data-delay="1">Contact</h1>
+      <p class="lead reveal" data-delay="2">Tijdens een vrijblijvend gesprek denken we graag met je mee over jouw data-, proces- of trainingsvraagstuk.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT ========================================================== -->
+  <section class="block" data-theme="light" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h" class="visually-hidden">Contactgegevens en formulier</h2>
+      <div class="split split--wide-right gap-5" style="align-items:start">
+
+        <!-- Details -->
+        <div class="reveal">
+          <span class="eyebrow">Contactgegevens</span>
+          <h3 style="margin:1rem 0 1.4rem;font-size:var(--fs-h3)">Haarlem</h3>
+
+          <div class="contact-card">
+            <div class="contact-line">
+              <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div>
+                <b>Adres</b>
+                <address style="font-style:normal">
+                  Coney Solutions B.V.<br>
+                  Koepelplein 1E (cel 318)<br>
+                  2031 WL Haarlem
+                </address>
+              </div>
+            </div>
+
+            <div class="contact-line">
+              <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <div>
+                <b>E-mail</b>
+                <a href="mailto:info@coneysolutions.nl">info@coneysolutions.nl</a>
+              </div>
+            </div>
+
+            <div class="contact-line">
+              <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4z"/></svg></span>
+              <div>
+                <b>Telefoon</b>
+                <a href="tel:+31208519700">+31 (0)20 851 97 00</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-4" style="gap:.7rem">
+            <span class="tag">Zusterbedrijf</span>
+            <h3 style="font-size:1.15rem">Vraag over software of licenties?</h3>
+            <p>Software wordt verkocht door ons zusterbedrijf Conify.</p>
+            <a class="link-arrow" href="https://www.conify.nl/contact/" target="_blank">Contact bij Conify
+              <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal" data-delay="1" id="nieuwsbrief">
+          <span class="eyebrow">Stuur ons een bericht</span>
+          <h3 style="margin:1rem 0 1.4rem;font-size:var(--fs-h3)">We reageren binnen twee werkdagen</h3>
+
+          <!-- TODO before launch: set the real form endpoint (Formspree, Netlify
+               Forms or Cloudflare). Until then the form does not deliver. -->
+          <form class="form" action="https://formspree.io/f/REPLACE-WITH-REAL-FORM-ID" method="POST">
+            <div class="field">
+              <label for="bedrijfsnaam">Bedrijfsnaam</label>
+              <input id="bedrijfsnaam" name="bedrijfsnaam" type="text" autocomplete="organization">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="voornaam">Voornaam <span class="req" aria-hidden="true">*</span></label>
+                <input id="voornaam" name="voornaam" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="achternaam">Achternaam <span class="req" aria-hidden="true">*</span></label>
+                <input id="achternaam" name="achternaam" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">E-mailadres <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="telefoon">Telefoonnummer</label>
+                <input id="telefoon" name="telefoon" type="tel" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bericht">Bericht</label>
+              <textarea id="bericht" name="bericht" placeholder="Waar kunnen we je mee helpen?"></textarea>
+            </div>
+
+            <fieldset class="field" style="border:0">
+              <legend class="field" style="font-family:var(--font-head);font-weight:600;font-size:.9rem;color:var(--fg);margin-bottom:.55rem">
+                Inschrijven voor de Coney Solutions nieuwsbrief? <span class="req" aria-hidden="true">*</span>
+              </legend>
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="nieuwsbrief" value="ja" required> Ja</label>
+                <label class="radio"><input type="radio" name="nieuwsbrief" value="nee"> Nee</label>
+              </div>
+            </fieldset>
+
+            <div class="row" style="justify-content:space-between">
+              <button class="btn btn-primary" type="submit">Versturen
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <p class="form-note">Liever direct mailen? <a href="mailto:info@coneysolutions.nl" style="color:var(--fg);box-shadow:inset 0 -2px 0 var(--orange)">info@coneysolutions.nl</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>

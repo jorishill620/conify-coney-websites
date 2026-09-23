@@ -1,0 +1,132 @@
+<!-- ============================================================
+     CONEY SOLUTIONS — LOGO MARQUEE (WordPress-safe, self-contained)
+     Paste into a Gutenberg "Custom HTML" block.
+
+     Before it works you must:
+     1. Upload the three logo PNGs to the Media Library.
+     2. Replace the three MEDIA-URL placeholders below with the file
+        URLs WordPress gives you.
+
+     Everything is scoped to .cs-mq so it cannot collide with the
+     theme, and no CSS variables are used. No JavaScript.
+
+     If you add a 4th client: the track must contain its content
+     EXACTLY TWICE (the animation ends at -50%). So 4 logos x 3
+     repeats = 12 per half, 24 items total. Get this wrong and the
+     loop visibly jumps.
+     ============================================================ -->
+
+<style>
+.cs-mq-wrap{max-width:1180px;margin:0 auto;padding:1rem 1.5rem 3rem;box-sizing:border-box}
+.cs-mq-wrap *{box-sizing:border-box}
+
+.cs-mq-label{
+  text-align:center;
+  margin:0 0 1.5rem;
+  padding:0;
+  color:#4a5578;
+  font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  line-height:1.6;
+}
+
+.cs-mq{
+  position:relative;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.cs-mq__track{
+  display:flex;
+  align-items:center;
+  gap:4rem;
+  width:max-content;
+  margin:0;
+  padding:0;
+  animation:cs-mq-scroll 30s linear infinite;
+}
+.cs-mq:hover .cs-mq__track{animation-play-state:paused}
+
+.cs-mq__item{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:40px;
+  opacity:.6;
+  filter:grayscale(1);
+  transition:opacity .25s,filter .25s;
+}
+.cs-mq__item:hover{opacity:1;filter:grayscale(0)}
+
+/* width:auto and max-width:none defeat the theme's global image rules */
+.cs-mq__item img{
+  display:block;
+  width:auto;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+
+/* Per-logo heights — equal-area balance, so a long wordmark and a
+   compact mark read at the same visual size. If your theme forces
+   img{height:auto!important}, add !important to these three. */
+.cs-mq__item img[data-logo="shurgard"]{height:24px}
+.cs-mq__item img[data-logo="centric"]{height:27px}
+.cs-mq__item img[data-logo="rabobank"]{height:40px}
+
+@keyframes cs-mq-scroll{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cs-mq{-webkit-mask-image:none;mask-image:none}
+  .cs-mq__track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;gap:2.5rem}
+}
+
+/* visually hidden, but read out by screen readers */
+.cs-mq-sr{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+</style>
+
+<div class="cs-mq-wrap">
+
+  <p class="cs-mq-sr">Klanten: Shurgard, Centric, Rabobank.</p>
+  <p class="cs-mq-label" aria-hidden="true">Met vertrouwen gekozen door</p>
+
+  <div class="cs-mq" aria-hidden="true">
+    <div class="cs-mq__track">
+
+      <!-- ---------- first half ---------- -->
+      <span class="cs-mq__item"><img src="MEDIA-URL/Shurgard.png" alt="" data-logo="shurgard"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Centric.png" alt="" data-logo="centric"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Rabobank.png" alt="" data-logo="rabobank"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Shurgard.png" alt="" data-logo="shurgard"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Centric.png" alt="" data-logo="centric"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Rabobank.png" alt="" data-logo="rabobank"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Shurgard.png" alt="" data-logo="shurgard"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Centric.png" alt="" data-logo="centric"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Rabobank.png" alt="" data-logo="rabobank"></span>
+
+      <!-- ---------- exact duplicate of the first half ----------
+           Required for the seamless loop. Not extra clients. -->
+      <span class="cs-mq__item"><img src="MEDIA-URL/Shurgard.png" alt="" data-logo="shurgard"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Centric.png" alt="" data-logo="centric"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Rabobank.png" alt="" data-logo="rabobank"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Shurgard.png" alt="" data-logo="shurgard"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Centric.png" alt="" data-logo="centric"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Rabobank.png" alt="" data-logo="rabobank"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Shurgard.png" alt="" data-logo="shurgard"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Centric.png" alt="" data-logo="centric"></span>
+      <span class="cs-mq__item"><img src="MEDIA-URL/Rabobank.png" alt="" data-logo="rabobank"></span>
+
+    </div>
+  </div>
+
+</div>

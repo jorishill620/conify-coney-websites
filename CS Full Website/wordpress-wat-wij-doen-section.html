@@ -1,0 +1,132 @@
+<style>
+.cs-wd-sec{max-width:1180px;margin:0 auto;padding:4.5rem 1.5rem;box-sizing:border-box;
+  font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;color:#4a5578;line-height:1.65}
+.cs-wd-sec *{box-sizing:border-box}
+
+/* ---- two columns: heading parks on the left, text runs on the right ---- */
+.cs-wd-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.4rem;align-items:start}
+.cs-wd-intro{position:sticky;top:6rem}
+
+.cs-wd-eyebrow{display:block;margin:0 0 .9rem;padding:0;
+  font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#b8131a}
+.cs-wd-title{margin:0 0 1.4rem;padding:0;
+  font-family:Montserrat,system-ui,-apple-system,sans-serif;
+  font-weight:800;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;
+  letter-spacing:-.03em;color:#212c56}
+
+.cs-wd-btn{display:inline-flex;align-items:center;gap:.55rem;
+  padding:.95rem 1.6rem;border-radius:100px;
+  font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:.98rem;
+  background:transparent;color:#212c56;text-decoration:none;white-space:nowrap;
+  outline:2px solid #e4e7f2;outline-offset:-2px;
+  transition:transform .25s ease,outline-color .25s ease}
+.cs-wd-btn:hover,.cs-wd-btn:focus{color:#212c56;text-decoration:none;
+  transform:translateY(-3px);outline-color:#212c56}
+.cs-wd-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.cs-wd-btn:hover svg{transform:translateX(4px)}
+
+/* ---- the prose, sentence by sentence ---- */
+.cs-wd-blocks{display:grid;gap:3.6rem}
+.cs-wd-block{position:relative}
+
+.cs-wd-rule{display:flex;align-items:center;gap:1rem;margin:0 0 1.5rem;padding:0}
+.cs-wd-num{flex:0 0 auto;
+  font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  font-size:.7rem;font-weight:500;letter-spacing:.22em;color:#b8131a}
+.cs-wd-rule::after{content:'';flex:1 1 auto;height:1px;
+  background:linear-gradient(90deg,rgba(184,19,26,.4),#e4e7f2 26%,rgba(33,44,86,0))}
+
+.cs-wd-lead{margin:0;padding:0;font-size:1.24rem;line-height:1.56;
+  letter-spacing:-.015em;color:#212c56;font-weight:500}
+
+.cs-wd-lines{margin-top:1.7rem;display:grid}
+.cs-wd-lines p{margin:0;padding:1.2rem 0;color:#4a5578;line-height:1.72;
+  border-top:1px solid #e4e7f2}
+.cs-wd-lines p:last-child{padding-bottom:0}
+
+/* ---- the navy statement band, full width ---- */
+.cs-wd-drive{position:relative;overflow:hidden;margin:4rem 0 0;
+  padding:2.6rem 3rem;border-radius:22px;background:#212c56;color:#fff}
+.cs-wd-drive::before{content:'';position:absolute;inset:-60% -20%;pointer-events:none;
+  background:radial-gradient(40% 60% at 20% 30%,rgba(184,19,26,.55),transparent 60%),
+             radial-gradient(45% 65% at 85% 70%,rgba(243,120,55,.45),transparent 60%);
+  animation:cs-wd-sheen 16s ease-in-out infinite alternate}
+.cs-wd-drive > *{position:relative;z-index:2}
+@keyframes cs-wd-sheen{
+  0%{transform:translate3d(-4%,0,0) scale(1)}
+  100%{transform:translate3d(6%,-4%,0) scale(1.12)}
+}
+.cs-wd-drive p{margin:0;padding:0;color:#dfe4f5;font-size:1.06rem;line-height:1.75;max-width:78ch}
+.cs-wd-drive p + p{margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.16)}
+.cs-wd-tag{display:block;margin-top:1.5rem;
+  font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:1.2rem;line-height:1.4;
+  background:linear-gradient(120deg,#ffb27a,#ff6a6f);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- visible keyboard focus ---- */
+.cs-wd-sec a:focus-visible{outline:3px solid #e0621f;outline-offset:3px;border-radius:6px}
+
+/* ---- responsive ---- */
+@media (max-width:1024px){
+  .cs-wd-grid{grid-template-columns:1fr;gap:2.2rem}
+  .cs-wd-intro{position:static}
+}
+@media (max-width:620px){
+  .cs-wd-sec{padding:3.2rem 1.2rem}
+  .cs-wd-blocks{gap:2.6rem}
+  .cs-wd-lead{font-size:1.12rem}
+  .cs-wd-drive{padding:1.9rem 1.6rem;margin-top:3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .cs-wd-drive::before{animation:none}
+  .cs-wd-btn,.cs-wd-btn svg{transition:none}
+  .cs-wd-btn:hover{transform:none}
+}
+</style>
+
+<section class="cs-wd-sec">
+
+  <div class="cs-wd-grid">
+
+    <div class="cs-wd-intro">
+      <span class="cs-wd-eyebrow">Wat wij doen</span>
+      <h2 class="cs-wd-title">Data, analytics en technologie slimmer inzetten</h2>
+      <a class="cs-wd-btn" href="https://www.coneysolutions.nl/services/">
+        Ontdek wat we doen
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="cs-wd-blocks">
+
+      <article class="cs-wd-block">
+        <header class="cs-wd-rule"><span class="cs-wd-num">01</span></header>
+        <p class="cs-wd-lead">Coney Solutions helpt organisaties om data, analytics en technologie slimmer in te zetten voor betere sturing, sterkere beheersing en minder handmatig werk.</p>
+        <div class="cs-wd-lines">
+          <p>We combineren de kracht van analytics, met inhoudelijke expertise en implementatiekracht.</p>
+          <p>We werken samen met onze opdrachtgever, nemen teamleden mee en zorgen zo voor concrete verbeteringen binnen finance, audit, risk en compliance.</p>
+          <p>En als we de kans krijgen dan pakken we door naar het operationele proces om samen met de mensen die aan het stuur zitten de operationele data in te zetten voor beheersing.</p>
+        </div>
+      </article>
+
+      <article class="cs-wd-block">
+        <header class="cs-wd-rule"><span class="cs-wd-num">02</span></header>
+        <p class="cs-wd-lead">Dat doen we via consultancy abonnementsbasis.</p>
+        <div class="cs-wd-lines">
+          <p>Zo realiseren we langdurige samenwerkingen als advies- of analyticspartner waarbij onze inzet per week of maand kan verschillen al naar gelang de behoefte.</p>
+          <p>Om te zorgen dat onze opdrachtgever ook zelf met onze resultaten aan de slag kan verzorgen we praktijkgerichte trainingen.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="cs-wd-drive">
+    <p>Van het ontwikkelen van analyses en het automatiseren van controles en rapportages tot het verbeteren van processen, implementeren van software en versterken van de kennis binnen teams.</p>
+    <p>Onze drive: verbeteringen blijven niet bij plannen, maar worden daadwerkelijk gerealiseerd en toegepast binnen de organisatie.</p>
+    <span class="cs-wd-tag">Hands-on, data-gedreven en resultaatgericht.</span>
+  </div>
+
+</section>

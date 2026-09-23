@@ -1,0 +1,138 @@
+<!--meta
+title:  Datavolwassenheidsscan · Coney Solutions
+desc:   Hoe datagedreven is jouw finance-, audit-, risk- of complianceteam? Zeven vragen, twee minuten. Direct je niveau op data, analyse, processen, beheersing en kennis, met advies voor je volgende stap.
+slug:   scan
+nav:    diensten
+body:   page
+crumbs: Diensten=diensten.html > Datavolwassenheidsscan
+-->
+
+<main id="main">
+  <section class="section theme-light scan-page" aria-label="Datavolwassenheidsscan">
+    <div class="wrap">
+      <div class="scan" data-viz="scan">
+
+        <!-- Start screen -->
+        <div class="scan__start">
+          <p class="t-eyebrow">Datavolwassenheidsscan</p>
+          <h1 class="t-hero">Hoe datagedreven is jouw team<span class="brand-dot">?</span></h1>
+          <p class="t-intro mt-2">Zeven vragen over hoe jullie vandaag met data werken. Je ziet direct waar je staat op vijf onderdelen, en wat een logische volgende stap is.</p>
+          <div class="btn-row center mt-3"><button class="btn" type="button" data-act="start">Start de scan</button></div>
+          <p class="scan__meta">Twee minuten · geen gegevens nodig · de uitslag blijft in je browser</p>
+          <ul class="scan__dims" aria-label="De vijf onderdelen">
+            <li style="--c:var(--navy)"><svg class="glyph" aria-hidden="true"><use href="#g-database"/></svg>Data</li>
+            <li style="--c:var(--s-analytics)"><svg class="glyph" aria-hidden="true"><use href="#g-analytics"/></svg>Analyse</li>
+            <li style="--c:var(--s-process)"><svg class="glyph" aria-hidden="true"><use href="#g-process"/></svg>Processen</li>
+            <li style="--c:var(--s-grc)"><svg class="glyph" aria-hidden="true"><use href="#g-grc"/></svg>Beheersing</li>
+            <li style="--c:var(--s-academy)"><svg class="glyph" aria-hidden="true"><use href="#g-academy"/></svg>Kennis</li>
+          </ul>
+        </div>
+
+        <!-- Question screens and result are rendered by module "scan" in js/viz.js -->
+        <div class="scan__quiz" hidden></div>
+        <div class="scan__result" hidden aria-live="polite"></div>
+
+        <!-- Links the result uses, so the build's link check covers them -->
+        <nav class="scan__links" hidden aria-hidden="true">
+          <a data-key="analytics" href="data-analyse.html">Data-analyse</a>
+          <a data-key="process" href="process-mining.html">Process mining</a>
+          <a data-key="grc" href="data-driven-grc.html">Data-driven GRC</a>
+          <a data-key="academy" href="academy.html">Academy</a>
+          <a data-key="consultancy" href="consultancy.html">Consultancy</a>
+          <a data-key="adviespartner" href="adviespartner.html">Adviespartner</a>
+          <a data-key="analyticspartner" href="analyticspartner.html">Analyticspartner</a>
+          <a data-key="contact" href="contact.html">Contact</a>
+        </nav>
+
+        <!-- QUESTIONS, LEVELS AND ADVICE
+             Each option of a scored question gives a level (1-4) on one dimension.
+             "rol" and "doel" are not scored: rol tailors the wording, doel refines
+             the advice. Edit freely; the module only reads this block. -->
+        <script type="application/json" id="scan-data">
+{
+  "dims": {
+    "data":    { "name": "Data",       "icon": "g-database",  "service": "analytics" },
+    "analyse": { "name": "Analyse",    "icon": "g-analytics", "service": "analytics" },
+    "proces":  { "name": "Processen",  "icon": "g-process",   "service": "process" },
+    "beheersing": { "name": "Beheersing", "icon": "g-grc",    "service": "grc" },
+    "kennis":  { "name": "Kennis",     "icon": "g-academy",   "service": "academy" }
+  },
+  "levels": [
+    { "name": "Ad hoc", "line": "Data wordt vooral gebruikt als er een vraag ligt. Veel handwerk, veel afhankelijk van een paar mensen." },
+    { "name": "Herhaalbaar", "line": "Er zijn vaste analyses en exports, maar ze draaien nog grotendeels handmatig en los van elkaar." },
+    { "name": "Gestructureerd", "line": "Analyses zijn standaard, gekoppeld aan risico's en processen. De stap naar doorlopend is in zicht." },
+    { "name": "Continu", "line": "Data stuurt het werk: analyses en controls draaien doorlopend en uitzonderingen worden opgevolgd." }
+  ],
+  "questions": [
+    { "id": "rol", "q": "In welke functie werk je?", "type": "role",
+      "options": [
+        { "id": "finance", "label": "Finance & administratie", "icon": "g-receipt" },
+        { "id": "audit", "label": "Internal audit", "icon": "g-audit" },
+        { "id": "accountancy", "label": "Accountancy", "icon": "g-calculator" },
+        { "id": "risk", "label": "Risk & compliance", "icon": "g-scale" },
+        { "id": "anders", "label": "Iets anders", "icon": "g-users" }
+      ] },
+    { "id": "data", "dim": "data", "q": "Hoe kom je aan de data voor een analyse?",
+      "options": [
+        { "lvl": 1, "label": "Exports uit systemen, met de hand samengevoegd in Excel" },
+        { "lvl": 2, "label": "Vaste exports die we elke keer op dezelfde manier verwerken" },
+        { "lvl": 3, "label": "Directe koppelingen met de bronsystemen" },
+        { "lvl": 4, "label": "Gevalideerde datastromen die automatisch verversen" }
+      ] },
+    { "id": "analyse", "dim": "analyse", "q": "Hoe test je transacties vandaag?",
+      "options": [
+        { "lvl": 1, "label": "Met steekproeven" },
+        { "lvl": 2, "label": "Soms de volledige populatie, ad hoc" },
+        { "lvl": 3, "label": "Standaardanalyses op de volledige populatie" },
+        { "lvl": 4, "label": "Geautomatiseerd en doorlopend" }
+      ] },
+    { "id": "proces", "dim": "proces", "q": "Hoe goed weet je hoe je processen werkelijk verlopen?",
+      "options": [
+        { "lvl": 1, "label": "Uit procesbeschrijvingen en interviews" },
+        { "lvl": 2, "label": "Uit losse analyses, bijvoorbeeld van doorlooptijden" },
+        { "lvl": 3, "label": "Met process mining op één of meer processen" },
+        { "lvl": 4, "label": "Doorlopend, met procesindicatoren die we volgen" }
+      ] },
+    { "id": "beheersing", "dim": "beheersing", "q": "Hoe toon je aan dat controls werken?",
+      "options": [
+        { "lvl": 1, "label": "Handmatig, per kwartaal of per jaar" },
+        { "lvl": 2, "label": "Deels onderbouwd met data" },
+        { "lvl": 3, "label": "Controls zijn gekoppeld aan vaste analyses" },
+        { "lvl": 4, "label": "Continuous monitoring, met opvolging van uitzonderingen" }
+      ] },
+    { "id": "kennis", "dim": "kennis", "q": "Wie kan analyses bouwen en onderhouden?",
+      "options": [
+        { "lvl": 1, "label": "Niemand structureel, we huren het in" },
+        { "lvl": 2, "label": "Eén of twee specialisten" },
+        { "lvl": 3, "label": "Een team met gedeelde standaarden" },
+        { "lvl": 4, "label": "Breed in de organisatie, goed geborgd" }
+      ] },
+    { "id": "doel", "q": "Wat wil je het komende jaar vooral bereiken?", "type": "goals", "max": 2, "hint": "Kies er maximaal twee.",
+      "options": [
+        { "id": "handwerk", "label": "Minder handmatig werk", "icon": "g-refresh", "dim": "analyse" },
+        { "id": "signaleren", "label": "Risico's eerder signaleren", "icon": "g-bell", "dim": "beheersing" },
+        { "id": "processen", "label": "Processen verbeteren", "icon": "g-trending", "dim": "proces" },
+        { "id": "aantonen", "label": "Aantoonbaar in control zijn", "icon": "g-grc", "dim": "beheersing" },
+        { "id": "team", "label": "Mijn team zelfstandiger maken", "icon": "g-user-check", "dim": "kennis" },
+        { "id": "migratie", "label": "Een migratie goed laten verlopen", "icon": "g-merge", "dim": "data" }
+      ] }
+  ],
+  "services": {
+    "analytics": { "name": "Data-analyse", "icon": "g-analytics", "color": "#e5482f" },
+    "process":   { "name": "Process mining", "icon": "g-process", "color": "#f37837" },
+    "grc":       { "name": "Data-driven GRC", "icon": "g-grc", "color": "#b8131a" },
+    "academy":   { "name": "Academy", "icon": "g-academy", "color": "#f2a33a" }
+  },
+  "steps": {
+    "data": ["Breng je belangrijkste bronnen en exports in kaart", "Valideer één kernbestand op volledigheid en juistheid", "Vervang de meest gebruikte export door een vaste koppeling"],
+    "analyse": ["Kies één terugkerende controle die je nu op een steekproef doet", "Test die op de volledige populatie en bespreek de uitzonderingen", "Leg de analyse vast zodat hij elke periode opnieuw draait"],
+    "proces": ["Kies één proces met duidelijke pijn, zoals purchase-to-pay", "Maak het werkelijke verloop zichtbaar met process mining", "Vergelijk het met de gewenste inrichting en bepaal de drie grootste afwijkingen"],
+    "beheersing": ["Loop je belangrijkste risico's en controls langs", "Bepaal per control welke data de werking aantoont", "Laat de eerste controls dagelijks draaien, met een eigenaar per uitzondering"],
+    "kennis": ["Bepaal wie in het team analyses gaat bouwen en onderhouden", "Start met een workshop en werk daarna aan een eigen casus", "Borg de kennis met documentatie en een vaste werkwijze"]
+  }
+}
+        </script>
+      </div>
+    </div>
+  </section>
+</main>

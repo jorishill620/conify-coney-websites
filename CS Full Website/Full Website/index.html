@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="nl" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coney Solutions · Datagedreven in control</title>
+<meta name="description" content="Coney Solutions helpt finance-, audit-, risk- en compliancefuncties om data, analytics en technologie slimmer in te zetten — als consultancy-, advies- en analyticspartner. Sinds 2005.">
+<link rel="canonical" href="https://www.coneysolutions.nl/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coney Solutions">
+<meta property="og:title" content="Coney Solutions · Datagedreven in control">
+<meta property="og:description" content="Advies, analytics en trainingen voor finance-, audit-, risk- en complianceteams. Sinds 2005.">
+<meta property="og:image" content="https://www.coneysolutions.nl/assets/img/og-default.png">
+<meta property="og:locale" content="nl_NL">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/coney-design-system.css">
+<link rel="stylesheet" href="css/coney-experience.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Naar hoofdinhoud</a>
+
+<!-- scroll progress + fixed atmosphere (aurora fields, measurement grid,
+     grain). All decorative, all CSS/JS — no image requests. -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="atmos" aria-hidden="true">
+  <span class="atmos__mesh"></span>
+  <span class="atmos__aur atmos__aur--1" data-par="0.10"></span>
+  <span class="atmos__aur atmos__aur--2" data-par="-0.16"></span>
+  <span class="atmos__aur atmos__aur--3" data-par="0.22"></span>
+</div>
+<div class="atmos__grain" aria-hidden="true"></div>
+
+<header class="site-nav site-nav--glass">
+  <nav class="wrap nav-inner" aria-label="Hoofdnavigatie">
+    <a class="brand" href="index.html" aria-label="Coney Solutions — home">
+      <img class="brand-logo brand-logo--light" src="assets/logos/coney-logo-white.png" alt="Coney Solutions" width="132" height="30">
+      <img class="brand-logo brand-logo--dark" src="assets/logos/coney-logo-color.png" alt="Coney Solutions" width="135" height="30">
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li class="has-dropdown">
+        <a href="consultancy.html">Diensten
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="dropdown" role="menu" aria-label="Diensten">
+          <a href="consultancy.html" role="menuitem">
+            <span class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg></span>
+            <span><span class="dt">Consultancy</span><span class="dd">Advies, procesverbetering en automatisering</span></span>
+          </a>
+          <a href="advisory-partner.html" role="menuitem">
+            <span class="di"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
+            <span><span class="dt">Adviespartner</span><span class="dd">Doorlopende samenwerking als vaste adviespartner</span></span>
+          </a>
+          <a href="analytics-partner.html" role="menuitem">
+            <span class="di"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+            <span><span class="dt">Analyticspartner</span><span class="dd">Structureel meebouwen aan uw analytics</span></span>
+          </a>
+          <a href="training.html" role="menuitem">
+            <span class="di"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 3 2 6 2s6-1 6-2v-5"/></svg></span>
+            <span><span class="dt">Trainingen</span><span class="dd">Kennis die uw team zelf kan toepassen</span></span>
+          </a>
+        </div>
+      </li>
+      <li><a href="about.html">Over ons</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <!-- shown only inside the mobile panel, where the header CTA is hidden -->
+      <li class="nav-cta-mobile"><a class="btn btn-primary" href="contact.html">Plan een kennismaking</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="contact.html">Plan een kennismaking</a>
+      <button class="menu-btn" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     SCENE 1 · HERO — the claim, then the evidence.
+     240vh of runway with a pinned stage: the copy lifts away while the
+     live control monitor glides to the centre of the screen and grows.
+     Copy is verbatim from the T1 build doc (§3.1).
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="scHero" id="hero">
+  <div class="scHero__stage">
+    <span class="scHero__spot" id="heroSpot" aria-hidden="true"></span>
+
+    <div class="scHero__grid">
+      <div class="scHero__copy" id="heroCopy">
+        <span class="pill scHero__eye"><i></i>Sinds 2005 · advies &amp; ondersteuning</span>
+        <h1>
+          <span class="word">Datagedreven</span>
+          <span class="word grad-text--light">in&nbsp;control</span>
+        </h1>
+        <p class="scHero__lead">Coney Solutions helpt finance-, audit-, risk- en compliancefuncties om data, analytics en technologie slimmer in te zetten. We analyseren, adviseren en maken oplossingen die inzicht geven, die controles versterken en die handmatig werk verminderen. Daarbij werken we vanuit een risk- en controlframework, een onderzoeksvraag of een concreet beheersvraagstuk.</p>
+        <div class="scHero__acts">
+          <a class="btn btn-primary" href="#aanpak">Ontdek wat we doen
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="contact.html">Plan een kennismaking</a>
+        </div>
+      </div>
+
+      <!-- Live control monitor. The chart is drawn and animated by
+           js/coney-experience.js from a seeded series, so it moves like a
+           running system but renders identically on every load. -->
+      <div class="scHero__vis" id="heroVis">
+        <div class="mon">
+          <div class="mon__hd">
+            <h4>Process &amp; control monitor</h4>
+            <span class="dcard__live"><i></i>live</span>
+          </div>
+          <p class="mon__sub">grootboek · volledige populatie · laatste run 04:12</p>
+
+          <div class="mon__plot" id="monPlot">
+            <svg viewBox="0 0 520 168" role="img" aria-label="Grafiek: geanalyseerd transactievolume per uur, met drie gesignaleerde afwijkingen.">
+              <defs>
+                <linearGradient id="monFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f37837" stop-opacity=".34"/>
+                  <stop offset="100%" stop-color="#f37837" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="monStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#b8131a"/>
+                  <stop offset="100%" stop-color="#f37837"/>
+                </linearGradient>
+              </defs>
+              <g class="mon__grid">
+                <line x1="0" y1="24" x2="520" y2="24"/>
+                <line x1="0" y1="60" x2="520" y2="60"/>
+                <line x1="0" y1="96" x2="520" y2="96"/>
+                <line x1="0" y1="132" x2="520" y2="132"/>
+                <line x1="0" y1="148" x2="520" y2="148"/>
+              </g>
+              <path id="monArea" class="mon__area" d=""/>
+              <path id="monLine" class="mon__line" d=""/>
+              <line id="monScan" class="mon__scan" x1="0" y1="0" x2="0" y2="148" opacity="0"/>
+              <line id="monCursor" class="mon__cursor" x1="0" y1="0" x2="0" y2="148"/>
+              <g id="monFlags"></g>
+            </svg>
+            <div class="mon__tip" id="monTip"></div>
+          </div>
+
+          <div class="mon__rows">
+            <div class="r"><span>Transacties geanalyseerd <span class="mon__chip">volledige populatie</span></span><b>100%</b></div>
+            <div class="r"><span>Geautomatiseerde controls</span><b>24/7</b></div>
+            <div class="r r--warn"><span>Afwijkingen gesignaleerd</span><b>37</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scHero__hint" aria-hidden="true"><span class="track"></span><span class="mono">scroll</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CLIENT TRUST STRIP (T1 §3.2, verbatim) ═══════════════ -->
+<section class="scLogos">
+  <div class="wrap">
+    <p class="sr-only">Klanten: Shurgard, Centric, Rabobank.</p>
+    <p class="scLogos__lab mono" aria-hidden="true">Met vertrouwen gekozen door</p>
+    <div class="logo-marquee" aria-hidden="true">
+      <div class="logo-marquee__track">
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Shurgard.png" alt="Shurgard" data-logo="shurgard"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Centric.png" alt="Centric" data-logo="centric"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Rabobank.png" alt="Rabobank" data-logo="rabobank"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Shurgard.png" alt="Shurgard" data-logo="shurgard"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Centric.png" alt="Centric" data-logo="centric"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Rabobank.png" alt="Rabobank" data-logo="rabobank"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Shurgard.png" alt="Shurgard" data-logo="shurgard"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Centric.png" alt="Centric" data-logo="centric"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Rabobank.png" alt="Rabobank" data-logo="rabobank"></span>
+        <!-- duplicated half — required for the seamless -50% loop, not extra clients -->
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Shurgard.png" alt="" data-logo="shurgard"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Centric.png" alt="" data-logo="centric"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Rabobank.png" alt="" data-logo="rabobank"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Shurgard.png" alt="" data-logo="shurgard"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Centric.png" alt="" data-logo="centric"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Rabobank.png" alt="" data-logo="rabobank"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Shurgard.png" alt="" data-logo="shurgard"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Centric.png" alt="" data-logo="centric"></span>
+        <span class="logo-marquee__item"><img src="assets/img/Customers/Rabobank.png" alt="" data-logo="rabobank"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SCENE 2 · the promise, lit word by word ═══════════════ -->
+<section class="scSay" id="say">
+  <div class="scSay__stage">
+    <p id="sayText">
+      <span class="w-">Analyses</span> <span class="w-">die</span> <span class="w-">kloppen.</span>
+      <span class="w-">Controles</span> <span class="w-">die</span> <span class="w-">blijven</span> <span class="w-">draaien.</span>
+      <span class="w-" data-hot>Kennis</span> <span class="w-" data-hot>die</span> <span class="w-" data-hot>bij</span>
+      <span class="w-" data-hot>uw</span> <span class="w-" data-hot>team</span> <span class="w-" data-hot>blijft.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ SCENE 3 · WAT WIJ DOEN (T1 §3.3, verbatim) ═══════════════ -->
+<section class="sc scDo" id="wat-wij-doen">
+  <div class="wrap scDo__grid">
+    <div class="scDo__sticky">
+      <span class="mono mono--red">Wat wij doen</span>
+      <h2>Data, analytics en technologie slimmer inzetten</h2>
+      <a class="btn btn-ghost" href="#aanpak">Ontdek wat we doen
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <!-- The two T1 §3.3 paragraphs, verbatim — but set out sentence by
+         sentence rather than as two blocks of prose. The opening sentence
+         of each carries the claim; the rest sit under it on their own
+         lines, separated by hairlines. Not a bulleted list: the reading
+         order and the wording are untouched, they just get air. -->
+    <div class="scDo__blocks">
+
+      <article class="scDo__block rv">
+        <header class="scDo__rule"><span class="scDo__num">01</span></header>
+        <p class="scDo__lead">Coney Solutions helpt organisaties om data, analytics en technologie slimmer in te zetten voor betere sturing, sterkere beheersing en minder handmatig werk.</p>
+        <div class="scDo__lines">
+          <p>We combineren de kracht van analytics, met inhoudelijke expertise en implementatiekracht.</p>
+          <p>We werken samen met onze opdrachtgever, nemen teamleden mee en zorgen zo voor concrete verbeteringen binnen finance, audit, risk en compliance.</p>
+          <p>En als we de kans krijgen dan pakken we door naar het operationele proces om samen met de mensen die aan het stuur zitten de operationele data in te zetten voor beheersing.</p>
+        </div>
+      </article>
+
+      <article class="scDo__block rv" data-d="1">
+        <header class="scDo__rule"><span class="scDo__num">02</span></header>
+        <p class="scDo__lead">Dat doen we via consultancy abonnementsbasis.</p>
+        <div class="scDo__lines">
+          <p>Zo realiseren we langdurige samenwerkingen als advies- of analyticspartner waarbij onze inzet per week of maand kan verschillen al naar gelang de behoefte.</p>
+          <p>Om te zorgen dat onze opdrachtgever ook zelf met onze resultaten aan de slag kan verzorgen we praktijkgerichte trainingen.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- the drive statement now runs the full width, under both columns -->
+  <div class="wrap">
+    <div class="drive rv">
+      <p>Van het ontwikkelen van analyses en het automatiseren van controles en rapportages tot het verbeteren van processen, implementeren van software en versterken van de kennis binnen teams.</p>
+      <p>Onze drive: verbeteringen blijven niet bij plannen, maar worden daadwerkelijk gerealiseerd en toegepast binnen de organisatie.</p>
+      <span class="drive__tag">Hands-on, data-gedreven en resultaatgericht.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SCENE 4 · pinned visuals, three capabilities ══════════
+     Left column scrolls, right column is pinned: each step swaps in its
+     own working visual (a population scan, a live rule set, a handover
+     curve). Below 900px the visuals stack above their step instead.
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="scPin" id="aanpak">
+  <div class="wrap scPin__grid">
+
+    <div class="scPin__steps">
+      <article class="scStep on" data-step="0">
+        <span class="n">01 — Analyseren</span>
+        <h3>De volledige populatie. Niet een steekproef.</h3>
+        <p>We halen de data uit uw bronsystemen en analyseren élke transactie. Niet 25 dossiers, maar alle 1,4 miljoen regels — vanuit uw risk- en controlframework of een concrete onderzoeksvraag.</p>
+        <span class="pill"><i></i>100% van de populatie</span>
+      </article>
+
+      <article class="scStep" data-step="1">
+        <span class="n">02 — Automatiseren</span>
+        <h3>Controles die blijven draaien nadat wij weg zijn.</h3>
+        <p>Wat we bouwen loopt daarna 24/7 mee op uw proces. Afwijkingen komen naar u toe in plaats van dat u ernaar moet zoeken — met de onderbouwing er direct bij.</p>
+        <span class="pill"><i></i>24/7 monitoring</span>
+      </article>
+
+      <article class="scStep" data-step="2">
+        <span class="n">03 — Overdragen</span>
+        <h3>En dan maken we ons zelf overbodig.</h3>
+        <p>We zijn geen langdurige detacheerder. We nemen uw teamleden mee in het werk en leiden ze op, zodat uw organisatie het na de samenwerking zelfstandig verder brengt.</p>
+        <span class="pill"><i></i>Insourcing &amp; co-sourcing</span>
+      </article>
+    </div>
+
+    <div class="scPin__vis">
+
+      <!-- 01 · population scan: 216 tiles stand in for 1.412.908 regels.
+           The three lit tiles are the findings — hover or focus one. -->
+      <div class="vis on" data-vis="0">
+        <div class="dcard">
+          <div class="dcard__hd">
+            <div>
+              <h4>Populatie-analyse</h4>
+              <span class="dcard__sub">grootboek · 1.412.908 regels · volledige scan</span>
+            </div>
+            <span class="dcard__live"><i></i>scan</span>
+          </div>
+          <div class="popbar">
+            <span class="popbar__n" id="popCount">0</span>
+            <span class="popbar__pct" id="popPct">0%</span>
+          </div>
+          <div class="poptrack"><i id="popBar"></i></div>
+          <div class="popgrid" id="popgrid" role="img" aria-label="Rasterweergave van de volledige populatie; drie cellen bevatten de gesignaleerde afwijkingen."></div>
+          <p class="popnote" id="popNote" data-base="37 afwijkingen gesignaleerd"><i></i>37 afwijkingen gesignaleerd</p>
+        </div>
+      </div>
+
+      <!-- 02 · the rule set that keeps running -->
+      <div class="vis" data-vis="1">
+        <div class="dcard">
+          <div class="dcard__hd">
+            <div>
+              <h4>Continuous control monitoring</h4>
+              <span class="dcard__sub">regelset actief · laatste run <span id="ctrlRun">04:12</span></span>
+            </div>
+            <span class="dcard__live"><i></i>live</span>
+          </div>
+          <div class="log" id="ctrlLog">
+            <div class="log__row bad">
+              <span class="log__t">04:12</span>
+              <span>betaling_zonder_goedkeuring<svg class="log__spark" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"></svg></span>
+              <b class="log__n">13</b>
+            </div>
+            <div class="log__row bad">
+              <span class="log__t">04:12</span>
+              <span>dubbele_factuur<svg class="log__spark" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"></svg></span>
+              <b class="log__n">7</b>
+            </div>
+            <div class="log__row ok">
+              <span class="log__t">04:12</span>
+              <span>functiescheiding_inkoop<svg class="log__spark" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"></svg></span>
+              <b class="log__n">ok</b>
+            </div>
+            <div class="log__row bad">
+              <span class="log__t">04:12</span>
+              <span>leverancier_buiten_masterdata<svg class="log__spark" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"></svg></span>
+              <b class="log__n">17</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 · the handover curve: our effort down, your team's up -->
+      <div class="vis" data-vis="2">
+        <div class="dcard">
+          <div class="dcard__hd">
+            <div>
+              <h4>Kennisoverdracht</h4>
+              <span class="dcard__sub">uw team · na 6 maanden samenwerking</span>
+            </div>
+          </div>
+          <div class="hand">
+            <div class="hand__legend">
+              <span><i></i>uw team</span>
+              <span><i class="us"></i>Coney</span>
+            </div>
+            <div class="hand__plot">
+              <svg viewBox="0 0 320 126" role="img" aria-label="Grafiek: de zelfstandigheid van uw team loopt op terwijl onze inzet afneemt.">
+                <defs>
+                  <linearGradient id="handGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#b8131a"/>
+                    <stop offset="100%" stop-color="#f37837"/>
+                  </linearGradient>
+                </defs>
+                <g class="hand__grid">
+                  <line x1="20" y1="18" x2="300" y2="18"/>
+                  <line x1="20" y1="46" x2="300" y2="46"/>
+                  <line x1="20" y1="74" x2="300" y2="74"/>
+                  <line x1="20" y1="102" x2="300" y2="102"/>
+                </g>
+                <polyline class="hand__l hand__l--us" points="20,20 66,26 113,40 160,58 206,76 253,90 300,99"/>
+                <polyline class="hand__l hand__l--them" points="20,99 66,92 113,78 160,58 206,40 253,28 300,21"/>
+                <circle class="hand__dot" cx="160" cy="58" r="4"/>
+                <text class="hand__ax" x="20" y="120">maand 0</text>
+                <text class="hand__ax" x="300" y="120" text-anchor="end">maand 6</text>
+              </svg>
+            </div>
+            <div class="hand__list">
+              <div><span class="hand__chk"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>Analyses zelf aanpassen en uitbreiden</div>
+              <div><span class="hand__chk"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>Nieuwe controls zelfstandig toevoegen</div>
+              <div><span class="hand__chk"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>Bevindingen zelf onderbouwen richting de auditor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ SCENE 5 · zoom transition on one number ═════════════ -->
+<section class="scZoom" id="zoom">
+  <div class="scZoom__stage">
+    <div class="scZoom__n" id="zoomN">37</div>
+    <div class="scZoom__cap" id="zoomCap">
+      <span class="mono">laatste run · dinsdag 04:12</span>
+      <p>afwijkingen die niemand handmatig had gevonden</p>
+    </div>
+    <div class="scZoom__after" id="zoomAfter"><div>
+      <h2>En volgende maand zijn het er minder.</h2>
+      <p>Want elke bevinding gaat terug het proces in. Niet als rapport, maar als aanpassing die blijft werken.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═════════ SCENE 6 · the process map, drawn from the data ═════════════
+     Two views of the same process. "Zoals ontworpen" is the process
+     description; "Zoals het écht loopt" adds the route that only shows up
+     in the system data. Hovering a step dims the others.
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="scFlow" id="flow" data-view="real">
+  <div class="wrap">
+    <div class="sc__head center rv">
+      <span class="mono mono--red">Process mining</span>
+      <h2>Uw proces zoals het écht loopt</h2>
+      <p>Niet zoals het in de procesbeschrijving staat. We reconstrueren het werkelijke pad uit uw systeemdata — inclusief de routes die er niet horen te zijn.</p>
+      <div class="scFlow__switch" role="group" aria-label="Weergave van het proces">
+        <button type="button" data-view-btn="design" aria-pressed="false">Zoals ontworpen</button>
+        <button type="button" data-view-btn="real" aria-pressed="true">Zoals het écht loopt</button>
+      </div>
+    </div>
+
+    <div class="scFlow__map">
+      <svg class="map" viewBox="0 0 920 300" role="img" aria-label="Procesdiagram: inkooporder, goedkeuring, factuur, betaling — met een afwijkende route zonder goedkeuring.">
+        <path id="badpath" class="edge edge--bad" d="M95,102 C95,200 300,238 460,238 C620,238 825,206 825,102"/>
+        <path class="edge" d="M180,71 H260"/>
+        <path class="edge" d="M430,71 H510"/>
+        <path class="edge" d="M680,71 H740"/>
+
+        <g class="node node--1"><rect x="10" y="40" width="170" height="62" rx="13"/>
+          <text x="95" y="66" text-anchor="middle">Inkooporder<tspan class="s" x="95" y="86">1.412.908</tspan></text></g>
+        <g class="node node--2"><rect x="260" y="40" width="170" height="62" rx="13"/>
+          <text x="345" y="66" text-anchor="middle">Goedkeuring<tspan class="s" x="345" y="86">1.412.871</tspan></text></g>
+        <g class="node node--3"><rect x="510" y="40" width="170" height="62" rx="13"/>
+          <text x="595" y="66" text-anchor="middle">Factuur<tspan class="s" x="595" y="86">1.409.204</tspan></text></g>
+        <g class="node node--4"><rect x="740" y="40" width="170" height="62" rx="13"/>
+          <text x="825" y="66" text-anchor="middle">Betaling<tspan class="s" x="825" y="86">1.409.241</tspan></text></g>
+
+        <g class="node node--bad"><rect x="345" y="208" width="230" height="60" rx="13"/>
+          <text x="460" y="234" text-anchor="middle">Zonder goedkeuring<tspan class="s" x="460" y="254">37 gevallen</tspan></text></g>
+
+        <circle class="pulse" r="5" style="offset-path:path('M95,102 C95,200 300,238 460,238 C620,238 825,206 825,102')"/>
+      </svg>
+    </div>
+
+    <div class="scFlow__legend" aria-hidden="true">
+      <span><i></i>werkelijk pad</span>
+      <span><i class="bad"></i>zonder goedkeuring · 37 gevallen</span>
+    </div>
+
+    <p class="scFlow__note rv">De rode route is niet ontworpen. Die is ontstaan. En hij is pas zichtbaar als je naar de data kijkt in plaats van naar het schema.</p>
+  </div>
+</section>
+
+<!-- ═════════════ SCENE 7 · diensten on a scroll-driven rail ═════════════ -->
+<section class="scRail" id="rail">
+  <div class="scRail__stage">
+    <div class="scRail__head">
+      <span class="mono">Diensten</span>
+      <h2>Vier manieren waarop we samenwerken</h2>
+    </div>
+
+    <div class="scRail__track" id="railTrack">
+
+      <article class="rcard">
+        <span class="rcard__idx">01</span>
+        <div class="rcard__tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg></div>
+        <h3>Consultancy</h3>
+        <p>Advies, procesverbetering en automatisering. Van onderzoeksvraag tot werkende oplossing — met uw team ernaast in plaats van erbuiten.</p>
+        <a class="rcard__go" href="consultancy.html">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rcard">
+        <span class="rcard__idx">02</span>
+        <div class="rcard__tile rcard__tile--b"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div>
+        <h3>Adviespartner</h3>
+        <p>Een vaste partner die uw organisatie kent. Op abonnementsbasis, met een inzet die per week of maand meebeweegt met wat er nodig is.</p>
+        <a class="rcard__go" href="advisory-partner.html">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rcard">
+        <span class="rcard__idx">03</span>
+        <div class="rcard__tile"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+        <h3>Analyticspartner</h3>
+        <p>Structureel meebouwen aan uw analyses, controls, rapportages en dashboards — zodat er een werkend geheel staat en geen losse projecten.</p>
+        <a class="rcard__go" href="analytics-partner.html">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rcard">
+        <span class="rcard__idx">04</span>
+        <div class="rcard__tile rcard__tile--b"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 3 2 6 2s6-1 6-2v-5"/></svg></div>
+        <h3>Trainingen</h3>
+        <p>Praktijkgerichte trainingen op uw eigen data en uw eigen proces. Kennis die uw team de dag erna al toepast.</p>
+        <a class="rcard__go" href="training.html">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rcard rcard--cta">
+        <span class="rcard__idx">→</span>
+        <div class="rcard__tile"><svg viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="6" width="18" height="15" rx="2"/></svg></div>
+        <h3>Nog niet duidelijk welke past?</h3>
+        <p>Dat hoeft ook niet. In een vrijblijvend gesprek kijken we samen naar uw vraagstuk en zeggen we eerlijk wat er wél en niet nodig is.</p>
+        <a class="rcard__go" href="contact.html">Plan een kennismaking <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+    </div>
+
+    <div class="scRail__meter" aria-hidden="true"><i id="railMeter"></i></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SCENE 8 · proof (T1 §3.4) ════════════════════════ -->
+<section class="sc scNums" id="over">
+  <div class="wrap">
+    <div class="scNums__grid">
+      <div class="nstat rv"><em data-to="2005" data-from="1990">2005</em><small>opgericht — en nog steeds dezelfde mensen aan tafel</small></div>
+      <div class="nstat rv" data-d="1"><em data-to="100" data-suffix="%">100%</em><small>van de populatie geanalyseerd</small></div>
+      <div class="nstat rv" data-d="2"><em>24/7</em><small>controls die blijven doorlopen</small></div>
+      <div class="nstat rv" data-d="3"><em>[[X]]+</em><small>jaar gemiddelde samenwerking</small></div>
+    </div>
+    <p class="scNums__note">“[[X]] kantoren werken al meer dan [[x]] jaar met ons samen” — placeholder, vervang door actuele cijfers vóór launch.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════ SCENE 9 · quote ═══════════════════════════ -->
+<section class="scQuote">
+  <div class="wrap scQuote__in rv">
+    <div class="mark" aria-hidden="true">”</div>
+    <blockquote>Ze laten het niet bij een advies — het draait ook echt. Ons team kan er zelf mee verder.</blockquote>
+    <p class="who"><b>Benoit Bohy</b>Shurgard</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ SCENE 10 · twee organisaties ═════════════════════ -->
+<section class="sc scOrgs">
+  <div class="wrap scOrgs__in">
+    <div class="orgcard rv">
+      <span class="mono">U bent hier</span>
+      <h3>Coney Solutions</h3>
+      <p>Advies &amp; ondersteuning: data-analyse, process mining en data-driven GRC. Wij denken mee, bouwen mee en dragen over.</p>
+      <a class="btn btn-ghost" href="contact.html">Plan een kennismaking</a>
+    </div>
+    <div class="orgcard orgcard--conify rv" data-d="1">
+      <span class="mono">Zusterorganisatie</span>
+      <h3>Conify</h3>
+      <p>Software, licenties, implementatie en tool-trainingen (Diligent, KNIME, Process Science, ACL). Zoekt u tooling? Dan bent u daar beter geholpen.</p>
+      <a class="btn btn-ghost" href="https://www.conify.nl" target="_blank" rel="noopener">Naar Conify
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SCENE 11 · kennismaken (T1 §3.5, verbatim) ═══════════ -->
+<section class="scCta" id="contact">
+  <div class="wrap">
+    <div class="scCta__in rv">
+      <h2>Zullen we kennismaken?</h2>
+      <p>Tijdens een vrijblijvend gesprek denken we graag met je mee over jouw data, analytics, gewenste technologie of trainingsvraagstuk. Daarbij is jouw proces altijd het uitgangspunt.</p>
+      <div class="acts">
+        <a class="btn btn-light magnet" href="contact.html">Plan een kennismaking</a>
+        <a class="btn btn-outline-light magnet" href="tel:+31208519700">+31 (0)20 851 97 00</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Coney Solutions — home">
+          <img class="brand-logo" src="assets/logos/coney-logo-white.png" alt="Coney Solutions" width="150" height="34">
+        </a>
+        <p>Advies &amp; ondersteuning in data-analyse, process mining en data-driven GRC. Sinds 2005 maken we finance-, audit- en complianceteams datagedreven — en zelfredzaam.</p>
+        <div class="footer-contact">
+          <a href="mailto:info@coneysolutions.nl">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            info@coneysolutions.nl
+          </a>
+          <a href="tel:+31208519700">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            +31 (0)20 851 97 00
+          </a>
+          <a href="https://maps.google.com/?q=Coney+Solutions" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            [[Bezoekadres]]
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Diensten">
+        <h5>Diensten</h5>
+        <a href="consultancy.html">Consultancy</a>
+        <a href="advisory-partner.html">Adviespartner</a>
+        <a href="analytics-partner.html">Analyticspartner</a>
+        <a href="training.html">Trainingen</a>
+      </nav>
+
+      <nav aria-label="Organisatie">
+        <h5>Organisatie</h5>
+        <a href="about.html">Over ons</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div>
+        <h5>Twee organisaties</h5>
+        <div class="footer-orgs">
+          <span class="lbl">Software, licenties &amp; tooling?</span>
+          <p>Coney Solutions doet advies &amp; ondersteuning. Voor tools, licenties, implementatie en tool-trainingen (Diligent, KNIME, Process Science, ACL) bent u bij onze zusterorganisatie Conify.</p>
+          <a class="btn btn-outline-light" href="https://www.conify.nl" target="_blank" rel="noopener">Naar Conify
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>&copy; <span data-year>2026</span> Coney Solutions</span>
+      <span class="sep">·</span>
+      <span>Sinds 2005</span>
+      <span class="sep">·</span>
+      <span>KvK [[00000000]]</span>
+      <span class="sep">·</span>
+      <a href="privacy.html">Privacy</a>
+      <span class="sep">·</span>
+      <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/coney.js"></script>
+<script src="js/coney-experience.js"></script>
+</body>
+</html>

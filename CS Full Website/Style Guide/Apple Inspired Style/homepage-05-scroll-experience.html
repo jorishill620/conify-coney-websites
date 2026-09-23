@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coney Solutions · Datagedreven in control</title>
+<meta name="description" content="Coney Solutions helpt finance-, audit-, risk- en compliancefuncties om data, analytics en technologie slimmer in te zetten. Sinds 2005.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   CONEY SOLUTIONS — SCROLL EXPERIENCE
+   Style 05 "Layered Gradient" taken further: an Apple-product-page structure.
+   The page is a sequence of scroll-driven scenes rather than stacked blocks —
+   pinned stages, word-by-word type reveals, a zoom transition, a self-drawing
+   process map and a horizontal gallery driven by vertical scroll.
+   Brand: Montserrat / IBM Plex Sans · #212c56 navy · #b8131a red · #f37837
+   orange. All animation degrades gracefully and respects reduced-motion.
+   ========================================================================== */
+
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --navy:#212c56;--red:#b8131a;--orange:#f37837;
+  --bg:#070b21;--bg2:#0d1434;
+  --ink:#e8ebf8;--soft:#a7b0d6;--mute:#7c86b2;
+  --line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.06);
+  --grad:linear-gradient(100deg,var(--red),var(--orange));
+  --ease:cubic-bezier(.16,.84,.28,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--soft);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.68;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:Montserrat,sans-serif;color:#fff;margin:0;line-height:1.06;letter-spacing:-.03em;font-weight:800}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.w{max-width:1180px;margin:0 auto;padding:0 1.8rem;position:relative;z-index:3}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- fixed atmosphere: aurora field that drifts with the page ------------ */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aur{position:absolute;border-radius:50%;filter:blur(100px);will-change:transform,opacity}
+.aur--1{width:820px;height:820px;background:rgba(184,19,26,.55);top:-380px;left:-200px}
+.aur--2{width:640px;height:640px;background:rgba(243,120,55,.36);top:12%;right:-260px}
+.aur--3{width:700px;height:700px;background:rgba(58,80,215,.34);bottom:-320px;left:28%}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:3px 3px}
+
+/* ---- progress + nav ----------------------------------------------------- */
+.bar{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:120}
+.nav{position:fixed;top:0;left:0;right:0;z-index:110;padding:1.5rem 1.8rem;transition:padding .4s var(--ease)}
+.nav__in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+  border:1px solid transparent;border-radius:22px;padding:.7rem .8rem .7rem 1.5rem;transition:.45s var(--ease)}
+.nav.is-stuck{padding:.7rem 1.8rem}
+.nav.is-stuck .nav__in{background:rgba(10,14,40,.72);border-color:var(--line);backdrop-filter:blur(18px) saturate(140%)}
+.nav img{height:23px;width:auto}
+.nav nav{display:flex;gap:.2rem}
+.nav nav a{font-size:.89rem;font-weight:500;padding:.5rem 1rem;border-radius:12px;color:var(--ink);opacity:.8;transition:.2s}
+.nav nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+
+/* ---- buttons ------------------------------------------------------------ */
+.gb,.gl{display:inline-flex;align-items:center;gap:.6rem;border-radius:16px;font-family:Montserrat,sans-serif;
+  font-weight:700;font-size:.92rem;padding:.95rem 1.6rem;transition:.28s var(--ease);position:relative;overflow:hidden}
+.gb{background:var(--grad);color:#fff;box-shadow:0 14px 34px rgba(243,120,55,.34)}
+.gb:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 48px rgba(243,120,55,.46)}
+.gb svg,.gl svg{width:17px;height:17px;transition:transform .28s var(--ease)}
+.gb:hover svg,.gl:hover svg{transform:translateX(5px)}
+.gl{background:var(--glass);border:1px solid rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(10px);font-weight:600}
+.gl:hover{background:rgba(255,255,255,.16)}
+.gb--sm{padding:.6rem 1.15rem;font-size:.84rem;border-radius:13px}
+.pill{display:inline-flex;align-items:center;gap:.55rem;background:var(--glass);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);border-radius:100px;padding:.45rem 1.05rem;font-size:.8rem;font-weight:500;color:var(--ink)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--orange);display:block;box-shadow:0 0 10px var(--orange);animation:blip 2.4s infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---- generic reveal ----------------------------------------------------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.12s}.rv[data-d="2"]{transition-delay:.24s}
+.rv[data-d="3"]{transition-delay:.36s}.rv[data-d="4"]{transition-delay:.48s}
+
+/* ==========================  SCENE 1 · HERO  ============================= */
+.hero{height:260vh;position:relative}
+.hero__stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.hero__spot{position:absolute;width:640px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(243,120,55,.16),transparent 62%);transform:translate(-50%,-50%);left:50%;top:50%}
+.hero__type{text-align:center;position:relative;z-index:4;padding:0 1.5rem;will-change:transform,opacity}
+.hero__eye{display:inline-block;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(2.9rem,10.4vw,8.6rem);font-weight:900;letter-spacing:-.045em;line-height:.92}
+.hero h1 .word{display:inline-block;opacity:0;transform:translateY(.42em) rotate(2deg);filter:blur(10px);
+  transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease)}
+.hero h1 .word.in{opacity:1;transform:none;filter:none}
+.hero h1 .word:nth-child(2){transition-delay:.16s}
+.hero h1 .word:nth-child(3){transition-delay:.32s}
+.hero__lead{max-width:44ch;margin:1.8rem auto 0;font-size:clamp(1rem,1.5vw,1.18rem);color:var(--soft);opacity:0;transform:translateY(20px);transition:1s var(--ease) .5s}
+.hero__lead.in{opacity:1;transform:none}
+.hero__acts{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:2.2rem;opacity:0;transform:translateY(20px);transition:1s var(--ease) .68s}
+.hero__acts.in{opacity:1;transform:none}
+.hero__hint{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:5;display:grid;place-items:center;gap:.6rem;color:var(--mute)}
+.hero__hint .track{width:1px;height:46px;background:linear-gradient(180deg,transparent,var(--orange),transparent);animation:drop 2.2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:0 0}45%{transform:scaleY(1);transform-origin:0 0}
+  55%{transform:scaleY(1);transform-origin:0 100%}100%{transform:scaleY(0);transform-origin:0 100%}}
+
+/* the monitor that flies in from below and takes over the screen */
+.monitor{position:absolute;left:50%;bottom:-14vh;width:min(780px,86vw);z-index:3;
+  transform:translate(-50%,32vh) scale(.82);will-change:transform,opacity;opacity:0}
+.mon{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px);
+  border-radius:26px;padding:1.4rem;box-shadow:0 46px 110px rgba(0,0,0,.55)}
+.mon__top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.mon__top h4{font-size:.98rem}
+.mon__tag{background:rgba(255,255,255,.13);border-radius:100px;font-size:.72rem;padding:.24rem .7rem;color:#ffd0b8}
+.mon__bars{display:flex;align-items:flex-end;gap:.5rem;height:132px}
+.mon__bars i{flex:1;display:block;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,var(--orange),rgba(184,19,26,.22));
+  transform-origin:50% 100%;animation:pulse 3.4s var(--ease) infinite}
+.mon__bars i:nth-child(2n){animation-delay:.4s}.mon__bars i:nth-child(3n){animation-delay:.8s}
+@keyframes pulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+.mon__rows{margin-top:1.1rem;display:grid;gap:.5rem}
+.mon__rows div{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);
+  border-top:1px solid var(--line);padding-top:.55rem}
+.mon__rows b{color:#fff;font-family:Montserrat,sans-serif}
+.mon__rows .warn b{color:#ff8a72}
+
+/* =====================  SCENE 2 · WORD-BY-WORD  ========================== */
+.say{height:300vh;position:relative}
+.say__stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:0 1.8rem}
+.say p{margin:0;max-width:20ch;text-align:center;font-family:Montserrat,sans-serif;font-weight:800;
+  font-size:clamp(2rem,6.4vw,5rem);line-height:1.04;letter-spacing:-.035em}
+.say .w-{color:rgba(255,255,255,.13);transition:color .5s var(--ease),text-shadow .5s var(--ease)}
+.say .w-.lit{color:#fff}
+.say .w-.hot{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ====================  SCENE 3 · PINNED CAPABILITIES  ==================== */
+.pin{position:relative;padding:6rem 0}
+.pin__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:start}
+.pin__steps{display:grid}
+.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s var(--ease)}
+.step.on{opacity:1}
+.step .n{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.22em;color:var(--orange);display:block;margin-bottom:1.2rem}
+.step h3{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:1rem}
+.step p{margin:0;color:var(--soft);max-width:46ch}
+.step .tag{margin-top:1.6rem;display:inline-flex;align-self:flex-start}
+.pin__vis{position:sticky;top:50%;transform:translateY(-50%);height:min(460px,62vh)}
+.vis{position:absolute;inset:0;opacity:0;transform:scale(.94) translateY(14px);transition:.7s var(--ease);pointer-events:none}
+.vis.on{opacity:1;transform:none;pointer-events:auto}
+.card-g{height:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(18px);
+  border-radius:26px;padding:1.6rem;box-shadow:0 34px 80px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden}
+.card-g h4{font-size:.98rem;margin-bottom:.2rem}
+.card-g .sub{font-size:.8rem;color:var(--mute);margin-bottom:1.1rem}
+.popgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:auto}
+.popgrid span{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.13);transform:scale(.3);opacity:0;
+  transition:transform .5s var(--ease),opacity .5s var(--ease),background .5s var(--ease)}
+.vis.on .popgrid span{transform:none;opacity:1}
+.popgrid span.hit{background:var(--red);box-shadow:0 0 14px rgba(184,19,26,.8)}
+.log{display:grid;gap:.5rem;margin-top:auto;font-family:'IBM Plex Mono',monospace;font-size:.78rem}
+.log div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .8rem;border-radius:10px;background:rgba(255,255,255,.06);
+  opacity:0;transform:translateX(-14px);transition:.55s var(--ease)}
+.vis.on .log div{opacity:1;transform:none}
+.vis.on .log div:nth-child(2){transition-delay:.12s}.vis.on .log div:nth-child(3){transition-delay:.24s}
+.vis.on .log div:nth-child(4){transition-delay:.36s}
+.log .bad{border-left:2px solid var(--red);color:#ffb3a6}
+.log .ok{border-left:2px solid #4fd18b}
+.hand{display:grid;gap:.7rem;margin-top:auto}
+.hand div{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border-radius:12px;background:rgba(255,255,255,.06);font-size:.88rem}
+.hand .chk{width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none;color:#fff}
+.hand .chk svg{width:14px;height:14px;stroke-width:2.6}
+
+/* ======================  SCENE 4 · ZOOM NUMBER  ========================== */
+.zoom{height:280vh;position:relative}
+.zoom__stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.zoom__n{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(9rem,34vw,26rem);line-height:.8;letter-spacing:-.06em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform,opacity}
+.zoom__cap{position:absolute;bottom:14vh;text-align:center;max-width:34ch;padding:0 1.5rem;will-change:opacity,transform}
+.zoom__cap .mono{color:var(--orange);display:block;margin-bottom:.7rem}
+.zoom__cap p{margin:0;font-family:Montserrat,sans-serif;font-weight:600;color:#fff;font-size:clamp(1rem,2vw,1.35rem)}
+.zoom__after{position:absolute;inset:0;display:grid;place-items:center;padding:0 1.8rem;opacity:0;will-change:opacity,transform}
+.zoom__after h2{font-size:clamp(1.8rem,5vw,3.4rem);max-width:24ch;text-align:center}
+.zoom__after p{max-width:52ch;text-align:center;margin:1.2rem auto 0;color:var(--soft)}
+
+/* =======================  SCENE 5 · PROCESS MAP  ========================= */
+.flow{padding:7rem 0 8rem;position:relative}
+.flow__head{max-width:60ch;margin:0 auto 3rem;text-align:center}
+.flow__head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:1rem}
+.flow__head p{margin:0;color:var(--soft)}
+.flow svg{width:100%;height:auto;overflow:visible;stroke:none}
+.flow .edge{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2;stroke-dasharray:1000;stroke-dashoffset:1000;
+  transition:stroke-dashoffset 1.6s var(--ease)}
+.flow.go .edge{stroke-dashoffset:0}
+.flow .edge--bad{stroke:var(--red);stroke-width:2.6;filter:drop-shadow(0 0 8px rgba(184,19,26,.9));transition-delay:.9s}
+.flow .node rect{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.24);stroke-width:1.2;rx:13}
+.flow .node text{fill:#fff;font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;stroke:none}
+.flow .node tspan.s{fill:var(--mute);font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:400;letter-spacing:.12em}
+.flow .node{opacity:0;transform:translateY(16px) scale(.94);transition:.7s var(--ease)}
+.flow.go .node{opacity:1;transform:none}
+.flow.go .node--2{transition-delay:.25s}.flow.go .node--3{transition-delay:.5s}
+.flow.go .node--4{transition-delay:.75s}
+.flow .node--bad rect{fill:rgba(184,19,26,.22);stroke:var(--red)}
+.flow .node--bad text{fill:#ffd9d3}
+.flow.go .node--bad{transition-delay:1.5s}
+.flow .pulse{fill:var(--orange);opacity:0}
+.flow.go .pulse{animation:travel 3.4s var(--ease) 1.4s infinite}
+@keyframes travel{0%{opacity:0;offset-distance:0%}12%{opacity:1}88%{opacity:1}100%{opacity:0;offset-distance:100%}}
+.flow__note{text-align:center;margin:2.4rem auto 0;max-width:52ch;color:var(--mute);font-size:.92rem}
+
+/* =====================  SCENE 6 · HORIZONTAL RAIL  ======================= */
+.rail{height:340vh;position:relative}
+.rail__stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rail__head{padding:0 1.8rem;max-width:1180px;margin:0 auto 2.4rem;width:100%}
+.rail__head .mono{color:var(--orange);display:block;margin-bottom:.8rem}
+.rail__head h2{font-size:clamp(1.8rem,4vw,2.8rem);max-width:22ch}
+.rail__track{display:flex;gap:1.4rem;padding:0 max(1.8rem,calc((100vw - 1180px)/2));will-change:transform}
+.rail__card{flex:0 0 min(400px,80vw);border-radius:26px;padding:2.2rem;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);backdrop-filter:blur(14px);display:flex;flex-direction:column;min-height:380px;position:relative;overflow:hidden}
+.rail__card::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(243,120,55,.2),transparent 58%);opacity:0;transition:.4s}
+.rail__card:hover::after{opacity:1}
+.rail__card > *{position:relative;z-index:2}
+.rail__card .tile{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:1.3rem;
+  background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(184,19,26,.42)}
+.rail__card .tile svg{width:23px;height:23px}
+.rail__card .tile--b{background:linear-gradient(140deg,#3d54c8,#7a4bd6);box-shadow:0 12px 28px rgba(61,84,200,.42)}
+.rail__card h3{font-size:1.4rem;margin-bottom:.6rem}
+.rail__card p{margin:0;color:var(--soft);font-size:.96rem}
+.rail__card .go{margin-top:auto;padding-top:1.6rem;display:inline-flex;align-items:center;gap:.5rem;
+  font-family:Montserrat,sans-serif;font-weight:700;font-size:.87rem;color:#ff9b6e}
+.rail__card .go svg{width:16px;height:16px}
+.rail__card .idx{position:absolute;right:1.6rem;top:1.3rem;font-family:Montserrat,sans-serif;font-weight:900;
+  font-size:3.4rem;color:rgba(255,255,255,.07);letter-spacing:-.04em}
+
+/* =========================  SCENE 7 · COUNTERS  ========================== */
+.nums{padding:6rem 0}
+.nums__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.num{border-radius:24px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);padding:2rem;text-align:center}
+.num em{display:block;font-family:Montserrat,sans-serif;font-style:normal;font-weight:900;font-size:clamp(2.2rem,4vw,3.2rem);
+  line-height:1;letter-spacing:-.04em;background:linear-gradient(100deg,#ff9b6e,#ffd6c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num small{display:block;margin-top:.6rem;color:var(--mute);font-size:.86rem}
+
+/* ---- logo marquee ------------------------------------------------------- */
+.mq{padding:1rem 0 5rem;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq__lab{text-align:center;color:var(--mute);margin-bottom:1.6rem}
+.mq__track{display:flex;gap:4.5rem;width:max-content;animation:slide 34s linear infinite;align-items:center}
+.mq img{height:26px;width:auto;filter:brightness(0) invert(1);opacity:.4}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* =========================  SCENE 8 · QUOTE  ============================= */
+.quote{padding:5rem 0 7rem}
+.quote__in{max-width:900px;margin:0 auto;text-align:center;position:relative}
+.quote blockquote{margin:0;font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(1.5rem,3.8vw,2.7rem);line-height:1.22;color:#fff}
+.quote .who{margin-top:2rem;color:var(--mute);font-size:.9rem}
+.quote .who b{display:block;color:#fff;font-family:Montserrat,sans-serif;font-size:1.02rem}
+.quote .mark{font-family:Montserrat,sans-serif;font-weight:900;font-size:9rem;line-height:.5;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.4}
+
+/* =========================  SCENE 9 · TWO ORGS  ========================== */
+.orgs{padding:0 0 6rem}
+.orgs__in{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.org{border-radius:26px;padding:2.4rem;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);
+  position:relative;overflow:hidden;transition:.4s var(--ease)}
+.org:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3)}
+.org .mono{color:var(--orange);display:block;margin-bottom:1rem}
+.org h3{font-size:1.5rem;margin-bottom:.7rem}
+.org p{margin:0 0 1.6rem;color:var(--soft);font-size:.96rem}
+.org--conify{background:linear-gradient(150deg,rgba(252,192,10,.14),rgba(255,255,255,.05))}
+.org--conify .mono{color:#fcc00a}
+
+/* ==========================  SCENE 10 · CTA  ============================= */
+.cta{padding:0 0 7rem}
+.cta__in{position:relative;border-radius:34px;padding:5rem 3rem;text-align:center;overflow:hidden;
+  background:linear-gradient(120deg,rgba(184,19,26,.95),rgba(243,120,55,.88))}
+.cta__in::before{content:'';position:absolute;width:620px;height:620px;border-radius:50%;
+  background:rgba(255,255,255,.18);top:-320px;left:-120px;filter:blur(50px)}
+.cta h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1.2rem;position:relative}
+.cta p{max-width:54ch;margin:0 auto 2.4rem;color:rgba(255,255,255,.92);position:relative}
+.cta .acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.cta .gb{background:#fff;color:var(--red);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.cta .gl{border-color:rgba(255,255,255,.5)}
+.magnet{will-change:transform}
+
+/* ---- footer ------------------------------------------------------------- */
+footer{padding:4rem 0 2.5rem;font-size:.9rem;color:var(--mute);border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:2.5rem}
+footer h5{font-family:Montserrat,sans-serif;color:#fff;font-size:.84rem;margin:0 0 1rem}
+footer a{display:block;padding:.24rem 0}
+footer a:hover{color:#ff9b6e}
+footer img{height:24px;width:auto;margin-bottom:1rem}
+.legal{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.8rem}
+
+/* ---- responsive --------------------------------------------------------- */
+@media(max-width:900px){
+  .nav nav{display:none}
+  .hero{height:200vh}
+  .say{height:240vh}
+  .pin__grid{grid-template-columns:1fr;gap:1rem}
+  .pin__vis{position:relative;top:0;transform:none;height:340px;margin-bottom:2rem;order:-1}
+  .step{min-height:auto;opacity:1;padding:2.4rem 0;border-bottom:1px solid var(--line)}
+  .vis{position:relative;opacity:1;transform:none;height:100%}
+  .vis+.vis{display:none}
+  .rail{height:auto}
+  .rail__stage{position:static;height:auto;padding:4rem 0}
+  .rail__track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.4rem;transform:none!important;width:auto}
+  .rail__card{scroll-snap-align:center}
+  .nums__grid,.orgs__in,.fg{grid-template-columns:1fr 1fr}
+  .zoom{height:220vh}
+}
+@media(max-width:560px){.nums__grid,.orgs__in,.fg{grid-template-columns:1fr}.cta__in{padding:3.4rem 1.6rem}}
+
+/* ---- reduced motion: keep the content, drop the choreography ------------ */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.hero h1 .word,.hero__lead,.hero__acts{opacity:1!important;transform:none!important;filter:none!important}
+  .hero,.say,.zoom,.rail{height:auto}
+  .hero__stage,.say__stage,.zoom__stage,.rail__stage{position:static;height:auto;padding:5rem 0}
+  .monitor{position:relative;left:0;bottom:0;transform:none;opacity:1;margin:3rem auto 0}
+  .say .w-{color:#fff}
+  .step{opacity:1}
+  .zoom__n{font-size:9rem}
+  .zoom__cap{position:static;margin:2rem auto 0}
+  .zoom__after{position:static;opacity:1}
+  .rail__track{overflow-x:auto;transform:none!important}
+  .flow .edge{stroke-dashoffset:0}
+  .flow .node{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="sky">
+  <span class="aur aur--1" data-par="0.10"></span>
+  <span class="aur aur--2" data-par="-0.16"></span>
+  <span class="aur aur--3" data-par="0.22"></span>
+</div>
+<div class="grain"></div>
+
+<header class="nav" id="nav"><div class="nav__in">
+  <a href="#top"><img src="../Website Code/assets/logos/coney-logo-white.png" alt="Coney Solutions"></a>
+  <nav>
+    <a href="#diensten">Diensten</a>
+    <a href="#aanpak">Aanpak</a>
+    <a href="#over">Over ons</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="gb gb--sm" href="#contact">Plan een kennismaking</a>
+</div></header>
+
+<main id="top">
+
+<!-- ═══════════════════ SCENE 1 · HERO — type, then take-over ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__stage">
+    <span class="hero__spot" id="spot"></span>
+
+    <div class="hero__type" id="heroType">
+      <span class="pill hero__eye"><i></i>Sinds 2005 · advies &amp; ondersteuning</span>
+      <h1>
+        <span class="word">Datagedreven</span>
+        <span class="word grad">in&nbsp;control</span>
+      </h1>
+      <p class="hero__lead" id="heroLead">Data, analytics en technologie slimmer ingezet — voor finance, audit, risk en compliance. Wij analyseren, adviseren en bouwen wat u daarna zelf gebruikt.</p>
+      <div class="hero__acts" id="heroActs">
+        <a class="gb" href="#aanpak">Ontdek wat we doen
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="gl" href="#contact">Plan een kennismaking</a>
+      </div>
+    </div>
+
+    <div class="monitor" id="monitor"><div class="mon">
+      <div class="mon__top"><h4>Process &amp; control monitor</h4><span class="mon__tag">● live</span></div>
+      <div class="mon__bars">
+        <i style="height:42%"></i><i style="height:68%"></i><i style="height:53%"></i><i style="height:86%"></i>
+        <i style="height:61%"></i><i style="height:96%"></i><i style="height:72%"></i><i style="height:48%"></i>
+        <i style="height:79%"></i><i style="height:58%"></i>
+      </div>
+      <div class="mon__rows">
+        <div><span>Transacties geanalyseerd — volledige populatie</span><b>100%</b></div>
+        <div><span>Geautomatiseerde controls</span><b>24/7</b></div>
+        <div class="warn"><span>Afwijkingen gesignaleerd</span><b>37</b></div>
+      </div>
+    </div></div>
+
+    <div class="hero__hint"><span class="track"></span><span class="mono">scroll</span></div>
+  </div>
+</section>
+
+<!-- ══════════════ SCENE 2 · the promise, word by word ═════════════════════ -->
+<section class="say" id="say">
+  <div class="say__stage">
+    <p id="sayText">
+      <span class="w-">Analyses</span> <span class="w-">die</span> <span class="w-">kloppen.</span>
+      <span class="w-">Controles</span> <span class="w-">die</span> <span class="w-">blijven</span> <span class="w-">draaien.</span>
+      <span class="w-" data-hot>Kennis</span> <span class="w-" data-hot>die</span> <span class="w-" data-hot>bij</span>
+      <span class="w-" data-hot>uw</span> <span class="w-" data-hot>team</span> <span class="w-" data-hot>blijft.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ SCENE 3 · pinned visual, three capabilities ════════════════ -->
+<section class="pin" id="aanpak">
+  <div class="w pin__grid">
+
+    <div class="pin__steps">
+      <article class="step" data-step="0">
+        <span class="n">01 — Analyseren</span>
+        <h3>De volledige populatie. Niet een steekproef.</h3>
+        <p>We halen de data uit uw bronsystemen en analyseren élke transactie. Niet 25 dossiers, maar alle 1,4 miljoen regels — vanuit uw risk- en controlframework of een concrete onderzoeksvraag.</p>
+        <span class="pill tag"><i></i>100% van de populatie</span>
+      </article>
+
+      <article class="step" data-step="1">
+        <span class="n">02 — Automatiseren</span>
+        <h3>Controles die blijven draaien nadat wij weg zijn.</h3>
+        <p>Wat we bouwen loopt daarna 24/7 mee op uw proces. Afwijkingen komen naar u toe in plaats van dat u ernaar moet zoeken — met de onderbouwing er direct bij.</p>
+        <span class="pill tag"><i></i>24/7 monitoring</span>
+      </article>
+
+      <article class="step" data-step="2">
+        <span class="n">03 — Overdragen</span>
+        <h3>En dan maken we ons zelf overbodig.</h3>
+        <p>We zijn geen langdurige detacheerder. We nemen uw teamleden mee in het werk en leiden ze op, zodat uw organisatie het na de samenwerking zelfstandig verder brengt.</p>
+        <span class="pill tag"><i></i>Insourcing &amp; co-sourcing</span>
+      </article>
+    </div>
+
+    <div class="pin__vis">
+      <div class="vis on" data-vis="0"><div class="card-g">
+        <h4>Populatie-analyse</h4>
+        <div class="sub">grootboek · 1.412.908 regels · volledige scan</div>
+        <div class="popgrid" id="popgrid"></div>
+      </div></div>
+
+      <div class="vis" data-vis="1"><div class="card-g">
+        <h4>Continuous control monitoring</h4>
+        <div class="sub">regelset actief · laatste run 04:12</div>
+        <div class="log">
+          <div class="bad"><span>betaling_zonder_goedkeuring</span><span>13</span></div>
+          <div class="bad"><span>dubbele_factuur</span><span>7</span></div>
+          <div class="ok"><span>functiescheiding_inkoop</span><span>ok</span></div>
+          <div class="bad"><span>leverancier_buiten_masterdata</span><span>17</span></div>
+        </div>
+      </div></div>
+
+      <div class="vis" data-vis="2"><div class="card-g">
+        <h4>Kennisoverdracht</h4>
+        <div class="sub">uw team · na 6 maanden samenwerking</div>
+        <div class="hand">
+          <div><span class="chk"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>Analyses zelf aanpassen en uitbreiden</div>
+          <div><span class="chk"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>Nieuwe controls zelfstandig toevoegen</div>
+          <div><span class="chk"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span>Bevindingen zelf onderbouwen richting de auditor</div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ SCENE 4 · zoom transition on one number ═══════════════ -->
+<section class="zoom" id="zoom">
+  <div class="zoom__stage">
+    <div class="zoom__n" id="zoomN">37</div>
+    <div class="zoom__cap" id="zoomCap">
+      <span class="mono">laatste run · dinsdag 04:12</span>
+      <p>afwijkingen die niemand handmatig had gevonden</p>
+    </div>
+    <div class="zoom__after" id="zoomAfter"><div>
+      <h2>En volgende maand zijn het er minder.</h2>
+      <p>Want elke bevinding gaat terug het proces in. Niet als rapport, maar als aanpassing die blijft werken.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═════════════ SCENE 5 · the process map draws itself ═══════════════════ -->
+<section class="flow" id="flow">
+  <div class="w">
+    <div class="flow__head rv">
+      <span class="mono" style="color:var(--orange);display:block;margin-bottom:.8rem">Process mining</span>
+      <h2>Uw proces zoals het écht loopt</h2>
+      <p>Niet zoals het in de procesbeschrijving staat. We reconstrueren het werkelijke pad uit uw systeemdata — inclusief de routes die er niet horen te zijn.</p>
+    </div>
+
+    <svg viewBox="0 0 920 300" role="img" aria-label="Procesdiagram: order, goedkeuring, factuur, betaling — met een afwijkende route zonder goedkeuring">
+      <path id="badpath" class="edge edge--bad" d="M95,102 C95,200 300,238 460,238 C620,238 825,206 825,102"/>
+      <path class="edge" d="M180,71 H260"/>
+      <path class="edge" d="M430,71 H510"/>
+      <path class="edge" d="M680,71 H740"/>
+
+      <g class="node node--1"><rect x="10" y="40" width="170" height="62"/>
+        <text x="95" y="66" text-anchor="middle">Inkooporder<tspan class="s" x="95" y="86">1.412.908</tspan></text></g>
+      <g class="node node--2"><rect x="260" y="40" width="170" height="62"/>
+        <text x="345" y="66" text-anchor="middle">Goedkeuring<tspan class="s" x="345" y="86">1.412.871</tspan></text></g>
+      <g class="node node--3"><rect x="510" y="40" width="170" height="62"/>
+        <text x="595" y="66" text-anchor="middle">Factuur<tspan class="s" x="595" y="86">1.409.204</tspan></text></g>
+      <g class="node node--4"><rect x="740" y="40" width="170" height="62"/>
+        <text x="825" y="66" text-anchor="middle">Betaling<tspan class="s" x="825" y="86">1.409.241</tspan></text></g>
+
+      <g class="node node--bad"><rect x="345" y="208" width="230" height="60"/>
+        <text x="460" y="234" text-anchor="middle">Zonder goedkeuring<tspan class="s" x="460" y="254">37 gevallen</tspan></text></g>
+
+      <circle class="pulse" r="5" style="offset-path:path('M95,102 C95,200 300,238 460,238 C620,238 825,206 825,102')"/>
+    </svg>
+
+    <p class="flow__note rv">De rode route is niet ontworpen. Die is ontstaan. En hij is pas zichtbaar als je naar de data kijkt in plaats van naar het schema.</p>
+  </div>
+</section>
+
+<!-- ═════════════ SCENE 6 · services on a horizontal rail ═════════════════ -->
+<section class="rail" id="diensten">
+  <div class="rail__stage">
+    <div class="rail__head">
+      <span class="mono">Diensten</span>
+      <h2>Vier manieren waarop we samenwerken</h2>
+    </div>
+    <div class="rail__track" id="railTrack">
+
+      <article class="rail__card">
+        <span class="idx">01</span>
+        <div class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5 5-2Z"/></svg></div>
+        <h3>Consultancy</h3>
+        <p>Advies, procesverbetering en automatisering. Van onderzoeksvraag tot werkende oplossing — met uw team ernaast in plaats van erbuiten.</p>
+        <a class="go" href="#">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rail__card">
+        <span class="idx">02</span>
+        <div class="tile tile--b"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></div>
+        <h3>Adviespartner</h3>
+        <p>Een vaste partner die uw organisatie kent. Op abonnementsbasis, met een inzet die per week of maand meebeweegt met wat er nodig is.</p>
+        <a class="go" href="#">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rail__card">
+        <span class="idx">03</span>
+        <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+        <h3>Analyticspartner</h3>
+        <p>Structureel meebouwen aan uw analyses, controls, rapportages en dashboards — zodat er een werkend geheel staat en geen losse projecten.</p>
+        <a class="go" href="#">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rail__card">
+        <span class="idx">04</span>
+        <div class="tile tile--b"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 3 2 6 2s6-1 6-2v-5"/></svg></div>
+        <h3>Trainingen</h3>
+        <p>Praktijkgerichte trainingen op uw eigen data en uw eigen proces. Kennis die uw team de dag erna al toepast.</p>
+        <a class="go" href="#">Ontdek meer <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <article class="rail__card" style="background:linear-gradient(150deg,rgba(184,19,26,.85),rgba(243,120,55,.8));border-color:transparent">
+        <span class="idx">→</span>
+        <div class="tile" style="background:#fff;color:var(--red);box-shadow:none"><svg viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="6" width="18" height="15" rx="2"/></svg></div>
+        <h3>Nog niet duidelijk welke past?</h3>
+        <p style="color:rgba(255,255,255,.92)">Dat hoeft ook niet. In een vrijblijvend gesprek kijken we samen naar uw vraagstuk en zeggen we eerlijk wat er wél en niet nodig is.</p>
+        <a class="go" href="#contact" style="color:#fff">Plan een kennismaking <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SCENE 7 · numbers + clients ════════════════════ -->
+<section class="nums" id="over"><div class="w">
+  <div class="nums__grid">
+    <div class="num rv"><em data-to="2005" data-from="1995">2005</em><small>opgericht — en nog steeds dezelfde mensen aan tafel</small></div>
+    <div class="num rv" data-d="1"><em data-to="100" data-suffix="%">100%</em><small>van de populatie geanalyseerd</small></div>
+    <div class="num rv" data-d="2"><em>24/7</em><small>controls die blijven doorlopen</small></div>
+    <div class="num rv" data-d="3"><em>[[X]]+</em><small>jaar gemiddelde samenwerking</small></div>
+  </div>
+</div></section>
+
+<section class="mq">
+  <p class="mq__lab mono">Met vertrouwen gekozen door</p>
+  <div class="mq__track">
+    <img src="../Website Code/assets/img/Customers/Shurgard.png" alt="Shurgard">
+    <img src="../Website Code/assets/img/Customers/Centric.png" alt="Centric">
+    <img src="../Website Code/assets/img/Customers/Rabobank.png" alt="Rabobank">
+    <img src="../Website Code/assets/img/Customers/Shurgard.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Centric.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Rabobank.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Shurgard.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Centric.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Rabobank.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Shurgard.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Centric.png" alt="">
+    <img src="../Website Code/assets/img/Customers/Rabobank.png" alt="">
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SCENE 8 · quote ═══════════════════════════ -->
+<section class="quote"><div class="w quote__in rv">
+  <div class="mark">”</div>
+  <blockquote>Ze laten het niet bij een advies — het draait ook echt. Ons team kan er zelf mee verder.</blockquote>
+  <div class="who"><b>Benoit Bohy</b>Shurgard</div>
+</div></section>
+
+<!-- ════════════════════════ SCENE 9 · two organisations ══════════════════ -->
+<section class="orgs"><div class="w orgs__in">
+  <div class="org rv">
+    <span class="mono">U bent hier</span>
+    <h3>Coney Solutions</h3>
+    <p>Advies &amp; ondersteuning: data-analyse, process mining en data-driven GRC. Wij denken mee, bouwen mee en dragen over.</p>
+    <a class="gl" href="#contact">Plan een kennismaking</a>
+  </div>
+  <div class="org org--conify rv" data-d="1">
+    <span class="mono">Zusterorganisatie</span>
+    <h3>Conify</h3>
+    <p>Software, licenties, implementatie en tool-trainingen (Diligent, KNIME, Process Science, ACL). Zoekt u tooling? Dan bent u daar beter geholpen.</p>
+    <a class="gl" href="https://www.conify.nl" target="_blank" rel="noopener">Naar Conify
+      <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</div></section>
+
+<!-- ═════════════════════════════ SCENE 10 · CTA ══════════════════════════ -->
+<section class="cta" id="contact"><div class="w"><div class="cta__in rv">
+  <h2>Zullen we kennismaken?</h2>
+  <p>Een vrijblijvend gesprek over uw data-, analytics-, technologie- of trainingsvraagstuk. Uw proces is het uitgangspunt — niet ons aanbod.</p>
+  <div class="acts">
+    <a class="gb magnet" href="mailto:info@coneysolutions.nl">Plan een kennismaking
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="gl magnet" href="tel:+31208519700">+31 (0)20 851 97 00</a>
+  </div>
+</div></div></section>
+
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div>
+      <img src="../Website Code/assets/logos/coney-logo-white.png" alt="Coney Solutions">
+      <p style="margin:0">Advies &amp; ondersteuning in data-analyse, process mining en data-driven GRC. Sinds 2005 maken we finance-, audit- en complianceteams datagedreven — en zelfredzaam.</p>
+    </div>
+    <div><h5>Diensten</h5><a href="#diensten">Consultancy</a><a href="#diensten">Adviespartner</a><a href="#diensten">Analyticspartner</a><a href="#diensten">Trainingen</a></div>
+    <div><h5>Organisatie</h5><a href="#over">Over ons</a><a href="#contact">Contact</a><a href="#">Privacy</a></div>
+    <div><h5>Twee organisaties</h5>
+      <p style="margin:0 0 1rem">Voor tools, licenties en implementatie bent u bij Conify.</p>
+      <a class="gl gb--sm" href="https://www.conify.nl" target="_blank" rel="noopener">Naar Conify ↗</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Coney Solutions</span><span>·</span><span>Sinds 2005</span><span>·</span><span>KvK [[00000000]]</span></div>
+</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function(v,a,b){ return v<a?a:(v>b?b:v); };
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---- 1. generic reveals ---------------------------------------------- */
+  if ('IntersectionObserver' in window) {
+    var rvObs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rvObs.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:.15});
+    $$('.rv').forEach(function(el){ rvObs.observe(el); });
+  } else { $$('.rv').forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---- 2. hero intro --------------------------------------------------- */
+  setTimeout(function(){
+    $$('.hero h1 .word').forEach(function(w){ w.classList.add('in'); });
+    var l=$('#heroLead'), a=$('#heroActs');
+    if(l) l.classList.add('in'); if(a) a.classList.add('in');
+  }, 160);
+
+  /* ---- 3. population grid (1000 cells, 37 flagged) --------------------- */
+  var pg = $('#popgrid');
+  if (pg) {
+    var TOTAL = 80, HITS = 4, html = '', hit = {};
+    while (Object.keys(hit).length < HITS) { hit[Math.floor(Math.random()*TOTAL)] = 1; }
+    for (var i=0;i<TOTAL;i++){
+      html += '<span class="'+(hit[i]?'hit':'')+'" style="transition-delay:'+(i*5)+'ms"></span>';
+    }
+    pg.innerHTML = html;
+  }
+
+  /* ---- 4. pinned capability steps -------------------------------------- */
+  var steps = $$('.step'), viss = $$('.vis');
+  if (steps.length && 'IntersectionObserver' in window && !reduce) {
+    var stepObs = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var k = e.target.getAttribute('data-step');
+        steps.forEach(function(s){ s.classList.toggle('on', s === e.target); });
+        viss.forEach(function(v){ v.classList.toggle('on', v.getAttribute('data-vis') === k); });
+      });
+    }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+    steps.forEach(function(s){ stepObs.observe(s); });
+  }
+
+  /* ---- 5. process map draw -------------------------------------------- */
+  var flow = $('#flow');
+  if (flow && 'IntersectionObserver' in window) {
+    var fObs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ flow.classList.add('go'); fObs.unobserve(e.target); } });
+    }, {threshold:.25});
+    fObs.observe(flow);
+  }
+
+  /* ---- 6. count-up numbers -------------------------------------------- */
+  var nums = $$('.num em[data-to]');
+  if (nums.length && 'IntersectionObserver' in window) {
+    var nObs = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target; nObs.unobserve(el);
+        var to = parseFloat(el.getAttribute('data-to')),
+            from = parseFloat(el.getAttribute('data-from') || 0),
+            suf = el.getAttribute('data-suffix') || '',
+            t0 = performance.now(), dur = 1300;
+        if (reduce) { el.textContent = to + suf; return; }
+        (function tick(now){
+          var p = clamp((now - t0)/dur, 0, 1), e2 = 1 - Math.pow(1-p, 3);
+          el.textContent = Math.round(from + (to-from)*e2) + suf;
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }, {threshold:.5});
+    nums.forEach(function(n){ nObs.observe(n); });
+  }
+
+  /* ---- 7. magnetic buttons -------------------------------------------- */
+  if (!reduce && window.matchMedia('(hover:hover)').matches) {
+    $$('.magnet').forEach(function(b){
+      b.addEventListener('pointermove', function(ev){
+        var r = b.getBoundingClientRect();
+        var x = (ev.clientX - r.left - r.width/2) / r.width;
+        var y = (ev.clientY - r.top - r.height/2) / r.height;
+        b.style.transform = 'translate('+(x*10).toFixed(1)+'px,'+(y*7).toFixed(1)+'px)';
+      });
+      b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+    });
+    var stage = $('.hero__stage'), spot = $('#spot');
+    if (stage && spot) {
+      stage.addEventListener('pointermove', function(ev){
+        var r = stage.getBoundingClientRect();
+        spot.style.left = (ev.clientX - r.left) + 'px';
+        spot.style.top  = (ev.clientY - r.top)  + 'px';
+      });
+    }
+  }
+
+  /* ---- 8. scroll choreography ----------------------------------------- */
+  var bar = $('#bar'), nav = $('#nav');
+  var hero = $('#hero'), heroType = $('#heroType'), monitor = $('#monitor'), hint = $('.hero__hint');
+  var say = $('#say'), sayWords = $$('#sayText .w-');
+  var zoom = $('#zoom'), zoomN = $('#zoomN'), zoomCap = $('#zoomCap'), zoomAfter = $('#zoomAfter');
+  var rail = $('#rail') || $('.rail'), track = $('#railTrack');
+  var aurs = $$('.aur');
+
+  function prog(el){
+    if (!el) return 0;
+    var r = el.getBoundingClientRect();
+    var span = el.offsetHeight - window.innerHeight;
+    if (span <= 0) return clamp(-r.top / el.offsetHeight, 0, 1);
+    return clamp(-r.top / span, 0, 1);
+  }
+
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+
+    /* progress + nav */
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max>0 ? y/max : 0) + ')';
+    if (nav) nav.classList.toggle('is-stuck', y > 40);
+
+    if (reduce) return;
+
+    /* atmosphere parallax */
+    aurs.forEach(function(a){
+      var f = parseFloat(a.getAttribute('data-par')) || 0;
+      a.style.transform = 'translate3d(0,' + (y*f).toFixed(1) + 'px,0)';
+    });
+
+    /* scene 1 — type lifts away, monitor takes the screen */
+    if (hero) {
+      var p = prog(hero);
+      if (heroType) {
+        heroType.style.transform = 'translate3d(0,' + (-p*22).toFixed(2) + 'vh,0) scale(' + (1 - p*0.08).toFixed(3) + ')';
+        heroType.style.opacity = clamp(1 - p*1.9, 0, 1);
+      }
+      if (monitor) {
+        var mp = clamp((p - 0.06) / 0.72, 0, 1);
+        monitor.style.opacity = clamp(mp*2.2, 0, 1);
+        monitor.style.transform = 'translate(-50%,' + (32 - mp*60).toFixed(2) + 'vh) scale(' + (0.82 + mp*0.28).toFixed(3) + ')';
+      }
+      if (hint) hint.style.opacity = clamp(1 - p*5, 0, 1);
+    }
+
+    /* scene 2 — light the words one by one */
+    if (say && sayWords.length) {
+      var sp = prog(say), n = sayWords.length;
+      var lead = sp * 1.22 * n;
+      sayWords.forEach(function(w, i){
+        var on = i < lead;
+        w.classList.toggle('lit', on);
+        if (w.hasAttribute('data-hot')) w.classList.toggle('hot', on && sp > 0.62);
+      });
+    }
+
+    /* scene 4 — zoom straight through the number */
+    if (zoom) {
+      var zp = prog(zoom);
+      if (zoomN) {
+        var s = 1 + Math.pow(zp, 1.7) * 16;
+        zoomN.style.transform = 'scale(' + s.toFixed(3) + ')';
+        zoomN.style.opacity = clamp(1 - Math.max(0, zp - 0.42) / 0.26, 0, 1);
+      }
+      if (zoomCap) {
+        zoomCap.style.opacity = clamp(1 - Math.max(0, zp - 0.20) / 0.22, 0, 1);
+        zoomCap.style.transform = 'translateY(' + (zp*40).toFixed(1) + 'px)';
+      }
+      if (zoomAfter) {
+        var ap = clamp((zp - 0.60) / 0.24, 0, 1);
+        zoomAfter.style.opacity = ap;
+        zoomAfter.style.transform = 'scale(' + (0.94 + ap*0.06).toFixed(3) + ')';
+      }
+    }
+
+    /* scene 6 — vertical scroll drives the horizontal rail */
+    if (rail && track && window.innerWidth > 900) {
+      var rp = prog(rail);
+      var dist = track.scrollWidth - window.innerWidth + 40;
+      if (dist > 0) track.style.transform = 'translate3d(' + (-dist*rp).toFixed(1) + 'px,0,0)';
+    }
+  }
+
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  frame();
+})();
+</script>
+</body>
+</html>

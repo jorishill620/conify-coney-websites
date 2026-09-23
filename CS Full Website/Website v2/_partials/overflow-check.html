@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Overflow check</title>
+<style>body{font:14px/1.5 monospace;padding:1rem}iframe{border:0;position:absolute;left:-9999px}</style>
+<pre id="out">running…</pre>
+<script>
+const PAGES=['index','services','software','academy','over-ons','hoe-wij-werken','vacatures',
+ 'vacature-consultant-data-analyse','vacature-grc-consultant','contact','404',
+ 'audit-management','control-monitoring-met-process-mining','control-risk-monitoring',
+ 'migration-analytics','procesverbetering','transfer-pricing-analytics'];
+const WIDTHS=[360,390,768,1024,1440];
+const out=document.getElementById('out');
+function test(page,w){
+  return new Promise(res=>{
+    const f=document.createElement('iframe');
+    f.style.width=w+'px'; f.style.height='900px';
+    f.src='../'+page+'.html?qa';
+    f.onload=()=>{
+      setTimeout(()=>{
+        const d=f.contentDocument;
+        const sw=d.documentElement.scrollWidth, iw=f.contentWindow.innerWidth;
+        let culprits=[];
+        if(sw>iw+1){
+          culprits=[...d.querySelectorAll('body *')].filter(e=>{
+            const r=e.getBoundingClientRect();
+            if(r.right<=iw+1) return false;
+            // ignore anything inside a deliberately clipped container
+            let p=e.parentElement;
+            while(p&&p!==d.body){ if(getComputedStyle(p).overflowX!=='visible') return false; p=p.parentElement; }
+            return true;
+          }).slice(0,4).map(e=>e.tagName+'.'+(e.className||'').toString().split(' ')[0]);
+        }
+        res({page,w,sw,iw,ok:sw<=iw+1,culprits});
+        f.remove();
+      },700);
+    };
+    document.body.appendChild(f);
+  });
+}
+(async()=>{
+  const lines=[];
+  for(const p of PAGES){ for(const w of WIDTHS){
+    const r=await test(p,w);
+    if(!r.ok) lines.push(`OVERFLOW ${r.page} @${r.w}: scrollWidth ${r.sw} > ${r.iw}  ${r.culprits.join(', ')}`);
+  }}
+  out.textContent = lines.length? lines.join('\n') : 'no horizontal overflow on any page at 360/390/768/1024/1440';
+  document.title='done';
+})();
+</script>

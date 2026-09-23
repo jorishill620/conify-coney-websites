@@ -1,0 +1,19 @@
+# Netlify/Cloudflare Pages redirect rules — T1 restructure (2026-07-23)
+# Old Diensten IA retired in favour of Consultancy / Adviespartner /
+# Analyticspartner / Trainingen. Keeps old bookmarks/SEO links alive
+# instead of a hard 404. If hosting elsewhere (not Netlify/Cloudflare
+# Pages), translate these into that host's redirect config.
+
+/services                 /consultancy               301
+/services.html             /consultancy.html           301
+/academy                  /training                  301
+/academy.html              /training.html              301
+/advanced-analytics        /consultancy               301
+/advanced-analytics.html   /consultancy.html           301
+/process-mining            /consultancy               301
+/process-mining.html      /consultancy.html           301
+/data-driven-grc           /consultancy               301
+/data-driven-grc.html     /consultancy.html           301
+# Aanpak page removed (2026-07-25) — route to home
+/approach                  /                          301
+/approach.html             /                          301

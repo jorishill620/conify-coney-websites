@@ -1,0 +1,154 @@
+﻿Old address;Type;Title;Action;Target;Goes to;Why
+/;page;Home;new design;index;Homepage;Connected under Coney Site → 1
+/aanvraag-auditbond-live-demo/;page;Aanvraag AuditBond live demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-compliancebond-live-demo/;page;Aanvraag ComplianceBond live demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-controlsbond-live-demo/;page;Aanvraag ControlsBond live demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-data360-analyze-demo/;page;Aanvraag Data360 Analyze demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-highbond-live-demo/;page;Aanvraag HighBond live demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-incompany-webinar/;page;Aanvraag incompany webinar;redirect;academy;Academy;Trainings → Academy
+/aanvraag-itrmbond-live-demo/;page;Aanvraag ITRMBond live demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-minit-live-demo/;page;Aanvraag Minit live demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-minit-proeflicentie/;page;Aanvraag Minit proeflicentie;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/aanvraag-riskbond-live-demo/;page;Aanvraag RiskBond live demo;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/academy/;page;Academy;new design;academy;Academy;Connected under Coney Site → 1
+/acl-analytics-advanced/;page;ACL Analytics Advanced;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/acl-analytics-basics/;page;ACL Analytics Basics;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/acl-robotics-live-demo-aanvraag/;page;ACL Robotics live demo aanvraag;redirect;https://www.conify.nl/contact/;https://www.conify.nl/contact/;Software demos are done by Conify
+/algemene-voorwaarden/;page;Algemene voorwaarden;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/analytics-in-python-voor-internal-auditors/;page;Analytics in Python voor internal auditors;redirect;academy#workshops;Academy #workshops;Python session → Academy
+/audit-management/;page;Audit management;redirect;cases#audit-management;Cases #audit-management;Use case → Cases sheet
+/bedankt-intekenlijst-classroomtraining/;page;Bedankt intekenlijst classroomtraining;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-in-inschrijving-webinar/;page;Bedankt voor je inschrijving webinar;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-aanvraag-brochure/;page;Bedankt voor je aanvraag brochure;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-aanvraag-code-snippet/;page;Bedankt voor je aanvraag code snippet;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-aanvraag-e-book/;page;Bedankt voor je aanvraag e-book;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-aanvraag-productsheet/;page;Bedankt voor je aanvraag productsheet;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-aanvraag-webinar/;page;Bedankt voor je aanvraag webinar;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-aanvraag/;page;Bedankt voor je aanvraag;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-aanvragen-case-study/;page;Bedankt voor je aanvragen case study;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-inschrijving-nieuwsbrief/;page;Bedankt voor je inschrijving nieuwsbrief;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-inschrijving/;page;Bedankt voor je inschrijving;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/bedankt-voor-je-inzending/;page;Bedankt voor je inzending;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/contact/;page;Contact;new design;contact;Contact;Connected under Coney Site → 1
+/control-automation-continuous-monitoring/;page;Control Automation & Continuous Monitoring;redirect;data-driven-grc;Data-driven GRC;Continuous monitoring is Data-driven GRC
+/control-monitoring-met-process-mining/;page;Control monitoring met process mining;redirect;cases#control-monitoring;Cases #control-monitoring;Use case → Cases sheet
+/control-risk-monitoring/;page;Control & Risk Monitoring;redirect;cases#control-risk-monitoring;Cases #control-risk-monitoring;Use case → Cases sheet
+/data-analyse-process-mining/;page;Data-Analyse & Process Mining;redirect;academy#workshops;Academy #workshops;Workshop → Academy
+/data-analytics-met-data360-analyze/;page;Data-Analytics met Data360™ Analyze;redirect;data-analyse;Data-analyse;Product no longer offered
+/download-code-snippet/;page;Download code snippet;redirect;data-analyse;Data-analyse;Download → Data-analyse
+/download-e-book-agile-auditing-galvanize/;page;Download E-book Agile Auditing – Galvanize;redirect;data-driven-grc;Data-driven GRC;Download → Data-driven GRC
+/download-e-book-building-business-case-grc/;page;Download E-book Building Business Case GRC;redirect;data-driven-grc;Data-driven GRC;Download → Data-driven GRC
+/download-e-book-migration-analytics/;page;Download E-book Migration Analytics;redirect;cases#migration-analytics;Cases #migration-analytics;Download → Cases sheet
+/download-e-book-transfer-pricing-analytics/;page;Download E-book Transfer Pricing Analytics;redirect;cases#transfer-pricing-analytics;Cases #transfer-pricing-analytics;Download → Cases sheet
+/download-e-book-vista-point/;page;Download E-book Vista Point;redirect;data-driven-grc#vista-point;Data-driven GRC #vista-point;Download → the Vista Point section
+/download-on-demand-minit-webinar/;page;Download on demand Minit webinar;redirect;process-mining;Process mining;Webinar → Process mining
+/events/;page;events;redirect;academy;Academy;Events → Academy
+/future-proof/;page;Download E-book Future-proofing internal audit;redirect;data-driven-grc;Data-driven GRC;Download about internal audit
+/hoe-wij-werken/;page;Hoe wij werken;merged;aanpak;Hoe wij werken;Redirect under Coney Site → 3
+/implementatie-ondersteuning/;page;Implementatie ondersteuning;redirect;https://www.conify.nl/implementatie/;https://www.conify.nl/implementatie/;Tool implementation is done by Conify
+/inschrijven-nieuwsbrief-conify/;page;Inschrijven nieuwsbrief conify;redirect;contact#nieuwsbrief;Contact #nieuwsbrief;Newsletter → Contact
+/inschrijving-acl-robotics-advanced/;page;Inschrijving ACL Robotics Advanced;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/inschrijving-acl-robotics-basic/;page;Inschrijving ACL Robotics Basic;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/inschrijving-data-analyse-process-mining/;page;Inschrijving Data-Analyse & Process Mining;redirect;academy#workshops;Academy #workshops;Sign-up for a workshop → Academy
+/inschrijving-data-analytics-met-data360-analyze/;page;Inschrijving Data-Analytics met Data360 Analyze;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/inschrijving-minit-process-insights/;page;Inschrijving Minit Process Insights;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/inschrijving-procesinzichten-voor-finance-en-operational-excellence/;page;Inschrijving Procesinzichten voor finance en operational excellence;redirect;academy#workshops;Academy #workshops;Sign-up for a workshop → Academy
+/inschrijving-webinar/;page;Inschrijving webinar;redirect;academy;Academy;Trainings → Academy
+/intekenen-classroom-trainingen/;page;Intekenen classroom trainingen;redirect;academy;Academy;Trainings → Academy
+/maak-een-afspraak/;page;Maak een afspraak;merged;contact;Contact;Redirect under Coney Site → 3
+/migration-analytics/;page;Migration Analytics;redirect;cases#migration-analytics;Cases #migration-analytics;Use case → Cases sheet
+/nieuwsbrief/;page;Nieuwsbrief;merged;contact#nieuwsbrief;Contact #nieuwsbrief;Redirect under Coney Site → 3
+/offerteaanvraag-acl-robotics-advanced/;page;Offerteaanvraag ACL Robotics Advanced;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/offerteaanvraag-acl-robotics-basics/;page;Offerteaanvraag ACL Robotics Basics;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/offerteaanvraag-analytics-in-python-voor-internal-auditors/;page;Offerteaanvraag Analytics in Python voor internal auditors;redirect;academy#workshops;Academy #workshops;Sign-up for a workshop → Academy
+/offerteaanvraag-control-automation-continuous-monitoring/;page;Offerteaanvraag Control Automation & Continuous Monitoring;redirect;academy#workshops;Academy #workshops;Sign-up for a workshop → Academy
+/offerteaanvraag-data-analyse-process-mining/;page;Offerteaanvraag Data-Analyse & Process Mining;redirect;academy#workshops;Academy #workshops;Sign-up for a workshop → Academy
+/offerteaanvraag-data-analytics-met-data360-analyze/;page;Offerteaanvraag Data-Analytics met Data360 Analyze;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/offerteaanvraag-minit-process-insights/;page;Offerteaanvraag Minit Process Insights;redirect;https://www.conify.nl/conify-academy/;https://www.conify.nl/conify-academy/;Tool training is done by Conify
+/offerteaanvraag-procesinzichten-voor-finance-en-operational-excellence-workshop/;page;Offerteaanvraag Procesinzichten voor Finance en Operational Excellence workshop;redirect;academy#workshops;Academy #workshops;Sign-up for a workshop → Academy
+/offerteaanvraag-python-inspiratiesessie/;page;Offerteaanvraag Python inspiratiesessie;redirect;academy#workshops;Academy #workshops;Sign-up for a workshop → Academy
+/open-sollicitatie/;page;Open sollicitatie;redirect;werken-bij#vacatures;Werken bij #vacatures;Open application → Werken bij
+/over-ons/;page;Over ons;new design;over-ons;Over ons;Connected under Coney Site → 1
+/power-automate-process-mining-training/;page;Power Automate Process Mining training;redirect;process-mining;Process mining;Product no longer offered
+/power-automate-process-mining/;page;Power Automate Process Mining;redirect;process-mining;Process mining;Product no longer offered
+/privacy-policy/;page;Privacy Policy;keep (text page);;(same page, new design);Own text, new design (Tekstpagina)
+/procesinzichten-voor-finance-en-operational-excellence/;page;Procesinzichten voor finance en operational excellence;redirect;academy#workshops;Academy #workshops;Workshop → Academy
+/procesverbetering/;page;Procesverbetering met process mining;redirect;cases#procesverbetering;Cases #procesverbetering;Use case → Cases sheet
+/python-inspiratiesessie/;page;Python Inspiratiesessie;redirect;academy#workshops;Academy #workshops;Python session → Academy
+/resources/;page;Resources;redirect;index;Homepage;No counterpart
+/services/;page;Services;merged;diensten;Diensten;Redirect under Coney Site → 3
+/software/;page;Software;redirect;https://www.conify.nl/technologie/;https://www.conify.nl/technologie/;Software is sold by sister company Conify
+/software/diligent-one-platform/;page;Diligent One Platform;redirect;https://www.conify.nl/diligent-one-grc/;https://www.conify.nl/diligent-one-grc/;Software is sold by Conify
+/software/diligent-one-platform/acl-analytics/;page;ACL Analytics;redirect;https://www.conify.nl/acl-analytics/;https://www.conify.nl/acl-analytics/;Software is sold by Conify
+/software/diligent-one-platform/audit-controls-management/;page;Audit & Controls Management;redirect;https://www.conify.nl/audit-control-management/;https://www.conify.nl/audit-control-management/;Software is sold by Conify
+/software/diligent-one-platform/compliance-ethics/;page;Compliance & Ethics;redirect;https://www.conify.nl/compliance-ethics/;https://www.conify.nl/compliance-ethics/;Software is sold by Conify
+/software/diligent-one-platform/risk-security-management/;page;Risk & Security Management;redirect;https://www.conify.nl/risk-security-management/;https://www.conify.nl/risk-security-management/;Software is sold by Conify
+/software/evidant/;page;Evidant;redirect;https://www.conify.nl/evidant/;https://www.conify.nl/evidant/;Software is sold by Conify
+/software/knime/;page;KNIME;redirect;https://www.conify.nl/knime/;https://www.conify.nl/knime/;Software is sold by Conify
+/software/process-science/;page;Process Science;redirect;https://www.conify.nl/process-science/;https://www.conify.nl/process-science/;Software is sold by Conify
+/solliciteer-nu/;page;Solliciteer nu;redirect;werken-bij#vacatures;Werken bij #vacatures;Applications → Werken bij
+/test/;page;Test;redirect;index;Homepage;Test page
+/transfer-pricing-analytics/;page;Transfer Pricing Analytics;redirect;cases#transfer-pricing-analytics;Cases #transfer-pricing-analytics;Use case → Cases sheet
+/vacature-consultant-data-analyse/;page;Vacature Consultant Data-Analyse;redirect;werken-bij#vacature-consultant-data-analyse;Werken bij #vacature-consultant-data-analyse;Vacancy → Werken bij sheet
+/vacature-grc-consultant/;page;Vacature GRC consultant;redirect;werken-bij#vacature-grc-consultant;Werken bij #vacature-grc-consultant;Vacancy → Werken bij sheet
+/vacatures/;page;Vacatures;merged;werken-bij#vacatures;Werken bij #vacatures;Redirect under Coney Site → 3
+/10-manieren-om-crediteurenfraude-te-identificeren/;post;10 manieren om crediteurenfraude te identificeren;redirect;data-analyse;Data-analyse;Article about fraud analytics
+/23-days-of-minit/;post;23 days of Minit;redirect;process-mining;Process mining;News about process mining
+/acl-robotics-basics-training-op-14-en-15-sept/;post;ACL Robotics Basics training op 14 en 15 september;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/acl-robotics-whats-new-in-acl-15/;post;ACL Robotics release op 19 november: What’s new in ACL 15?;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/alle-classroom-trainingen-online-verzorgd-in-2020/;post;Classroom trainingen online verzorgd in 2020;redirect;academy;Academy;News about training
+/apache-log4j-update/;post;Apache Log4j update;redirect;index;Homepage;Blog is switched off
+/blog-mijn-dag-een-als-ondernemer-en-dromen-2/;post;Blog: Mijn dag één als ondernemer en dromen;redirect;over-ons;Over ons;Company story
+/classroom-trainingen-q3-en-q4-online/;post;Classroom trainingen Q3 en Q4 online;redirect;academy;Academy;News about training
+/coney-solutions-in-coronatijd/;post;Coney Solutions in coronatijd;redirect;over-ons;Over ons;Company story
+/data-analyseren-daar-word-je-beter-van/;post;Data analyseren, daar word je beter van!;redirect;data-analyse;Data-analyse;News about data analysis
+/data-driven-technologie-helpt-je-bedrijf-vooruit/;post;Data-driven technologie helpt je bedrijf vooruit;redirect;diensten;Diensten;General article
+/data360-analyze-in-top-10-data-wrangling-products/;post;Data360 Analyze in top 10 data wrangling products;redirect;data-analyse;Data-analyse;News about data analysis
+/een-stevig-fundament-kan-ik-processtappen-missen/;post;Een stevig fundament, kan ik processtappen missen?;redirect;process-mining;Process mining;Article about processes
+/free-webinar-new-features-in-acl-robotics-including-acl15/;post;Free webinar: New features in ACL Robotics, including ACL15;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/galvanize-academic-network/;post;Galvanize Academic Network;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/galvanize-door-forrester-research-genoemd-als-leider-onder-grc-platformen/;post;Galvanize door Forrester Research genoemd als leider onder GRC platformen;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/galvanize-en-diligent-sluiten-overeenkomst/;post;Galvanize en Diligent sluiten overeenkomst;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/gratis-highbond-en-process-mining-webinars/;post;Gratis HighBond en Process mining webinars;redirect;process-mining;Process mining;News about process mining
+/gratis-webinar-new-features-in-acl-robotics-incl-acl15/;post;Gratis webinar: New features in ACL Robotics, inclusief ACL15;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/gratis-webinars/;post;Gratis webinars op 29 juni en 2 juli;redirect;academy;Academy;News about training
+/highpoint-virtueel-grc-event-van-het-jaar/;post;HighPoint: Virtueel GRC-event van het jaar!;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/hoe-business-rules-helpen-ongecontroleerde-overtredingen-in-processen-te-vermijden/;post;Hoe ‘Business rules’ helpen ongecontroleerde overtredingen in processen te vermijden;redirect;process-mining;Process mining;Article about process compliance
+/hoe-zorg-ik-voor-continuiteit-in-mijn-financiele-processen/;post;Hoe zorg ik voor continuïteit in mijn financiële processen?;redirect;process-mining;Process mining;Article about financial processes
+/introductievideos-highbond-platform/;post;Introductievideo’s HighBond platform;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/kom-jij-ons-team-versterken/;post;Kom jij ons team versterken?;redirect;werken-bij#vacatures;Werken bij #vacatures;News about vacancies
+/mijn-dag-een-als-ondernemer-en-dromen/;post;Mijn dag één als ondernemer en dromen;redirect;over-ons;Over ons;Company story
+/minit-5-1-release/;post;Minit 5.1 Release;redirect;process-mining;Process mining;News about process mining
+/minit-5-2-ai-powered-root-cause-analysis-en-meer/;post;Minit 5.2: AI-powered Root-Cause Analysis en meer!;redirect;process-mining;Process mining;News about process mining
+/minit-5-3/;post;Minit 5.3: Reeks-analyse, warmup/cooldown periode en meer;redirect;process-mining;Process mining;News about process mining
+/minit-5-4/;post;Minit 5.4: Mining Attribute, Oracle database connection en meer;redirect;process-mining;Process mining;News about process mining
+/minit-leader-star-performer/;post;Minit Leader & Star Performer in PEAK Matrix 2021;redirect;process-mining;Process mining;News about process mining
+/minit-process-mining-leader-2022/;post;Minit process mining wederom erkend als Leader;redirect;process-mining;Process mining;News about process mining
+/minit-toegevoegd-aan-microsoft-familie/;post;Minit toegevoegd aan Microsoft-familie;redirect;process-mining;Process mining;News about process mining
+/nieuwe-blog-process-mining-data-mining-en-business-process-management/;post;Nieuwe blog: Process Mining, Data Mining en Business Process Management;redirect;process-mining;Process mining;News about process mining
+/nieuwe-workshop-procesinzichten-voor-finance-en-operational-excellence/;post;Nieuwe workshop: Procesinzichten voor Finance en Operational Excellence;redirect;academy;Academy;News about training
+/nieuwsbrief-december-2020-coney-solutions/;post;Nieuwsbrief december 2020;redirect;contact#nieuwsbrief;Contact #nieuwsbrief;Old newsletter
+/nieuwsbrief-mei-2021/;post;Nieuwsbrief mei 2021;redirect;contact#nieuwsbrief;Contact #nieuwsbrief;Old newsletter
+/nieuwsbrief-oktober-2020/;post;Nieuwsbrief oktober 2020;redirect;contact#nieuwsbrief;Contact #nieuwsbrief;Old newsletter
+/on-demand-webinar-process-mining-minit/;post;On demand webinar Minit process mining;redirect;process-mining;Process mining;News about process mining
+/ontwikkelen-van-een-tech-aware-audit-function/;post;Ontwikkelen van een tech-aware audit function;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/overname-infogix-door-precisely/;post;Overname Infogix door Precisely;redirect;data-analyse;Data-analyse;News about data analysis
+/precisely-trust-22-data-integrity-summit/;post;Precisely Trust ’22 Data Integrity Summit;redirect;data-analyse;Data-analyse;News about data analysis
+/preview-minit-process-mining-in-microsoft-power-automate/;post;Preview Minit in Microsoft Power Automate;redirect;process-mining;Process mining;News about process mining
+/process-mining-data-mining-en-business-process-management/;post;Process Mining, Data Mining en Business Process Management;redirect;process-mining;Process mining;News about process mining
+/process-mining-en-beheersing-de-basis-van-elke-succesvolle-organisatie/;post;Process Mining en beheersing: de basis van elke succesvolle organisatie;redirect;process-mining;Process mining;News about process mining
+/process-mining-het-hoe-wat-en-waarom/;post;Process mining: het hoe, wat en waarom;redirect;process-mining;Process mining;News about process mining
+/risico-aan-de-basis-van-internal-control-design/;post;Risico aan de basis van internal control design;redirect;data-driven-grc;Data-driven GRC;Article about internal control
+/rpa-ingewikkeld-oordeel-zelf/;post;RPA ingewikkeld? Oordeel zelf…;redirect;process-mining;Process mining;Article about RPA and processes
+/upcoming-webinars-procesinzichten-voor-finance-en-operational-excellence-de-mogelijkheden-met-auditbond/;post;Upcoming webinars in februari 2021;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/update-three-lines-model/;post;Update Three Lines Model;redirect;data-driven-grc;Data-driven GRC;Article about governance
+/vacature-data-analyse-consultant/;post;Vacature data-analyse consultant;redirect;werken-bij;Werken bij;News about vacancies
+/webinar-how-to-effectively-use-combined-assurance-door-galvanize-iia-zweden/;post;11 februari – Webinar: ‘How to effectively use combined assurance’;redirect;data-driven-grc;Data-driven GRC;News about GRC
+/wil-je-vooral-rapporteren-of-echt-analyseren/;post;Wil je vooral rapporteren of écht analyseren?;redirect;data-analyse;Data-analyse;Article about analysis
+/software/*;archive;Everything else under /software/;redirect;https://www.conify.nl/technologie/;https://www.conify.nl/technologie/;Software is sold by Conify
+/category/*;archive;Blog categories;redirect;index;Homepage;Blog is switched off
+/tag/*;archive;Blog tags;redirect;index;Homepage;Blog is switched off
+/author/*;archive;Author archives;redirect;over-ons#team;Over ons #team;The team is on Over ons
+/20*;archive;Date archives;redirect;index;Homepage;Blog is switched off
+/blog/*;archive;Blog;redirect;index;Homepage;Blog is switched off
+/nieuws/*;archive;News;redirect;index;Homepage;Blog is switched off

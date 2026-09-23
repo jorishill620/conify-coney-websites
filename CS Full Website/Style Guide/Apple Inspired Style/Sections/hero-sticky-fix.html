@@ -1,0 +1,48 @@
+<!-- ============================================================
+     STICKY FIX — add this once per page that uses a .csh-hero /
+     .csh-hero-light block.
+
+     WHAT IT DOES
+     position:sticky breaks the moment ANY ancestor between the sticky
+     element and the page has overflow other than "visible", or a
+     transform/filter/perspective/contain style on it. Beaver Builder
+     rows/columns (or a theme wrapper) commonly set one of these.
+
+     Rather than hunting for the exact culprit class, this uses the
+     :has() selector to automatically find every real ancestor of the
+     hero block and force those properties back to a sticky-safe state
+     — it does NOT touch any other row/section on the page.
+
+     WHERE TO PASTE
+     Option A (recommended): Beaver Builder → Tools → Global Settings →
+     Custom CSS. Paste just the CSS (drop the <style> tags).
+     Option B: paste this whole snippet (with <style> tags) into the
+     SAME HTML block as the hero, above the hero's own <style> block.
+
+     BROWSER SUPPORT
+     :has() is supported in current Chrome, Edge, Safari and Firefox
+     (121+). If sticky still doesn't work after adding this, the fix
+     didn't apply — let me know and I'll switch the hero to a
+     JavaScript-driven pin instead, which doesn't depend on :has().
+     ============================================================ -->
+<style>
+/* broad reset: every ancestor of either hero variant */
+html:has(.csh-hero, .csh-hero-light),
+body:has(.csh-hero, .csh-hero-light),
+body :has(.csh-hero, .csh-hero-light) {
+  overflow: visible !important;
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  will-change: auto !important;
+}
+
+/* keep the page from gaining a horizontal scrollbar, but let vertical
+   scroll/sticky work as normal */
+html:has(.csh-hero, .csh-hero-light),
+body:has(.csh-hero, .csh-hero-light) {
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+</style>

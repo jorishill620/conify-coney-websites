@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coney Solutions — Style Guide · Option A · Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#212c56; --red:#b8131a; --orange:#f37837; --white:#ffffff;
+  --paper:#faf8f4;        /* warm editorial paper */
+  --paper-2:#f3efe8;
+  --line:#e2ddd3;         /* warm hairline */
+  --ink:#212c56;
+  --ink-soft:#5b6480;
+  --serif:'Fraunces', Georgia, serif;
+  --sans:'Inter', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1080px,90vw);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.08;font-weight:600;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+
+/* header */
+.masthead{background:var(--paper);border-bottom:1px solid var(--navy);padding:2.6rem 0 2.2rem}
+.masthead .kicker{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:1.2rem}
+.wordmark{font-family:var(--serif);font-weight:900;font-size:2.7rem;letter-spacing:-.02em;color:var(--navy)}
+.wordmark .dot{color:var(--red)}
+.masthead .sub{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--ink-soft);margin-top:.4rem;max-width:60ch}
+.masthead .meta{font-size:.82rem;color:var(--ink-soft);margin-top:1.6rem;display:flex;gap:2rem;flex-wrap:wrap;font-family:var(--sans)}
+.masthead .meta b{color:var(--navy)}
+
+/* section scaffold */
+.sg{padding:3.4rem 0;border-bottom:1px solid var(--line)}
+.sg-num{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.8rem}
+.sg-num .no{font-family:var(--serif);font-size:1rem;color:var(--red);font-weight:600}
+.sg-num h2{font-size:1.6rem}
+.sg-num .rule{flex:1;height:1px;background:var(--line)}
+
+/* colours */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1.4rem}
+.sw .chip{height:96px;border-radius:4px;border:1px solid var(--line)}
+.sw b{font-family:var(--serif);display:block;margin-top:.6rem;font-weight:600}
+.sw span{font-family:var(--sans);font-size:.8rem;color:var(--ink-soft);letter-spacing:.02em}
+.note{font-size:.85rem;color:var(--ink-soft);margin-top:1.4rem;max-width:64ch;font-style:italic;font-family:var(--serif)}
+
+/* typography */
+.type-spec{padding:1rem 0;border-top:1px dashed var(--line);display:grid;grid-template-columns:130px 1fr;gap:1.5rem;align-items:baseline}
+.type-spec:first-of-type{border-top:none}
+.type-spec .lbl{font-family:var(--sans);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.d-display{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.4rem);font-weight:600;line-height:1.02}
+.d-h1{font-size:clamp(2rem,4vw,3rem);font-weight:600}
+.d-h2{font-size:1.9rem}
+.d-lead{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--ink-soft);line-height:1.5}
+.d-body{font-family:var(--sans);font-size:1.02rem;max-width:64ch}
+.d-eyebrow{font-family:var(--sans);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:600}
+
+/* buttons */
+.btnrow{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--sans);font-weight:600;font-size:.95rem;padding:.85rem 1.7rem;border-radius:4px;border:1.5px solid var(--navy);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-solid{background:var(--navy);color:#fff}
+.btn-solid:hover{background:#33406f}
+.btn-outline{background:transparent;color:var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff}
+.btn-text{border:none;padding:.85rem 0;color:var(--red);position:relative}
+.btn-text::after{content:'';position:absolute;left:0;bottom:.55rem;width:100%;height:1.5px;background:var(--red);transform:scaleX(.4);transform-origin:left;transition:transform .25s}
+.btn-text:hover::after{transform:scaleX(1)}
+
+/* icons + tags */
+.iconset{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.ico{width:54px;height:54px;border:1px solid var(--navy);border-radius:50%;display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tags{display:flex;gap:.6rem;flex-wrap:wrap}
+.tags span{font-family:var(--sans);font-size:.78rem;color:var(--navy);border:1px solid var(--line);background:#fff;padding:.35rem .9rem;border-radius:100px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.ecard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:2.2rem;transition:.3s}
+.ecard:hover{border-color:var(--navy)}
+.ecard .top{font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--line)}
+.ecard h3{font-size:1.5rem;margin-bottom:.7rem}
+.ecard p{font-family:var(--sans);color:var(--ink-soft);font-size:.96rem;margin-bottom:1.3rem}
+.ecard .more{font-family:var(--sans);font-weight:600;color:var(--navy);font-size:.9rem;border-bottom:1.5px solid var(--red);padding-bottom:2px}
+
+/* list + stats */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.tlist{list-style:none;display:grid;gap:1rem}
+.tlist li{display:flex;gap:.9rem;font-family:var(--sans);color:var(--ink);align-items:flex-start}
+.tlist .n{font-family:var(--serif);font-weight:600;color:var(--red);font-size:1.05rem;line-height:1.4}
+.statset{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.estat{border-top:2px solid var(--navy);padding-top:1rem}
+.estat .big{font-family:var(--serif);font-size:3.2rem;font-weight:600;color:var(--navy);line-height:1}
+.estat .cap{font-family:var(--sans);font-size:.88rem;color:var(--ink-soft);margin-top:.4rem}
+
+/* quote */
+.equote{background:var(--paper-2);border-radius:8px;padding:3.2rem;position:relative}
+.equote .q{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--red)}
+.equote blockquote{font-family:var(--serif);font-style:italic;font-size:1.7rem;line-height:1.4;color:var(--navy);max-width:60ch;margin:.6rem 0 1.6rem}
+.equote .by{font-family:var(--sans);font-size:.9rem;color:var(--ink-soft)}
+.equote .by b{color:var(--navy);font-weight:600;font-style:normal}
+
+/* cta */
+.ecta{background:var(--navy);border-radius:8px;padding:3.6rem;color:#fff;text-align:center}
+.ecta h2{color:#fff;font-size:2.4rem;margin-bottom:.8rem}
+.ecta p{font-family:var(--sans);color:#c4cbe6;max-width:52ch;margin:0 auto 2rem}
+.ecta .btn-solid{background:#fff;color:var(--navy);border-color:#fff}
+.ecta .btn-solid:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.ecta .btn-outline{color:#fff;border-color:rgba(255,255,255,.5)}
+.ecta .btn-outline:hover{background:#fff;color:var(--navy)}
+
+.footline{text-align:center;padding:2.4rem;font-family:var(--sans);font-size:.82rem;color:var(--ink-soft)}
+@media(max-width:760px){.cards,.split2,.statset{grid-template-columns:1fr}.type-spec{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="kicker">Style Guide · Option A</div>
+    <div class="wordmark">Coney Solutions<span class="dot">.</span></div>
+    <div class="sub">An editorial direction — serif-led, quiet confidence, generous whitespace.</div>
+    <div class="meta"><span><b>Koppen</b> Fraunces (serif)</span><span><b>Tekst</b> Inter</span><span><b>Kleuren</b> ongewijzigd — navy, rood, oranje</span></div>
+  </div>
+</header>
+
+<!-- 01 colours -->
+<section class="sg"><div class="wrap">
+  <div class="sg-num"><span class="no">01</span><h2>Kleuren</h2><span class="rule"></span></div>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:var(--navy)"></div><b>Navy</b><span>#212c56</span></div>
+    <div class="sw"><div class="chip" style="background:var(--red)"></div><b>Rood</b><span>#b8131a</span></div>
+    <div class="sw"><div class="chip" style="background:var(--orange)"></div><b>Oranje</b><span>#f37837</span></div>
+    <div class="sw"><div class="chip" style="background:var(--paper)"></div><b>Paper</b><span>#faf8f4</span></div>
+    <div class="sw"><div class="chip" style="background:#fff"></div><b>Wit</b><span>#ffffff</span></div>
+  </div>
+  <p class="note">In deze richting is navy de drager, rood het spaarzame accent en oranje puur voor detail. De warme papiertint vervangt hard wit voor een redactionele, premium uitstraling.</p>
+</div></section>
+
+<!-- 02 type -->
+<section class="sg"><div class="wrap">
+  <div class="sg-num"><span class="no">02</span><h2>Typografie</h2><span class="rule"></span></div>
+  <div class="type-spec"><div class="lbl">Display</div><div class="d-display">Datagedreven in control</div></div>
+  <div class="type-spec"><div class="lbl">H1</div><div class="d-h1">Van data naar inzicht</div></div>
+  <div class="type-spec"><div class="lbl">H2</div><div class="d-h2">Advies &amp; ondersteuning</div></div>
+  <div class="type-spec"><div class="lbl">Lead (serif italic)</div><div class="d-lead">Wij helpen finance-, audit- en complianceteams grip te krijgen op data.</div></div>
+  <div class="type-spec"><div class="lbl">Body</div><div class="d-body">Standaard bodytekst in Inter — neutraal, helder en rustig leesbaar bij langere tekst, als tegenwicht voor de karaktervolle serif in de koppen.</div></div>
+  <div class="type-spec"><div class="lbl">Eyebrow</div><div class="d-eyebrow">Onze diensten</div></div>
+</div></section>
+
+<!-- 03 buttons -->
+<section class="sg"><div class="wrap">
+  <div class="sg-num"><span class="no">03</span><h2>Buttons</h2><span class="rule"></span></div>
+  <div class="btnrow">
+    <a class="btn btn-solid">Plan een kennismaking</a>
+    <a class="btn btn-outline">Ontdek onze diensten</a>
+    <a class="btn btn-text">Lees de case →</a>
+  </div>
+</div></section>
+
+<!-- 04 icons + tags -->
+<section class="sg"><div class="wrap">
+  <div class="sg-num"><span class="no">04</span><h2>Iconen &amp; tags</h2><span class="rule"></span></div>
+  <div class="iconset">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+    <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l3 9M16 7l-3 9"/></svg></div>
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 4.5-3 8.5-8 10-5-1.5-8-5.5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+  </div>
+  <div class="tags"><span>Datakwaliteit</span><span>Process mining</span><span>Continuous monitoring</span><span>GRC</span></div>
+</div></section>
+
+<!-- 05 cards -->
+<section class="sg"><div class="wrap">
+  <div class="sg-num"><span class="no">05</span><h2>Service cards</h2><span class="rule"></span></div>
+  <div class="cards">
+    <div class="ecard"><div class="top">Advanced Analytics</div><h3>Van ruwe data naar herbruikbaar inzicht</h3><p>Ondersteuning bij complexe datatrajecten: controles rond migraties, control frameworks en diepgaande analyses.</p><a class="more">Ontdek meer</a></div>
+    <div class="ecard"><div class="top">Process Mining</div><h3>Zie hoe processen écht verlopen</h3><p>Wij brengen afwijkingen, bottlenecks en rework in kaart en vertalen dat naar concrete verbeterkansen.</p><a class="more">Ontdek meer</a></div>
+  </div>
+</div></section>
+
+<!-- 06 list + stats -->
+<section class="sg"><div class="wrap split2">
+  <div>
+    <div class="sg-num"><span class="no">06</span><h2>Opsomming</h2></div>
+    <ul class="tlist">
+      <li><span class="n">01</span><span>Geautomatiseerde, herhaalbare controls</span></li>
+      <li><span class="n">02</span><span>Aantoonbaar grip op datakwaliteit</span></li>
+      <li><span class="n">03</span><span>Kennis geborgd in je eigen team</span></li>
+    </ul>
+  </div>
+  <div>
+    <div class="sg-num"><span class="no">07</span><h2>Kerncijfers</h2></div>
+    <div class="statset">
+      <div class="estat"><div class="big">20+</div><div class="cap">jaar ervaring in data-analyse</div></div>
+      <div class="estat"><div class="big">24/7</div><div class="cap">continuous monitoring</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 quote -->
+<section class="sg"><div class="wrap">
+  <div class="sg-num"><span class="no">08</span><h2>Quote</h2><span class="rule"></span></div>
+  <div class="equote">
+    <div class="q">“</div>
+    <blockquote>The team’s core competency is combining audit with data. They quickly implement an efficient tool that facilitates data validation.</blockquote>
+    <div class="by"><b>Benoit Bohy</b> — Project office manager, Shurgard</div>
+  </div>
+</div></section>
+
+<!-- 09 cta -->
+<section class="sg"><div class="wrap">
+  <div class="sg-num"><span class="no">09</span><h2>CTA</h2><span class="rule"></span></div>
+  <div class="ecta">
+    <h2>Zullen we kennismaken?</h2>
+    <p>Tijdens een vrijblijvend gesprek denken we graag met je mee over jouw data-, proces- of trainingsvraagstuk.</p>
+    <div class="btnrow" style="justify-content:center">
+      <a class="btn btn-solid" href="mailto:info@coneysolutions.nl">Maak een afspraak</a>
+      <a class="btn btn-outline" href="tel:0031208519700">+31 (0)20 851 97 00</a>
+    </div>
+  </div>
+</div></section>
+
+<div class="footline">Coney Solutions · Style Guide Option A — “Editorial” · ter vergelijking</div>
+</body>
+</html>

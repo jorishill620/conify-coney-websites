@@ -1,0 +1,139 @@
+<!--#include icons.html-->
+
+<header class="gn" id="gn">
+  <nav class="gn__bar" aria-label="Hoofdnavigatie">
+    <a class="gn__logo" href="index.html" aria-label="Conify, naar de homepage">
+      <img src="assets/logos/conify-logo.png" alt="Conify" width="851" height="317">
+    </a>
+
+    <ul class="gn__list">
+      <li class="gn__item" data-nav="technologie" data-flyout="fly-tech"><a class="gn__link" href="technologie.html">Technologie</a></li>
+      <li class="gn__item" data-nav="implementatie"><a class="gn__link" href="implementatie.html">Implementatie</a></li>
+      <li class="gn__item" data-nav="training"><a class="gn__link" href="training.html">Training</a></li>
+      <li class="gn__item" data-nav="use-cases"><a class="gn__link" href="use-cases.html">Use cases</a></li>
+      <li class="gn__item" data-nav="over-ons" data-flyout="fly-over"><a class="gn__link" href="over-ons.html">Over ons</a></li>
+      <li class="gn__item" data-nav="contact"><a class="gn__link" href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="gn__cta"><a class="btn btn--sm" href="contact.html">Maak een afspraak</a></div>
+
+    <button class="gn__burger" type="button" aria-expanded="false" aria-controls="gn-mobile" aria-label="Menu openen"><span></span><span></span></button>
+  </nav>
+
+  <div class="gn__flyout" id="fly-tech" aria-label="Technologie">
+    <div class="gn__flyout-inner">
+      <div class="gn__col gn__col--big">
+        <h2 class="gn__col-title">Ontdek technologie</h2>
+        <ul>
+          <li><a href="knime.html">KNIME</a></li>
+          <li><a href="diligent.html">Diligent One</a></li>
+          <li><a href="acl-analytics.html">ACL Analytics</a></li>
+          <li><a href="process-science.html">Process Science</a></li>
+          <li><a href="evidant.html">Evidant</a></li>
+          <li><a href="3rdrisk.html">3rdRisk</a></li>
+          <li><a href="technologie.html"><small>Alle technologie bekijken</small></a></li>
+        </ul>
+      </div>
+      <div class="gn__col">
+        <h2 class="gn__col-title">Oplossingen voor</h2>
+        <ul>
+          <li><a href="use-cases.html#voor-internal-audit">Internal Audit</a></li>
+          <li><a href="use-cases.html#voor-finance">Finance</a></li>
+          <li><a href="use-cases.html#voor-risk-compliance">Risk &amp; Compliance</a></li>
+          <li><a href="use-cases.html#voor-it-security">IT &amp; Security</a></li>
+        </ul>
+      </div>
+      <div class="gn__col">
+        <h2 class="gn__col-title">Diligent-oplossingen</h2>
+        <ul>
+          <li><a href="acl-analytics.html">ACL Analytics</a></li>
+          <li><a href="audit-controls-management.html">Audit &amp; Controls Management</a></li>
+          <li><a href="compliance-ethics.html">Compliance &amp; Ethics</a></li>
+          <li><a href="risk-security-management.html">Risk &amp; Security Management</a></li>
+          <li><a href="3rdrisk.html">3rdRisk</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gn__flyout" id="fly-over" aria-label="Over ons">
+    <div class="gn__flyout-inner">
+      <div class="gn__col gn__col--big">
+        <h2 class="gn__col-title">Over Conify</h2>
+        <ul>
+          <li><a href="over-ons.html">Over Conify</a></li>
+          <li><a href="over-ons.html#werkwijze">Hoe wij werken</a></li>
+          <li><a href="over-ons.html#vacatures">Vacatures</a></li>
+        </ul>
+      </div>
+      <div class="gn__col">
+        <h2 class="gn__col-title">Contact</h2>
+        <ul>
+          <li><a href="contact.html">Maak een afspraak</a></li>
+          <li><a href="contact.html#nieuwsbrief">Aanmelden voor de nieuwsbrief</a></li>
+          <li><a href="mailto:info@conify.nl">info@conify.nl</a></li>
+          <li><a href="tel:+31208519700">+31 (0)20 851 97 00</a></li>
+        </ul>
+      </div>
+      <div class="gn__col">
+        <h2 class="gn__col-title">Zusterbedrijf</h2>
+        <ul>
+          <li><a href="https://www.coneysolutions.nl" target="_blank" rel="noopener">Coney Solutions</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="gn-scrim" aria-hidden="true"></div>
+
+<div class="gn-mobile" id="gn-mobile" aria-label="Menu">
+  <div class="gn-mobile__panel gn-mobile__panel--main">
+    <ul class="gn-mobile__big">
+      <li><button type="button" data-sub="m-tech">Technologie <svg class="glyph"><use href="#g-chevron-right"/></svg></button></li>
+      <li><a href="implementatie.html">Implementatie</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="use-cases.html">Use cases</a></li>
+      <li><button type="button" data-sub="m-over">Over ons <svg class="glyph"><use href="#g-chevron-right"/></svg></button></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn" href="contact.html">Maak een afspraak</a>
+  </div>
+
+  <div class="gn-mobile__panel gn-mobile__panel--sub" id="m-tech">
+    <button class="gn-mobile__back" type="button" data-back><svg class="glyph"><use href="#g-chevron-left"/></svg> Terug</button>
+    <p class="gn-mobile__label">Ontdek technologie</p>
+    <ul class="gn-mobile__big">
+      <li><a href="knime.html">KNIME</a></li>
+      <li><a href="diligent.html">Diligent One</a></li>
+      <li><a href="acl-analytics.html">ACL Analytics</a></li>
+      <li><a href="process-science.html">Process Science</a></li>
+      <li><a href="evidant.html">Evidant</a></li>
+      <li><a href="3rdrisk.html">3rdRisk</a></li>
+    </ul>
+    <div class="gn-mobile__small">
+      <a href="technologie.html">Alle technologie bekijken</a>
+      <p class="gn-mobile__label">Oplossingen voor</p>
+      <a href="use-cases.html#voor-internal-audit">Internal Audit</a>
+      <a href="use-cases.html#voor-finance">Finance</a>
+      <a href="use-cases.html#voor-risk-compliance">Risk &amp; Compliance</a>
+      <a href="use-cases.html#voor-it-security">IT &amp; Security</a>
+      <p class="gn-mobile__label">Diligent-oplossingen</p>
+      <a href="acl-analytics.html">ACL Analytics</a>
+      <a href="audit-controls-management.html">Audit &amp; Controls Management</a>
+      <a href="compliance-ethics.html">Compliance &amp; Ethics</a>
+      <a href="risk-security-management.html">Risk &amp; Security Management</a>
+      <a href="3rdrisk.html">3rdRisk</a>
+    </div>
+  </div>
+
+  <div class="gn-mobile__panel gn-mobile__panel--sub" id="m-over">
+    <button class="gn-mobile__back" type="button" data-back><svg class="glyph"><use href="#g-chevron-left"/></svg> Terug</button>
+    <p class="gn-mobile__label">Over Conify</p>
+    <ul class="gn-mobile__big">
+      <li><a href="over-ons.html">Over Conify</a></li>
+      <li><a href="over-ons.html#werkwijze">Hoe wij werken</a></li>
+      <li><a href="over-ons.html#vacatures">Vacatures</a></li>
+    </ul>
+  </div>
+</div>

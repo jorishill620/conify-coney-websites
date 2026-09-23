@@ -1,0 +1,33 @@
+<!-- IMPLEMENTATION INCLUDED + TRAINING UPSELL
+     Included on every product page with three values: product, training (anchor on
+     training.html) and training_text. Change the wording here once and every
+     product page follows. -->
+<section class="section theme-light included" id="implementatie" aria-labelledby="inc-h">
+  <div class="wrap-wide">
+    <div class="included__panel theme-navy" style="--p:var(--yellow)">
+      <div class="included__main" data-reveal>
+        <p class="included__badge"><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Implementatie inbegrepen</p>
+        <h2 id="inc-h" class="t-headline">{{product}} via Conify. Wij zorgen dat het werkt<span class="yellow-dot">.</span></h2>
+        <p class="t-intro mt-2">Koop je {{product}} via Conify, dan is de implementatie inbegrepen. Ons eigen team richt de software in, koppelt je data en begeleidt de livegang. Eén aanspreekpunt, van licentie tot resultaat.</p>
+        <ul class="included__steps">
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-flag"/></svg>Kick-off en planning</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-implement"/></svg>Inrichting en koppelingen</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-training"/></svg>Training van je key users</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-rocket"/></svg>Livegang en support</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="contact.html">Neem contact op</a>
+          <a class="more" href="implementatie.html">Zo werkt implementatie</a>
+        </div>
+      </div>
+      <aside class="included__training" data-reveal data-delay="1">
+        <svg class="glyph" aria-hidden="true"><use href="#g-training"/></svg>
+        <p class="included__kicker">Training erbij</p>
+        <h3>Haal alles uit {{product}}.</h3>
+        <p>{{training_text}}</p>
+        <ul class="included__formats"><li>Classroom</li><li>In&#8209;company</li><li>Online</li><li>On-the-job</li></ul>
+        <a class="more" href="training.html#{{training}}">Bekijk de trainingen</a>
+      </aside>
+    </div>
+  </div>
+</section>

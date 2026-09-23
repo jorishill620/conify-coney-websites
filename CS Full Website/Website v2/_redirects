@@ -1,0 +1,22 @@
+# Cloudflare Pages / Netlify redirects.
+# Left column: the old WordPress path. Right column: the new page. 301 = permanent.
+
+/diensten/                                  /services            301
+/diensten/services/                         /services            301
+/diensten/software/                         /software            301
+/diensten/academy/                          /academy             301
+/implementatie-ondersteuning/               /services            301
+/maak-een-afspraak/                         /contact             301
+/routebeschrijving/                         /contact             301
+/nieuwsbrief/                               /contact             301
+/blog/                                      /                    301
+/nieuws/                                    /                    301
+
+# Clean URLs: serve /services for /services.html and vice versa.
+/services                                   /services.html       200
+/software                                   /software.html       200
+/academy                                    /academy.html        200
+/over-ons                                   /over-ons.html       200
+/hoe-wij-werken                             /hoe-wij-werken.html 200
+/contact                                    /contact.html        200
+/vacatures                                  /vacatures.html      200

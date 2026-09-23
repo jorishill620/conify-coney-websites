@@ -1,0 +1,31 @@
+<!-- Ontwerp vs werkelijkheid. Data and behaviour: module "conformance" in js/viz.js. -->
+<div class="viz" data-viz="conformance">
+  <div class="viz__bar">
+    <span class="viz__title"><i></i>Purchase-to-pay · 1.480 cases</span>
+    <div class="viz__modes" role="group" aria-label="Weergave">
+      <button class="vbtn" type="button" data-mode="design" aria-pressed="true">Zo is het ontworpen</button>
+      <button class="vbtn" type="button" data-mode="actual" aria-pressed="false">Zo loopt het echt</button>
+    </div>
+  </div>
+  <div class="viz__kpis">
+    <div><b data-k="conf">100%</b><span>conform ontwerp</span></div>
+    <div><b data-k="var">1</b><span>procesvarianten</span></div>
+    <div><b data-k="time">7,5 d</b><span>doorlooptijd</span></div>
+    <div><b data-k="dev">0</b><span>afwijkende cases</span></div>
+  </div>
+  <div class="viz__body">
+    <div class="viz__stage">
+      <div class="viz__scroll" style="--min:720px">
+        <svg class="cf__svg" viewBox="0 0 790 380" role="img" aria-label="Procesmodel purchase-to-pay; in de werkelijke weergave verschijnen afwijkende routes"></svg>
+      </div>
+      <p class="viz__swipe" aria-hidden="true">Veeg om het hele proces te zien</p>
+    </div>
+    <aside class="viz__side" aria-live="polite">
+      <h3>Afwijkingen</h3>
+      <ul class="vlist" data-k="list"></ul>
+      <div data-k="detail"></div>
+      <p class="viz__hint" data-k="hint">Op papier loopt elke order netjes van aanvraag tot betaling. Klik op <b>Zo loopt het echt</b>.</p>
+    </aside>
+  </div>
+</div>
+<p class="viz__note">Interactief voorbeeld met fictieve data.</p>

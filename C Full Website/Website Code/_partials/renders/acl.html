@@ -1,0 +1,90 @@
+<figure class="device" data-product="acl">
+  <div class="device__screen" style="background:#0f1428">
+    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een ACL Analytics-script dat dubbele facturen en functiescheiding controleert" class="r">
+      <rect width="1200" height="760" fill="#0f1428"/>
+
+      <!-- title bar -->
+      <rect width="1200" height="44" fill="#171d36"/>
+      <circle cx="24" cy="22" r="6" fill="#343b5c"/><circle cx="44" cy="22" r="6" fill="#343b5c"/><circle cx="64" cy="22" r="6" fill="#343b5c"/>
+      <text class="r-title" x="600" y="27" text-anchor="middle" style="fill:#8d94b3">Crediteuren_2026.acl  —  ACL Analytics</text>
+      <rect y="43" width="1200" height="1" fill="#252c4a"/>
+
+      <!-- project tree -->
+      <rect y="44" width="240" height="716" fill="#12172e"/>
+      <rect x="239" y="44" width="1" height="716" fill="#252c4a"/>
+      <text class="r-ms" x="22" y="80" style="letter-spacing:.08em">PROJECT</text>
+      <g class="r-ms">
+        <text x="22" y="114" style="fill:#cdd3ea">Tabellen</text>
+        <text x="42" y="142">AP_Facturen</text>
+        <text x="42" y="168">Leveranciers</text>
+        <text x="42" y="194">Grootboek_2026</text>
+        <text x="42" y="220">Gebruikers</text>
+        <text x="22" y="258" style="fill:#cdd3ea">Scripts</text>
+        <text x="42" y="286">01_Import</text>
+        <text x="42" y="338">03_Functiescheiding</text>
+        <text x="42" y="364">04_Rapportage</text>
+      </g>
+      <rect x="10" y="298" width="220" height="30" rx="7" fill="rgba(243,120,55,.14)"/>
+      <text class="r-ms" x="42" y="318" style="fill:#f7a06f">02_Duplicaten</text>
+      <g fill="#4a5275"><rect x="24" y="133" width="10" height="10" rx="2"/><rect x="24" y="159" width="10" height="10" rx="2"/><rect x="24" y="185" width="10" height="10" rx="2"/><rect x="24" y="211" width="10" height="10" rx="2"/></g>
+      <g fill="none" stroke="#4a5275" stroke-width="1.6" stroke-linecap="round"><path d="M25 282l4 4-4 4 M25 308l4 4-4 4 M25 334l4 4-4 4 M25 360l4 4-4 4"/></g>
+      <rect x="22" y="690" width="196" height="46" rx="10" fill="#171d36"/>
+      <circle cx="42" cy="713" r="5" fill="#3cc47c"/>
+      <text class="r-ms" x="56" y="717">Verbonden met SAP</text>
+
+      <!-- editor tabs -->
+      <rect x="240" y="44" width="960" height="40" fill="#12172e"/>
+      <rect x="240" y="44" width="186" height="40" fill="#0f1428"/>
+      <rect x="240" y="82" width="186" height="2" fill="#f37837"/>
+      <text class="r-ms" x="262" y="69" style="fill:#e8ebf7">02_Duplicaten</text>
+      <text class="r-ms" x="448" y="69">03_Functiescheiding</text>
+      <rect x="1062" y="52" width="118" height="24" rx="12" fill="#f37837"/>
+      <path d="M1080 58.5v11l9-5.5z" fill="#0f1428"/>
+      <text x="1098" y="69" style="font-size:12px;font-weight:600;fill:#0f1428">Uitvoeren</text>
+
+      <!-- code -->
+      <g class="r-ms" text-anchor="end" style="fill:#4a5275">
+        <text x="284" y="124">1</text><text x="284" y="152">2</text><text x="284" y="180">3</text><text x="284" y="208">4</text>
+        <text x="284" y="236">5</text><text x="284" y="264">6</text><text x="284" y="292">7</text><text x="284" y="320">8</text>
+        <text x="284" y="348">9</text><text x="284" y="376">10</text><text x="284" y="404">11</text>
+      </g>
+      <g class="r-m">
+        <text x="306" y="124" style="fill:#5f6890">COMMENT Dubbele betalingen crediteuren</text>
+        <text x="306" y="152"><tspan fill="#f37837">OPEN</tspan> AP_Facturen</text>
+        <text x="306" y="180"><tspan fill="#f37837">DUPLICATES ON</tspan> Leverancier_ID Factuur_Nr Bedrag <tspan fill="#f37837">PRESORT TO</tspan> <tspan fill="#fcc00a">"Dubbel"</tspan></text>
+        <text x="306" y="236" style="fill:#5f6890">COMMENT Functiescheiding: aanmaker is goedkeurder</text>
+        <text x="306" y="264"><tspan fill="#f37837">OPEN</tspan> AP_Facturen</text>
+        <text x="306" y="292"><tspan fill="#f37837">EXTRACT RECORD IF</tspan> Aangemaakt_door = Goedgekeurd_door <tspan fill="#f37837">TO</tspan> <tspan fill="#fcc00a">"FS_Uitzondering"</tspan></text>
+        <text x="306" y="348" style="fill:#5f6890">COMMENT Totaal per leverancier</text>
+        <text x="306" y="376"><tspan fill="#f37837">SUMMARIZE ON</tspan> Leverancier_ID <tspan fill="#f37837">SUBTOTAL</tspan> Bedrag <tspan fill="#f37837">TO</tspan> <tspan fill="#fcc00a">"Totalen"</tspan></text>
+        <text x="306" y="404"><tspan fill="#f37837">CLOSE</tspan></text>
+      </g>
+      <rect x="304" y="164" width="2" height="22" fill="#f37837" class="pulse"/>
+
+      <!-- results -->
+      <rect x="240" y="440" width="960" height="1" fill="#252c4a"/>
+      <rect x="240" y="441" width="960" height="319" fill="#12172e"/>
+      <text class="r-ms" x="262" y="474" style="fill:#e8ebf7">Dubbel</text>
+      <rect x="318" y="460" width="96" height="22" rx="11" fill="rgba(243,120,55,.16)"/>
+      <text class="r-ms" x="366" y="475" text-anchor="middle" style="fill:#f7a06f">58 records</text>
+      <text class="r-ms" x="438" y="474">FS_Uitzondering</text>
+      <text class="r-ms" x="572" y="474">Totalen</text>
+
+      <g class="r-ms" style="letter-spacing:.04em">
+        <text x="262" y="518">LEVERANCIER_ID</text><text x="452" y="518">FACTUUR_NR</text><text x="628" y="518">BEDRAG</text><text x="778" y="518">DATUM</text><text x="928" y="518">GOEDGEKEURD</text>
+      </g>
+      <rect x="262" y="530" width="916" height="1" fill="#252c4a"/>
+      <rect x="252" y="540" width="936" height="34" rx="6" fill="rgba(243,120,55,.1)"/>
+      <rect x="252" y="578" width="936" height="34" rx="6" fill="rgba(243,120,55,.1)"/>
+      <g class="r-m">
+        <text x="262" y="562">V-20417</text><text x="452" y="562">F-2026-0381</text><text x="628" y="562">€ 12.480,00</text><text x="778" y="562">03-03-2026</text><text x="928" y="562">m.devries</text>
+        <text x="262" y="600">V-20417</text><text x="452" y="600">F-2026-0381</text><text x="628" y="600">€ 12.480,00</text><text x="778" y="600">17-03-2026</text><text x="928" y="600">m.devries</text>
+        <text x="262" y="638" style="fill:#8d94b3">V-31175</text><text x="452" y="638" style="fill:#8d94b3">F-2026-1152</text><text x="628" y="638" style="fill:#8d94b3">€ 3.215,50</text><text x="778" y="638" style="fill:#8d94b3">09-05-2026</text><text x="928" y="638" style="fill:#8d94b3">a.jansen</text>
+        <text x="262" y="676" style="fill:#8d94b3">V-31175</text><text x="452" y="676" style="fill:#8d94b3">F-2026-1152</text><text x="628" y="676" style="fill:#8d94b3">€ 3.215,50</text><text x="778" y="676" style="fill:#8d94b3">11-05-2026</text><text x="928" y="676" style="fill:#8d94b3">a.jansen</text>
+      </g>
+      <rect x="240" y="712" width="960" height="48" fill="#171d36"/>
+      <circle cx="264" cy="736" r="5" fill="#3cc47c"/>
+      <text class="r-ms" x="278" y="740">4.812.339 records gelezen  ·  100% van de populatie  ·  0,8 s</text>
+    </svg>
+  </div>
+</figure>

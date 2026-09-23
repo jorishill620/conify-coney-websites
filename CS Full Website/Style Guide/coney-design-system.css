@@ -1,0 +1,299 @@
+/* =============================================================
+   CONEY SOLUTIONS — DESIGN SYSTEM
+   v1.0 · Consultancy & support brand
+   -------------------------------------------------------------
+   One stylesheet, used by every page. Change a token here and it
+   updates everywhere. Framework-agnostic: works with plain HTML,
+   Astro, Eleventy, or any static generator.
+
+   SECTIONS
+   1. Design tokens (CSS variables)
+   2. Reset & base
+   3. Typography
+   4. Layout helpers
+   5. Buttons
+   6. Utilities (eyebrow, gradient text, reveal, icons)
+   7. Navigation & top bar
+   8. Hero
+   9. Cards & grids
+   10. Sections (approach, stats, quote, split, cta, footer)
+   11. Responsive
+   ============================================================= */
+
+/* 1. DESIGN TOKENS ------------------------------------------- */
+:root{
+  /* Brand colors */
+  --navy:#212c56;         /* primary background / text */
+  --navy-deep:#1a2447;
+  --navy-900:#141c39;     /* footer / top bar */
+  --white:#ffffff;
+  --red:#b8131a;          /* main accent */
+  --orange:#f37837;       /* backup accent */
+
+  /* Neutrals derived from navy */
+  --mist:#f4f6fb;         /* light section background */
+  --mist-2:#eef1f9;       /* chips / subtle fills */
+  --line:#e4e7f2;         /* borders */
+  --ink:#212c56;          /* body text on light */
+  --ink-soft:#4a5578;     /* secondary text */
+
+  /* Signature gradient */
+  --grad:linear-gradient(120deg, var(--red) 0%, var(--orange) 100%);
+  --grad-soft:linear-gradient(135deg, rgba(184,19,26,.12), rgba(243,120,55,.14));
+
+  /* Typography */
+  --font-head:'Montserrat', system-ui, sans-serif;
+  --font-body:'IBM Plex Sans', system-ui, sans-serif;
+
+  /* Type scale (fluid) */
+  --fs-display:clamp(2.5rem, 5vw, 3.9rem);
+  --fs-h1:clamp(2.2rem, 4.6vw, 3.4rem);
+  --fs-h2:clamp(1.9rem, 3.5vw, 2.75rem);
+  --fs-h3:1.5rem;
+  --fs-h4:1.15rem;
+  --fs-lead:1.16rem;
+  --fs-body:1rem;
+  --fs-small:.88rem;
+
+  /* Spacing scale */
+  --space-1:.5rem;  --space-2:1rem;  --space-3:1.5rem;
+  --space-4:2rem;   --space-5:3rem;  --space-6:4rem;  --space-7:5.5rem;
+
+  /* Radius */
+  --radius:22px;
+  --radius-sm:14px;
+  --radius-pill:100px;
+
+  /* Shadows */
+  --shadow:0 24px 60px -24px rgba(33,44,86,.35);
+  --shadow-sm:0 12px 30px -14px rgba(33,44,86,.28);
+
+  /* Container */
+  --container:1180px;
+  --gutter:92vw;
+}
+
+/* 2. RESET & BASE ------------------------------------------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+/* 3. TYPOGRAPHY --------------------------------------------- */
+h1,h2,h3,h4,h5{
+  font-family:var(--font-head);
+  line-height:1.1;
+  color:var(--navy);
+  letter-spacing:-.02em;
+}
+h1{font-size:var(--fs-h1);font-weight:800}
+h2{font-size:var(--fs-h2);font-weight:800}
+h3{font-size:var(--fs-h3);font-weight:700}
+h4{font-size:var(--fs-h4);font-weight:700}
+.lead{font-size:var(--fs-lead);color:var(--ink-soft)}
+.text-small{font-size:var(--fs-small)}
+
+/* 4. LAYOUT HELPERS ----------------------------------------- */
+.wrap{width:min(var(--container), var(--gutter));margin-inline:auto}
+.block{padding:var(--space-7) 0}
+.block--tight{padding:var(--space-5) 0}
+.bg-mist{background:var(--mist)}
+.bg-navy{background:var(--navy);color:#fff}
+.sec-head{max-width:640px;margin-bottom:var(--space-5)}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{margin:.7rem 0 1rem}
+.sec-head p{color:var(--ink-soft);font-size:1.06rem}
+.bg-navy .sec-head h2{color:#fff}
+.bg-navy .sec-head p{color:#c4cbe6}
+
+/* generic responsive grids */
+.grid{display:grid;gap:var(--space-3)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+/* 5. BUTTONS ------------------------------------------------ */
+/* Outlined variants use `outline` (drawn inside, no layout impact) instead of a
+   border, so filled buttons need no transparent border for size parity — which
+   means the gradient fills the pill edge-to-edge with no border seam. */
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--font-head);font-weight:700;font-size:.98rem;
+  padding:.95rem 1.6rem;border-radius:var(--radius-pill);
+  border:none;cursor:pointer;white-space:nowrap;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s, outline-color .25s;
+}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(184,19,26,.6)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 40px -14px rgba(184,19,26,.7)}
+.btn-ghost{background:transparent;color:var(--navy);outline:2px solid var(--line);outline-offset:-2px}
+.btn-ghost:hover{outline-color:var(--navy);transform:translateY(-3px)}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.btn-outline-light{background:transparent;color:#fff;outline:2px solid rgba(255,255,255,.35);outline-offset:-2px}
+.btn-outline-light:hover{outline-color:#fff;transform:translateY(-3px)}
+
+/* 6. UTILITIES ---------------------------------------------- */
+.eyebrow{
+  font-family:var(--font-head);font-weight:800;font-size:.78rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+}
+.eyebrow--orange{color:var(--orange)}
+.grad-text{
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+/* icon chip: rounded tinted square holding a line-style SVG */
+.icon-chip{
+  width:52px;height:52px;border-radius:16px;background:var(--grad-soft);
+  display:grid;place-items:center;
+}
+.icon-chip svg{width:27px;height:27px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-chip--solid{background:var(--grad)}
+.icon-chip--solid svg{stroke:#fff}
+/* pill tags */
+.tag{font-size:.76rem;font-weight:600;color:var(--navy);background:var(--mist-2);padding:.3rem .7rem;border-radius:var(--radius-pill)}
+/* scroll reveal (add .in via JS IntersectionObserver) */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+/* decorative dotted pattern (place inside a positioned parent) */
+.dots{position:absolute;inset:0;z-index:0;opacity:.6;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1.4px, transparent 1.4px);
+  background-size:26px 26px;}
+
+/* 7. NAVIGATION & TOP BAR ----------------------------------- */
+.topbar{background:var(--navy-900);color:#c9d0e8;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+.topbar a{color:var(--orange);font-weight:600}
+.topbar a:hover{text-decoration:underline}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-nav .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-head);font-weight:900;font-size:1.32rem;color:var(--navy);letter-spacing:-.03em}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:1.05rem;box-shadow:0 8px 18px -8px rgba(184,19,26,.7)}
+.brand .accent{color:var(--red)}
+.nav-links{list-style:none;display:flex;gap:2rem;align-items:center}
+.nav-links a{font-weight:600;font-size:.96rem;color:var(--ink-soft);position:relative;padding:.3rem 0}
+.nav-links a:hover,.nav-links a.active{color:var(--navy)}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--grad);transition:width .3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:1rem}
+.menu-btn{display:none;background:none;border:none;flex-direction:column;gap:5px}
+.menu-btn span{width:26px;height:2.5px;background:var(--navy);border-radius:3px;transition:.3s}
+
+/* 8. HERO --------------------------------------------------- */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:var(--space-7) 0 var(--space-6)}
+.hero .dots{opacity:.6}
+.hero-inner{position:relative;z-index:2}
+.blob{position:absolute;z-index:0;border-radius:46% 54% 60% 40%/48% 42% 58% 52%;filter:blur(40px);opacity:.5;animation:blobFloat 14s ease-in-out infinite}
+.blob--red{background:radial-gradient(circle at 30% 30%, var(--red), transparent 70%)}
+.blob--orange{background:radial-gradient(circle at 60% 40%, var(--orange), transparent 70%);animation-delay:-6s}
+@keyframes blobFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-26px) scale(1.06)}}
+.hero h1{color:#fff;font-size:var(--fs-display)}
+.hero .lead{color:#c4cbe6}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:.4rem .9rem;border-radius:var(--radius-pill);font-size:.82rem;font-weight:600;color:#d7deff}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(243,120,55,.28)}
+
+/* 9. CARDS & GRIDS ------------------------------------------ */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2.1rem;transition:transform .3s, box-shadow .3s, border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+/* service card with animated top rule */
+.card--service{position:relative;overflow:hidden}
+.card--service::before{content:'';position:absolute;top:0;left:0;width:100%;height:5px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.card--service:hover::before{transform:scaleX(1)}
+.card h3{margin-bottom:.55rem}
+.card p{color:var(--ink-soft);font-size:.97rem;margin-bottom:1.2rem}
+.card-link{font-family:var(--font-head);font-weight:700;color:var(--red);font-size:.92rem;display:inline-flex;align-items:center;gap:.4rem;transition:gap .25s}
+.card:hover .card-link{gap:.8rem}
+/* bullet list with gradient ticks */
+.ticklist{list-style:none;display:grid;gap:.7rem}
+.ticklist li{display:flex;gap:.6rem;color:var(--ink-soft);font-size:.97rem}
+.ticklist .tick{flex:none;width:22px;height:22px;border-radius:7px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:800}
+
+/* 10. SECTION PATTERNS -------------------------------------- */
+/* step (process) */
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius-sm);padding:1.6rem}
+.step .num{font-family:var(--font-head);font-weight:900;font-size:1.1rem;width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;margin-bottom:1rem;color:#fff}
+.step h4{color:#fff;margin-bottom:.5rem}
+.step p{color:#b7c0e2;font-size:.9rem}
+/* stat */
+.stat{text-align:center;padding:1.5rem 1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm)}
+.stat .n{font-family:var(--font-head);font-weight:900;font-size:2.6rem;line-height:1;color:var(--navy)}
+.stat .c{color:var(--ink-soft);font-size:.92rem;margin-top:.4rem}
+/* quote */
+.quote{background:var(--navy);border-radius:28px;padding:3.5rem;color:#fff;position:relative;overflow:hidden}
+.quote blockquote{position:relative;z-index:2;font-size:1.5rem;font-weight:500;line-height:1.5;max-width:60ch;margin:1.5rem 0 1.8rem}
+.quote .author{display:flex;align-items:center;gap:1rem;position:relative;z-index:2}
+.quote .avatar{width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:var(--font-head);font-weight:800}
+.quote .name{font-family:var(--font-head);font-weight:700}
+.quote .role{color:#b7c0e2;font-size:.88rem}
+/* tabs */
+.tab{font-family:var(--font-head);font-weight:700;font-size:.92rem;padding:.7rem 1.3rem;border-radius:var(--radius-pill);border:1px solid var(--line);background:#fff;color:var(--ink-soft);transition:.25s}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* cta band */
+.cta-band{background:var(--navy);color:#fff;border-radius:32px;padding:4rem;text-align:center;position:relative;overflow:hidden}
+.cta-band h2{color:#fff}
+.cta-band p{color:#c4cbe6;max-width:52ch;margin:1rem auto 2rem;position:relative;z-index:2}
+/* footer */
+.site-footer{background:var(--navy-900);color:#aeb7dd;padding:var(--space-6) 0 2rem}
+.site-footer h5{color:#fff;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.2rem;font-family:var(--font-head)}
+.site-footer a{display:block;color:#aeb7dd;font-size:.94rem;padding:.28rem 0}
+.site-footer a:hover{color:var(--orange)}
+
+/* 12. DATA WINDOW (browser/computer window with live data) - */
+.window{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.window__bar{display:flex;align-items:center;gap:.5rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+.window__bar .dot{width:11px;height:11px;border-radius:50%}
+.window__body{padding:1.3rem}
+.window__row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.window__row h4{margin:0}
+.window__live{font-size:.72rem;font-weight:700;color:#1a9c5b;background:#e7f7ee;padding:.2rem .55rem;border-radius:var(--radius-pill)}
+.window__chart{display:flex;align-items:flex-end;gap:.5rem;height:120px;margin:1rem 0;padding:1rem;background:var(--mist);border-radius:var(--radius-sm)}
+.window__chart .bar{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg, var(--orange), var(--red))}
+.window__list .li{display:flex;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--line);font-size:.9rem}
+.window__list .li b{color:var(--navy)}
+.window__badge{display:inline-block;font-size:.72rem;font-weight:600;color:var(--navy);background:var(--mist);padding:.15rem .5rem;border-radius:6px}
+
+/* 13. CODE BLOCK (dark, syntax-highlighted) ---------------- */
+.codeblock{background:var(--navy-900);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow);
+  font-family:ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;font-size:.86rem;line-height:1.85;overflow:auto}
+.codeblock .tabs{display:flex;gap:1.2rem;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:.7rem;margin-bottom:.9rem}
+.codeblock .tabs span{color:#8b95bd;font-size:.78rem;font-weight:500}
+.codeblock .tabs span.on{color:#fff}
+.codeblock pre{white-space:pre-wrap;color:#c9d3f5;margin:0}
+.tok-key{color:var(--orange)} .tok-fn{color:#78b4ff} .tok-str{color:#7fd6a0} .tok-com{color:#6b74a0;font-style:italic}
+
+/* 14. GLOW STAT BAND (navy background + red/orange glow) --- */
+.glowband{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:var(--radius);padding:4rem 2rem}
+.glowband__glow{position:absolute;inset:-40% 0 auto 0;height:420px;transform:skewY(-7deg);transform-origin:0 0;
+  background:radial-gradient(50% 80% at 80% 20%, rgba(243,120,55,.55), transparent 60%),
+             radial-gradient(45% 70% at 15% 30%, rgba(184,19,26,.5), transparent 60%)}
+.glowband__inner{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.glowband .n{font-family:var(--font-head);font-weight:900;font-size:3.2rem;letter-spacing:-.02em;line-height:1;color:#fff}
+.glowband .n em{font-style:normal;background:linear-gradient(120deg,#ffb27a,#ff6a6f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glowband .c{color:#b9c2e6;font-size:.96rem;margin-top:.3rem}
+
+/* 11. RESPONSIVE ------------------------------------------- */
+@media (max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:flex}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .site-nav.open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1.4rem;gap:1rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+}
+@media (max-width:560px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .cta-band,.quote{padding:2.2rem}
+  .block{padding:var(--space-6) 0}
+}
+@media (max-width:760px){
+  .glowband__inner{grid-template-columns:1fr;gap:1.6rem}
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coney Solutions — Style Guide · Option C · Stripe-style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#212c56; --navy-deep:#16204a; --navy-900:#0e1533;
+  --red:#b8131a; --orange:#f37837; --white:#ffffff;
+  --ink:#1a2340; --ink-soft:#5a6488; --line:#e7eaf3; --mist:#f6f8fc;
+  --sans:'Inter', system-ui, sans-serif;
+  --mono:'JetBrains Mono', monospace;
+  --r:12px; --r-lg:20px;
+  --shadow-card:0 50px 100px -20px rgba(33,44,86,.25), 0 30px 60px -30px rgba(33,44,86,.30);
+  --shadow-sm:0 2px 5px rgba(33,44,86,.08), 0 8px 24px -8px rgba(33,44,86,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1120px,90vw);margin-inline:auto}
+h1,h2,h3,h4{color:var(--navy);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+a{color:inherit;text-decoration:none}
+
+/* the signature skewed gradient */
+.gradient-band{position:absolute;left:0;right:0;top:0;height:760px;transform:skewY(-9deg);transform-origin:0 0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(40% 55% at 15% 10%, #f7a05a 0%, transparent 60%),
+    radial-gradient(45% 60% at 78% 4%, #b8131a 0%, transparent 55%),
+    radial-gradient(50% 70% at 100% 45%, #f37837 0%, transparent 55%),
+    radial-gradient(60% 80% at 30% 60%, #3a4a86 0%, transparent 60%),
+    linear-gradient(115deg, #2a3a72 0%, #212c56 8%, #7a1b3a 48%, #b8131a 70%, #f37837 100%);
+}
+.gradient-band::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.35) 34%, transparent 60%)}
+
+/* nav */
+.nav{position:relative;z-index:5}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;color:var(--navy);letter-spacing:-.03em}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--red),var(--orange));display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem}
+.nav-links{display:flex;gap:1.7rem;align-items:center;list-style:none}
+.nav-links a{font-weight:500;font-size:.95rem;color:var(--navy)}
+.nav-links a:hover{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:1.1rem}
+.link-arrow{font-weight:600;color:var(--navy);display:inline-flex;align-items:center;gap:.3rem}
+.link-arrow .ar{transition:transform .2s}
+.link-arrow:hover .ar{transform:translateX(4px)}
+
+/* buttons — Stripe pill style */
+.btn{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--sans);font-weight:600;font-size:.96rem;padding:.6rem 1.15rem;border-radius:100px;cursor:pointer;border:none;transition:transform .15s ease, box-shadow .15s ease, background .15s;white-space:nowrap}
+.btn-dark{background:var(--navy);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-dark:hover{transform:translateY(-1px);background:#2c396f;box-shadow:0 6px 18px -4px rgba(33,44,86,.5)}
+.btn-white{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.btn-white:hover{transform:translateY(-1px)}
+.btn-grad{background:linear-gradient(120deg,var(--red),var(--orange));color:#fff;box-shadow:0 8px 20px -6px rgba(184,19,26,.5)}
+.btn-grad:hover{transform:translateY(-1px);box-shadow:0 12px 26px -6px rgba(184,19,26,.6)}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(3px)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:5rem}
+.hero-inner{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:4rem 0 2rem}
+.pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);border:1px solid rgba(33,44,86,.1);border-radius:100px;padding:.35rem .85rem;font-size:.8rem;font-weight:600;color:var(--red);margin-bottom:1.5rem}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.grad-word{background:linear-gradient(110deg,var(--red),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:1.2rem;color:var(--ink-soft);margin:1.4rem 0 2rem;max-width:38ch}
+.hero-cta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+
+/* floating product UI card */
+.ui-card{position:relative;z-index:3;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-card);overflow:hidden}
+.ui-top{display:flex;align-items:center;gap:.5rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+.ui-top .d{width:11px;height:11px;border-radius:50%}
+.ui-body{padding:1.3rem}
+.ui-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.ui-row h4{font-size:1rem}
+.ui-row .live{font-size:.72rem;font-weight:700;color:#1a9c5b;background:#e7f7ee;padding:.2rem .55rem;border-radius:100px}
+.ui-chart{display:flex;align-items:flex-end;gap:.5rem;height:120px;margin:1rem 0;padding:1rem;background:var(--mist);border-radius:var(--r)}
+.ui-chart .bar{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(var(--orange),var(--red))}
+.ui-list .li{display:flex;justify-content:space-between;padding:.6rem 0;border-top:1px solid var(--line);font-size:.9rem}
+.ui-list .li span:last-child{font-weight:700;color:var(--navy)}
+.ui-badge{display:inline-block;font-size:.72rem;font-weight:600;color:var(--navy);background:var(--mist);padding:.15rem .5rem;border-radius:6px}
+
+/* logos */
+.logos{position:relative;z-index:3;padding:2.5rem 0 1rem;text-align:center}
+.logos p{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.3rem}
+.logos .row{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;align-items:center}
+.logos .row span{font-weight:800;font-size:1.35rem;color:#aab2cc;letter-spacing:-.02em}
+
+/* generic section */
+.sec{padding:5.5rem 0}
+.sec-mist{background:var(--mist)}
+.sec-head{max-width:640px;margin-bottom:3rem}
+.sec-head.center{margin-inline:auto;text-align:center}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--red);margin-bottom:.7rem}
+.sec-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.9rem}
+.sec-head p{font-size:1.08rem;color:var(--ink-soft)}
+
+/* feature three-up */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.feat .f-ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;margin-bottom:1.1rem}
+.feat .f-ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:1.2rem;margin-bottom:.5rem;letter-spacing:-.02em}
+.feat p{font-size:.96rem;color:var(--ink-soft);margin-bottom:1rem}
+.feat .lrn{font-weight:600;font-size:.92rem;color:var(--red);display:inline-flex;gap:.3rem}
+.feat .lrn .ar{transition:transform .2s}
+.feat .lrn:hover .ar{transform:translateX(4px)}
+
+/* code + copy */
+.code-sec{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.code-card{background:var(--navy-900);border-radius:var(--r-lg);padding:1.3rem;box-shadow:var(--shadow-card);font-family:var(--mono);font-size:.86rem;line-height:1.85;overflow:hidden}
+.code-card .tabs{display:flex;gap:1.2rem;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:.7rem;margin-bottom:.9rem}
+.code-card .tabs span{color:#8b95bd;font-size:.78rem;font-weight:500}
+.code-card .tabs span.on{color:#fff}
+.code-card pre{white-space:pre-wrap;color:#c9d3f5}
+.tok-key{color:var(--orange)}
+.tok-fn{color:#78b4ff}
+.tok-str{color:#7fd6a0}
+.tok-com{color:#6b74a0;font-style:italic}
+.code-copy h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.03em;margin-bottom:1rem}
+.code-copy p{color:var(--ink-soft);margin-bottom:1.3rem;font-size:1.02rem}
+.code-copy ul{list-style:none;display:grid;gap:.7rem}
+.code-copy li{display:flex;gap:.6rem;color:var(--ink);font-size:.98rem}
+.code-copy .ck{flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+
+/* stats skewed band */
+.statband{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:5rem 0}
+.statband .g{position:absolute;inset:-40% 0 auto 0;height:420px;transform:skewY(-7deg);transform-origin:0 0;
+  background:radial-gradient(50% 80% at 80% 20%, rgba(243,120,55,.55),transparent 60%),radial-gradient(45% 70% at 15% 30%, rgba(184,19,26,.5),transparent 60%)}
+.statband .inner{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.statband .n{font-size:3.2rem;font-weight:800;letter-spacing:-.03em;color:#fff}
+.statband .n em{font-style:normal;background:linear-gradient(120deg,#ffb27a,#ff6a6f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.statband .c{color:#b9c2e6;font-size:.96rem;margin-top:.3rem}
+
+/* foundations */
+.found{display:grid;gap:2.5rem}
+.swrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+.sw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
+.sw .c{height:64px}.sw .m{padding:.55rem .75rem}.sw b{display:block;font-size:.9rem}.sw span{font-size:.76rem;color:var(--ink-soft);font-family:var(--mono)}
+.tscale > div{padding:.5rem 0;border-top:1px dashed var(--line);display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.tscale .t{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);min-width:90px}
+
+/* cta */
+.cta{position:relative;overflow:hidden;border-radius:24px;background:var(--navy);color:#fff;padding:4rem;text-align:center}
+.cta .g{position:absolute;inset:-60% 0 auto 0;height:460px;transform:skewY(-8deg);transform-origin:0 0;
+  background:radial-gradient(45% 70% at 78% 25%, rgba(243,120,55,.6),transparent 60%),radial-gradient(45% 70% at 20% 20%, rgba(184,19,26,.55),transparent 60%)}
+.cta h2{position:relative;z-index:2;color:#fff;font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-.03em;margin-bottom:.8rem}
+.cta p{position:relative;z-index:2;color:#c9d3f5;max-width:52ch;margin:0 auto 2rem}
+.cta .row{position:relative;z-index:2;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+.footline{text-align:center;padding:2.4rem;font-size:.82rem;color:var(--ink-soft)}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .hero-inner,.code-sec{grid-template-columns:1fr}
+  .feat,.statband .inner{grid-template-columns:1fr}
+  .feat{gap:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO with signature skewed gradient -->
+<div class="hero">
+  <div class="gradient-band"></div>
+
+  <div class="wrap nav">
+    <div class="nav-inner">
+      <div class="brand"><span class="mark">C</span>Coney Solutions</div>
+      <ul class="nav-links">
+        <li><a href="#">Diensten</a></li>
+        <li><a href="#">Aanpak</a></li>
+        <li><a href="#">Voor wie</a></li>
+        <li><a href="#">Kennis</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="link-arrow" href="#">Inloggen <span class="ar">›</span></a>
+        <a class="btn btn-dark" href="#">Plan een kennismaking <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div>
+      <span class="pill"><span class="dot"></span>Consultancy &amp; support · sinds 2005</span>
+      <h1>Datagedreven <span class="grad-word">in control</span>, van dag één</h1>
+      <p class="sub">Wij helpen finance-, audit- en complianceteams om data-analyse en process mining slim in te zetten — en die kennis zelf in handen te houden.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#">Plan een kennismaking <span class="ar">→</span></a>
+        <a class="link-arrow" href="#" style="color:var(--red)">Bekijk onze diensten <span class="ar">›</span></a>
+      </div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-top"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span></div>
+      <div class="ui-body">
+        <div class="ui-row"><h4>Process &amp; control monitor</h4><span class="live">● live</span></div>
+        <div class="ui-chart">
+          <div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:55%"></div><div class="bar" style="height:88%"></div>
+          <div class="bar" style="height:64%"></div><div class="bar" style="height:96%"></div>
+          <div class="bar" style="height:74%"></div>
+        </div>
+        <div class="ui-list">
+          <div class="li"><span>Transacties geanalyseerd <span class="ui-badge">volledig</span></span><span>100%</span></div>
+          <div class="li"><span>Geautomatiseerde controls</span><span>24/7</span></div>
+          <div class="li"><span>Afwijkingen gesignaleerd</span><span>37</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap logos">
+    <p>Vertrouwd door teams bij</p>
+    <div class="row"><span>Shurgard</span><span>Centric</span><span>Rabobank</span></div>
+  </div>
+</div>
+
+<!-- FEATURE three-up -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Onze diensten</div>
+      <h2>Eén team, alles wat je nodig hebt voor grip op data</h2>
+      <p>Toolonafhankelijk advies en ondersteuning — wij kijken naar jouw vraag, niet naar een licentie.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <div class="f-ic" style="background:linear-gradient(135deg,var(--red),var(--orange))"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+        <h3>Advanced Analytics</h3>
+        <p>Ondersteuning bij complexe datatrajecten: controles rond migraties, control frameworks en diepgaande analyses.</p>
+        <a class="lrn" href="#">Ontdek meer <span class="ar">→</span></a>
+      </div>
+      <div>
+        <div class="f-ic" style="background:linear-gradient(135deg,var(--navy),#3a4a86)"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l3 9M16 7l-3 9"/></svg></div>
+        <h3>Process Mining</h3>
+        <p>Zie hoe processen daadwerkelijk verlopen. Wij brengen afwijkingen, bottlenecks en rework in kaart.</p>
+        <a class="lrn" href="#">Ontdek meer <span class="ar">→</span></a>
+      </div>
+      <div>
+        <div class="f-ic" style="background:linear-gradient(135deg,var(--orange),var(--red))"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 4.5-3 8.5-8 10-5-1.5-8-5.5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Data-driven GRC</h3>
+        <p>Van ad-hoc naar continuous. Governance, risk &amp; compliance onderbouwd met continuous monitoring.</p>
+        <a class="lrn" href="#">Ontdek meer <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE + COPY -->
+<section class="sec sec-mist">
+  <div class="wrap code-sec">
+    <div class="code-copy">
+      <div class="eyebrow">Herhaalbaar &amp; geborgd</div>
+      <h2>Analyses die je zelf blijft gebruiken</h2>
+      <p>We bouwen geen black box. Onze workflows zijn herhaalbaar, gedocumenteerd en overdraagbaar — zodat inzicht ná onze inzet in je eigen team zit.</p>
+      <ul>
+        <li><span class="ck">✓</span>Schaalbare, herbruikbare data pipelines</li>
+        <li><span class="ck">✓</span>Geautomatiseerde controls &amp; continuous monitoring</li>
+        <li><span class="ck">✓</span>Kennisoverdracht als vast onderdeel van elk traject</li>
+      </ul>
+    </div>
+    <div class="code-card">
+      <div class="tabs"><span class="on">workflow.py</span><span>controls.yaml</span><span>report.json</span></div>
+<pre><span class="tok-com"># herhaalbare datakwaliteitscontrole</span>
+<span class="tok-key">def</span> <span class="tok-fn">run_controls</span>(dataset):
+    checks = [
+        <span class="tok-str">"volledigheid"</span>,
+        <span class="tok-str">"duplicaten"</span>,
+        <span class="tok-str">"autorisatie"</span>,
+    ]
+    result = analytics.<span class="tok-fn">validate</span>(
+        data=dataset,
+        rules=checks,
+        monitor=<span class="tok-key">True</span>,   <span class="tok-com"># 24/7</span>
+    )
+    <span class="tok-key">return</span> result.<span class="tok-fn">flag_exceptions</span>()</pre>
+    </div>
+  </div>
+</section>
+
+<!-- STATS skewed band -->
+<section class="statband">
+  <div class="g"></div>
+  <div class="wrap inner">
+    <div><div class="n"><em>20+</em></div><div class="c">jaar ervaring in data-analyse</div></div>
+    <div><div class="n"><em>100%</em></div><div class="c">populatie i.p.v. steekproef</div></div>
+    <div><div class="n"><em>24/7</em></div><div class="c">continuous monitoring</div></div>
+  </div>
+</section>
+
+<!-- FOUNDATIONS (style-guide reference) -->
+<section class="sec">
+  <div class="wrap found">
+    <div class="sec-head"><div class="eyebrow">Foundations</div><h2>De bouwstenen van deze richting</h2><p>Stripe-geïnspireerd: luchtig, licht, met de kenmerkende schuine gradient — opgebouwd uit jouw merkkleuren.</p></div>
+
+    <div>
+      <div class="eyebrow">Kleuren</div>
+      <div class="swrow">
+        <div class="sw"><div class="c" style="background:var(--navy)"></div><div class="m"><b>Navy</b><span>#212c56</span></div></div>
+        <div class="sw"><div class="c" style="background:var(--red)"></div><div class="m"><b>Rood</b><span>#b8131a</span></div></div>
+        <div class="sw"><div class="c" style="background:var(--orange)"></div><div class="m"><b>Oranje</b><span>#f37837</span></div></div>
+        <div class="sw"><div class="c" style="background:linear-gradient(120deg,var(--red),var(--orange))"></div><div class="m"><b>Gradient</b><span>red → orange</span></div></div>
+        <div class="sw"><div class="c" style="background:var(--mist);border-bottom:1px solid var(--line)"></div><div class="m"><b>Mist</b><span>#f6f8fc</span></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow">Typografie — Inter (Stripe-achtig)</div>
+      <div class="tscale">
+        <div><span class="t">Display</span><span style="font-size:3rem;font-weight:800;letter-spacing:-.04em">Datagedreven in control</span></div>
+        <div><span class="t">H2</span><span style="font-size:1.9rem;font-weight:700;letter-spacing:-.03em">Advies &amp; ondersteuning</span></div>
+        <div><span class="t">Lead</span><span style="font-size:1.2rem;color:var(--ink-soft)">Grip krijgen op data.</span></div>
+        <div><span class="t">Body</span><span>Standaard bodytekst in Inter, met strakke tracking zoals Stripe.</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow">Buttons</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-dark">Plan een kennismaking <span class="ar">→</span></a>
+        <a class="btn btn-grad">Start nu <span class="ar">→</span></a>
+        <a class="btn btn-white" style="border:1px solid var(--line)">Neem contact op</a>
+        <a class="link-arrow" style="color:var(--red)">Bekijk cases <span class="ar">›</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="cta">
+      <div class="g"></div>
+      <h2>Zullen we kennismaken?</h2>
+      <p>Tijdens een vrijblijvend gesprek denken we graag met je mee over jouw data-, proces- of trainingsvraagstuk.</p>
+      <div class="row">
+        <a class="btn btn-grad" href="mailto:info@coneysolutions.nl">Maak een afspraak <span class="ar">→</span></a>
+        <a class="btn btn-white" href="tel:0031208519700">+31 (0)20 851 97 00</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footline">Coney Solutions · Style Guide Option C — “Stripe-style” · ter vergelijking</div>
+</body>
+</html>
