@@ -78,11 +78,15 @@ python3 _partials/build.py
   `_partials/incl-pill.html`.
 - **The hero scene on the homepage**: someone at a desk, in two phases (the
   pattern mercury.com uses).
-  1. *Pinned.* `.hs` is 260vh tall (220vh on a phone) and the stage inside it
+  1. *Pinned.* `.hs` is 200vh tall (180vh on a phone) and the stage inside it
      sticks, so scrolling scrubs the camera into the monitor: the visitor
-     controls the move, and scrolling back up reverses it.
-  2. *Landed.* At 42% of the section the screen fills the stage; between 46%
-     and 62% it settles into a rounded card with the caption underneath, and
+     controls the move, and scrolling back up reverses it. The first gentle
+     scroll down glides the page to `SNAP` (0.72) in `SNAP_MS`, so the camera
+     move costs a flick instead of a screenful of scrolling. It happens once
+     per page view; a hard fling (more than 40px in one scroll event), a scroll
+     up, a key press or a new touch hands control straight back.
+  2. *Landed.* At 45% of the section the screen fills the stage; between 50%
+     and 68% it settles into a rounded card with the caption underneath, and
      from there the three acts (raw data → workflow → dashboard) play on a
      15-second loop for as long as the section is on screen.
   In act 1 someone is at work: a cursor walks from file to file in four stops

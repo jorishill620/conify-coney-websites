@@ -1074,8 +1074,10 @@
     function smooth(v) { v = cl(v); return v * v * (3 - 2 * v); }
 
     /* Phase 1, as a share of the scroll through the section: the camera is
-       inside at 0.42, and the screen has settled into a card at 0.62. */
-    var ZOOM_TO = 0.42, CARD_FROM = 0.46, CARD_TO = 0.62;
+       inside at 0.45 and the screen has settled into a card at 0.68. The first
+       scroll down carries the visitor to SNAP, where the film is playing, so
+       the camera move costs a flick instead of a screenful of scrolling. */
+    var ZOOM_TO = 0.45, CARD_FROM = 0.5, CARD_TO = 0.68, SNAP = 0.72, SNAP_MS = 750;
 
     /* Phase 2: one turn of the film, in seconds. */
     var CYCLE = 15.0,
@@ -1194,11 +1196,43 @@
       if (visible) runLoop(true);
     }
     function onScroll() {
+      var y = window.pageYOffset, dy = y - seen;
+      seen = y;
       var now = performance.now();
-      if (now - ticking < 16) return;   // at most one update per frame's worth of scrolling
-      ticking = now;
-      update();
+      if (now - ticking >= 16) { ticking = now; update(); }   // at most one update per frame
+      // A gentle scroll gets the nudge; someone flinging the page past it is
+      // left alone.
+      if (dy > 2 && dy < 40 && !nudged && !touching) {
+        var r = hs.getBoundingClientRect(), span = hs.offsetHeight - stage.offsetHeight;
+        var p = span > 0 ? cl(-r.top / span) : 1;
+        // The hero is at the top of the screen and the camera has hardly moved.
+        if (r.top < 120 && p < 0.3) nudge(span, y);
+      }
     }
+
+    /* The nudge: one glide to the point where the film has landed. It plays
+       the camera move at a decent pace, and any scroll up or key press hands
+       control straight back. Scrolling on past it is free. */
+    var seen = 0, nudged = false, touching = false, gliding = false,
+        glideFrom = 0, glideTo = 0, glideT0 = 0, gRaf = 0, gTimer = 0;
+
+    function nudge(span, from) {
+      var to = Math.round(hs.offsetTop + span * SNAP);
+      if (to - from < 60) return;
+      nudged = true; gliding = true; glideFrom = from; glideTo = to;
+      glideT0 = performance.now();
+      glide();
+    }
+    function glide() {
+      cancelAnimationFrame(gRaf); clearTimeout(gTimer);
+      if (!gliding) return;
+      var e = cl((performance.now() - glideT0) / SNAP_MS);
+      window.scrollTo(0, glideFrom + (glideTo - glideFrom) * smooth(e));
+      update();                      // drive the camera ourselves, not via scroll events
+      if (e >= 1) { gliding = false; return; }
+      gRaf = requestAnimationFrame(glide); gTimer = setTimeout(glide, 40);
+    }
+    function stopGlide() { gliding = false; cancelAnimationFrame(gRaf); clearTimeout(gTimer); }
 
     var tm;
     function remeasure() {
@@ -1231,7 +1265,12 @@
     var frameAt = new URLSearchParams(location.search).get('desk');
     if (frameAt !== null) { frozen = true; running = false; frozenAt = parseFloat(frameAt) || 0; camera(1); shape(1); acts(frozenAt); return; }
 
+    seen = window.pageYOffset;
     addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('wheel', function (e) { if (gliding && e.deltaY < 0) stopGlide(); }, { passive: true });
+    addEventListener('keydown', stopGlide);
+    addEventListener('touchstart', function () { touching = true; stopGlide(); }, { passive: true });
+    addEventListener('touchend', function () { touching = false; }, { passive: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) {
         visible = e[0].isIntersecting;
