@@ -1,6 +1,6 @@
 <!--meta
 title: Vind een match voor mij · Conify
-desc:  Zes vragen, één minuut: ontdek welke software bij jouw vraagstuk past. KNIME, Diligent One, ACL Analytics, Process Science, Evidant of 3rdRisk.
+desc:  Zes vragen, één minuut: ontdek welke software bij jouw vraagstuk past. KNIME, Diligent One Platform, ACL Analytics, Process Science, Evidant of 3rdRisk.
 slug:  vind-een-match
 nav:
 body:  page page-match
@@ -24,7 +24,7 @@ crumbs: Vind een match
           <p class="match__meta" data-reveal data-delay="3">Ongeveer één minuut &middot; geen e-mailadres nodig</p>
           <ul class="match__lineup" aria-label="De oplossingen" data-reveal data-delay="4">
             <li style="--c:var(--p-knime)"><svg class="glyph" aria-hidden="true"><use href="#g-knime"/></svg>KNIME</li>
-            <li style="--c:var(--p-diligent)"><svg class="glyph" aria-hidden="true"><use href="#g-diligent"/></svg>Diligent One</li>
+            <li style="--c:var(--p-diligent)"><svg class="glyph" aria-hidden="true"><use href="#g-diligent"/></svg>Diligent One Platform</li>
             <li style="--c:var(--p-acl)"><svg class="glyph" aria-hidden="true"><use href="#g-acl"/></svg>ACL Analytics</li>
             <li style="--c:var(--p-process)"><svg class="glyph" aria-hidden="true"><use href="#g-process"/></svg>Process Science</li>
             <li style="--c:var(--p-evidant)"><svg class="glyph" aria-hidden="true"><use href="#g-evidant"/></svg>Evidant</li>
@@ -40,7 +40,7 @@ crumbs: Vind een match
              plugin turns them into the right WordPress addresses. -->
         <nav class="match__links" hidden aria-hidden="true">
           <a data-key="knime" href="knime.html">KNIME</a>
-          <a data-key="diligent" href="diligent.html">Diligent One</a>
+          <a data-key="diligent" href="diligent.html">Diligent One Platform</a>
           <a data-key="acl" href="acl-analytics.html">ACL Analytics</a>
           <a data-key="process" href="process-science.html">Process Science</a>
           <a data-key="evidant" href="evidant.html">Evidant</a>
@@ -63,13 +63,13 @@ crumbs: Vind een match
   <!-- QUESTIONS AND SCORING
        Each answer gives points to one or more products (score). The product with
        the most points is the match; the answer texts under "why" explain it.
-       "module" points a Diligent result to the most relevant Diligent One module.
+       "module" points a Diligent result to the most relevant Diligent One Platform module.
        Products: knime, diligent, acl, process, evidant, 3rdrisk. -->
   <script type="application/json" id="match-data">
 {
   "products": {
     "acl":      { "name": "ACL Analytics",   "color": "var(--p-acl)",      "icon": "g-acl",      "line": "Niet een steekproef. De hele populatie.",               "training": "ACL Analytics Basics en Advanced", "anchor": "training-acl" },
-    "diligent": { "name": "Diligent One",    "color": "var(--p-diligent)", "icon": "g-diligent", "line": "Grip op governance, risk en compliance. In één platform.", "training": "Trainingen in audit, risk en compliance management", "anchor": "training-diligent" },
+    "diligent": { "name": "Diligent One Platform",    "color": "var(--p-diligent)", "icon": "g-diligent", "line": "Grip op governance, risk en compliance. In één platform.", "training": "Trainingen in audit, risk en compliance management", "anchor": "training-diligent" },
     "knime":    { "name": "KNIME",           "color": "var(--p-knime)",    "icon": "g-knime",    "line": "Workflows die het maximale uit je data halen.",           "training": "KNIME-training, van introductie tot gevorderd", "anchor": "training-knime" },
     "process":  { "name": "Process Science", "color": "var(--p-process)",  "icon": "g-process",  "line": "Zie hoe je processen écht verlopen.",                     "training": "Training op maat voor je analisten", "anchor": "training-maatwerk" },
     "evidant":  { "name": "Evidant",         "color": "var(--p-evidant)",  "icon": "g-evidant",  "line": "Betrouwbare data onder elke analyse.",                     "training": "Training op maat voor je datateam", "anchor": "training-maatwerk" },
@@ -78,12 +78,12 @@ crumbs: Vind een match
   "modules": { "acm": "Audit & Controls Management", "ce": "Compliance & Ethics", "rsm": "Risk & Security Management" },
   "pairs": {
     "evidant+process":  "Evidant levert betrouwbare eventdata uit je systemen, Process Science maakt het proces zichtbaar.",
-    "acl+diligent":     "Analyses uit ACL Analytics landen direct in Diligent One, bij je audits en controls.",
+    "acl+diligent":     "Analyses uit ACL Analytics landen direct in Diligent One Platform, bij je audits en controls.",
     "3rdrisk+diligent": "3rdRisk hoort bij Diligent: leveranciersrisico's en je GRC-platform versterken elkaar.",
     "acl+knime":        "KNIME bereidt data voor en automatiseert, ACL Analytics toetst de hele populatie.",
     "knime+process":    "KNIME koppelt en schoont data op, Process Science maakt er procesinzicht van.",
     "evidant+knime":    "Evidant zet ERP-data om naar eventdata, KNIME automatiseert de rest van je analyses.",
-    "diligent+process": "Procesinzichten uit Process Science onderbouwen je risico's en controls in Diligent One."
+    "diligent+process": "Procesinzichten uit Process Science onderbouwen je risico's en controls in Diligent One Platform."
   },
   "questions": [
     { "id": "rol", "q": "Waar werk je?", "type": "one", "options": [
