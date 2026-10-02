@@ -163,6 +163,32 @@ def mark_current(header, slug, nav):
     return header
 
 
+# --- Which version of the site do we build? --------------------------------
+# V1 is what goes live. Work that is finished but held back stays in _src,
+# wrapped in a marker, so nothing is lost and switching it on is one line here:
+#
+#   <!--since:1.1 hero-film--> ... <!--/since:1.1-->    built from 1.1 onwards
+#   <!--until:1.1 hero-plain--> ... <!--/until:1.1-->   built before 1.1
+#
+# Raise VERSION to (1, 1) and every "since:1.1" block joins the site while the
+# "until:1.1" stand-ins drop out. BACKLOG.md says what is parked and why.
+VERSION = (1, 0)
+
+SINCE_RE = re.compile(r"[ \t]*<!--since:([\d.]+)[^>]*-->(.*?)<!--/since:\1-->[ \t]*\n?", re.S)
+UNTIL_RE = re.compile(r"[ \t]*<!--until:([\d.]+)[^>]*-->(.*?)<!--/until:\1-->[ \t]*\n?", re.S)
+
+
+def _ver(text):
+    return tuple(int(part) for part in text.split("."))
+
+
+def apply_version(text):
+    """Leave out what this version does not ship yet (and its stand-ins)."""
+    text = SINCE_RE.sub(lambda m: m.group(2) if VERSION >= _ver(m.group(1)) else "", text)
+    text = UNTIL_RE.sub(lambda m: m.group(2) if VERSION < _ver(m.group(1)) else "", text)
+    return text
+
+
 TILE_RE = re.compile(r"<!--tile:([\w-]+)-->(.*?)<!--/tile:\1-->", re.S)
 FEATURED_KEYS = ("knime", "diligent", "acl", "process", "evidant", "3rdrisk")
 
@@ -189,6 +215,7 @@ def build():
     names = sorted(f for f in os.listdir(SRC) if f.endswith(".html"))
     for name in names:
         meta, main = parse(os.path.join(SRC, name))
+        main = apply_version(main)
         slug = meta.get("slug") or os.path.splitext(name)[0]
         canonical = SITE + "/" if slug == "index" else "%s/%s" % (SITE, slug)
 

@@ -157,7 +157,7 @@ $IS_ADMIN = true;
 
 /* 3. Every page renders without PHP warnings */
 $IS_ADMIN = false;
-$viz_pages = array( 'knime', 'diligent', 'acl-analytics', 'process-science', 'evidant', '3rdrisk', 'vind-een-match' );
+$viz_pages = array( 'knime', 'diligent', 'acl-analytics', 'process-science', 'evidant', '3rdrisk', 'vind-een-match', 'over-ons' );
 foreach ( array_intersect_key( $con, array_flip( $main ) ) as $key => $id ) {
 	$Q = array( 'id' => $id ); $ENQ = array();
 	$file = apply_filters( 'template_include', '/theme/page.php' );

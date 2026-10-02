@@ -15,23 +15,19 @@ featured: 3rdrisk   # knime · diligent · acl · process · evidant · 3rdrisk 
          you scroll, which drives the camera move into the monitor. Height and
          stickiness only apply with JS and without prefers-reduced-motion, so
          the fallback is a normal hero. Scene: _partials/viz/desk-3rdrisk.html -->
-    <section class="tile tile--hero hs theme-navy" aria-labelledby="hero-h" style="--p:var(--yellow)">
-     <div class="hs__stage">
-      <!-- Slow drifting light behind the hero. Decorative; frozen under ?qa and
-           prefers-reduced-motion. Remove this div to switch it off. -->
+    <!-- HERO. V1 is the plain hero; the desk film is parked until a nicer
+         version is ready (BACKLOG.md). Both use _partials/hero-copy.html. -->
+    <!--until:1.1 hero-plain--><section class="tile tile--hero theme-navy" aria-labelledby="hero-h" style="--p:var(--yellow)">
       <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hs__copy">
-      <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
-      <h1 id="hero-h" class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h1>
-      <p class="tile__sub">Conify levert, implementeert en traint de software voor audit, risk, compliance en data-analyse. Eén partner, onafhankelijk advies over zes platformen.</p>
-      <div class="btn-row">
-        <a class="btn" href="over-ons.html#werkwijze">Wat doet Conify precies?</a>
-      </div>
-
-      </div><!-- /hs__copy -->
+      <!--#include hero-copy.html-->
+    </section><!--/until:1.1-->
+    <!--since:1.1 hero-film--><section class="tile tile--hero hs theme-navy" aria-labelledby="hero-h" style="--p:var(--yellow)">
+     <div class="hs__stage">
+      <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hs__copy"><!--#include hero-copy.html--></div>
       <!--#include viz/desk-3rdrisk.html-->
      </div><!-- /hs__stage -->
-    </section>
+    </section><!--/since:1.1-->
 
     <!-- FEATURED PRODUCT: set with "featured:" in the meta block above ======= -->
     <!--#featured-->
@@ -154,8 +150,8 @@ featured: 3rdrisk   # knime · diligent · acl · process · evidant · 3rdrisk 
       </section>
     </div>
 
-    <!-- KEUZEHULP: the one link to "Vind een match voor mij" ================ -->
-    <section class="tile tile--match theme-light" aria-labelledby="t-match" style="--bg:#fff;--p:var(--yellow)">
+    <!-- KEUZEHULP: hidden for V1. The page stays live at vind-een-match.html. -->
+    <!--since:1.1 keuzehulp-->    <section class="tile tile--match theme-light" aria-labelledby="t-match" style="--bg:#fff;--p:var(--yellow)">
       <p class="tile__eyebrow">Keuzehulp</p>
       <h2 id="t-match" class="tile__name">Vind een match voor mij<span class="yellow-dot">.</span></h2>
       <p class="tile__sub">Zes vragen, één minuut. Ontdek welke software bij jouw vraagstuk past.</p>
@@ -173,7 +169,7 @@ featured: 3rdrisk   # knime · diligent · acl · process · evidant · 3rdrisk 
           <span><svg class="glyph"><use href="#g-link"/></svg>Leveranciers beheersen</span>
         </div>
       </div>
-    </section>
+    </section><!--/since:1.1-->
   </div>
 
 

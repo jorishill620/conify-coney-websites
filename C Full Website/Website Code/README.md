@@ -339,3 +339,23 @@ autoplay; interactive visuals show their end result). Add `&y=1800` to shift the
 
 Partner logos and badges, client references or testimonials,
 legal texts, the scheduling link, and the English version (`/en/`).
+
+## Versions: what goes live, and what is parked
+
+`_partials/build.py` has one line that decides which version is built:
+
+```python
+VERSION = (1, 0)
+```
+
+Finished work that is held back stays in `_src/`, wrapped in a marker, so
+nothing is lost and nothing has to be copied to a second folder:
+
+```html
+<!--since:1.1 hero-film-->  ... built from version 1.1 onwards ... <!--/since:1.1-->
+<!--until:1.1 hero-plain--> ... built before version 1.1 ...      <!--/until:1.1-->
+```
+
+Raise `VERSION` to `(1, 1)` and every `since:1.1` block joins the site while the
+`until:1.1` stand-ins drop out. `BACKLOG.md` (repository root) lists what is
+parked and why.

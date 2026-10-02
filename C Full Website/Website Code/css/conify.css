@@ -428,6 +428,9 @@ strong,b{font-weight:600}
 /* Diligent One carries more copy, so its render is a size down. */
 .tile--dil .tile__art{width:min(64%,640px)}
 .tile--hero{min-height:clamp(600px,50vw,720px)}
+/* V1 hero: no film, so the copy sits in the middle of the tile. */
+.tile--hero:not(.hs){justify-content:center;min-height:clamp(460px,44vw,600px);padding-bottom:clamp(44px,5vw,64px)}
+
 /* Hero aura: four soft lights drifting behind the hero, plus a wide sheen that
    sweeps across it. Very low contrast, 45-70s loops, transform-only so it stays cheap. */
 .tile--hero{isolation:isolate}
