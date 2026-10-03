@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>processmining.nu | Process mining als abonnement</title>
+<meta name="description" content="Wij doen de process mining, jij krijgt de inzichten. Een vast maandbedrag, geen licenties, geen dataspecialist nodig. Gebouwd op Process Science en Evidant.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0f'/%3E%3Ccircle cx='9' cy='16' r='3' fill='%238b3dff'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%23fff'/%3E%3Cpath d='M12 16l8-6M12 16l8 6' stroke='%238b3dff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0f; --ink:#14141c; --line:#26262f; --white:#fff;
+  --purple:#8b3dff; --purple-hi:#a468ff; --tint:#efe6ff; --grey:#9a98a8; --paper:#f6f4fa;
+  --h:'Montserrat',system-ui,sans-serif; --b:'IBM Plex Sans',system-ui,sans-serif;
+  --r:24px; --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 var(--b);background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5.6vw,4.7rem)}
+h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
+.eyebrow{font:600 .8rem/1 var(--h);text-transform:uppercase;letter-spacing:.14em;color:var(--purple-hi);display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hl{color:var(--purple)}
+.glyph{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font:600 1rem/1 var(--h);background:var(--purple);color:#fff;border:2px solid var(--purple);transition:.2s;cursor:pointer}
+.btn:hover{background:var(--purple-hi);border-color:var(--purple-hi);transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(139,61,255,.6)}
+.btn--ghost{background:transparent;border-color:#3b3b48}
+.btn--ghost:hover{background:#fff;color:var(--black);border-color:#fff;box-shadow:none}
+.btn--dark{background:var(--black);border-color:var(--black)}
+.btn--dark:hover{background:#000;border-color:#000}
+.btn--white{background:#fff;color:var(--black);border-color:#fff}
+.btn--white:hover{background:var(--tint);border-color:var(--tint);box-shadow:none}
+.btn .glyph{width:18px;height:18px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.25s}
+.nav.solid{background:rgba(10,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font:800 1.3rem/1 var(--h);letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.logo b{color:var(--purple)}
+.logo svg{width:30px;height:30px}
+.menu{display:flex;gap:34px;font:500 .95rem var(--b);color:#d4d2de}
+.menu a:hover{color:#fff}
+.nav .btn{padding:12px 22px;font-size:.9rem}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+
+/* hero */
+.hero{position:relative;padding:170px 0 90px;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(900px 600px at 82% 30%,rgba(139,61,255,.32),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(139,61,255,.14),transparent 70%),var(--black)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000,transparent 80%)}
+.hero__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.hero p.lead{font-size:1.25rem;color:#cfcddb;max-width:34ch;margin:30px 0 38px}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero__note{margin-top:28px;display:flex;gap:22px;flex-wrap:wrap;color:var(--grey);font-size:.92rem}
+.hero__note span{display:flex;align-items:center;gap:8px}
+.hero__note .glyph{color:var(--purple-hi);width:18px;height:18px}
+.flow{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(139,61,255,.25))}
+.flow .edge{stroke:#3a3a4a;stroke-width:2;fill:none}
+.flow .edge.hot{stroke:var(--purple);stroke-width:3}
+.flow .node{fill:var(--ink);stroke:#3a3a4a;stroke-width:2}
+.flow .node.hot{stroke:var(--purple);fill:#1b1030}
+.flow text{font:600 13px var(--h);fill:#e9e7f3}
+.flow .sub{font:500 11px var(--b);fill:var(--grey)}
+.flow .dot{fill:#fff}
+.flow .pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);background:var(--ink);overflow:hidden;padding:26px 0}
+.marq__lbl{text-align:center;font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;color:var(--grey);margin-bottom:18px}
+.marq__track{display:flex;gap:64px;width:max-content;animation:scroll 32s linear infinite}
+.marq__track span{font:700 1.5rem var(--h);color:#58566a;white-space:nowrap;letter-spacing:-.02em}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.sec{padding:130px 0}
+.light{background:#fff;color:var(--black)}
+.light .eyebrow{color:var(--purple)}
+.paper{background:var(--paper);color:var(--black)}
+.paper .eyebrow{color:var(--purple)}
+
+/* statement */
+.statement{font:800 clamp(1.8rem,4.2vw,3.5rem)/1.15 var(--h);letter-spacing:-.02em;max-width:22ch}
+.statement em{font-style:normal;color:#c9c5d6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px;border-top:1px solid #e4e0ee;padding-top:50px}
+.stat b{display:block;font:800 clamp(2.6rem,5vw,4rem)/1 var(--h);color:var(--purple);letter-spacing:-.03em}
+.stat span{display:block;margin-top:10px;color:#55536a;max-width:26ch}
+
+/* steps */
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+.head p{max-width:42ch;color:#b9b7c8}
+.light .head p,.paper .head p{color:#55536a}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px 36px;counter-increment:s;transition:.25s}
+.step:hover{border-color:var(--purple);transform:translateY(-6px)}
+.step::before{content:"0" counter(s);display:block;font:800 3.2rem/1 var(--h);color:var(--purple);margin-bottom:46px;opacity:.9}
+.step h3{margin-bottom:12px}
+.step p{color:#b9b7c8;font-size:.97rem}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{background:#fff;border:1px solid #e4e0ee;border-radius:var(--r);padding:34px;position:relative;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(20,10,50,.25)}
+.card .ic{width:50px;height:50px;border-radius:14px;background:var(--tint);color:var(--purple);display:grid;place-items:center;margin-bottom:26px}
+.card h3{margin-bottom:10px}
+.card p{color:#55536a;font-size:.98rem}
+.c-a{grid-column:span 4}.c-b{grid-column:span 2}.c-c{grid-column:span 2}.c-d{grid-column:span 2}.c-e{grid-column:span 2}
+.card.dark{background:var(--black);color:#fff;border-color:var(--black)}
+.card.dark p{color:#b9b7c8}
+.card.dark .ic{background:#1d1233}
+.card.purple{background:var(--purple);border-color:var(--purple);color:#fff}
+.card.purple p{color:#efe6ff}
+.card.purple .ic{background:rgba(255,255,255,.18);color:#fff}
+.bars{display:flex;align-items:end;gap:10px;height:120px;margin-top:28px}
+.bars i{flex:1;background:linear-gradient(var(--purple),#5b1fc2);border-radius:8px 8px 0 0;animation:grow 1.4s ease both}
+.bars i:nth-child(odd){opacity:.55}
+@keyframes grow{from{height:0!important}}
+
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:38px 32px;display:flex;flex-direction:column}
+.plan.pop{background:var(--purple);border-color:var(--purple);position:relative;box-shadow:0 30px 70px -20px rgba(139,61,255,.55)}
+.plan .tag{position:absolute;top:-14px;left:32px;background:#fff;color:var(--purple);font:700 .72rem var(--h);letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+.plan h3{font-size:1.5rem}
+.plan .for{color:#b9b7c8;margin:8px 0 26px;font-size:.95rem;min-height:3em}
+.plan.pop .for{color:#efe6ff}
+.plan .amt{font:800 2.6rem/1 var(--h);letter-spacing:-.03em}
+.plan .amt small{font:500 1rem var(--b);color:#b9b7c8;letter-spacing:0}
+.plan.pop .amt small{color:#efe6ff}
+.plan .one{font-size:.88rem;color:var(--grey);margin:8px 0 28px}
+.plan.pop .one{color:#efe6ff}
+.plan ul{list-style:none;display:grid;gap:13px;margin-bottom:34px;flex:1}
+.plan li{display:flex;gap:12px;font-size:.96rem}
+.plan li .glyph{width:18px;height:18px;margin-top:3px;flex:none;color:var(--purple-hi)}
+.plan.pop li .glyph{color:#fff}
+.price__note{margin-top:30px;color:var(--grey);font-size:.92rem;text-align:center}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.aud a{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid #e4e0ee;border-radius:var(--r);padding:32px;transition:.25s}
+.aud a:hover{border-color:var(--purple);transform:translateY(-4px)}
+.aud .ic{flex:none;width:54px;height:54px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center}
+.aud a:hover .ic{background:var(--purple)}
+.aud h3{margin-bottom:8px}
+.aud p{color:#55536a;font-size:.97rem}
+
+/* engine */
+.engine{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.eng{border:1px solid var(--line);border-radius:var(--r);padding:40px;background:linear-gradient(160deg,#17102a,var(--ink) 60%)}
+.eng small{font:600 .75rem var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--purple-hi)}
+.eng h3{font-size:1.8rem;margin:14px 0 12px}
+.eng p{color:#b9b7c8}
+
+/* faq */
+.faq{max-width:860px}
+details{border-top:1px solid #d9d4e6;padding:26px 0}
+details:last-child{border-bottom:1px solid #d9d4e6}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:700 1.2rem/1.3 var(--h);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.8rem;line-height:1;color:var(--purple);transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:14px;color:#55536a;max-width:62ch}
+
+/* cta */
+.cta{background:var(--purple);color:#fff;text-align:center;padding:130px 0;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.28),transparent 45%)}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(2.4rem,6.4vw,5.2rem);max-width:15ch;margin:0 auto 26px}
+.cta p{max-width:46ch;margin:0 auto 40px;color:#f1e8ff;font-size:1.15rem}
+.cta .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta .btn--outline{background:transparent;border-color:rgba(255,255,255,.6)}
+.cta .btn--outline:hover{background:#fff;color:var(--purple);border-color:#fff}
+
+/* footer */
+footer{background:var(--black);padding:80px 0 40px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:60px}
+.foot p{color:var(--grey);max-width:30ch;margin-top:16px;font-size:.95rem}
+.foot h4{font:700 .8rem var(--h);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.foot ul{list-style:none;display:grid;gap:11px;color:var(--grey);font-size:.96rem}
+.foot a:hover{color:#fff}
+.legal{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--grey);font-size:.88rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq__track,.flow .pulse,.bars i{animation:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero__grid{grid-template-columns:1fr}
+  .hero{padding-top:130px;min-height:0}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .c-a,.c-b,.c-c,.c-d,.c-e{grid-column:span 2}
+  .c-b,.c-c,.c-d,.c-e{grid-column:span 1}
+  .price,.aud,.engine{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .menu,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.open .menu{display:grid;position:absolute;top:76px;left:0;right:0;background:var(--black);padding:20px 24px 30px;gap:20px;border-bottom:1px solid var(--line)}
+}
+@media (max-width:620px){
+  .sec{padding:84px 0}
+  .stats,.steps{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .c-a,.c-b,.c-c,.c-d,.c-e{grid-column:span 1}
+  .foot{grid-template-columns:1fr}
+  .marq__track span{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 7.5v9M18 11.5c0 4-6 3-12 5.500"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.400 8 8 9 4.600-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2 20c0-3.500 3-6 7-6s7 2.500 7 6"/><path d="M16 4.500a3.500 3.500 0 0 1 0 7M22 20c0-2.800-1.800-4.800-4.500-5.600"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.500A7 7 0 1 0 18 17.500M4 10h10M4 14h10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.300-4.300"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M3 12l5-5 4 3 4-3 5 5-8 8z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="processmining.nu">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#8b3dff"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/><path d="M12 16l8-6M12 16l8 6" stroke="#fff" stroke-width="2"/></svg>
+      <span>processmining<b>.nu</b></span>
+    </a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#wat-je-krijgt">Wat je krijgt</a>
+      <a href="#prijzen">Prijzen</a>
+      <a href="#voor-wie">Voor wie</a>
+      <a href="#faq">Vragen</a>
+    </nav>
+    <a class="btn" href="#contact">Plan een gesprek</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="glyph" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow rv">Process mining als abonnement</span>
+      <h1 class="rv">Wij doen de process mining. <span class="hl">Jij</span> krijgt de inzichten.</h1>
+      <p class="lead rv">Geen licenties, geen dataspecialist, geen maandenlang project. Een vast bedrag per maand en een team dat je processen doorlicht en blijft volgen.</p>
+      <div class="hero__cta rv">
+        <a class="btn" href="#contact">Vraag een gratis X-ray aan <svg class="glyph"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#prijzen">Bekijk de prijzen</a>
+      </div>
+      <div class="hero__note rv">
+        <span><svg class="glyph"><use href="#i-check"/></svg>Eerste inzichten in 4 weken</span>
+        <span><svg class="glyph"><use href="#i-check"/></svg>Licenties inbegrepen</span>
+        <span><svg class="glyph"><use href="#i-check"/></svg>Maandelijks opzegbaar na jaar 1</span>
+      </div>
+    </div>
+
+    <div class="rv" aria-hidden="true">
+      <svg class="flow" viewBox="0 0 520 440">
+        <path class="edge" d="M70 220 C130 220 130 90 190 90"/>
+        <path class="edge hot" d="M70 220 C130 220 130 220 190 220"/>
+        <path class="edge" d="M70 220 C130 220 130 350 190 350"/>
+        <path class="edge" d="M270 90 C330 90 330 140 380 140"/>
+        <path class="edge hot" d="M270 220 C330 220 330 220 380 220"/>
+        <path class="edge hot" d="M270 220 C330 220 330 300 380 300"/>
+        <path class="edge" d="M270 350 C330 350 330 300 380 300"/>
+        <path class="edge" d="M380 140 L450 140 L450 220 L420 220"/>
+        <g>
+          <circle cx="40" cy="220" r="30" class="node hot"/><text x="40" y="224" text-anchor="middle">Start</text>
+          <rect x="190" y="68" width="80" height="44" rx="12" class="node"/><text x="230" y="95" text-anchor="middle">Bestel</text>
+          <rect x="190" y="198" width="80" height="44" rx="12" class="node hot"/><text x="230" y="225" text-anchor="middle">Factuur</text>
+          <rect x="190" y="328" width="80" height="44" rx="12" class="node"/><text x="230" y="355" text-anchor="middle">Herstel</text>
+          <rect x="380" y="118" width="80" height="44" rx="12" class="node"/><text x="420" y="145" text-anchor="middle">Goedkeur</text>
+          <rect x="380" y="198" width="80" height="44" rx="12" class="node hot"/><text x="420" y="225" text-anchor="middle">Betaal</text>
+          <rect x="380" y="278" width="80" height="44" rx="12" class="node"/><text x="420" y="305" text-anchor="middle">Dubbel?</text>
+        </g>
+        <circle class="pulse" cx="270" cy="328" r="6" fill="#8b3dff"/>
+        <text class="sub" x="230" y="392" text-anchor="middle">12% via herstelroute</text>
+        <circle class="pulse" cx="460" cy="278" r="6" fill="#8b3dff"/>
+        <text class="sub" x="420" y="344" text-anchor="middle">afwijking gevonden</text>
+        <circle class="dot" r="5"><animateMotion dur="5s" repeatCount="indefinite" path="M70 220 C130 220 130 220 190 220 L270 220 C330 220 330 220 380 220"/></circle>
+        <circle class="dot" r="4" opacity=".7"><animateMotion dur="6.5s" begin="-1s" repeatCount="indefinite" path="M70 220 C130 220 130 90 190 90 L270 90 C330 90 330 140 380 140"/></circle>
+        <circle class="dot" r="4" opacity=".7"><animateMotion dur="6s" begin="-2s" repeatCount="indefinite" path="M70 220 C130 220 130 350 190 350 L270 350 C330 350 330 300 380 300"/></circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq" aria-label="Werkt met je bestaande systemen">
+  <p class="marq__lbl">Wij lezen de data uit jouw systemen</p>
+  <div class="marq__track" aria-hidden="true">
+    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
+    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
+  </div>
+</div>
+
+<!-- STATEMENT -->
+<section class="sec light">
+  <div class="wrap">
+    <span class="eyebrow rv">Het probleem</span>
+    <p class="statement rv">Je kocht de software. <em>Maar niemand heeft tijd om er iets mee te doen.</em></p>
+    <div class="stats">
+      <div class="stat rv"><b>4 wkn</b><span>van eerste dataset tot een bespreekbaar beeld van je proces</span></div>
+      <div class="stat rv"><b>1 prijs</b><span>per proces per maand, zonder verrassingen of losse licentiefacturen</span></div>
+      <div class="stat rv"><b>0 fte</b><span>die jij hoeft vrij te maken voor data-extractie en modelleren</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec" id="werkwijze">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Werkwijze</span><h2 class="rv">Van ruwe data naar <span class="hl">besluit</span>.</h2></div>
+      <p class="rv">Wij nemen het hele traject uit handen. Jij en je team komen binnen voor het gesprek over wat je ermee doet.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Kies je proces</h3><p>Inkoop tot betaling, order tot cash, claims of incidenten. We bepalen samen waar de pijn zit en wat het moet opleveren.</p></div>
+      <div class="step rv"><h3>Wij halen de data op</h3><p>Onze data-engineers extraheren en transformeren de systeemdata naar een betrouwbare eventlog, met volledige herleidbaarheid.</p></div>
+      <div class="step rv"><h3>Wij analyseren</h3><p>Afwijkingen, doorlooptijden, herwerk, controle-overtredingen. Je ziet wat er echt gebeurt, niet wat het handboek zegt.</p></div>
+      <div class="step rv"><h3>Jij handelt, wij volgen</h3><p>Elke maand een sessie met concrete acties. De dashboard blijft live, dus je ziet direct of het werkt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="sec paper" id="wat-je-krijgt">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Wat je krijgt</span><h2 class="rv">Een compleet team, <br>zonder de vaste lasten.</h2></div>
+      <p class="rv">Alles wat je nodig hebt voor process mining zit in het abonnement.</p>
+    </div>
+    <div class="bento">
+      <div class="card dark c-a rv">
+        <div class="ic"><svg class="glyph"><use href="#i-chart"/></svg></div>
+        <h3>Een live dashboard van je proces</h3>
+        <p>Doorlooptijden, varianten en afwijkingen, elke maand ververst. Klik van het grote beeld naar de individuele casus.</p>
+        <div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:92%"></i><i style="height:66%"></i><i style="height:100%"></i></div>
+      </div>
+      <div class="card c-b rv"><div class="ic"><svg class="glyph"><use href="#i-db"/></svg></div><h3>Data-engineering</h3><p>Extractie en transformatie met Evidant, herleidbaar en reproduceerbaar.</p></div>
+      <div class="card c-c rv"><div class="ic"><svg class="glyph"><use href="#i-layers"/></svg></div><h3>Process Science inbegrepen</h3><p>Je krijgt de kracht van het platform zonder licentie te beheren.</p></div>
+      <div class="card purple c-d rv"><div class="ic"><svg class="glyph"><use href="#i-users"/></svg></div><h3>Een vaste analist</h3><p>Eén aanspreekpunt dat jouw organisatie leert kennen.</p></div>
+      <div class="card c-e rv"><div class="ic"><svg class="glyph"><use href="#i-shield"/></svg></div><h3>Controles op 100%</h3><p>Test de hele populatie in plaats van een steekproef. Handig voor audit en compliance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Onder de motorkap</span><h2 class="rv">Beproefde technologie.</h2></div>
+      <p class="rv">Wij werken met twee platforms die elkaar aanvullen: de ene zet data klaar, de andere maakt hem inzichtelijk.</p>
+    </div>
+    <div class="engine">
+      <div class="eng rv"><small>Analyse</small><h3>Process Science</h3><p>Process mining en procesanalyse in de cloud. Van procesmodel tot oorzaakanalyse en simulatie.</p></div>
+      <div class="eng rv"><small>Datalaag</small><h3>Evidant DTR</h3><p>De Data Transform Refinery maakt van complexe systeemdata betrouwbare, analyseklare eventdata.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="prijzen" style="background:var(--ink);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Prijzen</span><h2 class="rv">Helder, per proces.</h2></div>
+      <p class="rv">Geen gebruikersaantallen, geen uurtjes-factuurtjes. Je betaalt voor het proces dat je wilt doorgronden.</p>
+    </div>
+    <div class="price">
+      <div class="plan rv">
+        <h3>Scan</h3>
+        <p class="for">Ontdek in vier weken wat er in één proces speelt.</p>
+        <div class="amt">v.a. € 7.500</div>
+        <p class="one">eenmalig</p>
+        <ul>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Eén proces, één data-extractie</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Analyse en rapport</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Bevindingen-workshop</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Verrekend bij abonnement</li>
+        </ul>
+        <a class="btn btn--ghost" href="#contact">Start met een scan</a>
+      </div>
+      <div class="plan pop rv">
+        <span class="tag">Meest gekozen</span>
+        <h3>Monitor</h3>
+        <p class="for">Eén proces blijvend onder controle, met maandelijkse acties.</p>
+        <div class="amt">v.a. € 2.250 <small>/ maand</small></div>
+        <p class="one">+ eenmalige onboarding, looptijd 12 maanden</p>
+        <ul>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Maandelijkse data-verversing</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Live dashboard</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Maandelijkse inzichtsessie</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Kwartaalplan voor verbetering</li>
+        </ul>
+        <a class="btn btn--white" href="#contact">Plan een gesprek</a>
+      </div>
+      <div class="plan rv">
+        <h3>Continuous</h3>
+        <p class="for">Meerdere processen en doorlopende controles voor audit en GRC.</p>
+        <div class="amt">v.a. € 5.500 <small>/ maand</small></div>
+        <p class="one">tot 3 processen, + onboarding</p>
+        <ul>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Alles uit Monitor</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Continue controlemonitoring</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Extra analistuuren op afroep</li>
+          <li><svg class="glyph"><use href="#i-check"/></svg>Actietracking</li>
+        </ul>
+        <a class="btn btn--ghost" href="#contact">Vraag een voorstel</a>
+      </div>
+    </div>
+    <p class="price__note">Indicatieve prijzen, excl. btw. De definitieve prijs hangt af van het aantal bronsystemen en de complexiteit van het proces.</p>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="sec light" id="voor-wie">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Voor wie</span><h2 class="rv">Gemaakt voor teams die <span class="hl">cijfers</span> moeten verantwoorden.</h2></div>
+    </div>
+    <div class="aud">
+      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-euro"/></svg></div><div><h3>Finance en shared service centers</h3><p>Inkoop tot betaling, order tot cash en record to report. Minder herwerk, snellere betaling en dubbele betalingen eruit.</p></div></a>
+      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-search"/></svg></div><div><h3>Internal audit</h3><p>Toets de hele populatie in plaats van een steekproef en monitor controles doorlopend.</p></div></a>
+      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-shield"/></svg></div><div><h3>Risk en compliance</h3><p>Zie waar processen afwijken van beleid, met bewijs dat je kunt delen met toezichthouders.</p></div></a>
+      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-handshake"/></svg></div><div><h3>Accountants en adviseurs</h3><p>Bied process mining aan je eigen klanten aan, onder jouw naam, zonder zelf een team op te bouwen.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec paper" id="faq">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow rv">Vragen</span><h2 class="rv">Goed om te weten.</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Wat heb ik zelf nodig?</summary><p>Toegang tot de data van het proces en een contactpersoon die de uitkomsten kan vertalen naar actie. Wij regelen de extractie, de modellering en de analyse.</p></details>
+      <details><summary>Blijft mijn data veilig?</summary><p>Ja. We werken in een afgeschermde omgeving, leggen vast wie waar bij kan en maken afspraken over opslag en verwijdering in een verwerkersovereenkomst.</p></details>
+      <details><summary>Moet ik zelf licenties kopen?</summary><p>Nee. Het gebruik van Process Science en Evidant zit in je abonnement. Je ontvangt één factuur.</p></details>
+      <details><summary>Hoe snel zie ik resultaat?</summary><p>Na ongeveer vier weken bespreken we de eerste bevindingen. Daarna ververst het beeld elke maand.</p></details>
+      <details><summary>Kan ik het later zelf overnemen?</summary><p>Dat kan. Via onze Academy leiden we je team op en dragen we kennis over, zodat je op termijn zelfstandig verder kunt.</p></details>
+      <details><summary>Wie zit erachter?</summary><p>processmining.nu is een dienst van Coney Solutions, met meer dan twintig jaar ervaring in data-analyse en data-driven GRC.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Zie wat je proces echt doet.</h2>
+    <p class="rv">Stuur ons een voorbeeldextract en je krijgt binnen een week drie afwijkingen terug, gratis en zonder verplichtingen.</p>
+    <div class="btn-row rv">
+      <a class="btn btn--dark" href="mailto:info@processmining.nu?subject=Gratis%20X-ray">Vraag je gratis X-ray aan <svg class="glyph"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--outline" href="mailto:info@processmining.nu?subject=Kennismaking">Plan een kennismaking</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span>processmining<b>.nu</b></span></a>
+        <p>Process mining als abonnement. Wij doen het werk, jij krijgt de inzichten.</p>
+      </div>
+      <div><h4>Dienst</h4><ul><li><a href="#werkwijze">Werkwijze</a></li><li><a href="#wat-je-krijgt">Wat je krijgt</a></li><li><a href="#prijzen">Prijzen</a></li></ul></div>
+      <div><h4>Voor wie</h4><ul><li><a href="#voor-wie">Finance</a></li><li><a href="#voor-wie">Internal audit</a></li><li><a href="#voor-wie">Accountants</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:info@processmining.nu">info@processmining.nu</a></li><li><a href="#faq">Veelgestelde vragen</a></li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 processmining.nu, een dienst van Coney Solutions</span><span>Privacy &middot; Voorwaarden</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  function s(){nav.classList.toggle('solid',window.scrollY>20)}
+  s();addEventListener('scroll',s,{passive:true});
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  nav.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+})();
+</script>
+</body>
+</html>

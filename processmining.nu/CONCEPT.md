@@ -1,0 +1,67 @@
+# processmining.nu — concept
+
+Status: first draft, 3 Oct 2026. Pricing and numbers are **hypotheses to validate**, not quotes.
+
+## 1. The idea in one line
+Process mining as a managed service: a fixed monthly subscription, and we do the mining. The client gets findings, a live dashboard and a monthly decision meeting, without buying licences, hiring a specialist or building a data pipeline.
+
+## 2. Why it can work
+- Most mid-market and many enterprise organisations buy a process mining licence and then stall: nobody has the time or skill to extract event logs, model them and turn them into actions.
+- Coney Solutions already does this work (insourcing and co-sourcing). The subscription packages it into a repeatable product with a predictable price.
+- Process Science (mining and analysis) plus Evidant DTR (extraction and transformation of ERP/system data into event logs) cover the whole chain, so we can deliver end to end.
+
+## 3. Positioning
+"Process mining, geregeld." We run it, you act on it.
+- Not a tool vendor, not a long-term detacheerder: a service with a fixed price and a clear output.
+- Knowledge transfer stays an option (Academy), but the default is "done for you".
+- Tool-neutral framing in the copy; Process Science and Evidant are named as the engine underneath.
+
+## 4. Target customers (ICP)
+Primary: Dutch organisations of roughly 300–5,000 FTE running an ERP/workflow system, with no process mining team.
+1. **Finance & shared service centres** — purchase-to-pay, order-to-cash, record-to-report. Clearest ROI (duplicate payments, late payments, rework, touchless rate).
+2. **Internal audit & risk/compliance** — full-population testing instead of samples, continuous controls monitoring. Strong link with data-driven GRC.
+3. **Accountancy and advisory firms** — resell or white-label the service to their own clients as a new advisory line.
+4. **Secondary:** insurance and logistics operations (claims, order handling), ServiceNow/Salesforce-heavy service desks.
+
+Buyer: CFO, Head of Finance/Controller, Head of Internal Audit, Process owner. Typical trigger: audit finding, ERP migration, cost programme, failed in-house pilot.
+
+## 5. Offer and pricing model
+Pricing per **process per year** (not per user): it matches the value, and the client can't be surprised by seat growth.
+
+| Package | What | Indicative price |
+|---|---|---|
+| **Scan** | One process, one extraction, 4-week analysis, findings workshop and report. The entry offer and the lead generator. | one-off €7,500–12,500 (credited against a subscription if signed within 60 days) |
+| **Monitor** | One process kept live: monthly data refresh, dashboard, monthly insight session, quarterly improvement plan. | €2,250–3,000 / month, 12-month term, plus onboarding €5,000 |
+| **Continuous** | Up to 3 processes, controls monitoring for audit/GRC, priority analyst hours, action tracking. | €5,500–7,500 / month, plus onboarding |
+| **Partner / white-label** | For accountancy firms: multi-client set-up, shared branding, volume rate. | custom |
+
+Rules of thumb
+- Process Science and Evidant licences are bundled into the price; the client never sees a licence invoice. Needs checking against partner terms (resale/managed-service rights) before launch.
+- Target gross margin 55–65% once 6+ clients share the data pipeline templates.
+- Land with Scan, convert to Monitor; Continuous is the expansion path. Annual prepay gets a discount of about 8%.
+- Extra processes = a clear add-on price. No hidden hours.
+
+## 6. Go-to-market
+1. **Free "Process X-ray"** (30 minutes, one sample extract): a quick look at a P2P or O2C sample to show 3 deviations. Gate for the Scan.
+2. **LinkedIn-led content** from Joris and colleagues: short teardown posts ("wat een factuur écht doet in SAP"), monthly.
+3. **Audit and finance communities:** NBA/IIA-NL/FD-type events, webinars with auditors, guest talks.
+4. **Outbound to a named list** of ~150 Dutch SAP/Oracle/Exact finance organisations, with a personalised X-ray offer.
+5. **Partners:** accountancy firms and ERP implementers, plus Conify's existing KNIME/Diligent/ACL relationships.
+6. **Proof:** case studies from Shurgard, Centric and Rabobank work — only with each client's written permission. Until then use anonymised examples.
+
+KPIs for the first 12 months: 40 X-rays, 12 Scans, 6 subscriptions, ~€200k ARR.
+
+## 7. Branding
+- **Name:** processmining.nu — descriptive, exact-match domain, "nu" signals "now / immediately" in Dutch. Wordmark: `processmining` in white, `.nu` in purple.
+- **Palette:** black `#0a0a0f`, white `#ffffff`, bright purple `#8b3dff` (hover `#a468ff`), soft purple tint `#efe6ff`, grey `#9a98a8`.
+- **Type:** Montserrat headings (800), IBM Plex Sans body — same as the Conify/Coney family so the sites feel related.
+- **Voice:** direct, short sentences, no jargon first. Dutch copy, English version after approval.
+- **Imagery:** flow diagrams and event-log motifs in purple lines on black; no stock photos, no emojis; line icons only.
+- **Signature element:** the purple "process thread" — a node-and-line animation in the hero that is reused as a divider.
+
+## 8. Open questions for Joris
+1. Which legal entity and brand family? This is a managed service, but the CLAUDE.md rule says tool licensing goes to Conify. Suggest: sell the service via processmining.nu, run by Coney, with the licences held by Conify. Needs a decision.
+2. Resale/managed-service terms with Process Science and Evidant.
+3. Are the price bands in line with Coney's day rates?
+4. Which client names may be used publicly?
+5. legencymedia.com could not be opened from the build environment, so the style reference is based on a description. Send screenshots of the parts you like most and I'll match them more closely.
