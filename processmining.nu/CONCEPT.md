@@ -73,4 +73,11 @@ One continuous SVG path drawn by scroll, no library (plain JS + `requestAnimatio
 - **Draw:** `stroke-dasharray` = path length, `stroke-dashoffset` set every frame from scroll. The pen tip sits at 62% of the viewport height. Deviation from a plain `progress = (scroll - start)/(end - start)`: progress is mapped per segment, so the tip stays at the scroll line on vertical runs and each horizontal shift is drawn while the tip crosses a 160px band (otherwise the long horizontal runs make the tip lag behind).
 - **Start / end:** hollow ring in the hero (scales 0.4 to 1 in 600ms once drawing starts); solid end dot with halo inside the CTA block, shown at 100%. Gradient with a hard purple-to-white switch at the top of the CTA block.
 - **Accessibility:** `prefers-reduced-motion` shows the fully drawn, static line.
+- **Process-map layer (our addition):** each section boundary carries a process-step node (Bestelling, Goederenontvangst, Factuur, Goedkeuring, Betaling, Controle, Afgesloten) with an illustrative case count, lit purple as the pen tip passes it. A white "case" dot with a pulse rides the pen tip. Three thin branches split off and rejoin the line: two grey rework/skip routes and one purple deviation ("goedkeuring overgeslagen"). All numbers are illustrative demo data and the footer says so. Reduced-motion shows everything lit and static.
 - **Not built yet (from the reference):** logo rows that speed up with scroll velocity, photo parallax, a one-off drawn connection diagram.
+
+### Further process-mining ideas (not built)
+- Stroke thickness by case frequency on the busiest stretches.
+- Event-log rows (`INV-20418 · Factuur ontvangen · 09:14`) drifting in the margins next to the "Wij halen de data op" step.
+- A timeline scale beside the line that ends in "doorlooptijd 28 dagen to 9 dagen".
+- Section-specific shapes: the line splits into four nodes in Werkwijze and three paths in Prijzen.

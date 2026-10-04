@@ -202,12 +202,28 @@ main#top{position:relative}
 #tring{fill:var(--black);stroke:var(--purple);transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:transform .6s cubic-bezier(.16,1,.3,1)}
 #tring.on{transform:scale(1)}
 #tdot{fill:#fff;stroke:var(--purple);opacity:0}
+
+.tnode rect{fill:#14141c;stroke:#3a3a4a;stroke-width:2;transition:fill .3s,stroke .3s}
+.tnode text{font:700 13px Montserrat,system-ui,sans-serif;fill:#9a98a8;transition:fill .3s}
+.tnode text.ct{font:500 11px 'IBM Plex Sans',system-ui,sans-serif}
+.tnode.on rect{fill:var(--purple);stroke:var(--purple-hi)}
+.tnode.on text{fill:#fff}
+.tbr{fill:none;stroke:#7a7690;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
+.tbr.hot{stroke:var(--purple-hi);stroke-width:4}
+.tchip{opacity:0;transition:opacity .5s .5s}
+.tchip.on{opacity:1}
+.tchip rect{fill:#14141c;stroke:#7a7690;stroke-width:1.5}
+.tchip.hot rect{fill:var(--purple);stroke:var(--purple-hi)}
+.tchip text{font:600 11px 'IBM Plex Sans',system-ui,sans-serif;fill:#e9e7f3}
+#tcase{fill:#fff;stroke:var(--purple)}
+#tpulse{fill:none;stroke:var(--purple-hi);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:tpulse 1.6s ease-out infinite}
+@keyframes tpulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
 .card,.step,.plan,.eng,.aud a{position:relative;z-index:2}
 .hero__art{position:relative;padding-top:110px}
 #ring-anchor{position:absolute;left:50%;top:10px;width:0;height:0}
 .marq__view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 @media (max-width:980px){.hero__art{padding-top:56px}#ring-anchor{top:8px}}
-@media (prefers-reduced-motion:reduce){#tring{transition:none}}
+@media (prefers-reduced-motion:reduce){#tring,.tnode rect,.tnode text,.tbr,.tchip{transition:none}#tpulse{animation:none}}
 
 /* responsive */
 @media (max-width:980px){
@@ -504,7 +520,7 @@ main#top{position:relative}
       <div><h4>Voor wie</h4><ul><li><a href="#voor-wie">Finance</a></li><li><a href="#voor-wie">Internal audit</a></li><li><a href="#voor-wie">Accountants</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:info@processmining.nu">info@processmining.nu</a></li><li><a href="#faq">Veelgestelde vragen</a></li></ul></div>
     </div>
-    <div class="legal"><span>&copy; 2026 processmining.nu, een dienst van Coney Solutions</span><span>Privacy &middot; Voorwaarden</span></div>
+    <div class="legal"><span>&copy; 2026 processmining.nu, een dienst van Coney Solutions</span><span>Procesvisualisaties zijn illustratief &middot; Privacy &middot; Voorwaarden</span></div>
   </div>
 </footer>
 
@@ -534,9 +550,14 @@ main#top{position:relative}
     '<stop id="g1" offset="0" stop-color="#8b3dff"/><stop id="g2" offset="1" stop-color="#8b3dff"/>'+
     '<stop id="g3" offset="1" stop-color="#ffffff"/><stop id="g4" offset="1" stop-color="#ffffff"/></linearGradient></defs>'+
     '<path id="tpath" fill="none" stroke="url(#tg)" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<circle id="tring"/><circle id="tdot"/>';
+    '<g id="tx"></g><circle id="tring"/><circle id="tdot"/><circle id="tpulse" style="display:none"/><circle id="tcase" style="display:none"/>';
   page.insertBefore(svg,page.firstChild);
-  var path=svg.querySelector('#tpath'),ring=svg.querySelector('#tring'),dot=svg.querySelector('#tdot');
+  var path=svg.querySelector('#tpath'),ring=svg.querySelector('#tring'),dot=svg.querySelector('#tdot'),tx=svg.querySelector('#tx'),cse=svg.querySelector('#tcase'),pls=svg.querySelector('#tpulse');
+  var nodes=[],brs=[];
+  var LABELS=['Bestelling','Goederenontvangst','Factuur','Goedkeuring','Betaling','Controle','Afgesloten'];
+  var COUNTS=['1.240','1.240','1.186','1.102','1.098','1.081','1.081'];
+  var BR={1:{t:'herstelroute \u00b7 12%'},3:{t:'goedkeuring overgeslagen \u00b7 4%',hot:1},5:{t:'dubbele betaling? \u00b7 1,2%'}};
+  function mk(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
   var len=0,knots=[],endT=0,pageTop=0,ready=false,queued=false;
 
   function pos(el){var x=0,y=0;while(el&&el!==page){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}}
@@ -565,10 +586,10 @@ main#top{position:relative}
     var xL=contentLeft/2,xR=W-xL;                             /* runs sit in the page margins */
     var a=pos(anchor),cx=a.x,cy=a.y,ringR=sw*2.5;
 
-    var pts=[[cx,cy],[xR,cy]],cur=xR;
+    var pts=[[cx,cy],[xR,cy]],cur=xR,shiftYs=[];
     page.querySelectorAll('[data-shift]').forEach(function(sec){
       var yb=pos(sec).y,next=cur===xR?xL:xR;                  /* shifts happen in the gap between sections */
-      pts.push([cur,yb],[next,yb]);cur=next;
+      pts.push([cur,yb],[next,yb]);shiftYs.push(yb);cur=next;
     });
     var end=page.querySelector('[data-end]'),ep=pos(end);
     var dy=ep.y+end.offsetHeight*0.5;
@@ -596,15 +617,49 @@ main#top{position:relative}
       segs.push({l:L,h:pts[i][1]===pts[i-1][1],y1:pts[i][1],last:i===pts.length-1,nextH:i<pts.length-1&&pts[i+1][1]===pts[i][1]});
       poly+=L;
     }
-    var k=len/poly,t=cy,l=0;knots=[{t:t,l:0}];
+    var k=len/poly,t=cy,l=0,mids=[],first=true;knots=[{t:t,l:0}];
     segs.forEach(function(s){
       var tn;
       if(s.h)tn=t+160;
       else if(s.last)tn=Math.max(dy,t+1);
       else tn=Math.max(s.y1-(s.nextH?80:0),t+1);
-      l+=s.l*k;knots.push({t:tn,l:l});t=tn;
+      var l0=l;l+=s.l*k;knots.push({t:tn,l:l});t=tn;
+      if(s.h){if(first)first=false;else mids.push((l0+l)/2)}
     });
     endT=t;
+
+    /* process-map layer: step nodes on the thread, rework/deviation branches beside it, the travelling case */
+    while(tx.firstChild)tx.removeChild(tx.firstChild);
+    nodes=[];brs=[];
+    var compact=W<700;
+    cse.setAttribute('r',Math.max(sw*.7,5));cse.setAttribute('stroke-width',Math.max(sw*.25,3));
+    pls.setAttribute('r',Math.max(sw*.7,5)*1.4);
+    mids.forEach(function(mid,i){
+      var yb=shiftYs[i],lab=LABELS[i]||'';
+      var w=compact?lab.length*7+26:Math.max(112,lab.length*8.4+40),h=compact?28:50;
+      var br=BR[i];
+      if(br){
+        var bw=Math.max(80,Math.min(260,W*.18)),off=compact?34:56,side=(i%4===1)?1:-1;
+        var xa=W/2+side*(w/2+30),xb=xa+side*bw;
+        xb=Math.max(W*.12,Math.min(W*.88,xb));
+        var bp=mk('path',{class:'tbr'+(br.hot?' hot':''),d:rounded([[xa,yb],[xa,yb-off],[xb,yb-off],[xb,yb]],16)},tx);
+        var bl=bp.getTotalLength();bp.style.strokeDasharray=bl;bp.style.strokeDashoffset=bl;
+        var chip=null;
+        if(!compact){
+          var cw=br.t.length*7+30;
+          chip=mk('g',{class:'tchip'+(br.hot?' hot':''),transform:'translate('+((xa+xb)/2-cw/2)+' '+(yb-off-11)+')'},tx);
+          mk('rect',{width:cw,height:22,rx:11},chip);
+          var ct=mk('text',{x:cw/2,y:15,'text-anchor':'middle'},chip);ct.textContent=br.t;
+        }
+        brs.push({path:bp,len:bl,chip:chip,mid:mid});
+      }
+      var g=mk('g',{class:'tnode',transform:'translate('+(W/2-w/2)+' '+(yb-h/2)+')'},tx);
+      mk('rect',{width:w,height:h,rx:14},g);
+      var t1=mk('text',{x:w/2,y:compact?18.5:22,'text-anchor':'middle'},g);t1.textContent=lab;
+      if(compact)t1.style.fontSize='11px';
+      else{var t2=mk('text',{x:w/2,y:38,'text-anchor':'middle',class:'ct'},g);t2.textContent=COUNTS[i]+' cases'}
+      nodes.push({el:g,l:mid});
+    });
     ready=true;draw();
   }
 
@@ -625,6 +680,13 @@ main#top{position:relative}
     path.style.strokeDashoffset=len-l;
     if(l>0)ring.classList.add('on');else ring.classList.remove('on');
     dot.style.opacity=l>=len-0.5?1:0;
+    nodes.forEach(function(n){n.el.classList.toggle('on',l>=n.l)});
+    brs.forEach(function(b){var on=l>=b.mid;b.path.style.strokeDashoffset=on?0:b.len;if(b.chip)b.chip.classList.toggle('on',on)});
+    if(!reduce&&l>0&&l<len-0.5){
+      var pt=path.getPointAtLength(l);
+      cse.setAttribute('cx',pt.x);cse.setAttribute('cy',pt.y);pls.setAttribute('cx',pt.x);pls.setAttribute('cy',pt.y);
+      cse.style.display=pls.style.display='';
+    }else cse.style.display=pls.style.display='none';
   }
   function queue(){if(!queued){queued=true;requestAnimationFrame(draw)}}
 
