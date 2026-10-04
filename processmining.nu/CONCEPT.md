@@ -65,3 +65,12 @@ KPIs for the first 12 months: 40 X-rays, 12 Scans, 6 subscriptions, ~€200k ARR
 3. Are the price bands in line with Coney's day rates?
 4. Which client names may be used publicly?
 5. legencymedia.com could not be opened from the build environment, so the style reference is based on a description. Send screenshots of the parts you like most and I'll match them more closely.
+
+## 9. Signature animation: the scroll thread
+One continuous SVG path drawn by scroll, no library (plain JS + `requestAnimationFrame`, inline SVG). Implemented in `index.html`.
+- **Overlay:** one absolutely positioned SVG over the page (`pointer-events:none`, `overflow:visible`), above section backgrounds, behind cards/panels (`z-index` 1 vs 2). The viewBox matches the page's pixel size.
+- **Path:** orthogonal, round caps, 32px stroke on desktop (10px tablet, 6px mobile), corner radius 2x stroke snapped to 16. Vertical runs sit in the page margins; horizontal shifts sit at section boundaries (7 sections marked `data-shift`). Route is measured at runtime and rebuilt on resize, font load and layout change (ResizeObserver).
+- **Draw:** `stroke-dasharray` = path length, `stroke-dashoffset` set every frame from scroll. The pen tip sits at 62% of the viewport height. Deviation from a plain `progress = (scroll - start)/(end - start)`: progress is mapped per segment, so the tip stays at the scroll line on vertical runs and each horizontal shift is drawn while the tip crosses a 160px band (otherwise the long horizontal runs make the tip lag behind).
+- **Start / end:** hollow ring in the hero (scales 0.4 to 1 in 600ms once drawing starts); solid end dot with halo inside the CTA block, shown at 100%. Gradient with a hard purple-to-white switch at the top of the CTA block.
+- **Accessibility:** `prefers-reduced-motion` shows the fully drawn, static line.
+- **Not built yet (from the reference):** logo rows that speed up with scroll velocity, photo parallax, a one-off drawn connection diagram.

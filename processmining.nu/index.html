@@ -195,6 +195,20 @@ footer{background:var(--black);padding:80px 0 40px}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq__track,.flow .pulse,.bars i{animation:none}html{scroll-behavior:auto}}
 
+
+/* scroll thread */
+main#top{position:relative}
+.thread{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+#tring{fill:var(--black);stroke:var(--purple);transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+#tring.on{transform:scale(1)}
+#tdot{fill:#fff;stroke:var(--purple);opacity:0}
+.card,.step,.plan,.eng,.aud a{position:relative;z-index:2}
+.hero__art{position:relative;padding-top:110px}
+#ring-anchor{position:absolute;left:50%;top:10px;width:0;height:0}
+.marq__view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media (max-width:980px){.hero__art{padding-top:56px}#ring-anchor{top:8px}}
+@media (prefers-reduced-motion:reduce){#tring{transition:none}}
+
 /* responsive */
 @media (max-width:980px){
   .hero__grid{grid-template-columns:1fr}
@@ -276,8 +290,9 @@ footer{background:var(--black);padding:80px 0 40px}
       </div>
     </div>
 
-    <div class="rv" aria-hidden="true">
-      <svg class="flow" viewBox="0 0 520 440">
+    <div class="hero__art rv">
+      <span id="ring-anchor"></span>
+      <svg class="flow" viewBox="0 0 520 440" aria-hidden="true">
         <path class="edge" d="M70 220 C130 220 130 90 190 90"/>
         <path class="edge hot" d="M70 220 C130 220 130 220 190 220"/>
         <path class="edge" d="M70 220 C130 220 130 350 190 350"/>
@@ -310,14 +325,14 @@ footer{background:var(--black);padding:80px 0 40px}
 <!-- MARQUEE -->
 <div class="marq" aria-label="Werkt met je bestaande systemen">
   <p class="marq__lbl">Wij lezen de data uit jouw systemen</p>
-  <div class="marq__track" aria-hidden="true">
+  <div class="marq__view"><div class="marq__track" aria-hidden="true">
     <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
     <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
-  </div>
+  </div></div>
 </div>
 
 <!-- STATEMENT -->
-<section class="sec light">
+<section class="sec light" data-shift>
   <div class="wrap">
     <span class="eyebrow rv">Het probleem</span>
     <p class="statement rv">Je kocht de software. <em>Maar niemand heeft tijd om er iets mee te doen.</em></p>
@@ -330,7 +345,7 @@ footer{background:var(--black);padding:80px 0 40px}
 </section>
 
 <!-- STEPS -->
-<section class="sec" id="werkwijze">
+<section class="sec" id="werkwijze" data-shift>
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Werkwijze</span><h2 class="rv">Van ruwe data naar <span class="hl">besluit</span>.</h2></div>
@@ -346,7 +361,7 @@ footer{background:var(--black);padding:80px 0 40px}
 </section>
 
 <!-- BENTO -->
-<section class="sec paper" id="wat-je-krijgt">
+<section class="sec paper" id="wat-je-krijgt" data-shift>
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Wat je krijgt</span><h2 class="rv">Een compleet team, <br>zonder de vaste lasten.</h2></div>
@@ -368,7 +383,7 @@ footer{background:var(--black);padding:80px 0 40px}
 </section>
 
 <!-- ENGINE -->
-<section class="sec">
+<section class="sec" data-shift>
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Onder de motorkap</span><h2 class="rv">Beproefde technologie.</h2></div>
@@ -382,7 +397,7 @@ footer{background:var(--black);padding:80px 0 40px}
 </section>
 
 <!-- PRICING -->
-<section class="sec" id="prijzen" style="background:var(--ink);border-block:1px solid var(--line)">
+<section class="sec" id="prijzen" data-shift style="background:var(--ink);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Prijzen</span><h2 class="rv">Helder, per proces.</h2></div>
@@ -435,7 +450,7 @@ footer{background:var(--black);padding:80px 0 40px}
 </section>
 
 <!-- AUDIENCE -->
-<section class="sec light" id="voor-wie">
+<section class="sec light" id="voor-wie" data-shift>
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Voor wie</span><h2 class="rv">Gemaakt voor teams die <span class="hl">cijfers</span> moeten verantwoorden.</h2></div>
@@ -450,7 +465,7 @@ footer{background:var(--black);padding:80px 0 40px}
 </section>
 
 <!-- FAQ -->
-<section class="sec paper" id="faq">
+<section class="sec paper" id="faq" data-shift>
   <div class="wrap">
     <div class="head"><div><span class="eyebrow rv">Vragen</span><h2 class="rv">Goed om te weten.</h2></div></div>
     <div class="faq rv">
@@ -465,7 +480,7 @@ footer{background:var(--black);padding:80px 0 40px}
 </section>
 
 <!-- CTA -->
-<section class="cta" id="contact">
+<section class="cta" id="contact" data-end>
   <div class="wrap">
     <h2 class="rv">Zie wat je proces echt doet.</h2>
     <p class="rv">Stuur ons een voorbeeldextract en je krijgt binnen een week drie afwijkingen terug, gratis en zonder verplichtingen.</p>
@@ -504,6 +519,122 @@ footer{background:var(--black);padding:80px 0 40px}
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+})();
+</script>
+
+<script>
+/* Scroll thread: one page-wide SVG path, revealed at the scroll position (no library, no easing). */
+(function(){
+  var page=document.getElementById('top'),anchor=document.getElementById('ring-anchor');
+  if(!page||!anchor||!document.createElementNS)return;
+  var NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','thread');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">'+
+    '<stop id="g1" offset="0" stop-color="#8b3dff"/><stop id="g2" offset="1" stop-color="#8b3dff"/>'+
+    '<stop id="g3" offset="1" stop-color="#ffffff"/><stop id="g4" offset="1" stop-color="#ffffff"/></linearGradient></defs>'+
+    '<path id="tpath" fill="none" stroke="url(#tg)" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<circle id="tring"/><circle id="tdot"/>';
+  page.insertBefore(svg,page.firstChild);
+  var path=svg.querySelector('#tpath'),ring=svg.querySelector('#tring'),dot=svg.querySelector('#tdot');
+  var len=0,knots=[],endT=0,pageTop=0,ready=false,queued=false;
+
+  function pos(el){var x=0,y=0;while(el&&el!==page){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}}
+
+  /* rounded orthogonal path: shorten both sides of every corner by r and join with an arc */
+  function rounded(pts,r){
+    var d='M'+pts[0][0]+' '+pts[0][1];
+    for(var i=1;i<pts.length-1;i++){
+      var a=pts[i-1],b=pts[i],c=pts[i+1];
+      var l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);
+      var rr=Math.min(r,l1/2,l2/2);
+      var d1=[(b[0]-a[0])/l1,(b[1]-a[1])/l1],d2=[(c[0]-b[0])/l2,(c[1]-b[1])/l2];
+      var sweep=(d1[0]*d2[1]-d1[1]*d2[0])>0?1:0;
+      d+=' L'+(b[0]-d1[0]*rr)+' '+(b[1]-d1[1]*rr)+' A'+rr+' '+rr+' 0 0 '+sweep+' '+(b[0]+d2[0]*rr)+' '+(b[1]+d2[1]*rr);
+    }
+    var e=pts[pts.length-1];return d+' L'+e[0]+' '+e[1];
+  }
+
+  function layout(){
+    var W=page.clientWidth,H=page.offsetHeight;
+    pageTop=page.getBoundingClientRect().top+window.scrollY;
+    var wrap=page.querySelector('.wrap');
+    var contentLeft=wrap.getBoundingClientRect().left-page.getBoundingClientRect().left+parseFloat(getComputedStyle(wrap).paddingLeft);
+    var sw=contentLeft>=100?32:(W>=700?10:6);                 /* thinner on tablet and mobile */
+    var r=Math.max(16,Math.round(sw*2/16)*16);                /* 2x stroke, snapped to 16 */
+    var xL=contentLeft/2,xR=W-xL;                             /* runs sit in the page margins */
+    var a=pos(anchor),cx=a.x,cy=a.y,ringR=sw*2.5;
+
+    var pts=[[cx,cy],[xR,cy]],cur=xR;
+    page.querySelectorAll('[data-shift]').forEach(function(sec){
+      var yb=pos(sec).y,next=cur===xR?xL:xR;                  /* shifts happen in the gap between sections */
+      pts.push([cur,yb],[next,yb]);cur=next;
+    });
+    var end=page.querySelector('[data-end]'),ep=pos(end);
+    var dy=ep.y+end.offsetHeight*0.5;
+    pts.push([cur,dy]);
+
+    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    path.setAttribute('d',rounded(pts,r));path.setAttribute('stroke-width',sw);
+    len=path.getTotalLength();
+    path.style.strokeDasharray=len;
+
+    /* hard colour switch at the top of the CTA block */
+    var o=Math.min(1,ep.y/H);
+    svg.querySelector('#tg').setAttribute('y2',H);
+    ['g2','g3','g4'].forEach(function(id,i){svg.querySelector('#'+id).setAttribute('offset',i<2?o:1)});
+    svg.querySelector('#g4').setAttribute('offset',1);
+
+    ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',ringR);ring.setAttribute('stroke-width',sw);
+    dot.setAttribute('cx',cur);dot.setAttribute('cy',dy);dot.setAttribute('r',Math.max(sw*.9,8));dot.setAttribute('stroke-width',Math.max(sw*.4,4));
+
+    /* scroll -> length map: the pen tip stays at the scroll line on vertical runs;
+       each horizontal shift is drawn while the tip crosses a 160px band around the boundary */
+    var poly=0,segs=[];
+    for(var i=1;i<pts.length;i++){
+      var L=Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]);
+      segs.push({l:L,h:pts[i][1]===pts[i-1][1],y1:pts[i][1],last:i===pts.length-1,nextH:i<pts.length-1&&pts[i+1][1]===pts[i][1]});
+      poly+=L;
+    }
+    var k=len/poly,t=cy,l=0;knots=[{t:t,l:0}];
+    segs.forEach(function(s){
+      var tn;
+      if(s.h)tn=t+160;
+      else if(s.last)tn=Math.max(dy,t+1);
+      else tn=Math.max(s.y1-(s.nextH?80:0),t+1);
+      l+=s.l*k;knots.push({t:tn,l:l});t=tn;
+    });
+    endT=t;
+    ready=true;draw();
+  }
+
+  function draw(){
+    queued=false;if(!ready)return;
+    var l;
+    if(reduce)l=len;
+    else{
+      var t=window.scrollY-pageTop+window.innerHeight*0.62;   /* tip sits ~62% down the screen */
+      if(t<=knots[0].t)l=0;
+      else if(t>=endT)l=len;
+      else{
+        var i=1;while(i<knots.length-1&&knots[i].t<=t)i++;
+        var p=knots[i-1],q=knots[i];
+        l=p.l+(t-p.t)/(q.t-p.t)*(q.l-p.l);
+      }
+    }
+    path.style.strokeDashoffset=len-l;
+    if(l>0)ring.classList.add('on');else ring.classList.remove('on');
+    dot.style.opacity=l>=len-0.5?1:0;
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+
+  var rl=0;function relayout(){cancelAnimationFrame(rl);rl=requestAnimationFrame(layout)}
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',relayout);
+  addEventListener('load',relayout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+  if('ResizeObserver' in window)new ResizeObserver(relayout).observe(page);
+  requestAnimationFrame(function(){requestAnimationFrame(layout)});
 })();
 </script>
 </body>
