@@ -225,6 +225,13 @@ main#top{position:relative}
 @media (max-width:980px){.hero__art{padding-top:56px}#ring-anchor{top:8px}}
 @media (prefers-reduced-motion:reduce){#tring,.tnode rect,.tnode text,.tbr,.tchip{transition:none}#tpulse{animation:none}}
 
+.sgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.flowpanel{position:relative;z-index:2;margin:0;padding:26px 26px 18px;border-radius:var(--r);color:#fff;
+  background:radial-gradient(420px 260px at 85% 10%,rgba(139,61,255,.35),transparent 70%),var(--black)}
+.flowpanel figcaption{font:600 .78rem/1.4 var(--h);letter-spacing:.1em;text-transform:uppercase;color:#cfcddb;margin-bottom:6px}
+.flowpanel figcaption span{color:var(--grey);text-transform:none;letter-spacing:0;font-family:var(--b);font-weight:400}
+.flowpanel .flow{filter:none}
+@media (max-width:980px){.sgrid{grid-template-columns:1fr;gap:40px}}
 /* responsive */
 @media (max-width:980px){
   .hero__grid{grid-template-columns:1fr}
@@ -308,7 +315,30 @@ main#top{position:relative}
 
     <div class="hero__art rv">
       <span id="ring-anchor"></span>
-      <svg class="flow" viewBox="0 0 520 440" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq" aria-label="Werkt met je bestaande systemen">
+  <p class="marq__lbl">Wij lezen de data uit jouw systemen</p>
+  <div class="marq__view"><div class="marq__track" aria-hidden="true">
+    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
+    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
+  </div></div>
+</div>
+
+<!-- STATEMENT -->
+<section class="sec light" data-shift>
+  <div class="wrap">
+    <div class="sgrid">
+      <div>
+        <span class="eyebrow rv">Het probleem</span>
+        <p class="statement rv">Je kocht de software. <em>Maar niemand heeft tijd om er iets mee te doen.</em></p>
+      </div>
+      <figure class="flowpanel rv">
+        <figcaption>Wat wij zichtbaar maken: inkoop tot betaling <span>(voorbeeld)</span></figcaption>
+        <svg class="flow" viewBox="0 0 520 440" role="img" aria-label="Voorbeeld van een procesmap met een afwijkende herstelroute en een dubbele betaling">
         <path class="edge" d="M70 220 C130 220 130 90 190 90"/>
         <path class="edge hot" d="M70 220 C130 220 130 220 190 220"/>
         <path class="edge" d="M70 220 C130 220 130 350 190 350"/>
@@ -334,24 +364,8 @@ main#top{position:relative}
         <circle class="dot" r="4" opacity=".7"><animateMotion dur="6.5s" begin="-1s" repeatCount="indefinite" path="M70 220 C130 220 130 90 190 90 L270 90 C330 90 330 140 380 140"/></circle>
         <circle class="dot" r="4" opacity=".7"><animateMotion dur="6s" begin="-2s" repeatCount="indefinite" path="M70 220 C130 220 130 350 190 350 L270 350 C330 350 330 300 380 300"/></circle>
       </svg>
+      </figure>
     </div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marq" aria-label="Werkt met je bestaande systemen">
-  <p class="marq__lbl">Wij lezen de data uit jouw systemen</p>
-  <div class="marq__view"><div class="marq__track" aria-hidden="true">
-    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
-    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
-  </div></div>
-</div>
-
-<!-- STATEMENT -->
-<section class="sec light" data-shift>
-  <div class="wrap">
-    <span class="eyebrow rv">Het probleem</span>
-    <p class="statement rv">Je kocht de software. <em>Maar niemand heeft tijd om er iets mee te doen.</em></p>
     <div class="stats">
       <div class="stat rv"><b>4 wkn</b><span>van eerste dataset tot een bespreekbaar beeld van je proces</span></div>
       <div class="stat rv"><b>1 prijs</b><span>per proces per maand, zonder verrassingen of losse licentiefacturen</span></div>
