@@ -34,14 +34,16 @@ so the work is visible on the site and keeps being tested.
 These are claims on the live site that need an answer from the CEO rather than
 a switch:
 
-- **Training offer** — the training page lists KNIME, Process Science, Evidant
-  and 3rdRisk courses that do not appear on the current Conify Academy page.
-  Confirm they can be booked, or change them to "op aanvraag".
 - **"We reageren binnen één werkdag"** on the contact page — keep only if the
   team can guarantee it.
 - **KNIME reseller status** — the site says you can buy KNIME through Conify.
   The Analytics Platform is free; only Business Hub is sold, and Conify is not
   in KNIME's public partner directory.
 
-Settled since: implementation is now presented as an optional service, not as
-something included in every licence.
+Settled since:
+
+- **Implementation** is presented as an optional service, not as something
+  included in every licence.
+- **Training**, October 2026: a standard training for every product, plus
+  training tailored to a client. The page says only that — no levels, durations
+  or prices. Those can be added per product once the content exists.
