@@ -27,6 +27,9 @@ Context for Claude when working in this folder. Joris is improving/rebuilding tw
 - `Style Guide/Example Style Guides/` — three explored directions: Editorial (A), Bold Geometric (B), Stripe-style (C).
 - Build plan and page drafts (homepage, Diensten overview, Advanced Analytics) were produced in the working session.
 
+## Third project: processmining.nu
+- `PM.nu Full Website/` (see its README): a **Coney Solutions** managed process-mining subscription (licences included, Conify not involved), built on Process Science + Evidant. Static site, Dutch + English, built with `_build/build.py`. Product order: Monitor, Continuous, Scan. No client names. Brand: black/white/bright purple `#8b3dff`.
+
 ## Where this project lives
 - Private GitHub repository: `https://github.com/jorishill620/conify-coney-websites` (off-site backup + access for colleagues). Clone it and work in the clone; push after every batch of changes.
 - The large archive folders (old-site backup, image library, screenshots) are deliberately not in it; see `.gitignore`.

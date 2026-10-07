@@ -1,6 +1,8 @@
 # processmining.nu — concept
 
-Status: first draft, 3 Oct 2026. Pricing and numbers are **hypotheses to validate**, not quotes.
+Status: updated 7 Oct 2026. Pricing and numbers are **hypotheses to validate**, not quotes.
+
+**Decisions (7 Oct 2026, Joris):** sold as a Coney Solutions service; licences are included in the price and Conify has no role; Process Science and Evidant have shown interest in the project; product order on the site is Monitor, Continuous, Scan; no client names anywhere; the system connectors (SAP, Oracle, Exact etc.) are a key selling point and are promoted with logos; the lead form comes later.
 
 ## 1. The idea in one line
 Process mining as a managed service: a fixed monthly subscription, and we do the mining. The client gets findings, a live dashboard and a monthly decision meeting, without buying licences, hiring a specialist or building a data pipeline.
@@ -28,11 +30,11 @@ Buyer: CFO, Head of Finance/Controller, Head of Internal Audit, Process owner. T
 ## 5. Offer and pricing model
 Pricing per **process per year** (not per user): it matches the value, and the client can't be surprised by seat growth.
 
-| Package | What | Indicative price |
+| Package (site order) | What | Indicative price |
 |---|---|---|
-| **Scan** | One process, one extraction, 4-week analysis, findings workshop and report. The entry offer and the lead generator. | one-off €7,500–12,500 (credited against a subscription if signed within 60 days) |
 | **Monitor** | One process kept live: monthly data refresh, dashboard, monthly insight session, quarterly improvement plan. | €2,250–3,000 / month, 12-month term, plus onboarding €5,000 |
 | **Continuous** | Up to 3 processes, controls monitoring for audit/GRC, priority analyst hours, action tracking. | €5,500–7,500 / month, plus onboarding |
+| **Scan** | One process, one extraction, 4-week analysis, findings workshop and report. The entry offer and the lead generator. | one-off €7,500–12,500 (credited against a subscription if signed within 60 days) |
 | **Partner / white-label** | For accountancy firms: multi-client set-up, shared branding, volume rate. | custom |
 
 Rules of thumb
@@ -47,7 +49,7 @@ Rules of thumb
 3. **Audit and finance communities:** NBA/IIA-NL/FD-type events, webinars with auditors, guest talks.
 4. **Outbound to a named list** of ~150 Dutch SAP/Oracle/Exact finance organisations, with a personalised X-ray offer.
 5. **Partners:** accountancy firms and ERP implementers, plus Conify's existing KNIME/Diligent/ACL relationships.
-6. **Proof:** case studies from Shurgard, Centric and Rabobank work — only with each client's written permission. Until then use anonymised examples.
+6. **Proof:** no client names are used. The site has an Examples page with typical findings, clearly labelled as scenarios and not client results. Real anonymised cases can replace them once available and approved.
 
 KPIs for the first 12 months: 40 X-rays, 12 Scans, 6 subscriptions, ~€200k ARR.
 
@@ -59,12 +61,15 @@ KPIs for the first 12 months: 40 X-rays, 12 Scans, 6 subscriptions, ~€200k ARR
 - **Imagery:** flow diagrams and event-log motifs in purple lines on black; no stock photos, no emojis; line icons only.
 - **Signature element:** the purple "process thread" — a node-and-line animation in the hero that is reused as a divider.
 
-## 8. Open questions for Joris
-1. Which legal entity and brand family? This is a managed service, but the CLAUDE.md rule says tool licensing goes to Conify. Suggest: sell the service via processmining.nu, run by Coney, with the licences held by Conify. Needs a decision.
-2. Resale/managed-service terms with Process Science and Evidant.
-3. Are the price bands in line with Coney's day rates?
-4. Which client names may be used publicly?
-5. legencymedia.com could not be opened from the build environment, so the style reference is based on a description. Send screenshots of the parts you like most and I'll match them more closely.
+## 8. Open items
+Resolved: entity (Coney Solutions service, licences included, Conify not involved), product order, no client names, connectors promoted with logos, form later.
+Still open:
+1. **Partner terms:** Process Science and Evidant have shown interest; get the managed-service/resale terms and the permission to show their names and logos in writing.
+2. **Connector list:** confirm with Evidant and Process Science which systems are really supported and by which route (direct connection, scheduled extract, one-off). The site currently lists SAP, Oracle, Exact, Microsoft Dynamics 365, Salesforce, ServiceNow, AFAS, Workday and says "alle systemen met tijdgestempelde gebeurtenissen".
+3. **Logos:** SAP, Oracle and Salesforce are official marks from the open Simple Icons set; Exact, AFAS, Microsoft Dynamics 365, ServiceNow and Workday are neutral placeholder wordmarks. Replace them with the official files (same filename in `assets/logos/`) and check each owner's brand rules.
+4. **Prices and terms:** bands, 12-month term, monthly cancellation after year 1 and the 60-day scan credit are assumptions. Check against day rates.
+5. **Legal:** privacy statement has placeholders for company name, address and KvK; have it reviewed.
+6. **Style references:** legencymedia.com and indisea.com could not be opened from the build environment.
 
 ## 9. Signature animation: the scroll thread
 One continuous SVG path drawn by scroll, no library (plain JS + `requestAnimationFrame`, inline SVG). Implemented in `index.html`.

@@ -3,310 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>processmining.nu | Process mining als abonnement</title>
-<meta name="description" content="Wij doen de process mining, jij krijgt de inzichten. Een vast maandbedrag, geen licenties, geen dataspecialist nodig. Gebouwd op Process Science en Evidant.">
+<title>Process mining als abonnement | processmining.nu</title>
+<meta name="description" content="Wij doen de process mining, jij krijgt de inzichten. Een vast maandbedrag, licenties inbegrepen, geen dataspecialist nodig. Koppelt met SAP, Oracle, Exact en meer.">
+<link rel="alternate" hreflang="nl" href="https://processmining.nu/">
+<link rel="alternate" hreflang="en" href="https://processmining.nu/en/">
+<link rel="alternate" hreflang="x-default" href="https://processmining.nu/">
+<link rel="canonical" href="https://processmining.nu/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="processmining.nu | Process mining als abonnement">
-<meta property="og:description" content="Wij doen de process mining, jij krijgt de inzichten. Vast maandbedrag, licenties inbegrepen.">
+<meta property="og:title" content="Process mining als abonnement | processmining.nu">
+<meta property="og:description" content="Wij doen de process mining, jij krijgt de inzichten. Een vast maandbedrag, licenties inbegrepen, geen dataspecialist nodig. Koppelt met SAP, Oracle, Exact en meer.">
 <meta property="og:locale" content="nl_NL">
 <meta name="theme-color" content="#0a0a0f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0f'/%3E%3Ccircle cx='9' cy='16' r='3' fill='%238b3dff'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%23fff'/%3E%3Cpath d='M12 16l8-6M12 16l8 6' stroke='%238b3dff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --black:#0a0a0f; --ink:#14141c; --line:#26262f; --white:#fff;
-  --purple:#8b3dff; --purple-hi:#a468ff; --tint:#efe6ff; --grey:#9a98a8; --paper:#f6f4fa;
-  --h:'Montserrat',system-ui,sans-serif; --b:'IBM Plex Sans',system-ui,sans-serif;
-  --r:24px; --wrap:1200px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:400 17px/1.6 var(--b);background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img,svg{display:block;max-width:100%}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.05;letter-spacing:-.02em}
-h1{font-size:clamp(2.5rem,5.6vw,4.7rem)}
-h2{font-size:clamp(2rem,4.6vw,3.6rem)}
-h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.01em}
-.eyebrow{font:600 .8rem/1 var(--h);text-transform:uppercase;letter-spacing:.14em;color:var(--purple-hi);display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
-.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-.hl{color:var(--purple)}
-.glyph{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font:600 1rem/1 var(--h);background:var(--purple);color:#fff;border:2px solid var(--purple);transition:.2s;cursor:pointer}
-.btn:hover{background:var(--purple-hi);border-color:var(--purple-hi);transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(139,61,255,.6)}
-.btn--ghost{background:transparent;border-color:#3b3b48}
-.btn--ghost:hover{background:#fff;color:var(--black);border-color:#fff;box-shadow:none}
-.btn--dark{background:var(--black);border-color:var(--black)}
-.btn--dark:hover{background:#000;border-color:#000}
-.btn--white{background:#fff;color:var(--black);border-color:#fff}
-.btn--white:hover{background:var(--tint);border-color:var(--tint);box-shadow:none}
-.btn .glyph{width:18px;height:18px}
-
-/* nav */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.25s}
-.nav.solid{background:rgba(10,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav__in{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{font:800 1.3rem/1 var(--h);letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
-.logo b{color:var(--purple)}
-.logo svg{width:30px;height:30px}
-.menu{display:flex;gap:34px;font:500 .95rem var(--b);color:#d4d2de}
-.menu a:hover{color:#fff}
-.nav .btn{padding:12px 22px;font-size:.9rem}
-.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
-
-/* hero */
-.hero{position:relative;padding:170px 0 90px;min-height:100vh;display:flex;align-items:center;overflow:hidden;
-  background:radial-gradient(900px 600px at 82% 30%,rgba(139,61,255,.32),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(139,61,255,.14),transparent 70%),var(--black)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000,transparent 80%)}
-.hero__grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
-.hero p.lead{font-size:1.25rem;color:#cfcddb;max-width:34ch;margin:30px 0 38px}
-.hero__cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero__note{margin-top:28px;display:flex;gap:22px;flex-wrap:wrap;color:var(--grey);font-size:.92rem}
-.hero__note span{display:flex;align-items:center;gap:8px}
-.hero__note .glyph{color:var(--purple-hi);width:18px;height:18px}
-.flow{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(139,61,255,.25))}
-.flow .edge{stroke:#3a3a4a;stroke-width:2;fill:none}
-.flow .edge.hot{stroke:var(--purple);stroke-width:3}
-.flow .node{fill:var(--ink);stroke:#3a3a4a;stroke-width:2}
-.flow .node.hot{stroke:var(--purple);fill:#1b1030}
-.flow text{font:600 13px var(--h);fill:#e9e7f3}
-.flow .sub{font:500 11px var(--b);fill:var(--grey)}
-.flow .dot{fill:#fff}
-.flow .pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
-@keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
-
-/* marquee */
-.marq{border-block:1px solid var(--line);background:var(--ink);overflow:hidden;padding:26px 0}
-.marq__lbl{text-align:center;font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;color:var(--grey);margin-bottom:18px}
-.marq__track{display:flex;gap:64px;width:max-content;animation:scroll 32s linear infinite}
-.marq__track span{font:700 1.5rem var(--h);color:#58566a;white-space:nowrap;letter-spacing:-.02em}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-section{position:relative}
-.sec{padding:130px 0}
-.light{background:#fff;color:var(--black)}
-.light .eyebrow{color:var(--purple)}
-.paper{background:var(--paper);color:var(--black)}
-.paper .eyebrow{color:var(--purple)}
-
-/* statement */
-.statement{font:800 clamp(1.8rem,4.2vw,3.5rem)/1.15 var(--h);letter-spacing:-.02em;max-width:22ch}
-.statement em{font-style:normal;color:#6b6785}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px;border-top:1px solid #e4e0ee;padding-top:50px}
-.stat b{display:block;font:800 clamp(2.6rem,5vw,4rem)/1 var(--h);color:var(--purple);letter-spacing:-.03em}
-.stat span{display:block;margin-top:10px;color:#55536a;max-width:26ch}
-
-/* steps */
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
-.head p{max-width:42ch;color:#b9b7c8}
-.light .head p,.paper .head p{color:#55536a}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-.step{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px 36px;counter-increment:s;transition:.25s}
-.step:hover{border-color:var(--purple);transform:translateY(-6px)}
-.step::before{content:"0" counter(s);display:block;font:800 3.2rem/1 var(--h);color:var(--purple);margin-bottom:46px;opacity:.9}
-.step h3{margin-bottom:12px}
-.step p{color:#b9b7c8;font-size:.97rem}
-
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.card{background:#fff;border:1px solid #e4e0ee;border-radius:var(--r);padding:34px;position:relative;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(20,10,50,.25)}
-.card .ic{width:50px;height:50px;border-radius:14px;background:var(--tint);color:var(--purple);display:grid;place-items:center;margin-bottom:26px}
-.card h3{margin-bottom:10px}
-.card p{color:#55536a;font-size:.98rem}
-.c-a{grid-column:span 4}.c-b{grid-column:span 2}.c-c{grid-column:span 2}.c-d{grid-column:span 2}.c-e{grid-column:span 2}
-.card.dark{background:var(--black);color:#fff;border-color:var(--black)}
-.card.dark p{color:#b9b7c8}
-.card.dark .ic{background:#1d1233}
-.card.purple{background:var(--purple);border-color:var(--purple);color:#fff}
-.card.purple p{color:#fff}
-.card.purple .ic{background:rgba(255,255,255,.18);color:#fff}
-.bars{display:flex;align-items:end;gap:10px;height:120px;margin-top:28px}
-.bars i{flex:1;background:linear-gradient(var(--purple),#5b1fc2);border-radius:8px 8px 0 0;animation:grow 1.4s ease both}
-.bars i:nth-child(odd){opacity:.55}
-@keyframes grow{from{height:0!important}}
-
-/* pricing */
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:38px 32px;display:flex;flex-direction:column}
-.plan.pop{background:var(--purple);border-color:var(--purple);position:relative;box-shadow:0 30px 70px -20px rgba(139,61,255,.55)}
-.plan .tag{position:absolute;top:-14px;left:32px;background:#fff;color:var(--purple);font:700 .72rem var(--h);letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
-.plan h3{font-size:1.5rem}
-.plan .for{color:#b9b7c8;margin:8px 0 26px;font-size:.95rem;min-height:3em}
-.plan.pop .for{color:#fff}
-.plan .amt{font:800 2.6rem/1 var(--h);letter-spacing:-.03em}
-.plan .amt small{font:500 1rem var(--b);color:#b9b7c8;letter-spacing:0}
-.plan.pop .amt small{color:#fff}
-.plan .one{font-size:.88rem;color:var(--grey);margin:8px 0 28px}
-.plan.pop .one{color:#fff}
-.plan ul{list-style:none;display:grid;gap:13px;margin-bottom:34px;flex:1}
-.plan li{display:flex;gap:12px;font-size:.96rem}
-.plan li .glyph{width:18px;height:18px;margin-top:3px;flex:none;color:var(--purple-hi)}
-.plan.pop li .glyph{color:#fff}
-.price__note{margin-top:30px;color:var(--grey);font-size:.92rem;text-align:center}
-
-/* audience */
-.aud{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.aud a{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid #e4e0ee;border-radius:var(--r);padding:32px;transition:.25s}
-.aud a:hover{border-color:var(--purple);transform:translateY(-4px)}
-.aud .ic{flex:none;width:54px;height:54px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center}
-.aud a:hover .ic{background:var(--purple)}
-.aud h3{margin-bottom:8px}
-.aud p{color:#55536a;font-size:.97rem}
-
-/* engine */
-.engine{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.eng{border:1px solid var(--line);border-radius:var(--r);padding:40px;background:linear-gradient(160deg,#17102a,var(--ink) 60%)}
-.eng small{font:600 .75rem var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--purple-hi)}
-.eng h3{font-size:1.8rem;margin:14px 0 12px}
-.eng p{color:#b9b7c8}
-
-/* faq */
-.faq{max-width:860px}
-details{border-top:1px solid #d9d4e6;padding:26px 0}
-details:last-child{border-bottom:1px solid #d9d4e6}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:700 1.2rem/1.3 var(--h);letter-spacing:-.01em}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.8rem;line-height:1;color:var(--purple);transition:.2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin-top:14px;color:#55536a;max-width:62ch}
-
-/* cta */
-.cta{background:var(--purple);color:#fff;text-align:center;padding:130px 0;overflow:hidden}
-.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.28),transparent 45%)}
-.cta .wrap{position:relative}
-.cta h2{font-size:clamp(2.4rem,6.4vw,5.2rem);max-width:15ch;margin:0 auto 26px}
-.cta p{max-width:46ch;margin:0 auto 40px;color:#fff;font-size:1.15rem}
-.cta .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.cta .btn--outline{background:transparent;border-color:rgba(255,255,255,.6)}
-.cta .btn--outline:hover{background:#fff;color:var(--purple);border-color:#fff}
-
-/* footer */
-footer{background:var(--black);padding:80px 0 40px}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:60px}
-.foot p{color:var(--grey);max-width:30ch;margin-top:16px;font-size:.95rem}
-.foot h4{font:700 .8rem var(--h);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:18px}
-.foot ul{list-style:none;display:grid;gap:11px;color:var(--grey);font-size:.96rem}
-.foot a:hover{color:#fff}
-.legal{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--grey);font-size:.88rem}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq__track,.flow .pulse,.bars i{animation:none}html{scroll-behavior:auto}}
-
-
-/* scroll thread */
-main#top{position:relative}
-.thread{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
-#tring{fill:var(--black);stroke:var(--purple);transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:transform .6s cubic-bezier(.16,1,.3,1)}
-#tring.on{transform:scale(1)}
-#tdot{fill:#fff;stroke:var(--purple);opacity:0}
-
-.tnode rect{fill:#14141c;stroke:#3a3a4a;stroke-width:2;transition:fill .3s,stroke .3s}
-.tnode text{font:700 13px Montserrat,system-ui,sans-serif;fill:#9a98a8;transition:fill .3s}
-.tnode text.ct{font:500 11px 'IBM Plex Sans',system-ui,sans-serif}
-.tnode.on rect{fill:var(--purple);stroke:var(--purple-hi)}
-.tnode.on text{fill:#fff}
-.tbr{fill:none;stroke:#7a7690;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
-.tbr.hot{stroke:var(--purple-hi);stroke-width:4}
-.tchip{opacity:0;transition:opacity .5s .5s}
-.tchip.on{opacity:1}
-.tchip rect{fill:#14141c;stroke:#7a7690;stroke-width:1.5}
-.tchip.hot rect{fill:var(--purple);stroke:var(--purple-hi)}
-.tchip text{font:600 11px 'IBM Plex Sans',system-ui,sans-serif;fill:#e9e7f3}
-#tcase{fill:#fff;stroke:var(--purple)}
-#tpulse{fill:none;stroke:var(--purple-hi);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:tpulse 1.6s ease-out infinite}
-@keyframes tpulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-.card,.step,.plan,.eng,.aud a{position:relative;z-index:2}
-.hero__art{position:relative;padding-top:110px}
-#ring-anchor{position:absolute;left:50%;top:10px;width:0;height:0}
-.marq__view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-@media (max-width:980px){.hero__art{padding-top:56px}#ring-anchor{top:8px}}
-@media (prefers-reduced-motion:reduce){#tring,.tnode rect,.tnode text,.tbr,.tchip{transition:none}#tpulse{animation:none}}
-
-.sgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.flowpanel{position:relative;z-index:2;margin:0;padding:26px 26px 18px;border-radius:var(--r);color:#fff;
-  background:radial-gradient(420px 260px at 85% 10%,rgba(139,61,255,.35),transparent 70%),var(--black)}
-.flowpanel figcaption{font:600 .78rem/1.4 var(--h);letter-spacing:.1em;text-transform:uppercase;color:#cfcddb;margin-bottom:6px}
-.flowpanel figcaption span{color:var(--grey);text-transform:none;letter-spacing:0;font-family:var(--b);font-weight:400}
-.flowpanel .flow{filter:none}
-@media (max-width:980px){.sgrid{grid-template-columns:1fr;gap:40px}}
-/* keyboard focus + skip link */
-:focus-visible{outline:3px solid var(--purple-hi);outline-offset:3px;border-radius:6px}
-.light :focus-visible,.paper :focus-visible{outline-color:var(--purple)}
-.cta :focus-visible{outline-color:#fff}
-.skip{position:absolute;left:16px;top:-60px;z-index:100;background:#fff;color:var(--black);padding:12px 18px;border-radius:999px;font:600 .9rem var(--h);transition:top .2s}
-.skip:focus{top:12px}
-/* responsive */
-@media (max-width:980px){
-  .hero__grid{grid-template-columns:1fr}
-  .hero{padding-top:130px;min-height:0}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .c-a,.c-b,.c-c,.c-d,.c-e{grid-column:span 2}
-  .c-b,.c-c,.c-d,.c-e{grid-column:span 1}
-  .price,.aud,.engine{grid-template-columns:1fr}
-  .foot{grid-template-columns:1fr 1fr}
-  .menu,.nav .btn{display:none}
-  .burger{display:block}
-  .nav.open .menu{display:grid;position:absolute;top:76px;left:0;right:0;background:var(--black);padding:20px 24px 30px;gap:20px;border-bottom:1px solid var(--line)}
-}
-@media (max-width:620px){
-  .sec{padding:84px 0}
-  .stats,.steps{grid-template-columns:1fr}
-  .bento{grid-template-columns:1fr}
-  .c-a,.c-b,.c-c,.c-d,.c-e{grid-column:span 1}
-  .foot{grid-template-columns:1fr}
-  .marq__track span{font-size:1.2rem}
-}
-</style>
+<link rel="stylesheet" href="css/pm.css">
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 7.5v9M18 11.5c0 4-6 3-12 5.500"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.400 8 8 9 4.600-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2 20c0-3.500 3-6 7-6s7 2.500 7 6"/><path d="M16 4.500a3.500 3.500 0 0 1 0 7M22 20c0-2.800-1.800-4.800-4.500-5.600"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.500A7 7 0 1 0 18 17.500M4 10h10M4 14h10"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.300-4.300"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M3 12l5-5 4 3 4-3 5 5-8 8z"/></symbol>
-  </defs>
-</svg>
-
-<a class="skip" href="#werkwijze">Naar de inhoud</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.8-1.8-4.8-4.5-5.6"/></symbol>
+<symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h10"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-15-6.7L3 8M3 3v5h5M3 12a9 9 0 0 0 15 6.7L21 16M21 21v-5h-5"/></symbol>
+<symbol id="i-handshake" viewBox="0 0 24 24"><path d="M3 12l5-5 4 3 4-3 5 5-8 8z"/></symbol>
+</defs></svg>
+<a class="skip" href="#top">Naar de inhoud</a>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="logo" href="#top" aria-label="processmining.nu">
+    <a class="logo" href="index.html" aria-label="processmining.nu">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#8b3dff"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/><path d="M12 16l8-6M12 16l8 6" stroke="#fff" stroke-width="2"/></svg>
       <span>processmining<b>.nu</b></span>
     </a>
-    <nav class="menu" aria-label="Hoofdmenu">
-      <a href="#werkwijze">Werkwijze</a>
-      <a href="#wat-je-krijgt">Wat je krijgt</a>
-      <a href="#prijzen">Prijzen</a>
-      <a href="#voor-wie">Voor wie</a>
-      <a href="#faq">Vragen</a>
+    <nav class="menu" aria-label="Menu">
+      <a href="aanpak.html">Aanpak</a>
+      <a href="prijzen.html">Prijzen</a>
+      <a href="koppelingen.html">Koppelingen</a>
+      <div class="dd"><button class="dd__btn" type="button" aria-expanded="false" aria-haspopup="true">Voor wie <svg class="glyph"><use href="#i-chev"/></svg></button><div class="dd__menu"><a href="finance.html">Finance en shared service centers<small>Inkoop, verkoop en administratie</small></a><a href="internal-audit.html">Internal audit<small>Volledige populatie, continue controles</small></a><a href="internal-audit.html#compliance">Risk en compliance<small>Beleid, controles en bewijs</small></a><a href="accountants.html">Accountants en adviseurs<small>Partner- en white-labelmodel</small></a></div></div>
+      <a href="over-ons.html">Over ons</a>
+      <div class="menu__m"><a class="lang" href="en/index.html" hreflang="en" lang="en" title="English">EN</a><a class="btn" href="contact.html">Plan een gesprek</a></div>
     </nav>
-    <a class="btn" href="#contact">Plan een gesprek</a>
+    <div class="nav__r"><a class="lang" href="en/index.html" hreflang="en" lang="en" title="English">EN</a><a class="btn" href="contact.html">Plan een gesprek</a></div>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="glyph" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </div>
 </header>
-
-<main id="top">
-
+<main id="top" data-labels='["Bestelling","Goederenontvangst","Factuur","Goedkeuring","Betaling","Controle","Afgesloten"]' data-counts='["1.240","1.240","1.186","1.102","1.098","1.081","1.081"]' data-branches='["herstelroute \u00b7 12%","goedkeuring overgeslagen \u00b7 4%","dubbele betaling? \u00b7 1,2%"]' data-cases="cases">
 <!-- HERO -->
 <section class="hero">
   <div class="wrap hero__grid">
@@ -315,8 +68,8 @@ main#top{position:relative}
       <h1 class="rv">Wij doen de process mining. <span class="hl">Jij</span> krijgt de inzichten.</h1>
       <p class="lead rv">Geen licenties, geen dataspecialist, geen maandenlang project. Een vast bedrag per maand en een team dat je processen doorlicht en blijft volgen.</p>
       <div class="hero__cta rv">
-        <a class="btn" href="#contact">Vraag een gratis X-ray aan <svg class="glyph"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="#prijzen">Bekijk de prijzen</a>
+        <a class="btn" href="mailto:info@processmining.nu?subject=Gratis%20X-ray">Vraag een gratis X-ray aan <svg class="glyph"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="prijzen.html">Bekijk de prijzen</a>
       </div>
       <div class="hero__note rv">
         <span><svg class="glyph"><use href="#i-check"/></svg>Eerste inzichten in 4 weken</span>
@@ -331,13 +84,10 @@ main#top{position:relative}
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marq" aria-label="Werkt met je bestaande systemen">
+
+<div class="marq" aria-label="Wij lezen de data uit jouw systemen">
   <p class="marq__lbl">Wij lezen de data uit jouw systemen</p>
-  <div class="marq__view"><div class="marq__track" aria-hidden="true">
-    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
-    <span>SAP</span><span>Oracle</span><span>Exact</span><span>Microsoft Dynamics</span><span>Salesforce</span><span>ServiceNow</span><span>AFAS</span><span>Workday</span>
-  </div></div>
+  <div class="marq__view"><div class="marq__track" aria-hidden="true"><img src="assets/logos/sap.svg" alt=""><img src="assets/logos/oracle.svg" alt=""><img src="assets/logos/exact.svg" alt=""><img src="assets/logos/microsoft-dynamics-365.svg" alt=""><img src="assets/logos/salesforce.svg" alt=""><img src="assets/logos/servicenow.svg" alt=""><img src="assets/logos/afas.svg" alt=""><img src="assets/logos/workday.svg" alt=""><img src="assets/logos/sap.svg" alt=""><img src="assets/logos/oracle.svg" alt=""><img src="assets/logos/exact.svg" alt=""><img src="assets/logos/microsoft-dynamics-365.svg" alt=""><img src="assets/logos/salesforce.svg" alt=""><img src="assets/logos/servicenow.svg" alt=""><img src="assets/logos/afas.svg" alt=""><img src="assets/logos/workday.svg" alt=""></div></div>
 </div>
 
 <!-- STATEMENT -->
@@ -397,7 +147,7 @@ main#top{position:relative}
       <div class="step rv"><h3>Kies je proces</h3><p>Inkoop tot betaling, order tot cash, claims of incidenten. We bepalen samen waar de pijn zit en wat het moet opleveren.</p></div>
       <div class="step rv"><h3>Wij halen de data op</h3><p>Onze data-engineers extraheren en transformeren de systeemdata naar een betrouwbare eventlog, met volledige herleidbaarheid.</p></div>
       <div class="step rv"><h3>Wij analyseren</h3><p>Afwijkingen, doorlooptijden, herwerk, controle-overtredingen. Je ziet wat er echt gebeurt, niet wat het handboek zegt.</p></div>
-      <div class="step rv"><h3>Jij handelt, wij volgen</h3><p>Elke maand een sessie met concrete acties. De dashboard blijft live, dus je ziet direct of het werkt.</p></div>
+      <div class="step rv"><h3>Jij handelt, wij volgen</h3><p>Elke maand een sessie met concrete acties. Het dashboard blijft live, dus je ziet direct of het werkt.</p></div>
     </div>
   </div>
 </section>
@@ -424,17 +174,24 @@ main#top{position:relative}
   </div>
 </section>
 
-<!-- ENGINE -->
-<section class="sec" data-shift>
+<!-- KOPPELINGEN -->
+<section class="sec light" id="koppelingen" data-shift>
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">Onder de motorkap</span><h2 class="rv">Beproefde technologie.</h2></div>
-      <p class="rv">Wij werken met twee platforms die elkaar aanvullen: de ene zet data klaar, de andere maakt hem inzichtelijk.</p>
+      <div><span class="eyebrow rv">Koppelingen</span><h2 class="rv">Wij sluiten aan op <span class="hl">jouw systemen</span>.</h2></div>
+      <p class="rv">Geen handmatige exports en geen maandenlange koppelprojecten. Wij halen de data zelf op en zetten die klaar voor analyse.</p>
     </div>
-    <div class="engine">
-      <div class="eng rv"><small>Analyse</small><h3>Process Science</h3><p>Process mining en procesanalyse in de cloud. Van procesmodel tot oorzaakanalyse en simulatie.</p></div>
+    <div class="logos"><div class="lcard rv"><img class="" src="assets/logos/sap.svg" alt="SAP" loading="lazy"></div><div class="lcard rv"><img class="" src="assets/logos/oracle.svg" alt="Oracle" loading="lazy"><small>Oracle</small></div><div class="lcard rv"><img class="" src="assets/logos/exact.svg" alt="Exact" loading="lazy"></div><div class="lcard rv"><img class="" src="assets/logos/microsoft-dynamics-365.svg" alt="Microsoft Dynamics 365" loading="lazy"></div><div class="lcard rv"><img class="" src="assets/logos/salesforce.svg" alt="Salesforce" loading="lazy"><small>Salesforce</small></div><div class="lcard rv"><img class="" src="assets/logos/servicenow.svg" alt="ServiceNow" loading="lazy"></div><div class="lcard rv"><img class="" src="assets/logos/afas.svg" alt="AFAS" loading="lazy"></div><div class="lcard rv"><img class="" src="assets/logos/workday.svg" alt="Workday" loading="lazy"></div><a class="lcard lcard--more rv" href="contact.html">Staat jouw systeem er niet bij? Vraag het ons &rarr;</a></div>
+    <div class="claims">
+      <div class="rv"><h3>Tot op de bron</h3><p>We lezen rechtstreeks uit je ERP-, CRM- of workflowsysteem. Je hoeft geen bestanden te mailen.</p></div>
+      <div class="rv"><h3>Herleidbaar</h3><p>Elke transformatie van ruwe data naar eventlog ligt vast, zodat een auditor elke stap kan nalopen.</p></div>
+      <div class="rv"><h3>Alleen lezen</h3><p>Wij kijken mee en schrijven niets terug. Je bronsysteem blijft zoals het is.</p></div>
+    </div>
+    <div class="engine engine--light">
       <div class="eng rv"><small>Datalaag</small><h3>Evidant DTR</h3><p>De Data Transform Refinery maakt van complexe systeemdata betrouwbare, analyseklare eventdata.</p></div>
+      <div class="eng rv"><small>Analyse</small><h3>Process Science</h3><p>Process mining en procesanalyse in de cloud. Van procesmodel tot oorzaakanalyse en simulatie.</p></div>
     </div>
+    <p style="margin-top:36px" class="rv"><a class="btn btn--dark" href="koppelingen.html">Alle koppelingen bekijken <svg class="glyph"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -443,51 +200,10 @@ main#top{position:relative}
   <div class="wrap">
     <div class="head">
       <div><span class="eyebrow rv">Prijzen</span><h2 class="rv">Helder, per proces.</h2></div>
-      <p class="rv">Geen gebruikersaantallen, geen uurtjes-factuurtjes. Je betaalt voor het proces dat je wilt doorgronden.</p>
+      <p class="rv">Geen gebruikersaantallen, geen uurtjes-factuurtjes. Je betaalt voor het proces dat je wilt doorgronden. Licenties zitten erin.</p>
     </div>
-    <div class="price">
-      <div class="plan rv">
-        <h3>Scan</h3>
-        <p class="for">Ontdek in vier weken wat er in één proces speelt.</p>
-        <div class="amt">v.a. € 7.500</div>
-        <p class="one">eenmalig</p>
-        <ul>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Eén proces, één data-extractie</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Analyse en rapport</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Bevindingen-workshop</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Verrekend bij abonnement</li>
-        </ul>
-        <a class="btn btn--ghost" href="#contact">Start met een scan</a>
-      </div>
-      <div class="plan pop rv">
-        <span class="tag">Meest gekozen</span>
-        <h3>Monitor</h3>
-        <p class="for">Eén proces blijvend onder controle, met maandelijkse acties.</p>
-        <div class="amt">v.a. € 2.250 <small>/ maand</small></div>
-        <p class="one">+ eenmalige onboarding, looptijd 12 maanden</p>
-        <ul>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Maandelijkse data-verversing</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Live dashboard</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Maandelijkse inzichtsessie</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Kwartaalplan voor verbetering</li>
-        </ul>
-        <a class="btn btn--white" href="#contact">Plan een gesprek</a>
-      </div>
-      <div class="plan rv">
-        <h3>Continuous</h3>
-        <p class="for">Meerdere processen en doorlopende controles voor audit en GRC.</p>
-        <div class="amt">v.a. € 5.500 <small>/ maand</small></div>
-        <p class="one">tot 3 processen, + onboarding</p>
-        <ul>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Alles uit Monitor</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Continue controlemonitoring</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Extra analistuuren op afroep</li>
-          <li><svg class="glyph"><use href="#i-check"/></svg>Actietracking</li>
-        </ul>
-        <a class="btn btn--ghost" href="#contact">Vraag een voorstel</a>
-      </div>
-    </div>
-    <p class="price__note">Indicatieve prijzen, excl. btw. De definitieve prijs hangt af van het aantal bronsystemen en de complexiteit van het proces.</p>
+    <div class="price"><div class="plan pop rv"><span class="tag">Meest gekozen</span><h3>Monitor</h3><p class="for">Eén proces blijvend onder controle, met maandelijkse acties.</p><div class="amt">v.a. € 2.250 <small>/ maand</small></div><p class="one">+ eenmalige onboarding, looptijd 12 maanden</p><ul><li><svg class="glyph"><use href="#i-check"/></svg>Maandelijkse data-verversing</li><li><svg class="glyph"><use href="#i-check"/></svg>Live dashboard</li><li><svg class="glyph"><use href="#i-check"/></svg>Maandelijkse inzichtsessie</li><li><svg class="glyph"><use href="#i-check"/></svg>Kwartaalplan voor verbetering</li><li><svg class="glyph"><use href="#i-check"/></svg>Licenties inbegrepen</li></ul><a class="btn btn--white" href="contact.html">Plan een gesprek</a></div><div class="plan rv"><h3>Continuous</h3><p class="for">Meerdere processen en doorlopende controles voor audit en GRC.</p><div class="amt">v.a. € 5.500 <small>/ maand</small></div><p class="one">tot 3 processen, + onboarding</p><ul><li><svg class="glyph"><use href="#i-check"/></svg>Alles uit Monitor</li><li><svg class="glyph"><use href="#i-check"/></svg>Continue controlemonitoring</li><li><svg class="glyph"><use href="#i-check"/></svg>Extra analistuuren op afroep</li><li><svg class="glyph"><use href="#i-check"/></svg>Actietracking</li><li><svg class="glyph"><use href="#i-check"/></svg>Licenties inbegrepen</li></ul><a class="btn btn--ghost" href="contact.html">Vraag een voorstel</a></div><div class="plan rv"><h3>Scan</h3><p class="for">Ontdek in vier weken wat er in één proces speelt.</p><div class="amt">v.a. € 7.500</div><p class="one">eenmalig, verrekend bij een abonnement</p><ul><li><svg class="glyph"><use href="#i-check"/></svg>Eén proces, één data-extractie</li><li><svg class="glyph"><use href="#i-check"/></svg>Analyse en rapport</li><li><svg class="glyph"><use href="#i-check"/></svg>Bevindingen-workshop</li><li><svg class="glyph"><use href="#i-check"/></svg>Verrekend binnen 60 dagen</li></ul><a class="btn btn--ghost" href="scan.html">Bekijk de scan</a></div></div>
+    <p class="price__note">Indicatieve prijzen, excl. btw. De definitieve prijs hangt af van het aantal bronsystemen en de complexiteit van het proces. <a href="prijzen.html" style="text-decoration:underline">Bekijk de volledige vergelijking</a>.</p>
   </div>
 </section>
 
@@ -498,10 +214,10 @@ main#top{position:relative}
       <div><span class="eyebrow rv">Voor wie</span><h2 class="rv">Gemaakt voor teams die <span class="hl">cijfers</span> moeten verantwoorden.</h2></div>
     </div>
     <div class="aud">
-      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-euro"/></svg></div><div><h3>Finance en shared service centers</h3><p>Inkoop tot betaling, order tot cash en record to report. Minder herwerk, snellere betaling en dubbele betalingen eruit.</p></div></a>
-      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-search"/></svg></div><div><h3>Internal audit</h3><p>Toets de hele populatie in plaats van een steekproef en monitor controles doorlopend.</p></div></a>
-      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-shield"/></svg></div><div><h3>Risk en compliance</h3><p>Zie waar processen afwijken van beleid, met bewijs dat je kunt delen met toezichthouders.</p></div></a>
-      <a class="rv" href="#contact"><div class="ic"><svg class="glyph"><use href="#i-handshake"/></svg></div><div><h3>Accountants en adviseurs</h3><p>Bied process mining aan je eigen klanten aan, onder jouw naam, zonder zelf een team op te bouwen.</p></div></a>
+      <a class="rv" href="finance.html"><div class="ic"><svg class="glyph"><use href="#i-euro"/></svg></div><div><h3>Finance en shared service centers</h3><p>Inkoop tot betaling, order tot cash en record to report. Minder herwerk, snellere betaling en dubbele betalingen eruit.</p></div></a>
+      <a class="rv" href="internal-audit.html"><div class="ic"><svg class="glyph"><use href="#i-search"/></svg></div><div><h3>Internal audit</h3><p>Toets de hele populatie in plaats van een steekproef en monitor controles doorlopend.</p></div></a>
+      <a class="rv" href="internal-audit.html#compliance"><div class="ic"><svg class="glyph"><use href="#i-shield"/></svg></div><div><h3>Risk en compliance</h3><p>Zie waar processen afwijken van beleid, met bewijs dat je kunt delen met toezichthouders.</p></div></a>
+      <a class="rv" href="accountants.html"><div class="ic"><svg class="glyph"><use href="#i-handshake"/></svg></div><div><h3>Accountants en adviseurs</h3><p>Bied process mining aan je eigen klanten aan, onder jouw naam, zonder zelf een team op te bouwen.</p></div></a>
     </div>
   </div>
 </section>
@@ -516,12 +232,11 @@ main#top{position:relative}
       <details><summary>Moet ik zelf licenties kopen?</summary><p>Nee. Het gebruik van Process Science en Evidant zit in je abonnement. Je ontvangt één factuur.</p></details>
       <details><summary>Hoe snel zie ik resultaat?</summary><p>Na ongeveer vier weken bespreken we de eerste bevindingen. Daarna ververst het beeld elke maand.</p></details>
       <details><summary>Kan ik het later zelf overnemen?</summary><p>Dat kan. Via onze Academy leiden we je team op en dragen we kennis over, zodat je op termijn zelfstandig verder kunt.</p></details>
-      <details><summary>Wie zit erachter?</summary><p>processmining.nu is een dienst van Coney Solutions, met meer dan twintig jaar ervaring in data-analyse en data-driven GRC.</p></details>
+      <details><summary>Wie zit erachter?</summary><p>processmining.nu is een dienst van Coney Solutions, een consultancy in data-analyse, process mining en data-driven GRC, actief sinds 2005.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
 <section class="cta" id="contact" data-end>
   <div class="wrap">
     <h2 class="rv">Zie wat je proces echt doet.</h2>
@@ -532,198 +247,21 @@ main#top{position:relative}
     </div>
   </div>
 </section>
-
 </main>
-
 <footer>
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="#top"><span>processmining<b>.nu</b></span></a>
+        <a class="logo" href="index.html"><span>processmining<b>.nu</b></span></a>
         <p>Process mining als abonnement. Wij doen het werk, jij krijgt de inzichten.</p>
+        <p><a href="mailto:info@processmining.nu">info@processmining.nu</a></p>
       </div>
-      <div><h4>Dienst</h4><ul><li><a href="#werkwijze">Werkwijze</a></li><li><a href="#wat-je-krijgt">Wat je krijgt</a></li><li><a href="#prijzen">Prijzen</a></li></ul></div>
-      <div><h4>Voor wie</h4><ul><li><a href="#voor-wie">Finance</a></li><li><a href="#voor-wie">Internal audit</a></li><li><a href="#voor-wie">Accountants</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:info@processmining.nu">info@processmining.nu</a></li><li><a href="#faq">Veelgestelde vragen</a></li></ul></div>
+      <div><h4>Dienst</h4><ul><li><a href="aanpak.html">Aanpak</a></li><li><a href="prijzen.html">Prijzen</a></li><li><a href="scan.html">Process Scan</a></li><li><a href="koppelingen.html">Koppelingen</a></li></ul></div><div><h4>Voor wie</h4><ul><li><a href="finance.html">Finance</a></li><li><a href="internal-audit.html">Internal audit</a></li><li><a href="accountants.html">Accountants</a></li></ul></div><div><h4>Bedrijf</h4><ul><li><a href="over-ons.html">Over ons</a></li><li><a href="voorbeelden.html">Voorbeelden</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
     </div>
-    <div class="legal"><span>&copy; 2026 processmining.nu, een dienst van Coney Solutions</span><span>Procesvisualisaties zijn illustratief &middot; Privacy &middot; Voorwaarden</span></div>
+    <div class="legal"><span>&copy; 2026 processmining.nu, een dienst van Coney Solutions</span><span>Procesvisualisaties zijn illustratief</span></div>
   </div>
 </footer>
-
-<script>
-(function(){
-  var nav=document.getElementById('nav'),b=document.getElementById('burger');
-  function s(){nav.classList.toggle('solid',window.scrollY>20)}
-  s();addEventListener('scroll',s,{passive:true});
-  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-  nav.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  els.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
-})();
-</script>
-
-<script>
-/* Scroll thread: one page-wide SVG path, revealed at the scroll position (no library, no easing). */
-(function(){
-  var page=document.getElementById('top'),anchor=document.getElementById('ring-anchor');
-  if(!page||!anchor||!document.createElementNS)return;
-  var NS='http://www.w3.org/2000/svg',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var svg=document.createElementNS(NS,'svg');
-  svg.setAttribute('class','thread');svg.setAttribute('aria-hidden','true');
-  svg.innerHTML='<defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">'+
-    '<stop id="g1" offset="0" stop-color="#8b3dff"/><stop id="g2" offset="1" stop-color="#8b3dff"/>'+
-    '<stop id="g3" offset="1" stop-color="#ffffff"/><stop id="g4" offset="1" stop-color="#ffffff"/></linearGradient></defs>'+
-    '<path id="tpath" fill="none" stroke="url(#tg)" stroke-linecap="round" stroke-linejoin="round"/>'+
-    '<g id="tx"></g><circle id="tring"/><circle id="tdot"/><circle id="tpulse" style="display:none"/><circle id="tcase" style="display:none"/>';
-  page.insertBefore(svg,page.firstChild);
-  var path=svg.querySelector('#tpath'),ring=svg.querySelector('#tring'),dot=svg.querySelector('#tdot'),tx=svg.querySelector('#tx'),cse=svg.querySelector('#tcase'),pls=svg.querySelector('#tpulse');
-  var nodes=[],brs=[];
-  var LABELS=['Bestelling','Goederenontvangst','Factuur','Goedkeuring','Betaling','Controle','Afgesloten'];
-  var COUNTS=['1.240','1.240','1.186','1.102','1.098','1.081','1.081'];
-  var BR={1:{t:'herstelroute \u00b7 12%'},3:{t:'goedkeuring overgeslagen \u00b7 4%',hot:1},5:{t:'dubbele betaling? \u00b7 1,2%'}};
-  function mk(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e}
-  var len=0,knots=[],endT=0,pageTop=0,ready=false,queued=false;
-
-  function pos(el){var x=0,y=0;while(el&&el!==page){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}}
-
-  /* rounded orthogonal path: shorten both sides of every corner by r and join with an arc */
-  function rounded(pts,r){
-    var d='M'+pts[0][0]+' '+pts[0][1];
-    for(var i=1;i<pts.length-1;i++){
-      var a=pts[i-1],b=pts[i],c=pts[i+1];
-      var l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);
-      var rr=Math.min(r,l1/2,l2/2);
-      var d1=[(b[0]-a[0])/l1,(b[1]-a[1])/l1],d2=[(c[0]-b[0])/l2,(c[1]-b[1])/l2];
-      var sweep=(d1[0]*d2[1]-d1[1]*d2[0])>0?1:0;
-      d+=' L'+(b[0]-d1[0]*rr)+' '+(b[1]-d1[1]*rr)+' A'+rr+' '+rr+' 0 0 '+sweep+' '+(b[0]+d2[0]*rr)+' '+(b[1]+d2[1]*rr);
-    }
-    var e=pts[pts.length-1];return d+' L'+e[0]+' '+e[1];
-  }
-
-  function layout(){
-    var W=page.clientWidth,H=page.offsetHeight;
-    pageTop=page.getBoundingClientRect().top+window.scrollY;
-    var wrap=page.querySelector('.wrap');
-    var contentLeft=wrap.getBoundingClientRect().left-page.getBoundingClientRect().left+parseFloat(getComputedStyle(wrap).paddingLeft);
-    var sw=contentLeft>=100?32:(W>=700?10:6);                 /* thinner on tablet and mobile */
-    var r=Math.max(16,Math.round(sw*2/16)*16);                /* 2x stroke, snapped to 16 */
-    var xL=contentLeft/2,xR=W-xL;                             /* runs sit in the page margins */
-    var a=pos(anchor),cx=a.x,cy=a.y,ringR=sw*2.5;
-
-    var pts=[[cx,cy],[xR,cy]],cur=xR,shiftYs=[];
-    page.querySelectorAll('[data-shift]').forEach(function(sec){
-      var yb=pos(sec).y,next=cur===xR?xL:xR;                  /* shifts happen in the gap between sections */
-      pts.push([cur,yb],[next,yb]);shiftYs.push(yb);cur=next;
-    });
-    var end=page.querySelector('[data-end]'),ep=pos(end);
-    var dy=ep.y+end.offsetHeight*0.5;
-    pts.push([cur,dy]);
-
-    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    path.setAttribute('d',rounded(pts,r));path.setAttribute('stroke-width',sw);
-    len=path.getTotalLength();
-    path.style.strokeDasharray=len;
-
-    /* hard colour switch at the top of the CTA block */
-    var o=Math.min(1,ep.y/H);
-    svg.querySelector('#tg').setAttribute('y2',H);
-    ['g2','g3','g4'].forEach(function(id,i){svg.querySelector('#'+id).setAttribute('offset',i<2?o:1)});
-    svg.querySelector('#g4').setAttribute('offset',1);
-
-    ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',ringR);ring.setAttribute('stroke-width',sw);
-    dot.setAttribute('cx',cur);dot.setAttribute('cy',dy);dot.setAttribute('r',Math.max(sw*.9,8));dot.setAttribute('stroke-width',Math.max(sw*.4,4));
-
-    /* scroll -> length map: the pen tip stays at the scroll line on vertical runs;
-       each horizontal shift is drawn while the tip crosses a 160px band around the boundary */
-    var poly=0,segs=[];
-    for(var i=1;i<pts.length;i++){
-      var L=Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]);
-      segs.push({l:L,h:pts[i][1]===pts[i-1][1],y1:pts[i][1],last:i===pts.length-1,nextH:i<pts.length-1&&pts[i+1][1]===pts[i][1]});
-      poly+=L;
-    }
-    var k=len/poly,t=cy,l=0,mids=[],first=true;knots=[{t:t,l:0}];
-    segs.forEach(function(s){
-      var tn;
-      if(s.h)tn=t+160;
-      else if(s.last)tn=Math.max(dy,t+1);
-      else tn=Math.max(s.y1-(s.nextH?80:0),t+1);
-      var l0=l;l+=s.l*k;knots.push({t:tn,l:l});t=tn;
-      if(s.h){if(first)first=false;else mids.push((l0+l)/2)}
-    });
-    endT=t;
-
-    /* process-map layer: step nodes on the thread, rework/deviation branches beside it, the travelling case */
-    while(tx.firstChild)tx.removeChild(tx.firstChild);
-    nodes=[];brs=[];
-    var compact=W<700;
-    cse.setAttribute('r',Math.max(sw*.7,5));cse.setAttribute('stroke-width',Math.max(sw*.25,3));
-    pls.setAttribute('r',Math.max(sw*.7,5)*1.4);
-    mids.forEach(function(mid,i){
-      var yb=shiftYs[i],lab=LABELS[i]||'';
-      var w=compact?lab.length*7+26:Math.max(112,lab.length*8.4+40),h=compact?28:50;
-      var br=BR[i];
-      if(br){
-        var bw=Math.max(80,Math.min(260,W*.18)),off=compact?34:56,side=(i%4===1)?1:-1;
-        var xa=W/2+side*(w/2+30),xb=xa+side*bw;
-        xb=Math.max(W*.12,Math.min(W*.88,xb));
-        var bp=mk('path',{class:'tbr'+(br.hot?' hot':''),d:rounded([[xa,yb],[xa,yb-off],[xb,yb-off],[xb,yb]],16)},tx);
-        var bl=bp.getTotalLength();bp.style.strokeDasharray=bl;bp.style.strokeDashoffset=bl;
-        var chip=null;
-        if(!compact){
-          var cw=br.t.length*7+30;
-          chip=mk('g',{class:'tchip'+(br.hot?' hot':''),transform:'translate('+((xa+xb)/2-cw/2)+' '+(yb-off-11)+')'},tx);
-          mk('rect',{width:cw,height:22,rx:11},chip);
-          var ct=mk('text',{x:cw/2,y:15,'text-anchor':'middle'},chip);ct.textContent=br.t;
-        }
-        brs.push({path:bp,len:bl,chip:chip,mid:mid});
-      }
-      var g=mk('g',{class:'tnode',transform:'translate('+(W/2-w/2)+' '+(yb-h/2)+')'},tx);
-      mk('rect',{width:w,height:h,rx:14},g);
-      var t1=mk('text',{x:w/2,y:compact?18.5:22,'text-anchor':'middle'},g);t1.textContent=lab;
-      if(compact)t1.style.fontSize='11px';
-      else{var t2=mk('text',{x:w/2,y:38,'text-anchor':'middle',class:'ct'},g);t2.textContent=COUNTS[i]+' cases'}
-      nodes.push({el:g,l:mid});
-    });
-    ready=true;draw();
-  }
-
-  function draw(){
-    queued=false;if(!ready)return;
-    var l;
-    if(reduce)l=len;
-    else{
-      var t=window.scrollY-pageTop+window.innerHeight*0.62;   /* tip sits ~62% down the screen */
-      if(t<=knots[0].t)l=0;
-      else if(t>=endT)l=len;
-      else{
-        var i=1;while(i<knots.length-1&&knots[i].t<=t)i++;
-        var p=knots[i-1],q=knots[i];
-        l=p.l+(t-p.t)/(q.t-p.t)*(q.l-p.l);
-      }
-    }
-    path.style.strokeDashoffset=len-l;
-    if(l>0)ring.classList.add('on');else ring.classList.remove('on');
-    dot.style.opacity=l>=len-0.5?1:0;
-    nodes.forEach(function(n){n.el.classList.toggle('on',l>=n.l)});
-    brs.forEach(function(b){var on=l>=b.mid;b.path.style.strokeDashoffset=on?0:b.len;if(b.chip)b.chip.classList.toggle('on',on)});
-    if(!reduce&&l>0&&l<len-0.5){
-      var pt=path.getPointAtLength(l);
-      cse.setAttribute('cx',pt.x);cse.setAttribute('cy',pt.y);pls.setAttribute('cx',pt.x);pls.setAttribute('cy',pt.y);
-      cse.style.display=pls.style.display='';
-    }else cse.style.display=pls.style.display='none';
-  }
-  function queue(){if(!queued){queued=true;requestAnimationFrame(draw)}}
-
-  var rl=0;function relayout(){cancelAnimationFrame(rl);rl=requestAnimationFrame(layout)}
-  addEventListener('scroll',queue,{passive:true});
-  addEventListener('resize',relayout);
-  addEventListener('load',relayout);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
-  if('ResizeObserver' in window)new ResizeObserver(relayout).observe(page);
-  requestAnimationFrame(function(){requestAnimationFrame(layout)});
-})();
-</script>
+<script src="js/site.js" defer></script>
+<script src="js/thread.js" defer></script>
 </body>
 </html>
