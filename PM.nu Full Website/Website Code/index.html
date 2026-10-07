@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>processmining.nu | Process mining als abonnement</title>
 <meta name="description" content="Wij doen de process mining, jij krijgt de inzichten. Een vast maandbedrag, geen licenties, geen dataspecialist nodig. Gebouwd op Process Science en Evidant.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="processmining.nu | Process mining als abonnement">
+<meta property="og:description" content="Wij doen de process mining, jij krijgt de inzichten. Vast maandbedrag, licenties inbegrepen.">
+<meta property="og:locale" content="nl_NL">
+<meta name="theme-color" content="#0a0a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0f'/%3E%3Ccircle cx='9' cy='16' r='3' fill='%238b3dff'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%23fff'/%3E%3Cpath d='M12 16l8-6M12 16l8 6' stroke='%238b3dff' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +96,7 @@ section{position:relative}
 
 /* statement */
 .statement{font:800 clamp(1.8rem,4.2vw,3.5rem)/1.15 var(--h);letter-spacing:-.02em;max-width:22ch}
-.statement em{font-style:normal;color:#c9c5d6}
+.statement em{font-style:normal;color:#6b6785}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px;border-top:1px solid #e4e0ee;padding-top:50px}
 .stat b{display:block;font:800 clamp(2.6rem,5vw,4rem)/1 var(--h);color:var(--purple);letter-spacing:-.03em}
 .stat span{display:block;margin-top:10px;color:#55536a;max-width:26ch}
@@ -119,7 +124,7 @@ section{position:relative}
 .card.dark p{color:#b9b7c8}
 .card.dark .ic{background:#1d1233}
 .card.purple{background:var(--purple);border-color:var(--purple);color:#fff}
-.card.purple p{color:#efe6ff}
+.card.purple p{color:#fff}
 .card.purple .ic{background:rgba(255,255,255,.18);color:#fff}
 .bars{display:flex;align-items:end;gap:10px;height:120px;margin-top:28px}
 .bars i{flex:1;background:linear-gradient(var(--purple),#5b1fc2);border-radius:8px 8px 0 0;animation:grow 1.4s ease both}
@@ -133,12 +138,12 @@ section{position:relative}
 .plan .tag{position:absolute;top:-14px;left:32px;background:#fff;color:var(--purple);font:700 .72rem var(--h);letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
 .plan h3{font-size:1.5rem}
 .plan .for{color:#b9b7c8;margin:8px 0 26px;font-size:.95rem;min-height:3em}
-.plan.pop .for{color:#efe6ff}
+.plan.pop .for{color:#fff}
 .plan .amt{font:800 2.6rem/1 var(--h);letter-spacing:-.03em}
 .plan .amt small{font:500 1rem var(--b);color:#b9b7c8;letter-spacing:0}
-.plan.pop .amt small{color:#efe6ff}
+.plan.pop .amt small{color:#fff}
 .plan .one{font-size:.88rem;color:var(--grey);margin:8px 0 28px}
-.plan.pop .one{color:#efe6ff}
+.plan.pop .one{color:#fff}
 .plan ul{list-style:none;display:grid;gap:13px;margin-bottom:34px;flex:1}
 .plan li{display:flex;gap:12px;font-size:.96rem}
 .plan li .glyph{width:18px;height:18px;margin-top:3px;flex:none;color:var(--purple-hi)}
@@ -176,7 +181,7 @@ details p{margin-top:14px;color:#55536a;max-width:62ch}
 .cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.28),transparent 45%)}
 .cta .wrap{position:relative}
 .cta h2{font-size:clamp(2.4rem,6.4vw,5.2rem);max-width:15ch;margin:0 auto 26px}
-.cta p{max-width:46ch;margin:0 auto 40px;color:#f1e8ff;font-size:1.15rem}
+.cta p{max-width:46ch;margin:0 auto 40px;color:#fff;font-size:1.15rem}
 .cta .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .cta .btn--outline{background:transparent;border-color:rgba(255,255,255,.6)}
 .cta .btn--outline:hover{background:#fff;color:var(--purple);border-color:#fff}
@@ -232,6 +237,12 @@ main#top{position:relative}
 .flowpanel figcaption span{color:var(--grey);text-transform:none;letter-spacing:0;font-family:var(--b);font-weight:400}
 .flowpanel .flow{filter:none}
 @media (max-width:980px){.sgrid{grid-template-columns:1fr;gap:40px}}
+/* keyboard focus + skip link */
+:focus-visible{outline:3px solid var(--purple-hi);outline-offset:3px;border-radius:6px}
+.light :focus-visible,.paper :focus-visible{outline-color:var(--purple)}
+.cta :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:#fff;color:var(--black);padding:12px 18px;border-radius:999px;font:600 .9rem var(--h);transition:top .2s}
+.skip:focus{top:12px}
 /* responsive */
 @media (max-width:980px){
   .hero__grid{grid-template-columns:1fr}
@@ -275,6 +286,7 @@ main#top{position:relative}
   </defs>
 </svg>
 
+<a class="skip" href="#werkwijze">Naar de inhoud</a>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="logo" href="#top" aria-label="processmining.nu">
