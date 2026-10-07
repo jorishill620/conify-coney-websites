@@ -4,6 +4,7 @@ Process mining as a managed subscription, sold as a **Coney Solutions** service.
 
 ```
 PM.nu Full Website/
+├── Brand/ ……………………………… logo PNGs (mark, horizontal for light and dark backgrounds) + mark SVG
 ├── Concept/CONCEPT.md ……… positioning, customers, pricing hypotheses, go-to-market, branding, scroll-thread spec, open items
 └── Website Code/
     ├── *.html ………………………… built Dutch pages (do not hand-edit)

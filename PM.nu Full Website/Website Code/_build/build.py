@@ -200,7 +200,7 @@ def header(lang, slug_nl, nav_key):
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="logo" href="{href(lang, "index", "")}" aria-label="processmining.nu">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#8b3dff"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/><path d="M12 16l8-6M12 16l8 6" stroke="#fff" stroke-width="2"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#8b3dff"/><path d="M9 16L23 9M9 16L23 23" stroke="#fff" stroke-width="2"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/></svg>
       <span>processmining<b>.nu</b></span>
     </a>
     <nav class="menu" aria-label="Menu">
@@ -315,7 +315,7 @@ def main():
     open("robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
     open("_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/css/*\n  Cache-Control: public, max-age=3600\n/js/*\n  Cache-Control: public, max-age=3600\n/assets/*\n  Cache-Control: public, max-age=86400\n")
     open("_redirects", "w").write("# Cloudflare Pages / Netlify. Clean URLs (/prijzen) work automatically for prijzen.html.\n# Add redirects from old addresses here.\n")
-    open("assets/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#8b3dff"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/><path d="M12 16l8-6M12 16l8 6" stroke="#fff" stroke-width="2"/></svg>')
+    open("assets/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#8b3dff"/><path d="M9 16L23 9M9 16L23 23" stroke="#fff" stroke-width="2"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/></svg>')
     print("built", len(urls) * 2 + 2, "pages")
 
 
