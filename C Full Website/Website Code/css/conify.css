@@ -542,14 +542,19 @@ strong,b{font-weight:600}
   background:radial-gradient(closest-side,color-mix(in srgb,var(--p) 26%,transparent),transparent 70%);
 }
 .feat__copy{position:relative;padding-bottom:clamp(44px,5vw,80px);align-self:center}
+/* "Uitgelicht" reads as a kicker, not as a chip: the site's own label idiom
+   (see .t-label) preceded by a short accent rule. Quiet enough to sit above
+   the brand line without competing with it, and it stretches to a campaign
+   line ("Webinar · 8 oktober") without turning into a box. */
 .feat__badge{
-  display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:30px;
-  background:color-mix(in srgb,var(--p) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 40%,transparent);
-  font-family:var(--font-head);font-size:.8125rem;font-weight:600;letter-spacing:.01em;color:var(--p);
+  display:flex;align-items:center;gap:clamp(10px,1vw,14px);
+  font-family:var(--font-head);font-size:var(--fs-micro);font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);
+  margin-bottom:clamp(18px,2vw,26px);
 }
-.feat__badge i{width:7px;height:7px;border-radius:50%;background:var(--p);box-shadow:0 0 0 0 color-mix(in srgb,var(--p) 60%,transparent);animation:featPulse 2.4s var(--ease) infinite}
-@keyframes featPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--p) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
-.tile--featured .tile__name{font-size:clamp(2.6rem,5.2vw,4.4rem);margin-top:18px}
+.feat__badge i{width:clamp(20px,2.4vw,34px);height:2px;flex:none;border-radius:2px;background:var(--p)}
+.tile--featured .tile__eyebrow{margin-bottom:.15rem}
+.tile--featured .tile__name{font-size:clamp(2.6rem,5.2vw,4.4rem);margin-top:0}
 .tile--featured .tile__sub{margin-top:.7rem;color:var(--fg-2);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.4;max-width:30em}
 .feat__points{display:grid;gap:10px;margin-top:1.5rem}
 .feat__points li{display:flex;align-items:center;gap:10px;font-size:1rem;color:var(--fg)}
@@ -572,7 +577,6 @@ strong,b{font-weight:600}
   .feat__art{width:108%;margin-left:4%;margin-bottom:clamp(26px,5vw,40px)}
   .tile--featured::before{right:-30%;top:auto;bottom:-10%;width:120%;transform:none}
 }
-@media (prefers-reduced-motion:reduce){.feat__badge i{animation:none}}
 
 /* Lineup of renders used in the homepage hero tile. */
 .fan{position:relative;width:min(100%,1180px);margin-top:auto;height:clamp(250px,34vw,470px)}
