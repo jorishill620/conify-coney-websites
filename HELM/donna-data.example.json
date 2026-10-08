@@ -1,0 +1,328 @@
+{
+  "who": "Joris",
+  "greeting": "Morning, Joris. Two things need you. The rest I handled.",
+  "weather": {
+    "temp": 11,
+    "sky": "Overcast",
+    "rain": "Rain 15:00–17:00",
+    "run": "Dry window 13:30"
+  },
+  "flags": [
+    {
+      "icon": "moon",
+      "x": "Shift ended 23:40. Hard blocks start at 11:00.",
+      "why": "Recovery after a late night"
+    },
+    {
+      "icon": "cloud",
+      "x": "Rain 15:00–17:00. Thursday run moved to 13:30.",
+      "why": "Weather-aware placement"
+    },
+    {
+      "icon": "clock",
+      "x": "Deep work ends 15:45. 75 minutes of buffer before your shift.",
+      "why": "No zero-margin plans"
+    },
+    {
+      "icon": "bolt",
+      "x": "Peak assumed 10:00–12:00. Hardest task sits there tomorrow.",
+      "why": "Default energy window"
+    }
+  ],
+  "calendarFix": {
+    "missing": [
+      "errand"
+    ]
+  },
+  "goals": {
+    "run": {
+      "done": 1,
+      "target": 2,
+      "planned": []
+    },
+    "workout": {
+      "done": 2,
+      "target": 3,
+      "planned": []
+    },
+    "reading": {
+      "days": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 5
+    },
+    "unplaced": [
+      {
+        "k": "run",
+        "when": "Thu 13:30",
+        "why": "Dry window, after the meetup is cancelled"
+      },
+      {
+        "k": "workout",
+        "when": "Fri 08:30",
+        "why": "Late start after Thursday shift"
+      }
+    ]
+  },
+  "workload": [
+    [
+      "Restaurant",
+      24,
+      "#8E24AA"
+    ],
+    [
+      "School",
+      14,
+      "#E67C73"
+    ],
+    [
+      "Work · Coney/Conify",
+      9,
+      "#039BE5"
+    ],
+    [
+      "Family & social",
+      6,
+      "#F6BF26"
+    ],
+    [
+      "Fitness",
+      3.5,
+      "#F4511E"
+    ],
+    [
+      "Habits",
+      3,
+      "#7986CB"
+    ],
+    [
+      "Personal",
+      2,
+      "#9AA0A6"
+    ]
+  ],
+  "insights": [
+    "Wednesday and Thursday are your tightest days. Friday has room.",
+    "Reading slips after shift nights. Evening slot moves to 16:30.",
+    "You only ran twice when it was placed a week ahead. Keep doing that."
+  ],
+  "outlook": [
+    [
+      "Mon",
+      "Done"
+    ],
+    [
+      "Tue",
+      "Light"
+    ],
+    [
+      "Wed",
+      "Full"
+    ],
+    [
+      "Thu",
+      "Tight"
+    ],
+    [
+      "Fri",
+      "Open"
+    ],
+    [
+      "Sat",
+      "Shift"
+    ],
+    [
+      "Sun",
+      "Free"
+    ]
+  ],
+  "retro": {
+    "goals": "Run 2/2, workout 2/3, reading 4/5 days.",
+    "school": "Prep stayed ahead on 2 of 3 deadlines. One draft started late.",
+    "energy": "You were sharper 15:00–17:00 on 3 of 5 days.",
+    "proposal": "Move the default peak window to 15:00–17:00?"
+  },
+  "school": {
+    "track": "Year 3 · Marketing & Sales major · exchange next semester",
+    "next": {
+      "title": "Marketing Analytics",
+      "when": "Today 10:00",
+      "room": "B2.14",
+      "last": "Attribution models and incrementality tests.",
+      "likely": "Media mix modelling basics, going by the week 6 slides.",
+      "front": "Bring last week’s case numbers."
+    },
+    "deadline": {
+      "title": "Marketing strategy report",
+      "due": "Fri 9 Oct 23:59",
+      "progress": 80,
+      "prep": [
+        [
+          "Outline",
+          1
+        ],
+        [
+          "Key sources (6)",
+          1
+        ],
+        [
+          "Research notes",
+          1
+        ],
+        [
+          "Talking points",
+          1
+        ],
+        [
+          "Full worked draft",
+          1
+        ]
+      ],
+      "draft": "Executive summary. The brand should shift 30% of paid spend from last-click channels to a mix of upper-funnel video and creator partnerships, because incrementality tests show last-click overstates search by roughly a quarter. Section 2 sets out the attribution model, section 3 the test design, section 4 the budget phasing over two quarters…"
+    },
+    "exam": {
+      "title": "Consumer Behaviour exam",
+      "date": "Wed 28 Oct",
+      "passes": [
+        [
+          "T-14 first pass",
+          "Wed 14 Oct",
+          "next"
+        ],
+        [
+          "T-7 recall pass",
+          "Wed 21 Oct",
+          ""
+        ],
+        [
+          "T-1/2 practice only",
+          "Mon 26 Oct",
+          ""
+        ]
+      ],
+      "cards": [
+        {
+          "q": "How does anchoring change price perception?",
+          "a": "The first number seen sets the reference point, so later prices read as gains or losses against it."
+        },
+        {
+          "q": "Name two heuristics in low-involvement purchases.",
+          "a": "Brand familiarity and price-as-quality cues."
+        },
+        {
+          "q": "When do loyalty programmes backfire?",
+          "a": "When rewards feel like a bribe and crowd out intrinsic preference."
+        }
+      ]
+    },
+    "intake": {
+      "files": 3,
+      "note": "Nothing posted for Thursday’s class. I won’t guess at content."
+    },
+    "notes": [
+      "Week 6 · Attribution and MMM",
+      "Week 5 · Funnel metrics",
+      "Consumer Behaviour · Chapters 1 to 4",
+      "Exam summary v1 · first pass"
+    ]
+  },
+  "team": [
+    {
+      "t": "07:41",
+      "from": "DONNA",
+      "to": "LOUIS",
+      "x": "Figma renews Friday, €15. Confirm keep or cancel before Thursday."
+    },
+    {
+      "t": "07:44",
+      "from": "DONNA",
+      "to": "MIKE",
+      "x": "Research hospitality-tech meetups in Rotterdam this month. Ranked list please."
+    },
+    {
+      "t": "07:46",
+      "from": "MIKE",
+      "to": "DONNA",
+      "x": "Growth Marketing Meetup Thu 14:00 scores 92. Needs a calendar slot."
+    },
+    {
+      "t": "07:47",
+      "from": "HARVEY",
+      "to": "DONNA",
+      "x": "Approved. Meetup supports the 2028 goal. Place it."
+    },
+    {
+      "t": "07:48",
+      "from": "LOUIS",
+      "to": "DONNA",
+      "x": "Figma kept. Needs your OK on the annual plan."
+    }
+  ],
+  "questions": [
+    {
+      "x": "Exchange semester: Italy or UK? Needed for planning.",
+      "done": false
+    },
+    {
+      "x": "Is Thursday’s shift fixed or swappable?",
+      "done": false
+    }
+  ],
+  "log": [
+    {
+      "t": "07:42",
+      "x": "Moved draft block 11:45 → 13:45. Monday’s lecture overran."
+    },
+    {
+      "t": "07:42",
+      "x": "Set colours: workout Tangerine, Coney call Peacock, shift Grape."
+    },
+    {
+      "t": "07:43",
+      "x": "Deep work set to Flamingo (School). Category call, no exact fit."
+    }
+  ],
+  "radar": {
+    "disruptions": [
+      {
+        "what": "NS rail strike, Thu 06:00–12:00",
+        "impact": "Reduced Amsterdam–Rotterdam service until 13:00. Hits your meetup trip.",
+        "adj": "Leave 12:40, take the 13:05 train. Fallback: FlixBus 12:50."
+      }
+    ],
+    "birthdays": [
+      {
+        "who": "Lotte",
+        "when": "Sat 10 Oct",
+        "inDays": 3,
+        "gift": "Not bought yet. A Marche Verdicchio fits. Order by Thursday."
+      }
+    ],
+    "worth": [
+      {
+        "h": "Amsterdam fine-dining groups move to tasting-menu only",
+        "why": "Shapes the shifts and tips you will be working.",
+        "mike": false
+      },
+      {
+        "h": "Marche Verdicchio gets a new DOC reserve tier",
+        "why": "Your wine interest, and a good gift for Lotte.",
+        "mike": false
+      },
+      {
+        "h": "Ralph Lauren London opens summer placement applications in November",
+        "why": "On your stage list. Flagged to Mike for a full plan.",
+        "mike": true
+      }
+    ],
+    "groceries": {
+      "on": false
+    }
+  }
+}

@@ -531,9 +531,9 @@ body.focus .slot .dimmable{opacity:calc(var(--dv) * .22)}
 .slot.exp .ribbon-scroll{overflow-x:auto}
 
 /* dashboard HUD */
-.jump{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:min(900px,94vw);opacity:var(--dv);pointer-events:none}
+.jump{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:min(1180px,96vw);opacity:var(--dv);pointer-events:none}
 body[data-scene=dash] .jump{pointer-events:auto}
-.jump button{display:flex;align-items:center;gap:10px;height:30px;padding:0 12px 0 8px;border-radius:99px;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);transition:all .2s;text-align:left}
+.jump button{display:flex;align-items:center;gap:6px;height:26px;padding:0 8px 0 6px;border-radius:99px;font:400 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);transition:all .2s;text-align:left}
 .jump button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line-strong);transition:all .2s}
 .jump button:hover,.jump button.on{color:var(--cyan);background:var(--cyan-soft)}
 .jump button:hover::before,.jump button.on::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
@@ -543,6 +543,93 @@ body[data-scene=dash] .jump{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.rg,.hudring,.sphere{animation:none!important}.rig,.slot{transition-duration:.001ms!important}}
 
 .slot .ribbon{min-width:600px}
+
+/* ============================================================
+   DONNA LAYER — school, week, team, radar, calendar colours
+   ============================================================ */
+.ribbon{height:262px}
+.blk{border-left:3px solid var(--cat,transparent)}
+.blk.ro{background:rgba(120,200,160,.10);border:1px solid rgba(120,200,160,.45);border-left:3px solid var(--cat,#33B679);color:var(--text-2)}
+.blk.nocat{border-style:dashed;border-left:3px dashed rgba(255,184,77,.8);color:var(--amber);background:rgba(255,184,77,.06)}
+.cat-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font:400 10px var(--mono);letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.cat-legend span{display:flex;align-items:center;gap:6px}
+.cat-legend i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.cat-legend .lock{margin-left:auto;color:var(--text-2)}
+.cc-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(150,180,230,.04);font-size:13px;color:var(--text-2)}
+.cc-row b{font-weight:500;color:var(--text)}.cc-row .btn{margin-left:auto}
+
+/* shared bits */
+.dn-sec{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line)}
+.dn-sec:first-child{margin-top:0;padding-top:0;border-top:0}
+.dn-h{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.dn-h .tag{margin-left:auto}
+.dn-t{font:400 14px/1.35 var(--ui)}
+.dn-s{font:400 12px/1.4 var(--mono);color:var(--dim);margin-top:2px}
+.dn-p{font-size:13px;color:var(--text-2);line-height:1.45}
+.dn-kv{display:grid;grid-template-columns:78px 1fr;gap:4px 12px;font-size:13px;color:var(--text-2)}
+.dn-kv dt{font:400 11px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.dn-kv dd{margin:0}
+.pbar{height:6px;border-radius:99px;background:rgba(150,180,230,.14);overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--cyan);box-shadow:var(--glow-cyan);transition:width 1.2s var(--ease)}
+.pbar.v i{background:var(--violet);box-shadow:var(--glow-violet)}
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-2)}
+.steps li::before{content:"";width:14px;height:14px;border-radius:50%;border:1px solid var(--line-strong);flex:none}
+.steps li.ok::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304101A' stroke-width='4'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat;border-color:var(--green)}
+.steps li.next::before{border-color:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.banner{margin-top:8px;padding:12px 16px;border-radius:var(--r-sm);border:1px solid rgba(155,140,255,.45);background:var(--violet-soft);font-size:13px;color:var(--text)}
+.banner b{color:var(--violet);font-weight:500}
+.draft-box{margin-top:8px;padding:12px 16px;border-radius:var(--r-sm);background:rgba(150,180,230,.05);border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--text-2);max-height:160px;overflow:auto}
+.card{padding:16px;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(150,180,230,.04);text-align:left;width:100%;display:block;transition:all .2s}
+.card:hover{border-color:var(--line-strong)}
+.card .q{font-size:14px}.card .a{display:none;margin-top:8px;font-size:13px;color:var(--cyan)}
+.card.flip .a{display:block}
+.card-act{display:flex;gap:8px;margin-top:8px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font:400 9px var(--mono);color:var(--dim)}
+.dots i.on{background:var(--lav,#7986CB);border-color:var(--lav,#7986CB);color:var(--on-accent)}
+.goalrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 0}
+.goalrow .dot{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.goalrow b{font:200 24px var(--mono)}
+.goalrow small{display:block;font:400 11px var(--mono);color:var(--dim)}
+.goalrow .pbar{margin-top:6px}
+.wl{display:grid;grid-template-columns:96px 1fr 40px;gap:8px 12px;align-items:center;font:400 11px var(--mono);color:var(--text-2);text-transform:uppercase;letter-spacing:.06em}
+.wl .pbar{margin:0}.wl .pbar i{background:var(--c);box-shadow:none}
+.wl b{font-weight:400;text-align:right;color:var(--text)}
+.insight-li{display:flex;gap:8px;font-size:13px;color:var(--text-2);margin-bottom:8px}
+.insight-li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--violet);margin-top:7px;flex:none;box-shadow:0 0 8px var(--violet)}
+.outlook{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font:400 10px var(--mono);color:var(--dim);text-align:center}
+.outlook div{padding:8px 0;border-radius:8px;background:rgba(150,180,230,.04)}
+.outlook b{display:block;font:200 18px var(--mono);color:var(--text)}
+.outlook .t{outline:1px solid rgba(79,209,255,.5);color:var(--cyan)}
+.tc{font:400 12px/1.5 var(--mono);color:var(--text-2);padding:6px 0;border-top:1px solid var(--line)}
+.tc:first-of-type{border-top:0}
+.tc time{color:var(--dim)}.tc .a{font-weight:500}
+.tc .a.donna{color:var(--cyan)}.tc .a.mike{color:var(--violet)}.tc .a.harvey{color:var(--amber)}.tc .a.louis{color:var(--green)}
+.delegate{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.delegate select,.delegate input{height:32px;border-radius:99px;border:1px solid var(--line-strong);background:rgba(10,18,36,.8);padding:0 12px;font-size:13px;color:var(--text);min-width:0}
+.delegate input{flex:1;min-width:140px}
+.oq{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:13px;color:var(--text-2)}
+.oq.done{text-decoration:line-through;color:var(--dim)}
+.alert{padding:12px 16px;border-radius:var(--r-sm);background:var(--amber-soft);border:1px solid rgba(255,184,77,.5)}
+.alert b{display:block;font-weight:500;color:var(--amber);font-size:14px}
+.alert span{font-size:13px;color:var(--text-2);display:block;margin-top:4px}
+.alert em{display:block;font-style:normal;font-size:13px;color:var(--text);margin-top:8px}
+.alert.sm{padding:8px 12px}
+.wk{padding:12px 0;border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:0;padding-top:0}
+.wk .src{font:400 10px var(--mono);letter-spacing:.1em;color:var(--violet);text-transform:uppercase;margin-top:4px}
+.fl{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:13px;color:var(--text-2)}
+.fl .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--violet-soft);color:var(--violet);flex:none}
+.fl small{display:block;font:400 11px var(--mono);color:var(--dim);margin-top:2px}
+.wx{display:flex;align-items:center;gap:12px;font:400 12px var(--mono);color:var(--text-2);padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(150,180,230,.04)}
+.wx b{font:200 22px var(--mono);color:var(--text)}
+.slot:not(.exp) .brief .fl:nth-child(n+2){display:none}
+.slot:not(.exp) .brief .flags-x{display:none}
+.pill-run{margin-top:8px}
+
+.slot.exp .compact-only{display:none}
+
 </style>
 </head>
 <body>
@@ -564,7 +651,7 @@ body[data-scene=dash] .jump{pointer-events:auto}
 <div class="warp" id="warp"></div>
 <div class="home-hud" id="homeHud"><div class="sub">HELM · Core online</div><h1>Morning. Two things need you today. Rest is handled.</h1></div>
 <div class="chips" id="chips">
-  <button class="chip" data-nav="1">Open dashboard</button><button class="chip">What should I do right now?</button>
+  <button class="chip" id="chipRun">Run Donna</button><button class="chip" data-nav="1">Open dashboard</button><button class="chip">What should I do right now?</button>
   <button class="chip">Decline the wine tasting</button><button class="chip">How is my budget this week?</button>
 </div>
 <nav class="jump" id="jump" aria-label="Dashboard panels"></nav>
@@ -697,7 +784,7 @@ body[data-scene=dash] .jump{pointer-events:auto}
         <div class="cap" style="margin-top:8px"><span>Case studies 2 / 5</span><span>+3% this month</span></div>
         <div class="nudge">
           <small>WEEKLY NUDGE</small>
-          <p>Publish the Nordlight case study. Outline is ready.</p>
+          <p>Publish the Coney case study. Outline is ready.</p>
           <button class="btn sm primary" id="nudgeBtn">Open outline</button>
         </div>
       </article>
@@ -707,6 +794,12 @@ body[data-scene=dash] .jump{pointer-events:auto}
         <div id="inbox"></div>
       </article>
     </section>
+<section class="grid donna-extra">
+  <article class="panel mod dimmable" id="modSchool"><h2><svg class="i" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>School <span class="tag ai">Y3 · M&amp;S</span></h2><div id="schoolBody"></div></article>
+  <article class="panel mod dimmable" id="modWeek"><h2><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Week <span class="tag" id="wkTag">Goals</span></h2><div id="weekBody"></div></article>
+  <article class="panel mod dimmable" id="modTeam"><h2><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team <span class="tag ai">4 agents</span></h2><div id="teamBody"></div></article>
+  <article class="panel mod dimmable" id="modRadar"><h2><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1"/></svg>Radar <span class="tag warn" id="radarTag">1 alert</span></h2><div id="radarBody"></div></article>
+</section>
   </main>
   <footer>HELM · Design prototype · Mock data, no integrations · Demo clock starts 07:48 · Press ? for shortcuts</footer>
 </div>
@@ -753,6 +846,7 @@ const T = (h, m = 0) => h * 60 + m;
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 $('#kbdHint').textContent = isMac ? '⌘K' : 'Ctrl K';
 
+const CAT = { restaurant:{name:'Restaurant',color:'#8E24AA',id:3}, work:{name:'Work',color:'#039BE5',id:7}, fitness:{name:'Fitness',color:'#F4511E',id:6}, habits:{name:'Habits',color:'#7986CB',id:1}, personal:{name:'Personal',color:'#9AA0A6',id:8}, family:{name:'Family & social',color:'#F6BF26',id:5}, school:{name:'School',color:'#E67C73',id:4} };
 const ICON = {
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
@@ -776,46 +870,50 @@ const simSec = () => sim0 + (performance.now() - t0) / 1000;
 const simMin = () => simSec() / 60;
 
 const EVENTS = [
-  { id:'workout', kind:'flex', title:'Workout, 45 min', s:T(8,15), e:T(9), place:'Gym, 6 min walk', ai:'Slotted before the lecture, after breakfast.',
+  { id:'workout', kind:'flex', cat:'fitness', title:'Workout, 45 min', s:T(8,15), e:T(9), place:'Gym, 6 min walk', ai:'Slotted before the lecture, after breakfast.',
     prep:[{t:'Gym bag added to the evening checklist', short:'Gym bag checklist', n:'Done yesterday'},{t:'Push-day plan loaded, 45 min', short:'Workout plan', n:'Upper body'}] },
-  { id:'lecture', kind:'fixed', title:'Lecture: Marketing Analytics', s:T(10), e:T(11,30), place:'Room B2.14, Campus', note:'Prof. De Vries · Attendance counted',
-    prep:[{t:'Reading summarised in 5 bullets', short:'Reading summary', n:'Chapters 6 and 7'},{t:'Tram 09:41 booked into route', short:'Tram route', n:'18 min door to door'}] },
-  { id:'copy', kind:'flex', title:'Review Nordlight copy', s:T(11,45), e:T(12,30), place:'Anywhere, laptop', ai:'Placed right after lecture while it is fresh.',
+  { id:'lecture', kind:'ro', cat:null, title:'Lecture: Marketing Analytics', s:T(10), e:T(11,30), place:'Room B2.14, AMSIB Amsterdam', note:'AMSIB Timetable · read-only, never written to',
+    prep:[{t:'Recap ready: attribution and incrementality', short:'Lecture recap', n:'Week 6 notes'},{t:'Tram 09:41 booked into route', short:'Tram route', n:'18 min door to door'}] },
+  { id:'copy', kind:'flex', cat:'work', title:'Review Coney website copy', s:T(11,45), e:T(12,30), place:'Anywhere, laptop', ai:'Placed right after lecture while it is fresh.',
     prep:[{t:'Tracked changes opened, tone notes attached', short:'Copy review notes', n:'3 flagged headlines'}] },
-  { id:'call', kind:'fixed', title:'Client call: Nordlight', s:T(13), e:T(13,45), place:'Google Meet', note:'Marta Jansen, 2 others',
-    prep:[{t:'Agenda drafted from last email thread', short:'Call agenda', n:'4 points'},{t:'Last month’s results pulled into one slide', short:'Results slide', n:'+18% sign-ups'}] },
-  { id:'deep', kind:'flex', title:'Deep work: assignment draft', s:T(13,45), e:T(15,45), place:'Library, quiet floor 3', ai:'Longest free window. Ends 75 min before your shift.',
-    prep:[{t:'Outline and 6 sources opened in one workspace', short:'Draft workspace', n:'Due Fri 23:59'},{t:'Notifications held until 15:45', short:'Notification hold', n:'Except Marta'}] },
-  { id:'shift', kind:'fixed', title:'Shift: Restaurant Vermeer', s:T(17), e:T(23), place:'Restaurant Vermeer', note:'Evening service, team of 6',
+  { id:'call', kind:'fixed', cat:'work', title:'Call: Conify team', s:T(13), e:T(13,45), place:'Google Meet', note:'Michael and 2 others',
+    prep:[{t:'Agenda drafted from last thread', short:'Call agenda', n:'4 points'},{t:'Last month’s results pulled into one slide', short:'Results slide', n:'+18% sign-ups'}] },
+  { id:'deep', kind:'flex', cat:'school', title:'Deep work: rewrite assignment draft', s:T(13,45), e:T(15,45), place:'Library, quiet floor 3', ai:'Longest free window. Ends 75 min before your shift.',
+    prep:[{t:'Worked draft, outline and 6 sources opened together', short:'Draft workspace', n:'Rewrite in your words'},{t:'Notifications held until 15:45', short:'Notification hold', n:'Except Michael'}] },
+  { id:'errand', kind:'fixed', cat:null, title:'Pick up parcel', s:T(16,15), e:T(16,45), place:'PostNL point, 4 min walk', note:'Added by you, no colour set',
+    prep:[] },
+  { id:'shift', kind:'fixed', cat:'restaurant', title:'Restaurant shift', s:T(17), e:T(23), place:'Restaurant Vermeer', note:'Evening service, team of 6',
     prep:[{t:'Transit home after 23:00 checked, last metro 23:47', short:'Late transit check', n:'Safe margin'}] },
-  { id:'wine', kind:'incoming', title:'Wine tasting, Vino', s:T(19), e:T(21), place:'Wijnbar Vino · €25', note:'Invite from Lotte',
+  { id:'koken', kind:'ro', cat:null, title:'Koken (Annebente)', s:T(18,30), e:T(20), place:'Shared calendar', note:'Read-only. Annebente is unavailable then.',
+    prep:[] },
+  { id:'wine', kind:'incoming', cat:'family', title:'Wine tasting, Vino', s:T(19), e:T(21), place:'Wijnbar Vino · €25', note:'Invite from Lotte',
     prep:[{t:'Decline note drafted, friendly tone', short:'Decline note', n:'Ready to send'}] }
 ];
 const evById = id => EVENTS.find(e => e.id === id);
 
 let goals = [
   { id:'g1', title:'Finish assignment draft', sub:'2 of 6 sections · due Fri', p:35, ev:'deep' },
-  { id:'g2', title:'Review client website copy', sub:'Nordlight · 3 of 5 pages', p:60, ev:'copy' },
+  { id:'g2', title:'Review client website copy', sub:'Coney · 3 of 5 pages', p:60, ev:'copy' },
   { id:'g3', title:'45-min workout', sub:'Push day · 08:15', p:0, ev:'workout' }
 ];
 
 let opps = [
-  { id:'o1', type:'calendar', title:'Growth Marketing Meetup', meta:'Thu 14:00 · Rotterdam · free', score:92, why:'Free window Thursday. Two Nordlight contacts are attending.', state:'new' },
+  { id:'o1', type:'calendar', title:'Growth Marketing Meetup', meta:'Thu 14:00 · Rotterdam · free', score:92, why:'Free window Thursday. Two Conify contacts are attending.', state:'new' },
   { id:'o2', type:'zap', title:'Briefly: AI call summaries', meta:'Tool · free 14-day trial', score:81, why:'Cuts your client-call notes from 20 minutes to 2.', state:'new' },
   { id:'o3', type:'calendar', title:'Wine tasting, Vino', meta:'Tonight 19:00 · €25', score:74, why:'Lotte invited you. Conflicts with your shift.', state:'new', link:'wine' },
-  { id:'o4', type:'users', title:'Ravi Menon, Head of Growth', meta:'Lead · via meetup speaker list', score:68, why:'Hires junior marketers each October. Mutual contact: Marta.', state:'new' },
+  { id:'o4', type:'users', title:'Ravi Menon, Head of Growth', meta:'Lead · via meetup speaker list', score:68, why:'Hires junior marketers each October. Mutual contact: Michael.', state:'new' },
   { id:'o5', type:'bulb', title:'Turn lectures into LinkedIn posts', meta:'Idea · 1 post a week', score:58, why:'Supports your case-study goal. Drafts cost you 10 minutes.', state:'new' }
 ];
 
 const PREP = [
   { t:'Tomorrow’s reading summarised in 5 bullets', short:'Reading summary', n:'Chapter 8 · 6 min read', s:'done' },
-  { t:'Nordlight client brief outlined, 4 sections', short:'Client brief outline', n:'Ready for your edits', s:'done' },
+  { t:'Coney client brief outlined, 4 sections', short:'Client brief outline', n:'Ready for your edits', s:'done' },
   { t:'Workout set for 08:00, around lecture and 17:00 shift', short:'Workout plan', n:'Leaves 14:00 meetup free', s:'done' }
 ];
 
 let inbox = [
-  { id:'m1', from:'Marta Jansen', tag:'Needs you', warn:true, in:'Can we move the copy review to Friday noon?', draft:'Friday noon works. I’ll send the reviewed copy by 12:00.' },
-  { id:'m2', from:'Prof. De Vries', tag:'Ready', in:'Free for draft feedback Wednesday next week?', draft:'Wednesday 14:30 suits me. I’ll bring the draft outline.' },
+  { id:'m1', from:'Michael', tag:'Needs you', warn:true, in:'Can we move the copy review to Friday noon?', draft:'Friday noon works. I’ll send the reviewed copy by 12:00.' },
+  { id:'m2', from:'Docent', tag:'Ready', in:'Free for draft feedback Wednesday next week?', draft:'Wednesday 14:30 suits me. I’ll bring the draft outline.' },
   { id:'m3', from:'Sam · Vermeer', tag:'Ready', in:'Can you cover Saturday evening?', draft:'Can’t do Saturday. Free Sunday evening if that helps.' }
 ];
 
@@ -832,7 +930,7 @@ const WEEK = [
 const NOW_Q = [
   { id:'q1', title:'Start your workout', at:T(8,15), reason:'45 minutes fits before the lecture. Route is set.', go:'Start', ev:'workout', goal:'g3' },
   { id:'q2', title:'Leave for lecture', at:T(9,35), reason:'Tram 09:41 arrives ten minutes early. Reading summary ready.', go:'On my way', ev:'lecture' },
-  { id:'q3', title:'Review Nordlight copy', at:T(11,45), reason:'Call is at 13:00. Notes are attached to the draft.', go:'Open copy', ev:'copy', goal:'g2' }
+  { id:'q3', title:'Review Coney copy', at:T(11,45), reason:'Call is at 13:00. Notes are attached to the draft.', go:'Open copy', ev:'copy', goal:'g2' }
 ];
 let qi = 0;
 const activity = [
@@ -1002,7 +1100,7 @@ function renderTimeline() {
   list.forEach(e => {
     if (!placed && e.s > m) { html += `<li class="now-li" aria-label="Current time"><div class="nowline">${fmt(Math.floor(m))} · now</div></li>`; placed = true; }
     const past = e.e <= m;
-    html += `<li class="${e.kind === 'flex' ? 'flex' : e.kind === 'incoming' ? 'flex' : ''} ${past ? 'past' : ''}"><button data-ev="${e.id}"><time>${fmt(e.s)}</time><span class="t">${e.title}<small>${e.kind === 'fixed' ? 'FIXED' : e.kind === 'flex' ? 'FLEX · HELM' : 'PROPOSED'} · ${Math.round((e.e - e.s) / 6) / 10}h</small></span></button></li>`;
+    html += `<li class="${e.kind === 'flex' ? 'flex' : e.kind === 'incoming' ? 'flex' : ''} ${past ? 'past' : ''}"><button data-ev="${e.id}"><time>${fmt(e.s)}</time><span class="t">${e.title}<small>${({ fixed:'FIXED', flex:'FLEX · HELM', incoming:'PROPOSED', ro:'READ-ONLY' })[e.kind]} · ${Math.round((e.e - e.s) / 6) / 10}h</small></span></button></li>`;
   });
   $('#timeline').innerHTML = html;
 }
@@ -1016,12 +1114,12 @@ function renderCal() {
   const rb = $('#ribbon'); let h = '<div class="axis">';
   for (let m = R0; m <= R1; m += 30) { const major = m % 60 === 0; h += `<i class="tk ${major ? 'h' : ''}" style="left:${pct(m)}%"></i>`; if (major && (m / 60) % 2 === 1) h += `<span class="lb">${pad(m / 60 % 24)}</span>`; }
   h += '</div>';
-  const lanes = [['fixed', 'Fixed', 34], ['flex', 'Flexible · HELM', 86], ['incoming', 'Incoming', 138]];
+  const lanes = [['fixed', 'Fixed', 34], ['flex', 'Flexible · HELM', 86], ['incoming', 'Incoming', 138], ['ro', 'Read-only · AMSIB + shared', 190]];
   lanes.forEach(([k, l, top]) => {
     h += `<div class="lane" style="top:${top}px"><span class="lane-lb">${l}</span>`;
     EVENTS.filter(e => e.kind === k).forEach(e => {
-      const cls = [k, e.e <= simMin() ? 'past' : '', e.resolved ? 'resolved' : ''].join(' ');
-      h += `<button class="blk ${cls}" data-ev="${e.id}" style="left:${pct(e.s)}%;width:${(e.e - e.s) / RS * 100}%" aria-label="${e.title}, ${fmt(e.s)} to ${fmt(e.e)}" title="${e.title}"><b>${e.title}</b><small>${fmt(e.s)}–${fmt(e.e)}</small></button>`;
+      const cls = [k, !e.cat && e.kind !== 'ro' ? 'nocat' : '', e.e <= simMin() ? 'past' : '', e.resolved ? 'resolved' : ''].join(' ');
+      h += `<button class="blk ${cls}" data-ev="${e.id}" style="--cat:${(CAT[e.cat] || {}).color || (e.kind === 'ro' ? '#33B679' : 'transparent')};left:${pct(e.s)}%;width:${(e.e - e.s) / RS * 100}%" aria-label="${e.title}, ${fmt(e.s)} to ${fmt(e.e)}" title="${e.title}"><b>${e.title}</b><small>${fmt(e.s)}–${fmt(e.e)}</small></button>`;
     });
     h += '</div>';
   });
@@ -1094,7 +1192,7 @@ $('#opps').addEventListener('click', e => {
   if (a === 'act') {
     if (o.link === 'wine') { resolveConflict('decline'); return; }
     o.state = 'acted';
-    const t = { o1:'RSVP sent. Thu 14:00 blocked.', o2:'Trial started. Added to call workflow.', o4:'Intro drafted via Marta. Waiting on you.', o5:'First post drafted. Outline in Prep.' }[id];
+    const t = { o1:'RSVP sent. Thu 14:00 blocked.', o2:'Trial started. Added to call workflow.', o4:'Intro drafted via Michael. Waiting on you.', o5:'First post drafted. Outline in Prep.' }[id];
     act(); log(`Acted on ${o.title}`); toast(t, () => { o.state = prev; renderOpps(); });
   } else if (a === 'save') { o.state = 'saved'; toast('Saved. I’ll resurface it when relevant.', () => { o.state = prev; renderOpps(); }); log(`Saved ${o.title}`); }
   else { o.state = 'dismissed'; const li = b.closest('.opp'); li.classList.add('out'); toast('Dismissed. I’ll rank similar items lower.', () => { o.state = prev; renderOpps(); }); setTimeout(renderOpps, RM ? 0 : 320); return; }
@@ -1152,9 +1250,9 @@ $('#inbox').addEventListener('click', e => {
 const drawer = $('#drawer'); let drawerOpener = null;
 function openDrawer(id, opener) {
   const e = evById(id); drawerOpener = opener || null;
-  const kind = { fixed:['Fixed', ''], flex:['Flexible · AI', 'ai'], incoming:['Proposed', 'warn'] }[e.kind];
+  const kind = { fixed:['Fixed', ''], flex:['Flexible · AI', 'ai'], incoming:['Proposed', 'warn'], ro:['Read-only', ''] }[e.kind];
   $('#drawerBody').innerHTML = `<span class="tag ${kind[1]}">${kind[0]}</span><h3>${e.title}</h3><div class="when">${fmt(e.s)}–${fmt(e.e)} · ${Math.round((e.e - e.s) / 6) / 10} h</div>
-    <h4>Details</h4><dl class="kv"><dt>Where</dt><dd>${e.place}</dd>${e.note ? `<dt>Note</dt><dd>${e.note}</dd>` : ''}${e.ai ? `<dt>Why here</dt><dd style="color:var(--violet)">${e.ai}</dd>` : ''}</dl>
+    <h4>Details</h4><dl class="kv"><dt>Colour</dt><dd>${e.cat ? CAT[e.cat].name + ' · colorId ' + CAT[e.cat].id : (e.kind === 'ro' ? 'Read-only calendar' : 'None set')}</dd><dt>Where</dt><dd>${e.place}</dd>${e.note ? `<dt>Note</dt><dd>${e.note}</dd>` : ''}${e.ai ? `<dt>Why here</dt><dd style="color:var(--violet)">${e.ai}</dd>` : ''}</dl>
     <h4>Prepared by HELM</h4><div id="dprep"></div>
     <div style="display:flex;gap:8px;margin-top:24px;flex-wrap:wrap">${e.kind === 'flex' ? '<button class="btn" id="dResched">Adjust time</button>' : ''}${e.kind === 'incoming' && !e.resolved ? '<button class="btn amber" id="dDecline">Decline it</button>' : ''}</div>`;
   const dp = $('#dprep'); (e.prep || []).forEach(p => dp.append(aiRow(p)));
@@ -1188,13 +1286,15 @@ $('#replyMore').onclick = () => { const o = reply.classList.toggle('open'); $('#
 $('#replyX').onclick = () => reply.classList.remove('show', 'open');
 
 const ANSWERS = [
-  [/dashboard|overview|go home|back home|take me home|open (my )?(calendar|schedule|goals|today|opportunities|prep|money|budget|career|inbox|briefing|now)/, q => window.HELM3D.nav(q)],
-  [/next|now|what should/, () => say('Workout at 08:15. Route and plan are set.', 'It fits between breakfast and the 09:41 tram. After that: lecture at 10:00, then Nordlight copy at 11:45.')],
+  [/dashboard|overview|go home|back home|take me home|open (my )?(calendar|schedule|goals|today|opportunities|prep|money|budget|career|inbox|briefing|now|school|week|team|radar|disruptions|birthdays)/, q => window.HELM3D.nav(q)],
+  [/\b(run donna|donna run|full pass)\b/, () => window.DONNA_API.run()],
+  [/\b(ask|tell|hand|send)\b.*\b(louis|mike|harvey)\b|\b(louis|mike|harvey)\b/, q => window.DONNA_API.delegateFromText(q)],
+  [/next|now|what should/, () => say('Workout at 08:15. Route and plan are set.', 'It fits between breakfast and the 09:41 tram. After that: lecture at 10:00, then Coney copy at 11:45.')],
   [/wine|decline|overlap|conflict/, () => { resolveConflict('decline'); say('Declined the tasting. Note sent to Lotte.', 'Shift stays untouched. I kept the invite in Saved in case plans change.'); }],
   [/money|budget|bill|spend/, () => say('€92 left this week. Figma renews Friday, €15.', 'You are €22 under pace. Spotify Duo (€14.99) renews Sunday and is already covered.')],
-  [/inbox|reply|marta|mail/, () => say('Three replies drafted. Marta’s needs your eye first.', 'Marta asks to move copy review to Friday noon. Draft agrees and promises delivery by 12:00.')],
+  [/inbox|reply|michael|mail/, () => say('Three replies drafted. Michael’s needs your eye first.', 'Michael asks to move copy review to Friday noon. Draft agrees and promises delivery by 12:00.')],
   [/focus/, () => { setFocus(!document.body.classList.contains('focus')); say(document.body.classList.contains('focus') ? 'Focus on. Current goal only.' : 'Focus off.'); }],
-  [/career|goal|case study/, () => say('Marketing lead path is 38% done. Publish one case study.', 'Two of five case studies are live. Nordlight is the strongest candidate and the outline is ready.')],
+  [/career|goal|case study/, () => say('Marketing lead path is 38% done. Publish one case study.', 'Two of five case studies are live. Coney is the strongest candidate and the outline is ready.')],
   [/week/, () => { say('Thursday is tight but clear. Saturday needs a reply.', 'Meetup 14:00 and shift 17:00 on Thursday. Sam asked about Saturday cover, reply is drafted.'); showWeek(3); }],
   [/read|summar/, () => say('Chapter 8 summarised in five bullets. Six minutes.', 'Key themes: attribution models, incrementality tests, and when to trust last-click data.')]
 ];
@@ -1210,6 +1310,14 @@ function ask(q) {
 $('#cform').onsubmit = e => { e.preventDefault(); const i = $('#cin'); ask(i.value); i.value = ''; };
 
 const CMDS = [
+  { l:'Run Donna (full pass)', k:'Donna', run:() => window.DONNA_API.run() },
+  { l:'Place missing runs and workouts', k:'Donna', run:() => window.DONNA_API.placeSessions() },
+  { l:'Check calendar colours', k:'Donna', run:() => { window.HELM3D.open('cal'); window.DONNA_API.colorFix(); } },
+  { l:'Open school', k:'Navigate', run:() => window.HELM3D.open('school') },
+  { l:'Open week and goals', k:'Navigate', run:() => window.HELM3D.open('week') },
+  { l:'Open team chat', k:'Navigate', run:() => window.HELM3D.open('team') },
+  { l:'Open radar (disruptions, birthdays)', k:'Navigate', run:() => window.HELM3D.open('radar') },
+  { l:'Load Donna data (JSON)…', k:'Donna', run:() => window.DONNA_API.pick() },
   { l:'Open dashboard', k:'Navigate', run:() => window.HELM3D.go('dash') },
   { l:'Go to the core', k:'Navigate', run:() => window.HELM3D.go('home') },
   { l:'Open calendar', k:'Navigate', run:() => window.HELM3D.open('cal') },
@@ -1217,7 +1325,7 @@ const CMDS = [
   { l:'Decline the wine tasting', k:'Calendar', run:() => ask('decline wine tasting') },
   { l:'What should I do right now?', k:'Now', run:() => ask('what should I do now') },
   { l:'Summarise tomorrow’s reading', k:'Prep', run:() => ask('summarise reading') },
-  { l:'Send all drafted replies', k:'Inbox', run:() => { inbox.filter(m => !m.sent).forEach(m => m.sent = fmt(Math.floor(simMin()))); renderInbox(); act(); log('Sent three drafted replies'); toast('Three replies sent.'); say('Three replies sent. Marta’s went first.'); } },
+  { l:'Send all drafted replies', k:'Inbox', run:() => { inbox.filter(m => !m.sent).forEach(m => m.sent = fmt(Math.floor(simMin()))); renderInbox(); act(); log('Sent three drafted replies'); toast('Three replies sent.'); say('Three replies sent. Michael’s went first.'); } },
   { l:'How is my budget this week?', k:'Money', run:() => ask('budget') },
   { l:'Show my week', k:'Calendar', run:() => ask('week') },
   { l:'Toggle focus mode', k:'F', run:() => setFocus(!document.body.classList.contains('focus')) },
@@ -1250,7 +1358,7 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey) setFocus(!document.body.classList.contains('focus'));
   else if (e.key === '?') { toast('Keys: ⌘K palette · / command bar · F focus · Esc close.'); }
 });
-$('#nudgeBtn').onclick = () => { act(); log('Opened Nordlight case study outline'); toast('Outline opened in your workspace.'); };
+$('#nudgeBtn').onclick = () => { act(); log('Opened Coney case study outline'); toast('Outline opened in your workspace.'); };
 
 /* ============================================================
    AMBIENT FIELD (grid + drifting particles)
@@ -1287,7 +1395,7 @@ setInterval(tick, 500);
 setInterval(() => { placeNow(); renderTimeline(); }, 20000);
 tick();
 setOrb('thinking'); setTimeout(() => setOrb('acted', 1600), 900);
-window.HELM = { ask, say, act, log, toast, setOrb, setFocus };
+window.HELM = { ask, say, act, log, toast, setOrb, setFocus, EVENTS, CAT, renderCal, renderTimeline, aiRow, fmt, simMin };
 })();
 </script>
 
@@ -1320,12 +1428,16 @@ const SRC = [
   ['now',    $('#now'),         'Now',           'c0',  620, 760],
   ['cal',    $('.col-cal'),     'Calendar',      'c0',  680, 820],
   ['today',  $('.col-today'),   'Today',         'cL',  350, 520],
+  ['school', $('#modSchool'),   'School',        'cL',  350, 560],
   ['career', mods[2],           'Career',        'cL',  330, 520],
   ['opps',   $('.col-opps'),    'Opportunities', 'cR',  350, 540],
+  ['radar',  $('#modRadar'),    'Radar',         'cR',  350, 560],
   ['brief',  $('.brief'),       'Briefing',      'cLL', 340, 520],
   ['money',  mods[1],           'Money',         'cLL', 330, 520],
+  ['team',   $('#modTeam'),     'Team',          'cLL', 340, 560],
   ['prep',   mods[0],           'Prep',          'cRR', 340, 540],
-  ['inbox',  mods[3],           'Inbox',         'cRR', 340, 540]
+  ['inbox',  mods[3],           'Inbox',         'cRR', 340, 540],
+  ['week',   $('#modWeek'),     'Week',          'cRR', 340, 560]
 ];
 const COLS = { c0: 0, cL: -36, cR: 36, cLL: -66, cRR: 66 };
 $('.tl-wrap').classList.add('xonly'); $('.week').classList.add('xonly');
@@ -1367,8 +1479,8 @@ let lq = 0; const relayout = () => { cancelAnimationFrame(lq); lq = requestAnima
 const ro = new ResizeObserver(relayout); slotList.forEach(s => ro.observe(s.el));
 
 function fit() {
-  sc = Math.min(1, innerWidth / 1800, innerHeight / 1000); sc = Math.max(.32, sc);
-  stage.style.setProperty('--eh', Math.round(innerHeight * .74 / (sc * 1.17)) + 'px');
+  sc = Math.min(1, innerWidth / 1900, innerHeight / 1150); sc = Math.max(.32, sc);
+  stage.style.setProperty('--eh', Math.round(innerHeight * .66 / (sc * 1.17)) + 'px');
   relayout();
 }
 addEventListener('resize', fit);
@@ -1467,7 +1579,7 @@ function drawWave() {
 })();
 const SATS = [
   { k: 'NOW', v: () => $('#nowCount').textContent, s: () => $('#nowTitle').textContent, open: 'now' },
-  { k: 'NEED YOU', v: () => $('.stat.warn b').textContent, s: () => 'Conflict, Marta’s reply', open: 'cal', warn: 1 },
+  { k: 'NEED YOU', v: () => $('.stat.warn b').textContent, s: () => 'Conflict, Michael’s reply', open: 'cal', warn: 1 },
   { k: 'TOP MATCH', v: () => '92', s: () => 'Growth Marketing Meetup', open: 'opps' },
   { k: 'BUDGET', v: () => '€92', s: () => 'left this week, on pace', open: 'money' },
   { k: 'INBOX', v: () => String($$('.msg-item:not(.sent)').length), s: () => 'replies drafted', open: 'inbox' }
@@ -1505,7 +1617,7 @@ $$('.chip').forEach(c => c.onclick = () => c.dataset.nav ? go('dash') : H.ask &&
 window.HELM3D = {
   go, open: openPanel,
   nav(q) {
-    const map = [[/calendar|schedule|conflict/, 'cal'], [/opportun|meetup/, 'opps'], [/prep/, 'prep'], [/money|budget/, 'money'], [/career/, 'career'], [/inbox|mail|repl/, 'inbox'], [/goal|today/, 'today'], [/brief/, 'brief'], [/now|next/, 'now']];
+    const map = [[/school|lecture|exam|deadline|recap/, 'school'], [/weekly|retro|workout|reading|\bweek\b/, 'week'], [/team|handoff|planning log/, 'team'], [/radar|disruption|strike|birthday|worth knowing|groceries/, 'radar'], [/calendar|schedule|conflict/, 'cal'], [/opportun|meetup/, 'opps'], [/prep/, 'prep'], [/money|budget/, 'money'], [/career/, 'career'], [/inbox|mail|repl/, 'inbox'], [/goal|today/, 'today'], [/brief/, 'brief'], [/now|next/, 'now']];
     if (/home|core/.test(q) && !/dashboard/.test(q)) { go('home'); H.say('Back at the core.'); return; }
     const hit = /open|show|go to|take/.test(q) && map.find(([re]) => re.test(q));
     if (hit) { openPanel(hit[1]); H.say(`Opening ${slots[hit[1]].title}.`); }
@@ -1537,7 +1649,7 @@ function frame(now) {
   }
   mouse.sx += (mouse.x - mouse.sx) * .06; mouse.sy += (mouse.y - mouse.sy) * .06;
   const k = RM ? 0 : (m > .5 ? 1 : .45), mx = mouse.sx, curve = mx * .35 + mx * mx * mx * .65;
-  const yawM = curve * rad(m > .5 ? 28 : 10) * k, pitch = mouse.sy * rad(3.5) * k, yaw = cam.ry + yawM;
+  const yawM = curve * rad(m > .5 ? 28 : 10) * k, pitch = -(mouse.sy * .35 + mouse.sy ** 3 * .65) * rad(m > .5 ? 16 : 4) * k, yaw = cam.ry + yawM;
   world.style.transform = `scale3d(${sc},${sc},${sc}) rotateZ(${cam.rz}rad) rotateX(${pitch}rad) rotateY(${-yaw}rad) translate3d(${-cam.x}px,${-cam.y}px,${-cam.z}px)`;
   stage.style.perspective = persp + 'px';
   if (!RM || flight) drawStars(-yaw, -prev.yaw);
@@ -1547,6 +1659,242 @@ function frame(now) {
 }
 fit(); setMix(0); setScene('home'); relayout(); setTimeout(relayout, 500); setTimeout(relayout, 1500);
 requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* ============================================================
+   DONNA LAYER — every feature of the Donna skill, driven by one
+   data object (window.DONNA_API.load(json) swaps in a real run)
+   ============================================================ */
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const H = window.HELM, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nowStr = () => H.fmt(Math.floor(H.simMin()));
+
+let DONNA = {
+  who: 'Joris',
+  greeting: 'Morning, Joris. Two things need you. The rest I handled.',
+  weather: { temp: 11, sky: 'Overcast', rain: 'Rain 15:00–17:00', run: 'Dry window 13:30' },
+  flags: [
+    { icon: 'moon', x: 'Shift ended 23:40. Hard blocks start at 11:00.', why: 'Recovery after a late night' },
+    { icon: 'cloud', x: 'Rain 15:00–17:00. Thursday run moved to 13:30.', why: 'Weather-aware placement' },
+    { icon: 'clock', x: 'Deep work ends 15:45. 75 minutes of buffer before your shift.', why: 'No zero-margin plans' },
+    { icon: 'bolt', x: 'Peak assumed 10:00–12:00. Hardest task sits there tomorrow.', why: 'Default energy window' }
+  ],
+  calendarFix: { missing: ['errand'] },
+  goals: { run: { done: 1, target: 2, planned: [] }, workout: { done: 2, target: 3, planned: [] }, reading: { days: [1, 1, 0, 0, 0, 0, 0], target: 5 }, unplaced: [{ k: 'run', when: 'Thu 13:30', why: 'Dry window, after the meetup is cancelled' }, { k: 'workout', when: 'Fri 08:30', why: 'Late start after Thursday shift' }] },
+  workload: [['Restaurant', 24, '#8E24AA'], ['School', 14, '#E67C73'], ['Work · Coney/Conify', 9, '#039BE5'], ['Family & social', 6, '#F6BF26'], ['Fitness', 3.5, '#F4511E'], ['Habits', 3, '#7986CB'], ['Personal', 2, '#9AA0A6']],
+  insights: ['Wednesday and Thursday are your tightest days. Friday has room.', 'Reading slips after shift nights. Evening slot moves to 16:30.', 'You only ran twice when it was placed a week ahead. Keep doing that.'],
+  outlook: [['Mon', 'Done'], ['Tue', 'Light'], ['Wed', 'Full'], ['Thu', 'Tight'], ['Fri', 'Open'], ['Sat', 'Shift'], ['Sun', 'Free']],
+  retro: { goals: 'Run 2/2, workout 2/3, reading 4/5 days.', school: 'Prep stayed ahead on 2 of 3 deadlines. One draft started late.', energy: 'You were sharper 15:00–17:00 on 3 of 5 days.', proposal: 'Move the default peak window to 15:00–17:00?' },
+  school: {
+    track: 'Year 3 · Marketing & Sales major · exchange next semester',
+    next: { title: 'Marketing Analytics', when: 'Today 10:00', room: 'B2.14', last: 'Attribution models and incrementality tests.', likely: 'Media mix modelling basics, going by the week 6 slides.', front: 'Bring last week’s case numbers.' },
+    deadline: { title: 'Marketing strategy report', due: 'Fri 9 Oct 23:59', progress: 80,
+      prep: [['Outline', 1], ['Key sources (6)', 1], ['Research notes', 1], ['Talking points', 1], ['Full worked draft', 1]],
+      draft: 'Executive summary. The brand should shift 30% of paid spend from last-click channels to a mix of upper-funnel video and creator partnerships, because incrementality tests show last-click overstates search by roughly a quarter. Section 2 sets out the attribution model, section 3 the test design, section 4 the budget phasing over two quarters…' },
+    exam: { title: 'Consumer Behaviour exam', date: 'Wed 28 Oct',
+      passes: [['T-14 first pass', 'Wed 14 Oct', 'next'], ['T-7 recall pass', 'Wed 21 Oct', ''], ['T-1/2 practice only', 'Mon 26 Oct', '']],
+      cards: [{ q: 'How does anchoring change price perception?', a: 'The first number seen sets the reference point, so later prices read as gains or losses against it.' }, { q: 'Name two heuristics in low-involvement purchases.', a: 'Brand familiarity and price-as-quality cues.' }, { q: 'When do loyalty programmes backfire?', a: 'When rewards feel like a bribe and crowd out intrinsic preference.' }] },
+    intake: { files: 3, note: 'Nothing posted for Thursday’s class. I won’t guess at content.' },
+    notes: ['Week 6 · Attribution and MMM', 'Week 5 · Funnel metrics', 'Consumer Behaviour · Chapters 1 to 4', 'Exam summary v1 · first pass']
+  },
+  team: [
+    { t: '07:41', from: 'DONNA', to: 'LOUIS', x: 'Figma renews Friday, €15. Confirm keep or cancel before Thursday.' },
+    { t: '07:44', from: 'DONNA', to: 'MIKE', x: 'Research hospitality-tech meetups in Rotterdam this month. Ranked list please.' },
+    { t: '07:46', from: 'MIKE', to: 'DONNA', x: 'Growth Marketing Meetup Thu 14:00 scores 92. Needs a calendar slot.' },
+    { t: '07:47', from: 'HARVEY', to: 'DONNA', x: 'Approved. Meetup supports the 2028 goal. Place it.' },
+    { t: '07:48', from: 'LOUIS', to: 'DONNA', x: 'Figma kept. Needs your OK on the annual plan.' }
+  ],
+  questions: [{ x: 'Exchange semester: Italy or UK? Needed for planning.', done: false }, { x: 'Is Thursday’s shift fixed or swappable?', done: false }],
+  log: [
+    { t: '07:42', x: 'Moved draft block 11:45 → 13:45. Monday’s lecture overran.' },
+    { t: '07:42', x: 'Set colours: workout Tangerine, Coney call Peacock, shift Grape.' },
+    { t: '07:43', x: 'Deep work set to Flamingo (School). Category call, no exact fit.' }
+  ],
+  radar: {
+    disruptions: [{ what: 'NS rail strike, Thu 06:00–12:00', impact: 'Reduced Amsterdam–Rotterdam service until 13:00. Hits your meetup trip.', adj: 'Leave 12:40, take the 13:05 train. Fallback: FlixBus 12:50.' }],
+    birthdays: [{ who: 'Lotte', when: 'Sat 10 Oct', inDays: 3, gift: 'Not bought yet. A Marche Verdicchio fits. Order by Thursday.' }],
+    worth: [
+      { h: 'Amsterdam fine-dining groups move to tasting-menu only', why: 'Shapes the shifts and tips you will be working.', mike: false },
+      { h: 'Marche Verdicchio gets a new DOC reserve tier', why: 'Your wine interest, and a good gift for Lotte.', mike: false },
+      { h: 'Ralph Lauren London opens summer placement applications in November', why: 'On your stage list. Flagged to Mike for a full plan.', mike: true }
+    ],
+    groceries: { on: false }
+  }
+};
+const ICONS = {
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', cloud: '<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>', users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  radar: '<circle cx="12" cy="12" r="9"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const sec = (h, body, tag = '', cls = '') => `<div class="dn-sec ${cls}"><div class="dn-h">${h}${tag ? `<span class="tag ${tag[0]}">${tag[1]}</span>` : ''}</div>${body}</div>`;
+
+/* ---------- headline (home) + briefing extras ---------- */
+function renderGreeting() { $('#homeHud h1').textContent = DONNA.greeting; $('#homeHud .sub').textContent = 'HELM · Donna on duty'; }
+function renderBrief() {
+  const brief = $('.brief'); let box = $('#donnaBrief', brief);
+  if (!box) { box = document.createElement('div'); box.id = 'donnaBrief'; $('.did', brief).after(box); }
+  const w = DONNA.weather;
+  box.innerHTML = `<div class="wx"><b>${w.temp}°</b><span>${esc(w.sky)} · ${esc(w.rain)}</span><span style="margin-left:auto;color:var(--green)">${esc(w.run)}</span></div>
+    <div style="margin-top:8px">${DONNA.flags.map((f, i) => `<div class="fl ${i > 0 ? 'flags-x xonly' : ''}"><span class="ic">${ic(f.icon)}</span><div>${esc(f.x)}<small>${esc(f.why)}</small></div></div>`).join('')}</div>`;
+}
+
+/* ---------- calendar extras: colour legend + colour check ---------- */
+function renderCalExtras() {
+  const cal = $('.col-cal'); let box = $('#catBox', cal);
+  if (!box) { box = document.createElement('div'); box.id = 'catBox'; $('.ribbon-scroll', cal).after(box); }
+  const miss = DONNA.calendarFix.missing.filter(id => !H.EVENTS.find(e => e.id === id).cat);
+  box.innerHTML = `<div class="cat-legend">${Object.values(H.CAT).map(c => `<span><i style="--c:${c.color}"></i>${c.name}</span>`).join('')}<span class="lock" title="Never written to"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Shared + AMSIB read-only</span></div>
+    <div class="cc-row xonly"><span>${miss.length ? `<b>${miss.length} event has no colour:</b> ${miss.map(id => esc(H.EVENTS.find(e => e.id === id).title)).join(', ')}` : '<b>Every event is coloured.</b> Nothing to fix.'}</span>${miss.length ? '<button class="btn sm primary" id="ccFix">Fix colours</button>' : ''}</div>`;
+  const b = $('#ccFix', box); if (b) b.onclick = colorFix;
+}
+function colorFix() {
+  const ids = DONNA.calendarFix.missing.filter(id => !H.EVENTS.find(e => e.id === id).cat), prev = ids.map(id => [id, H.EVENTS.find(e => e.id === id).cat]);
+  ids.forEach(id => { H.EVENTS.find(e => e.id === id).cat = 'personal'; });
+  H.renderCal(); renderCalExtras(); H.act(); H.log('Coloured 1 event: Graphite');
+  DONNA.log.unshift({ t: nowStr(), x: 'Coloured “Pick up parcel” Graphite. You had added it without one.' }); renderTeam();
+  H.toast('Parcel errand coloured Graphite.', () => { prev.forEach(([id, c]) => { H.EVENTS.find(e => e.id === id).cat = c; }); H.renderCal(); renderCalExtras(); });
+}
+
+/* ---------- School ---------- */
+let showDraft = false;
+function renderSchool() {
+  const s = DONNA.school, d = s.deadline, ex = s.exam, n = s.next;
+  const body = $('#schoolBody');
+  body.innerHTML =
+    sec('Next class', `<div class="dn-t">${esc(n.title)}</div><div class="dn-s">${esc(n.when)} · Room ${esc(n.room)}</div><p class="dn-p" style="margin-top:8px">Last time: ${esc(n.last)}</p>`) +
+    sec('Deadline', `<div class="dn-t">${esc(d.title)}</div><div class="dn-s">Due ${esc(d.due)} · prep ${d.progress}%</div><div class="pbar v"><i style="width:${d.progress}%"></i></div>`) +
+    `<div class="xonly">` +
+    sec('Walk in knowing', `<dl class="dn-kv"><dt>Likely</dt><dd>${esc(n.likely)}</dd><dt>Bring</dt><dd>${esc(n.front)}</dd></dl>`, ['ai', 'Recap']) +
+    sec('Deadline prep', `<ul class="steps">${d.prep.map(p => `<li class="${p[1] ? 'ok' : ''}">${esc(p[0])}</li>`).join('')}</ul>
+      <div class="banner"><b>Draft only.</b> Rewrite it in your own words before it goes anywhere near a submission.</div>
+      <div style="margin-top:8px"><button class="btn sm" id="draftBtn">${showDraft ? 'Hide draft' : 'Read the draft'}</button></div>
+      ${showDraft ? `<div class="draft-box">${esc(d.draft)}</div>` : ''}<div id="draftAi" style="margin-top:12px"></div>`, ['ai', 'Two weeks ahead']) +
+    sec('Exam prep · ' + esc(ex.title), `<div class="dn-s" style="margin:0 0 8px">${esc(ex.date)} · spaced review, not one dump</div><ul class="steps">${ex.passes.map(p => `<li class="${p[2]}">${esc(p[0])} <span class="dn-s" style="margin:0 0 0 auto">${esc(p[1])}</span></li>`).join('')}</ul>
+      <div id="cardBox" style="margin-top:12px"></div>`, ['', 'Active recall']) +
+    sec('Notes archive', `<ul class="steps" style="gap:4px">${s.notes.map(x => `<li class="ok" style="color:var(--text-2)">${esc(x)}</li>`).join('')}</ul><p class="dn-p" style="margin-top:8px">${s.intake.files} files in /school. ${esc(s.intake.note)}</p>`) +
+    '</div>';
+  $('#draftBtn') && ($('#draftBtn').onclick = () => { showDraft = !showDraft; renderSchool(); });
+  const da = $('#draftAi'); if (da) da.append(H.aiRow({ t: 'Worked draft of the strategy report is ready', short: 'Report draft', n: 'Rewrite before submitting' }));
+  renderCard(0);
+}
+let cardI = 0, stats = { got: 0, again: 0 };
+function renderCard(i) {
+  const box = $('#cardBox'); if (!box) return; cardI = i % DONNA.school.exam.cards.length; const c = DONNA.school.exam.cards[cardI];
+  box.innerHTML = `<button class="card" aria-label="Reveal answer"><div class="dn-s" style="margin:0 0 4px">QUESTION ${cardI + 1} / ${DONNA.school.exam.cards.length} · tap to reveal</div><div class="q">${esc(c.q)}</div><div class="a">${esc(c.a)}</div></button>
+    <div class="card-act"><button class="btn sm primary" data-c="got">Got it · ${stats.got}</button><button class="btn sm" data-c="again">Again · ${stats.again}</button></div>`;
+  $('.card', box).onclick = e => e.currentTarget.classList.toggle('flip');
+  $$('[data-c]', box).forEach(b => b.onclick = () => { stats[b.dataset.c]++; H.log(b.dataset.c === 'got' ? 'Recall: got it' : 'Recall: queued again'); renderCard(cardI + 1); });
+}
+
+/* ---------- Week: goals, placement, workload, retro ---------- */
+let proposalState = '';
+function renderWeek() {
+  const g = DONNA.goals, body = $('#weekBody'), un = g.unplaced;
+  const row = (name, color, done, target, planned) => `<div class="goalrow"><span class="dot" style="--c:${color}"></span><div><span class="dn-t">${name}</span><small>${done} of ${target} done${planned ? ` · ${planned} placed` : ''}</small><div class="pbar"><i style="width:${Math.min(100, (done + planned) / target * 100)}%;background:${color}"></i></div></div><b>${done + planned}/${target}</b></div>`;
+  const rd = g.reading.days, rdone = rd.reduce((a, b) => a + b, 0);
+  const labels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  body.innerHTML =
+    row('Run', '#F4511E', g.run.done, g.run.target, g.run.planned.length) + row('Workout', '#F4511E', g.workout.done, g.workout.target, g.workout.planned.length) +
+    `<div class="goalrow"><span class="dot" style="--c:#7986CB"></span><div><span class="dn-t">Read 5 pages a day</span><small>${rdone} of 7 days · standing daily slot</small><div class="dots" style="--lav:#7986CB">${rd.map((x, i) => `<i class="${x ? 'on' : ''}">${labels[i]}</i>`).join('')}</div></div><b>${rdone}</b></div>` +
+    (un.length ? `<div style="margin-top:8px"><button class="btn sm primary" id="placeBtn">Place ${un.length} missing sessions</button></div>` : `<p class="dn-p" style="margin-top:8px">All sessions placed for the week.</p>`) +
+    `<div class="xonly"><div id="placed"></div>` +
+    sec('Workload by category', `<div class="wl">${DONNA.workload.map(([n, h, c]) => `<span>${esc(n)}</span><div class="pbar"><i style="width:${h / 24 * 100}%;--c:${c}"></i></div><b>${h}h</b>`).join('')}</div>`) +
+    sec('What I noticed', DONNA.insights.map(x => `<div class="insight-li">${esc(x)}</div>`).join(''), ['ai', 'Insights']) +
+    sec('Seven days', `<div class="outlook">${DONNA.outlook.map(([d, s], i) => `<div class="${i === 2 ? 't' : ''}">${d}<b>${7 + i - 2}</b>${esc(s)}</div>`).join('')}</div>`) +
+    sec('Weekly retro', `<dl class="dn-kv"><dt>Goals</dt><dd>${esc(DONNA.retro.goals)}</dd><dt>School</dt><dd>${esc(DONNA.retro.school)}</dd><dt>Energy</dt><dd>${esc(DONNA.retro.energy)}</dd></dl>
+      <div class="banner" style="margin-top:12px"><b>Proposal.</b> ${esc(DONNA.retro.proposal)}
+      <div class="card-act">${proposalState ? `<span class="tag ok">${proposalState}</span>` : '<button class="btn sm primary" data-p="Accepted">Accept</button><button class="btn sm" data-p="Kept as is">Keep 10:00–12:00</button>'}</div></div>`, ['', 'Mon–Sun']) + '</div>';
+  const pb = $('#placeBtn'); if (pb) pb.onclick = placeSessions;
+  $$('[data-p]', body).forEach(b => b.onclick = () => { proposalState = b.dataset.p; H.act(); H.log(`Energy window: ${proposalState.toLowerCase()}`); H.toast(`${proposalState}. Default ${proposalState === 'Accepted' ? 'moves to 15:00–17:00' : 'stays 10:00–12:00'}.`); renderWeek(); });
+  const pl = $('#placed'); if (pl) g.run.planned.concat(g.workout.planned).forEach(p => pl.append(H.aiRow({ t: `${p.k === 'run' ? 'Run' : 'Workout'} placed ${p.when}`, short: `${p.k} ${p.when}`, n: p.why })));
+  $('#wkTag').textContent = `${g.run.done + g.run.planned.length + g.workout.done + g.workout.planned.length}/${g.run.target + g.workout.target} sessions`;
+}
+function placeSessions() {
+  const g = DONNA.goals, items = g.unplaced.splice(0);
+  items.forEach(i => g[i.k].planned.push(i));
+  H.act(); H.log(`Placed ${items.length} sessions on the calendar`);
+  items.forEach(i => DONNA.log.unshift({ t: nowStr(), x: `Placed ${i.k} ${i.when}. ${i.why}.` })); renderTeam(); renderWeek();
+  H.toast(`Run Thu 13:30, workout Fri 08:30 placed.`, () => { items.forEach(i => { g[i.k].planned.splice(g[i.k].planned.indexOf(i), 1); }); g.unplaced.push(...items); renderWeek(); });
+}
+
+/* ---------- Team: chat, questions, log, delegation ---------- */
+function renderTeam() {
+  const t = DONNA.team, body = $('#teamBody');
+  const line = m => `<div class="tc"><time>[${m.t}]</time> <span class="a ${m.from.toLowerCase()}">${m.from}</span> → <span class="a ${m.to.toLowerCase()}">${m.to}</span>: ${esc(m.x)}</div>`;
+  body.innerHTML = `<div class="compact-only">${t.slice(-3).reverse().map(line).join('')}</div>` +
+    `<div class="xonly">${sec('Full team chat', t.slice().reverse().map(line).join(''), ['', t.length + ' lines'])}
+    ${sec('Hand off', `<form class="delegate" id="dlg"><select aria-label="To" id="dlgTo"><option>MIKE</option><option>HARVEY</option><option>LOUIS</option></select><input id="dlgTx" placeholder="Research, strategy call or money question…" aria-label="Task"><button class="btn sm primary">Send</button></form><p class="dn-p" style="margin-top:8px">Mike researches. Harvey decides strategy. Louis owns money.</p>`)}
+    ${sec('Open questions', DONNA.questions.map((q, i) => `<label class="oq ${q.done ? 'done' : ''}"><input type="checkbox" data-q="${i}" ${q.done ? 'checked' : ''}><span>${esc(q.x)}</span></label>`).join(''), ['warn', DONNA.questions.filter(q => !q.done).length + ' open'])}
+    ${sec('Planning log', DONNA.log.map(l => `<div class="tc"><time>[${l.t}]</time> ${esc(l.x)}</div>`).join(''))}
+    <div class="dn-sec"><button class="btn sm primary" id="runBtn">Run Donna</button></div></div>`;
+  const f = $('#dlg'); if (f) f.onsubmit = e => { e.preventDefault(); delegate($('#dlgTo').value, $('#dlgTx').value); $('#dlgTx').value = ''; };
+  $$('[data-q]', body).forEach(c => c.onchange = () => { DONNA.questions[+c.dataset.q].done = c.checked; renderTeam(); });
+  const r = $('#runBtn'); if (r) r.onclick = runDonna;
+}
+function delegate(to, text) {
+  text = String(text).trim(); if (!text) return;
+  DONNA.team.push({ t: nowStr(), from: 'DONNA', to, x: text }); renderTeam(); H.act(); H.log(`Handed off to ${to.toLowerCase()}`);
+  const n = DONNA.team.length; H.toast(`Handed to ${to[0] + to.slice(1).toLowerCase()}.`, () => { if (DONNA.team.length === n) { DONNA.team.pop(); renderTeam(); } });
+}
+function delegateFromText(q) {
+  const who = (q.match(/louis|mike|harvey/) || [])[0]; if (!who) return;
+  const text = q.replace(new RegExp('(ask|tell|hand (this )?to|send to|have)\\s+' + who + '( to| about)?', 'i'), '').trim() || q;
+  delegate(who.toUpperCase(), text); H.say(`Handed to ${who[0].toUpperCase() + who.slice(1)}. Full task logged.`);
+}
+
+/* ---------- Radar: disruptions, birthdays, worth knowing, groceries ---------- */
+function renderRadar() {
+  const r = DONNA.radar, body = $('#radarBody'), d0 = r.disruptions[0], b0 = r.birthdays[0];
+  body.innerHTML = '<div class="compact-only">' +
+    (d0 ? `<div class="alert sm"><b>${esc(d0.what)}</b><span>${esc(d0.impact)}</span></div>` : '<p class="dn-p">No disruptions touch your week.</p>') +
+    (b0 ? `<p class="dn-p" style="margin-top:12px"><b style="color:var(--text);font-weight:500">${esc(b0.who)}</b> turns up ${esc(b0.when)}, in ${b0.inDays} days.</p>` : '') + '</div>' +
+    `<div class="xonly">` +
+    sec('Disruption watch', r.disruptions.map(d => `<div class="alert"><b>${esc(d.what)}</b><span>${esc(d.impact)}</span><em>${esc(d.adj)}</em></div>`).join('') || '<p class="dn-p">Clear.</p>', ['warn', 'Transit']) +
+    sec('Birthdays', r.birthdays.map(b => `<div class="wk"><div class="dn-t">${esc(b.who)} · ${esc(b.when)}</div><div class="dn-s">in ${b.inDays} days</div><p class="dn-p" style="margin-top:4px">${esc(b.gift)}</p><div style="margin-top:8px"><button class="btn sm" data-gift>Ask Louis to budget a gift</button></div></div>`).join(''), ['', 'Lead time']) +
+    sec('Worth knowing', r.worth.map(w => `<div class="wk"><div class="dn-t">${esc(w.h)}</div><p class="dn-p" style="margin-top:4px">${esc(w.why)}</p>${w.mike ? '<div class="src">Flagged to Mike</div>' : ''}</div>`).join(''), ['ai', 'For you']) +
+    sec('Groceries and meals', `<div style="display:flex;align-items:center;gap:12px"><button class="switch" id="grocSw" role="switch" aria-checked="${r.groceries.on}"><span class="knob"></span><span>${r.groceries.on ? 'On' : 'Installed, off'}</span></button></div><p class="dn-p" style="margin-top:8px">${r.groceries.on ? 'Meals follow your shifts. Shopping list lands Thursday evening.' : 'Ready when you turn it on. Not surfaced in the brief.'}</p>`) + '</div>';
+  $('#radarTag').textContent = r.disruptions.length ? `${r.disruptions.length} alert` : 'Clear'; $('#radarTag').className = 'tag ' + (r.disruptions.length ? 'warn' : 'ok');
+  $$('[data-gift]', body).forEach(b => b.onclick = () => delegate('LOUIS', `Budget a gift for ${r.birthdays[0].who}. Birthday ${r.birthdays[0].when}.`));
+  const gs = $('#grocSw'); if (gs) gs.onclick = () => { r.groceries.on = !r.groceries.on; H.toast(r.groceries.on ? 'Groceries on. Meals follow your shifts.' : 'Groceries off.'); renderRadar(); };
+}
+
+/* ---------- Run Donna: the full pass, narrated ---------- */
+let running = false;
+const STEPS = ['Reading donna.md and open questions.', 'Checking both calendars. Neither is written to.', 'Checking /school for new material.', 'Reading team chat for anything to Donna.', 'Disruption watch: transit, weather.', 'Placing this week’s runs and workouts.', 'Colour-checking your personal calendar.', 'Writing the brief. Updating donna.md.'];
+function runDonna() {
+  if (running) return; running = true; H.setOrb('thinking');
+  STEPS.forEach((s, i) => setTimeout(() => { H.say(s); H.log(s.replace(/\.$/, '')); }, RM ? 0 : i * 850));
+  setTimeout(() => {
+    running = false; H.setOrb('acted', 2000);
+    H.say(DONNA.greeting, `Today: lecture 10:00, Coney copy 11:45, Conify call 13:00, draft 13:45, shift 17:00. Wine tasting clashes with the shift. Transit: ${DONNA.radar.disruptions[0] ? DONNA.radar.disruptions[0].what : 'clear'}. ${DONNA.goals.unplaced.length} run/workout sessions still need placing.`);
+    H.toast('Donna run complete. Brief updated.');
+  }, RM ? 10 : STEPS.length * 850 + 300);
+}
+
+/* ---------- data in / out ---------- */
+function renderAll() { renderGreeting(); renderBrief(); renderCalExtras(); renderSchool(); renderWeek(); renderTeam(); renderRadar(); }
+function load(obj) {
+  if (!obj || typeof obj !== 'object') throw new Error('Not a Donna data object');
+  DONNA = Object.assign({}, DONNA, obj); renderAll(); H.toast('Donna data loaded.'); H.log('Loaded a Donna run');
+}
+window.DONNA_API = { load, run: runDonna, delegateFromText, delegate, get data() { return DONNA; }, colorFix, placeSessions, render: renderAll };
+
+const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'application/json,.json'; fi.hidden = true;
+fi.onchange = () => { const f = fi.files[0]; if (!f) return; f.text().then(t => load(JSON.parse(t))).catch(() => H.toast('That file is not valid Donna JSON.')); fi.value = ''; };
+document.body.append(fi); window.DONNA_API.pick = () => fi.click();
+fetch('donna-data.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) load(j); }).catch(() => {});
+
+renderAll();
+$('#chipRun') && ($('#chipRun').onclick = runDonna);
 })();
 </script>
 </body>
