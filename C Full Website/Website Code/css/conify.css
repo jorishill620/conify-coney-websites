@@ -966,8 +966,14 @@ strong,b{font-weight:600}
 @media (max-width:560px){.levels,.tools{grid-template-columns:1fr}.levels li::after{display:none}}
 
 .checks{display:grid;gap:18px}
-.checks li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;font-size:1.1875rem;line-height:1.4;color:var(--fg)}
-.checks .glyph{width:26px;height:26px;color:var(--link);stroke-width:2}
+/* The tick is positioned, not a grid cell: a grid item would turn every inline
+   <a>, <strong> or <sup> in the text into a cell of its own and break the row. */
+.checks li{position:relative;padding-left:42px;font-size:1.1875rem;line-height:1.4;color:var(--fg)}
+.checks .glyph{position:absolute;left:0;top:1px;width:26px;height:26px;color:var(--link);stroke-width:2}
+/* The site has no default inline-link style, so a link inside a check would
+   read as plain text. An accent underline marks it without shouting. */
+.checks a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--link) 55%,transparent);transition:text-decoration-color .2s var(--ease)}
+.checks a:hover{text-decoration-color:var(--link)}
 .checks--2{grid-template-columns:1fr 1fr;gap:22px 48px}
 @media (max-width:734px){.checks--2{grid-template-columns:1fr}}
 
