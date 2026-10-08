@@ -309,14 +309,20 @@ function conify_site_admin_page() {
 	if ( class_exists( 'GFAPI' ) ) {
 		$gravity = GFAPI::get_forms();
 		echo '<table class="form-table" role="presentation">';
-		foreach ( conify_site( 'forms' ) as $slot => $label ) {
+		foreach ( conify_site( 'forms' ) as $slot => $slot_info ) {
+			$label = is_array( $slot_info ) ? $slot_info['label'] : $slot_info;
+			$hint  = is_array( $slot_info ) && ! empty( $slot_info['hint'] ) ? $slot_info['hint'] : '';
 			echo '<tr><th scope="row"><label for="conify-form-' . esc_attr( $slot ) . '">' . esc_html( $label ) . '</label></th><td>';
 			echo '<select id="conify-form-' . esc_attr( $slot ) . '" name="conify_form[' . esc_attr( $slot ) . ']"><option value="0">&mdash; none (shows a mail link) &mdash;</option>';
 			foreach ( $gravity as $form ) {
 				$selected = ( isset( $forms[ $slot ] ) && (int) $forms[ $slot ] === (int) $form['id'] ) ? ' selected' : '';
 				echo '<option value="' . esc_attr( $form['id'] ) . '"' . $selected . '>' . esc_html( $form['title'] ) . ' (#' . esc_html( $form['id'] ) . ')</option>';
 			}
-			echo '</select></td></tr>';
+			echo '</select>';
+			if ( '' !== $hint ) {
+				echo '<p class="description">' . esc_html( $hint ) . '</p>';
+			}
+			echo '</td></tr>';
 		}
 		echo '</table>';
 	} else {

@@ -81,8 +81,16 @@ REDIRECT_LIST = os.path.join(HERE, "redirects.csv")
 
 # Form slots (<!--wp:form name--> … <!--/wp:form--> in the static pages).
 FORMS = {
-    "contact": "Contact form (Contact page)",
-    "newsletter": "Newsletter sign-up (Contact page)",
+    "contact": {
+        "label": "Contact form (Contact page)",
+        "hint": "The form under \u201cLaten we kennismaken\u201d: company, name, e-mail, "
+                "phone, message.",
+    },
+    "newsletter": {
+        "label": "Newsletter sign-up (Contact page)",
+        "hint": "The design shows one e-mail field and a button, so pick a form that asks "
+                "for an e-mail address only \u2014 not the full contact form.",
+    },
 }
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700"
