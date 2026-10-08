@@ -920,9 +920,11 @@ strong,b{font-weight:600}
 }
 
 /* 18 SEGMENTED CONTROL & TAB PANELS ------------------------- */
-.seg-wrap{display:flex;justify-content:center;margin-bottom:clamp(32px,4vw,52px);overflow-x:auto;scrollbar-width:none;padding-inline:var(--gutter)}
+/* Centred while it fits, scrollable from the first tab when it does not:
+   justify-content:center would park the overflow out of reach on the left. */
+.seg-wrap{display:flex;margin-bottom:clamp(32px,4vw,52px);overflow-x:auto;scrollbar-width:none;padding-inline:var(--gutter)}
 .seg-wrap::-webkit-scrollbar{display:none}
-.seg{position:relative;display:inline-flex;gap:2px;padding:4px;border-radius:980px;background:var(--seg)}
+.seg{position:relative;display:inline-flex;margin-inline:auto;gap:2px;padding:4px;border-radius:980px;background:var(--seg)}
 .seg button{
   position:relative;z-index:1;padding:9px 18px;border-radius:980px;
   font-size:.9375rem;font-weight:500;color:var(--fg-2);white-space:nowrap;transition:color .3s var(--ease)

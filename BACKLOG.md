@@ -39,6 +39,14 @@ a switch:
 - **KNIME reseller status** — the site says you can buy KNIME through Conify.
   The Analytics Platform is free; only Business Hub is sold, and Conify is not
   in KNIME's public partner directory.
+- **A Dutch customer quote on the ACL Analytics page** — the English Diligent
+  quote was removed on review. A real quote needs text, name, role and
+  organisation, and the customer's permission before it goes up. Until then the
+  slot holds a statement instead of an attributed quote.
+- **"12 dagen van eerste gesprek tot livegang"** on the 3rdRisk page — the
+  October review corrected the number from 10 to 12, which is now live. It is
+  the same delivery promise that was taken off the hero and the homepage on
+  2 October because it could not be guaranteed. Keep or drop, in one edit.
 
 Settled since:
 
