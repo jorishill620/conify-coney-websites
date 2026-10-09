@@ -47,6 +47,7 @@
     io.observe(node);
   }
   function nl(n) { return Math.round(n).toLocaleString('nl-NL'); }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
   function countTo(node, to, ms, fmt) {
     fmt = fmt || nl;
     if (REDUCED || document.hidden) { node.textContent = fmt(to); node.dataset.v = to; return Promise.resolve(); }
@@ -78,65 +79,101 @@
   var modules = {};
 
   /* ---------------------------------------------------------------
-     KNIME: build, run and inspect a workflow
+     KNIME: K-AI Build mode. Two readers sit on the canvas; the visitor
+     picks an instruction, K-AI asks permission to read the schema of the
+     output ports, and then puts the nodes down and runs them.
      --------------------------------------------------------------- */
   modules.knime = function (root) {
     var stage = $('.kviz__svg', root);
     var promptText = $('.kviz__text', root);
-    var side = { title: $('.kviz__node', root), meta: $('.kviz__meta', root), out: $('.kviz__out', root) };
-    var btn = { build: $('[data-act="build"]', root), run: $('[data-act="run"]', root), reset: $('[data-act="reset"]', root) };
-    var COLORS = { io: ['#f5a33b', '#d98a24'], manip: ['#f7d55a', '#d9b638'], view: ['#5fa3dd', '#4588c2'] };
+    var side = $('.kviz__side', root);
+    var btn = { run: $('[data-act="run"]', root), reset: $('[data-act="reset"]', root) };
+    var COLORS = { io: ['#f5a33b', '#d98a24'], manip: ['#f7d55a', '#d9b638'], view: ['#5fa3dd', '#4588c2'], out: ['#e4615c', '#c74a45'] };
     var ICONS = {
-      file: 'M22 15h13l6 6v24H22z M27 30h9 M27 36h9',
-      grid: 'M19 19h22v22H19z M19 27h22 M19 34h22 M30 19v22',
-      join: 'M17 23h11c5 0 7 3 7 7s2 7 7 7h3 M17 37h11c5 0 7-3 7-7',
-      filter: 'M19 20h22l-8.5 10.5v9l-5 3v-12z',
+      file:  'M22 15h13l6 6v24H22z M27 30h9 M27 36h9',
+      grid:  'M19 19h22v22H19z M19 27h22 M19 34h22 M30 19v22',
+      join:  'M17 23h11c5 0 7 3 7 7s2 7 7 7h3 M17 37h11c5 0 7-3 7-7',
+      filter:'M19 20h22l-8.5 10.5v9l-5 3v-12z',
       group: 'M19 19h9v9h-9z M32 19h9v9h-9z M19 32h9v9h-9z M32 32h9v9h-9z',
-      chart: 'M19 42V31 M26 42V23 M33 42V34 M40 42V18'
+      chart: 'M19 42V31 M26 42V23 M33 42V34 M40 42V18',
+      sort:  'M20 21h16 M20 29h11 M20 37h6 M40 18v24 M35 37l5 5 5-5',
+      write: 'M22 15h13l6 6v24H22z M30 25v13 M25 33l5 5 5-5',
+      ref:   'M18 24h16l-5-5 M18 24l5 5 M42 36H26l5-5 M42 36l-5 5',
+      cols:  'M20 19h6v22h-6z M31 19h6v22h-6z M42 19h5v22h-5z'
     };
-    var NODES = [
-      { id: 'klanten', label: 'CSV Reader', note: 'klanten.csv', x: 40, y: 58, cat: 'io', ico: 'file', kai: 'klanten inlezen',
-        rows: 1248, cols: ['Klant-ID', 'Naam', 'Segment'],
+
+    /* The two files are always on the canvas, like a workflow you started. */
+    var READERS = [
+      { id: 'klanten', label: 'CSV Reader', note: 'klanten.csv', x: 30, y: 64, cat: 'io', ico: 'file',
+        port: 'File Table', rows: 1248, cols: ['Klant-ID', 'Naam', 'Segment'],
         data: [['K-10482', 'Van Dijk Logistiek', 'Zakelijk'], ['K-10517', 'Bakkerij Maas', 'MKB'], ['K-11203', 'Noord Energie', 'Zakelijk'], ['K-11927', 'Studio Veld', 'MKB']] },
-      { id: 'trans', label: 'Excel Reader', note: 'transacties.xlsx', x: 40, y: 258, cat: 'io', ico: 'grid', kai: 'transacties inlezen',
-        rows: 48210, cols: ['Klant-ID', 'Datum', 'Bedrag'],
-        data: [['K-11203', '03-06-2026', '€ 18.400'], ['K-10482', '04-06-2026', '€ 2.150'], ['K-11927', '04-06-2026', '€ 12.980'], ['K-10517', '05-06-2026', '€ 640']] },
-      { id: 'join', label: 'Joiner', note: 'op Klant-ID', x: 235, y: 158, cat: 'manip', ico: 'join', kai: 'koppelen op Klant-ID',
-        rows: 48210, cols: ['Naam', 'Segment', 'Bedrag'],
-        data: [['Noord Energie', 'Zakelijk', '€ 18.400'], ['Van Dijk Logistiek', 'Zakelijk', '€ 2.150'], ['Studio Veld', 'MKB', '€ 12.980'], ['Bakkerij Maas', 'MKB', '€ 640']] },
-      { id: 'filter', label: 'Row Filter', note: 'Bedrag > 10.000', x: 430, y: 158, cat: 'manip', ico: 'filter', kai: 'filteren op bedrag boven € 10.000',
-        rows: 1912, cols: ['Naam', 'Segment', 'Bedrag'],
-        data: [['Noord Energie', 'Zakelijk', '€ 18.400'], ['Studio Veld', 'MKB', '€ 12.980'], ['Havenbedrijf Oost', 'Zakelijk', '€ 41.200'], ['Groen Retail', 'MKB', '€ 10.450']] },
-      { id: 'group', label: 'GroupBy', note: 'per klant', x: 625, y: 158, cat: 'manip', ico: 'group', kai: 'groeperen per klant',
-        rows: 214, cols: ['Klant', 'Aantal', 'Totaal'],
-        data: [['Noord Energie', '38', '€ 812.400'], ['Van Dijk Logistiek', '29', '€ 544.900'], ['Studio Veld', '21', '€ 301.250'], ['Havenbedrijf Oost', '17', '€ 288.100'], ['Groen Retail', '12', '€ 196.700']] },
-      { id: 'chart', label: 'Bar Chart', note: 'top 5', x: 820, y: 158, cat: 'view', ico: 'chart', kai: 'de top 5 visualiseren', chart: true }
+      { id: 'trans', label: 'Excel Reader', note: 'transacties.xlsx', x: 30, y: 244, cat: 'io', ico: 'grid',
+        port: 'File Table', rows: 48210, cols: ['Klant-ID', 'Datum', 'Bedrag'],
+        data: [['K-11203', '03-06-2026', '€ 18.400'], ['K-10482', '04-06-2026', '€ 2.150'], ['K-11927', '04-06-2026', '€ 12.980'], ['K-10517', '05-06-2026', '€ 640']] }
     ];
-    var EDGES = [
-      { from: 'klanten', to: 'join', port: 0, count: '1.248 rijen' },
-      { from: 'trans', to: 'join', port: 1, count: '48.210 rijen' },
-      { from: 'join', to: 'filter', count: '48.210' },
-      { from: 'filter', to: 'group', count: '1.912' },
-      { from: 'group', to: 'chart', count: '214' }
+
+    var PROMPTS = [
+      {
+        ask: 'Koppel beide bestanden op Klant-ID en laat de top 5 klanten op omzet zien.',
+        nodes: [
+          { id: 'join', label: 'Joiner', note: 'op Klant-ID', x: 225, y: 154, cat: 'manip', ico: 'join', kai: 'koppelt de twee tabellen op Klant-ID',
+            rows: 48210, cols: ['Naam', 'Segment', 'Bedrag'],
+            data: [['Noord Energie', 'Zakelijk', '€ 18.400'], ['Van Dijk Logistiek', 'Zakelijk', '€ 2.150'], ['Studio Veld', 'MKB', '€ 12.980'], ['Bakkerij Maas', 'MKB', '€ 640']] },
+          { id: 'group', label: 'GroupBy', note: 'per klant', x: 415, y: 154, cat: 'manip', ico: 'group', kai: 'telt de transacties en de omzet per klant op',
+            rows: 214, cols: ['Klant', 'Aantal', 'Totaal'],
+            data: [['Noord Energie', '38', '€ 812.400'], ['Van Dijk Logistiek', '29', '€ 544.900'], ['Studio Veld', '21', '€ 301.250'], ['Havenbedrijf Oost', '17', '€ 288.100'], ['Groen Retail', '12', '€ 196.700']] },
+          { id: 'sort', label: 'Sorter', note: 'omzet aflopend', x: 605, y: 154, cat: 'manip', ico: 'sort', kai: 'sorteert op omzet, hoog naar laag',
+            rows: 214, cols: ['Klant', 'Aantal', 'Totaal'],
+            data: [['Noord Energie', '38', '€ 812.400'], ['Van Dijk Logistiek', '29', '€ 544.900'], ['Studio Veld', '21', '€ 301.250'], ['Havenbedrijf Oost', '17', '€ 288.100'], ['Groen Retail', '12', '€ 196.700']] },
+          { id: 'chart', label: 'Bar Chart', note: 'top 5', x: 795, y: 154, cat: 'view', ico: 'chart', kai: 'zet de top 5 in een staafdiagram', chart: 'group' }
+        ],
+        edges: [{ from: 'klanten', to: 'join', port: 0, count: '1.248 rijen' }, { from: 'trans', to: 'join', port: 1, count: '48.210 rijen' },
+                { from: 'join', to: 'group', count: '48.210' }, { from: 'group', to: 'sort', count: '214' }, { from: 'sort', to: 'chart', count: '214' }],
+        levels: [['join'], ['group'], ['sort'], ['chart']],
+        show: 'chart'
+      },
+      {
+        ask: 'Houd alleen transacties boven € 10.000 over en schrijf die naar Excel.',
+        nodes: [
+          { id: 'join', label: 'Joiner', note: 'op Klant-ID', x: 235, y: 154, cat: 'manip', ico: 'join', kai: 'koppelt de transacties aan de klantnamen',
+            rows: 48210, cols: ['Naam', 'Datum', 'Bedrag'],
+            data: [['Noord Energie', '03-06-2026', '€ 18.400'], ['Van Dijk Logistiek', '04-06-2026', '€ 2.150'], ['Studio Veld', '04-06-2026', '€ 12.980'], ['Bakkerij Maas', '05-06-2026', '€ 640']] },
+          { id: 'filter', label: 'Row Filter', note: 'Bedrag > 10.000', x: 455, y: 154, cat: 'manip', ico: 'filter', kai: 'houdt de rijen boven € 10.000 over',
+            rows: 1912, cols: ['Naam', 'Datum', 'Bedrag'],
+            data: [['Noord Energie', '03-06-2026', '€ 18.400'], ['Studio Veld', '04-06-2026', '€ 12.980'], ['Havenbedrijf Oost', '07-06-2026', '€ 41.200'], ['Groen Retail', '09-06-2026', '€ 10.450']] },
+          { id: 'write', label: 'Excel Writer', note: 'grote_transacties.xlsx', x: 675, y: 154, cat: 'out', ico: 'write', kai: 'schrijft het resultaat weg als Excel-bestand',
+            rows: 1912, cols: ['Naam', 'Datum', 'Bedrag'], written: 'grote_transacties.xlsx',
+            data: [['Noord Energie', '03-06-2026', '€ 18.400'], ['Studio Veld', '04-06-2026', '€ 12.980'], ['Havenbedrijf Oost', '07-06-2026', '€ 41.200'], ['Groen Retail', '09-06-2026', '€ 10.450']] }
+        ],
+        edges: [{ from: 'klanten', to: 'join', port: 0, count: '1.248 rijen' }, { from: 'trans', to: 'join', port: 1, count: '48.210 rijen' },
+                { from: 'join', to: 'filter', count: '48.210' }, { from: 'filter', to: 'write', count: '1.912' }],
+        levels: [['join'], ['filter'], ['write']],
+        show: 'write'
+      },
+      {
+        ask: 'Welke klanten hebben dit jaar niets besteld? Zet die lijst apart.',
+        nodes: [
+          { id: 'ref', label: 'Reference Row Filter', note: 'zonder transactie', x: 245, y: 154, cat: 'manip', ico: 'ref', kai: 'houdt de klanten over die niet in de transacties voorkomen',
+            rows: 186, cols: ['Klant-ID', 'Naam', 'Segment'],
+            data: [['K-10233', 'Atelier Brug', 'MKB'], ['K-10876', 'De Kempen Bouw', 'Zakelijk'], ['K-11450', 'Vos Interieur', 'MKB'], ['K-12004', 'Polder Techniek', 'Zakelijk']] },
+          { id: 'cols', label: 'Column Filter', note: 'Klant-ID, Naam', x: 475, y: 154, cat: 'manip', ico: 'cols', kai: 'houdt alleen de kolommen over die je nodig hebt',
+            rows: 186, cols: ['Klant-ID', 'Naam'],
+            data: [['K-10233', 'Atelier Brug'], ['K-10876', 'De Kempen Bouw'], ['K-11450', 'Vos Interieur'], ['K-12004', 'Polder Techniek']] },
+          { id: 'write', label: 'Excel Writer', note: 'inactieve_klanten.xlsx', x: 695, y: 154, cat: 'out', ico: 'write', kai: 'zet de lijst klaar als Excel-bestand',
+            rows: 186, cols: ['Klant-ID', 'Naam'], written: 'inactieve_klanten.xlsx',
+            data: [['K-10233', 'Atelier Brug'], ['K-10876', 'De Kempen Bouw'], ['K-11450', 'Vos Interieur'], ['K-12004', 'Polder Techniek']] }
+        ],
+        edges: [{ from: 'klanten', to: 'ref', port: 0, count: '1.248 rijen' }, { from: 'trans', to: 'ref', port: 1, count: '48.210 rijen' },
+                { from: 'ref', to: 'cols', count: '186' }, { from: 'cols', to: 'write', count: '186' }],
+        levels: [['ref'], ['cols'], ['write']],
+        show: 'write'
+      }
     ];
-    var LEVELS = [['klanten', 'trans'], ['join'], ['filter'], ['group'], ['chart']];
-    var byId = {}, runId = 0, busy = false, selected = null;
-    var gEdges = svg('g', {}, stage), gPackets, gNodes = svg('g', {}, stage);
-    gPackets = svg('g', {}, stage);
 
-    EDGES.forEach(function (e) {
-      var a = NODES.filter(function (n) { return n.id === e.from; })[0];
-      var b = NODES.filter(function (n) { return n.id === e.to; })[0];
-      var ox = a.x + 60, oy = a.y + 30, ix = b.x, iy = b.y + (e.port === 0 ? 21 : e.port === 1 ? 39 : 30);
-      var d = 'M' + ox + ' ' + oy + ' C' + (ox + 55) + ' ' + oy + ', ' + (ix - 55) + ' ' + iy + ', ' + ix + ' ' + iy;
-      e.path = svg('path', { d: d, class: 'kn-edge' }, gEdges);
-      e.len = e.path.getTotalLength();
-      var mid = e.path.getPointAtLength(e.len / 2);
-      e.label = svg('text', { x: mid.x, y: mid.y - 9, class: 'kn-count' }, gEdges);
-      e.label.textContent = e.count;
-    });
+    var gEdges = svg('g', {}, stage), gPackets = svg('g', {}, stage), gNodes = svg('g', {}, stage);
+    var byId = {}, nodes = [], edges = [], current = null, runId = 0, selected = null, built = false;
 
-    NODES.forEach(function (n) {
+    function makeNode(n) {
       var c = COLORS[n.cat];
       var outer = svg('g', { class: 'kn-node is-configured', tabindex: '0', role: 'button', 'aria-label': n.label + ', ' + n.note, transform: 'translate(' + n.x + ' ' + n.y + ')' }, gNodes);
       var g = svg('g', { class: 'kn-pop' }, outer);
@@ -150,43 +187,143 @@
       svg('circle', { class: 'kn-light y', cx: 30, cy: 74, r: 4 }, g);
       svg('circle', { class: 'kn-light g', cx: 42, cy: 74, r: 4 }, g);
       svg('text', { class: 'kn-note', x: 30, y: 100 }, g).textContent = n.note;
-      n.g = outer; n.state = 'configured';
-      byId[n.id] = n;
+      n.g = outer; n.state = 'configured'; byId[n.id] = n; nodes.push(n);
       outer.addEventListener('click', function () { select(n.id); });
       outer.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); } });
-    });
+      return n;
+    }
+    function makeEdge(e) {
+      var a = byId[e.from], b = byId[e.to];
+      var ox = a.x + 60, oy = a.y + 30, ix = b.x, iy = b.y + (e.port === 0 ? 21 : e.port === 1 ? 39 : 30);
+      e.path = svg('path', { d: 'M' + ox + ' ' + oy + ' C' + (ox + 55) + ' ' + oy + ', ' + (ix - 55) + ' ' + iy + ', ' + ix + ' ' + iy, class: 'kn-edge' }, gEdges);
+      e.len = e.path.getTotalLength();
+      var mid = e.path.getPointAtLength(e.len / 2);
+      e.label = svg('text', { x: mid.x, y: mid.y - 9, class: 'kn-count' }, gEdges);
+      e.label.textContent = e.count;
+      edges.push(e);
+      return e;
+    }
+    function clearBuilt() {
+      nodes.filter(function (n) { return n.built; }).forEach(function (n) { n.g.remove(); delete byId[n.id]; });
+      nodes = nodes.filter(function (n) { return !n.built; });
+      edges.forEach(function (e) { e.path.remove(); e.label.remove(); });
+      edges = [];
+      gPackets.innerHTML = '';
+    }
 
     function setState(n, s) {
       n.state = s;
       n.g.classList.remove('is-empty', 'is-configured', 'is-running', 'is-done');
       n.g.classList.add('is-' + s);
-      if (selected === n.id) render(n);
-    }
-    function render(n) {
-      side.title.textContent = n.label + ' · ' + n.note;
-      side.out.innerHTML = '';
-      if (n.state !== 'done') {
-        side.meta.textContent = n.state === 'running' ? 'Bezig met uitvoeren…' : 'Nog niet uitgevoerd. Klik op Uitvoeren.';
-        return;
-      }
-      if (n.chart) {
-        side.meta.textContent = 'Top 5 klanten op totaalbedrag';
-        var data = byId.group.data, max = 812400, box = html('div', 'kbars');
-        data.forEach(function (r, i) {
-          var v = parseInt(r[2].replace(/\D/g, ''), 10);
-          var row = html('div', '', '<span>' + r[0] + '</span><i style="width:' + (v / max * 100) + '%;animation-delay:' + (i * 90) + 'ms"></i><b>' + r[2].replace(' ', ' ') + '</b>');
-          box.appendChild(row);
-        });
-        side.out.appendChild(box);
-        return;
-      }
-      side.meta.textContent = nl(n.rows) + ' rijen · ' + n.cols.length + ' kolommen';
-      side.out.appendChild(table(n.cols, n.data, { num: n.id === 'group' ? [1, 2] : [] }));
+      if (selected === n.id) showNode(n);
     }
     function select(id) {
       selected = id;
-      NODES.forEach(function (n) { n.g.classList.toggle('is-selected', n.id === id); });
-      render(byId[id]);
+      nodes.forEach(function (n) { n.g.classList.toggle('is-selected', n.id === id); });
+      showNode(byId[id]);
+    }
+    function deselect() {
+      selected = null;
+      nodes.forEach(function (n) { n.g.classList.remove('is-selected'); });
+    }
+
+    /* ---- the panel beside the canvas ---- */
+    function panel(parts) { side.innerHTML = ''; parts.forEach(function (p) { side.appendChild(p); }); }
+
+    function chooser() {
+      deselect();
+      var list = html('div', 'kai__prompts');
+      PROMPTS.forEach(function (p, i) {
+        var b = html('button', 'kai__prompt', esc(p.ask));
+        b.type = 'button';
+        b.addEventListener('click', function () { permission(i); });
+        list.appendChild(b);
+      });
+      panel([
+        html('p', 't-label', 'K-AI Build mode'),
+        html('h3', '', 'Wat moet er gebeuren?'),
+        html('p', 'viz__hint', 'Kies een opdracht in gewone taal. K-AI vraagt eerst toestemming om de kolommen van je bestanden te lezen en zet daarna de nodes neer.'),
+        list,
+        html('p', 'kai__fine', 'K-AI kan fouten maken. Je houdt zelf de regie over de workflow.')
+      ]);
+    }
+
+    function permission(i) {
+      var p = PROMPTS[i];
+      promptText.textContent = p.ask;
+      var perms = html('ul', 'kai__perm',
+        '<li class="is-on">Explore workflow<span>Toegestaan</span></li>' +
+        '<li class="is-on">Search workflow<span>Toegestaan</span></li>' +
+        '<li>Inspect port object<span>Wacht op jou</span></li>');
+      var ask = html('div', 'kai__ask');
+      var no = html('button', 'vbtn', 'Weiger'); no.type = 'button';
+      var yes = html('button', 'vbtn vbtn--primary', 'Sta toe'); yes.type = 'button';
+      ask.appendChild(no); ask.appendChild(yes);
+      no.addEventListener('click', function () {
+        panel([
+          html('p', 't-label', 'Geweigerd'),
+          html('h3', '', 'K-AI bouwt niets'),
+          html('p', 'viz__hint', 'Zonder de kolomnamen kan K-AI de nodes niet kiezen. Niets verlaat je machine zolang je geen toestemming geeft — dat is precies het punt.'),
+          (function () { var b = html('button', 'vbtn', 'Opnieuw'); b.type = 'button'; b.addEventListener('click', chooser); return b; })()
+        ]);
+        promptText.textContent = 'Toestemming geweigerd. K-AI heeft niets gelezen.';
+      });
+      yes.addEventListener('click', function () { build(i); });
+      panel([
+        html('p', 't-label', 'K-AI vraagt toestemming'),
+        html('h3', '', 'Schema van de bestanden lezen'),
+        html('p', 'viz__hint', 'K-AI wil het schema lezen van de poort “File Table” van de nodes CSV Reader en Excel Reader. Pas daarna kiest het de nodes.'),
+        perms, ask,
+        html('p', 'kai__fine', 'Alleen de kolomnamen en datatypes, niet de rijen zelf.')
+      ]);
+    }
+
+    function built_panel(p, count) {
+      var list = html('ul', 'kai__list');
+      p.nodes.forEach(function (n) {
+        list.appendChild(html('li', '', '<b>' + esc(n.label) + '</b><span>' + esc(n.kai) + '</span>'));
+      });
+      panel([
+        html('p', 't-label', 'K-AI'),
+        html('h3', '', count + ' nodes toegevoegd'),
+        list,
+        html('p', 'viz__hint', 'De nodes staan klaar maar zijn nog niet uitgevoerd. Klik op Uitvoeren.')
+      ]);
+    }
+
+    function showNode(n) {
+      var back = html('button', 'kai__back', '← Terug naar K-AI');
+      back.type = 'button';
+      back.addEventListener('click', function () { deselect(); built ? built_panel(current, current.nodes.length) : chooser(); });
+      var parts = [back, html('p', 't-label', n.built ? 'Uitvoer' : 'Bron'), html('h3', '', n.label + ' · ' + n.note)];
+      if (n.state !== 'done') {
+        parts.push(html('p', 'viz__hint', n.state === 'running' ? 'Bezig met uitvoeren…' : 'Nog niet uitgevoerd. Klik op Uitvoeren.'));
+        panel(parts); return;
+      }
+      if (n.chart) {
+        var src = byId[n.chart], max = 812400, box = html('div', 'kbars');
+        parts.push(html('p', 'viz__hint', 'Top 5 klanten op totaalbedrag'));
+        src.data.forEach(function (r, i) {
+          var v = parseInt(r[2].replace(/\D/g, ''), 10);
+          box.appendChild(html('div', '', '<span>' + esc(r[0]) + '</span><i style="width:' + (v / max * 100) + '%;animation-delay:' + (i * 90) + 'ms"></i><b>' + esc(r[2]) + '</b>'));
+        });
+        parts.push(box); panel(parts); return;
+      }
+      parts.push(html('p', 'viz__hint', nl(n.rows) + ' rijen · ' + n.cols.length + ' kolommen' + (n.written ? ' · weggeschreven naar ' + n.written : '')));
+      panel(parts);
+      side.appendChild(table(n.cols, n.data, { num: n.id === 'group' ? [1, 2] : [] }));
+    }
+
+    /* ---- building and running ---- */
+    function drawEdge(e) {
+      if (REDUCED) return;
+      e.path.style.transition = 'none';
+      e.path.style.strokeDasharray = e.len;
+      e.path.style.strokeDashoffset = e.len;
+      e.path.getBoundingClientRect();
+      e.path.style.transition = 'stroke-dashoffset .5s ease';
+      e.path.style.strokeDashoffset = 0;
+      setTimeout(function () { e.path.style.strokeDasharray = ''; e.path.style.transition = ''; }, 600);
     }
     function travel(e, id) {
       if (REDUCED) return Promise.resolve();
@@ -206,24 +343,52 @@
         })(t0);
       });
     }
-    function lock(on) { busy = on; btn.build.disabled = on; btn.run.disabled = on; }
+    function lock(on) { btn.run.disabled = on || !built; btn.reset.disabled = on; }
+
+    function build(i) {
+      var id = ++runId, p = PROMPTS[i];
+      current = p; built = false; lock(true);
+      clearBuilt();
+      READERS.forEach(function (n) { setState(n, 'configured'); });
+      promptText.textContent = 'K-AI leest het schema…';
+      panel([html('p', 't-label', 'K-AI'), html('h3', '', 'Bezig met bouwen…'),
+             html('p', 'viz__hint', esc(p.ask))]);
+      p.nodes.forEach(function (n) { n.built = true; makeNode(n); n.g.classList.add('is-hidden'); setState(n, 'empty'); });
+      p.edges.forEach(function (e) { makeEdge(e); e.path.style.opacity = 0; });
+      var chain = wait(REDUCED ? 0 : 700);
+      p.nodes.forEach(function (n) {
+        chain = chain.then(function () {
+          if (id !== runId) return;
+          promptText.textContent = 'K-AI voegt ' + n.label + ' toe: ' + n.kai + '.';
+          n.g.classList.remove('is-hidden');
+          edges.filter(function (e) { return e.to === n.id; }).forEach(function (e) { e.path.style.opacity = 1; drawEdge(e); });
+          return wait(REDUCED ? 0 : 360).then(function () { setState(n, 'configured'); return wait(REDUCED ? 0 : 200); });
+        });
+      });
+      return chain.then(function () {
+        if (id !== runId) return;
+        built = true; lock(false);
+        promptText.textContent = p.nodes.length + ' nodes toegevoegd. Klik op Uitvoeren.';
+        built_panel(p, p.nodes.length);
+      });
+    }
 
     function run() {
-      var id = ++runId;
+      if (!built || !current) return;
+      var id = ++runId, p = current;
       lock(true);
-      EDGES.forEach(function (e) { e.label.classList.remove('is-on'); e.path.classList.remove('is-live'); });
-      NODES.forEach(function (n) { setState(n, 'configured'); });
-      promptText.classList.remove('typing');
+      edges.forEach(function (e) { e.label.classList.remove('is-on'); e.path.classList.remove('is-live'); });
+      nodes.forEach(function (n) { setState(n, 'configured'); });
       promptText.textContent = 'Workflow wordt uitgevoerd…';
       var chain = Promise.resolve();
-      LEVELS.forEach(function (level) {
+      [['klanten', 'trans']].concat(p.levels).forEach(function (level) {
         chain = chain.then(function () {
           if (id !== runId) return;
           level.forEach(function (nid) { setState(byId[nid], 'running'); });
-          return wait(560).then(function () {
+          return wait(REDUCED ? 0 : 520).then(function () {
             if (id !== runId) return;
             level.forEach(function (nid) { setState(byId[nid], 'done'); });
-            var out = EDGES.filter(function (e) { return level.indexOf(e.from) > -1; });
+            var out = edges.filter(function (e) { return level.indexOf(e.from) > -1; });
             out.forEach(function (e) { e.path.classList.add('is-live'); });
             return Promise.all(out.map(function (e) { return travel(e, id).then(function () { e.label.classList.add('is-on'); }); }));
           });
@@ -231,84 +396,28 @@
       });
       return chain.then(function () {
         if (id !== runId) return;
-        promptText.textContent = '6 van 6 nodes uitgevoerd. Klik op een node om de uitvoer te bekijken.';
-        select('chart');
+        promptText.textContent = (p.nodes.length + 2) + ' van ' + (p.nodes.length + 2) + ' nodes uitgevoerd. Klik op een node om de uitvoer te bekijken.';
         lock(false);
-      });
-    }
-
-    function typeText(text, id) {
-      if (REDUCED) { promptText.textContent = text; return Promise.resolve(); }
-      promptText.textContent = '';
-      promptText.classList.add('typing');
-      return new Promise(function (res) {
-        var i = 0;
-        (function step() {
-          if (id !== runId) { res(); return; }
-          promptText.textContent = text.slice(0, ++i);
-          if (i < text.length) setTimeout(step, 24); else res();
-        })();
-      });
-    }
-    function drawEdge(e) {
-      if (REDUCED) return;
-      e.path.style.transition = 'none';
-      e.path.style.strokeDasharray = e.len;
-      e.path.style.strokeDashoffset = e.len;
-      e.path.getBoundingClientRect();
-      e.path.style.transition = 'stroke-dashoffset .5s ease';
-      e.path.style.strokeDashoffset = 0;
-      setTimeout(function () { e.path.style.strokeDasharray = ''; e.path.style.transition = ''; }, 600);
-    }
-
-    function build() {
-      var id = ++runId;
-      lock(true);
-      selected = null;
-      NODES.forEach(function (n) { n.g.classList.remove('is-selected'); n.g.classList.add('is-hidden'); setState(n, 'empty'); });
-      EDGES.forEach(function (e) { e.path.style.opacity = 0; e.label.classList.remove('is-on'); e.path.classList.remove('is-live'); });
-      side.title.textContent = 'K-AI bouwt je workflow';
-      side.meta.textContent = 'Beschrijf wat je wilt weten. K-AI kiest de nodes en verbindt ze.';
-      side.out.innerHTML = '';
-      return typeText('Toon de top 5 klanten met transacties boven € 10.000.', id).then(function () {
-        var chain = wait(400);
-        NODES.forEach(function (n) {
-          chain = chain.then(function () {
-            if (id !== runId) return;
-            promptText.classList.remove('typing');
-            promptText.textContent = 'K-AI voegt ' + n.label + ' toe: ' + n.kai + '.';
-            n.g.classList.remove('is-hidden');
-            EDGES.filter(function (e) { return e.to === n.id; }).forEach(function (e) { e.path.style.opacity = 1; drawEdge(e); });
-            return wait(340).then(function () { setState(n, 'configured'); return wait(200); });
-          });
-        });
-        return chain;
-      }).then(function () {
-        if (id !== runId) return;
-        promptText.textContent = 'Workflow klaar. K-AI voert hem uit.';
-        return wait(700).then(function () { if (id === runId) return run(); });
+        select(p.show);
       });
     }
 
     function reset() {
       runId++;
-      NODES.forEach(function (n) { n.g.classList.remove('is-hidden', 'is-selected'); setState(n, 'configured'); });
-      EDGES.forEach(function (e) { e.path.style.opacity = 1; e.label.classList.remove('is-on'); e.path.classList.remove('is-live'); });
-      gPackets.innerHTML = '';
-      selected = null;
-      promptText.classList.remove('typing');
-      promptText.textContent = 'Vraag K-AI om een workflow, of voer deze direct uit.';
-      side.title.textContent = 'Selecteer een node';
-      side.meta.textContent = 'Voer de workflow uit en klik op een node om de uitvoer te zien.';
-      side.out.innerHTML = '';
+      clearBuilt();
+      current = null; built = false;
+      READERS.forEach(function (n) { setState(n, 'configured'); });
+      deselect();
+      promptText.textContent = 'Kies rechts een opdracht om K-AI de workflow te laten bouwen.';
+      chooser();
       lock(false);
     }
 
+    READERS.forEach(makeNode);
     btn.run.addEventListener('click', run);
-    btn.build.addEventListener('click', build);
     btn.reset.addEventListener('click', reset);
     reset();
-    if (REDUCED) { run(); } else onView(root, function () { setTimeout(build, 400); }, 0.45);
+    if (REDUCED) { build(0).then(run); }
   };
 
   /* ---------------------------------------------------------------
@@ -890,7 +999,6 @@
     var answers = {}, step = 0;
 
     function track(name, params) { if (window.gtag) window.gtag('event', name, params || {}); }
-    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
     function icon(id) { return id ? '<svg class="glyph" aria-hidden="true"><use href="#' + id + '"/></svg>' : ''; }
     function option(q, id) { return q.options.filter(function (o) { return o.id === id; })[0]; }
     function show(panel) {

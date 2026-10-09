@@ -1273,6 +1273,24 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 /* KNIME workflow runner --------------------------------------------- */
 .kviz__stage{min-height:440px;background-image:radial-gradient(color-mix(in srgb,var(--fg) 9%,transparent) 1.2px,transparent 1.2px);background-size:22px 22px}
 .kviz__prompt{display:flex;align-items:center;gap:10px;margin:18px 18px 0;padding:10px 14px;border-radius:14px;background:var(--card-2);font-size:.9rem;min-height:44px}
+/* K-AI Build mode panel: pick an instruction, grant the permission it asks
+   for, then read back what it put on the canvas. */
+.kai__prompts{display:grid;gap:8px;margin-top:4px}
+.kai__prompt{display:block;width:100%;padding:12px 14px;border-radius:14px;text-align:left;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line-c);color:var(--fg);font-size:.875rem;line-height:1.4;transition:background-color .2s,box-shadow .2s}
+.kai__prompt:hover,.kai__prompt:focus-visible{background:var(--seg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 55%,transparent)}
+.kai__perm{display:grid;gap:8px;margin-top:4px;font-size:.8125rem}
+.kai__perm li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:12px;background:var(--card-2);color:var(--fg-2)}
+.kai__perm li span{font-family:var(--font-mono);font-size:.6875rem;color:var(--fg-3)}
+.kai__perm li.is-on{color:var(--fg)}
+.kai__perm li.is-on span{color:#3dc98a}
+.kai__ask{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.kai__list{display:grid;gap:8px;margin-top:4px;font-size:.8125rem}
+.kai__list li{padding:9px 12px;border-radius:12px;background:var(--card-2)}
+.kai__list b{display:block;font-family:var(--font-head);font-size:.875rem;color:var(--fg)}
+.kai__list span{color:var(--fg-3);line-height:1.4}
+.kai__fine{font-size:.6875rem;color:var(--fg-3);line-height:1.45}
+.kai__back{align-self:start;font-size:.8125rem;color:var(--fg-3);transition:color .2s}
+.kai__back:hover{color:var(--fg)}
 .kviz__kai{flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:24px;background:var(--p);color:#1a1a1a;font-size:.75rem;font-weight:600}
 .kviz__text{color:var(--fg-2)}
 .kviz__text.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--p);animation:caret .8s steps(1) infinite}
