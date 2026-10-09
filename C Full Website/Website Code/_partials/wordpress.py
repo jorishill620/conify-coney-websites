@@ -41,11 +41,6 @@ PAGES = {
     "knime": ("Conify – KNIME", "knime", "KNIME", [], []),
     "diligent": ("Conify – Diligent One", "diligent-one-grc", "Diligent One", ["diligent"], []),
     "acl-analytics": ("Conify – ACL Analytics", "acl-analytics", "ACL Analytics", [], []),
-    "audit-controls-management": ("Conify – Audit & Controls Management", "audit-control-management",
-                                  "Audit & Controls Management", ["audit-controls-management"], []),
-    "compliance-ethics": ("Conify – Compliance & Ethics", "compliance-ethics", "Compliance & Ethics", [], []),
-    "risk-security-management": ("Conify – Risk & Security Management", "risk-security-management",
-                                 "Risk & Security Management", [], []),
     "process-science": ("Conify – Process Science", "process-science", "Process Science", [], []),
     "evidant": ("Conify – Evidant", "evidant", "Evidant", [], []),
     "3rdrisk": ("Conify – 3rdRisk", "3rdrisk", "3rdRisk", [], []),
@@ -66,6 +61,11 @@ REDIRECTS = {
     "vacatures": ("over-ons", "#vacatures"),
     "hoe-wij-werken": ("over-ons", "#werkwijze"),
     "nieuwsbrief": ("contact", "#nieuwsbrief"),
+    # The three Diligent domain pages were dropped: too much to navigate.
+    # Their content lives on in the "Vier domeinen" section of the Diligent page.
+    "audit-control-management": ("diligent", "#oplossingen"),
+    "compliance-ethics": ("diligent", "#oplossingen"),
+    "risk-security-management": ("diligent", "#oplossingen"),
 }
 
 # Templates that are not tied to one page. The text page shows the title and text of

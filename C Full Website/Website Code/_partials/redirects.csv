@@ -14,8 +14,8 @@
 /acl-analytics-basics/;page;ACL Analytics Basics;redirect;training#training-acl;Training #training-acl;Training now on the Training page
 /acl-robotics-live-demo-aanvraag/;page;ACL Analytics live demo aanvraag;redirect;contact;Contact;Demo requests now via Contact
 /analytics-in-python-voor-internal-auditors/;page;Analytics in Python voor internal auditors;redirect;training#aanbod;Training #aanbod;
-/audit-management/;page;Audit management;redirect;audit-controls-management;Audit & Controls Management;Old Diligent module page
-/audit-management-diligent/;page;Audit Management;redirect;audit-controls-management;Audit & Controls Management;Old Diligent module page
+/audit-management/;page;Audit management;redirect;diligent#oplossingen;Diligent One Platform #oplossingen;Old Diligent module page
+/audit-management-diligent/;page;Audit Management;redirect;diligent#oplossingen;Diligent One Platform #oplossingen;Old Diligent module page
 /bedankt-inschrijving-nieuwsbrief/;page;Bedankt inschrijving nieuwsbrief;keep (text page);;;"Thank-you page after a form; stays, in the new design"
 /bedankt-intekenlijst-classroomtrainingen/;page;Bedankt intekenlijst classroomtrainingen;keep (text page);;;"Thank-you page after a form; stays, in the new design"
 /bedankt-voor-in-inschrijving-webinar/;page;Bedankt voor je inschrijving webinar;keep (text page);;;"Thank-you page after a form; stays, in the new design"
@@ -28,12 +28,12 @@
 /bedankt-voor-je-inschrijving/;page;Bedankt voor je inschrijving;keep (text page);;;"Thank-you page after a form; stays, in the new design"
 /bedankt-voor-je-inzending/;page;Bedankt voor je inzending;keep (text page);;;"Thank-you page after a form; stays, in the new design"
 /blog/;page;Blog;redirect;index;Homepage;Blog left out of the new site
-/compliance-management/;page;Compliance Management;redirect;compliance-ethics;Compliance & Ethics;Old Diligent module page
+/compliance-management/;page;Compliance Management;redirect;diligent#oplossingen;Diligent One Platform #oplossingen;Old Diligent module page
 /conify-academy/;page;Conify Academy;redirect (already on);training;Training;Merged into the new page
 /control-automation-continuous-monitoring/;page;Control Automation & Continuous Monitoring;redirect;training#aanbod;Training #aanbod;Workshop
 /control-monitoring-met-process-mining/;page;Control monitoring met process mining;redirect;process-science;Process Science;
 /control-risk-monitoring/;page;Control & Risk Monitoring;redirect;use-cases#continuous-control-monitoring;Use cases #continuous-control-monitoring;Now a use case
-/controls-management/;page;Controls Management;redirect;audit-controls-management;Audit & Controls Management;Old Diligent module page
+/controls-management/;page;Controls Management;redirect;diligent#oplossingen;Diligent One Platform #oplossingen;Old Diligent module page
 /dab/;page;dab;redirect;technologie;Technologie;Product no longer offered
 /dab-analytic-suite/;page;dab AnalyticSuite;redirect;technologie;Technologie;Product no longer offered
 /dab-nexus/;page;dab Nexus;redirect;technologie;Technologie;Product no longer offered
@@ -67,7 +67,7 @@
 /inschrijving-visual-analytics-met-power-bi/;page;Inschrijving Visual Analytics met Power BI;redirect;training#aanbod;Training #aanbod;Sign-up form
 /inschrijving-webinar/;page;Inschrijving webinar;redirect;index;Homepage;Webinars no longer on the site
 /intekenen-classroom-trainingen/;page;Intekenen classroom trainingen;redirect;training#aanbod;Training #aanbod;Sign-up list
-/it-risk-management/;page;IT Risk Management;redirect;risk-security-management;Risk & Security Management;Old Diligent module page
+/it-risk-management/;page;IT Risk Management;redirect;diligent#oplossingen;Diligent One Platform #oplossingen;Old Diligent module page
 /juridisch/;page;Juridisch;keep (text page);;;Stays, in the new design (text stays editable in WordPress)
 /knime-workflows/;page;KNIME Workflows;redirect;knime;KNIME;
 /kyp-ai/;page;KYP.ai;redirect;technologie;Technologie;Product no longer offered
@@ -97,7 +97,7 @@
 /python-inspiratiesessie/;page;Python inspiratiesessie;redirect;training#aanbod;Training #aanbod;
 /remote-analytics-support/;page;Remote Analytics Support;redirect;implementatie;Implementatie;Support now part of Implementatie
 /resources/;page;Resources;redirect;index;Homepage;Old downloads overview
-/risk-management/;page;Risk Management;redirect;risk-security-management;Risk & Security Management;Old Diligent module page
+/risk-management/;page;Risk Management;redirect;diligent#oplossingen;Diligent One Platform #oplossingen;Old Diligent module page
 /solliciteer-nu/;page;Solliciteer nu;redirect;over-ons#vacatures;Over ons #vacatures;Open application now via Over ons
 /third-party-risk-management/;page;Third-Party Risk Management;redirect;3rdrisk;3rdRisk;Third-party risk now = 3rdRisk
 /transfer-pricing-analytics/;page;Transfer Pricing Analytics;redirect;use-cases#transfer-pricing-analytics;Use cases #transfer-pricing-analytics;Now a use case
@@ -108,11 +108,11 @@
 /visual-analytics-met-power-bi/;page;Visual Analytics met Power BI;redirect;training#aanbod;Training #aanbod;
 /zypper/;page;Zypper;redirect;technologie;Technologie;Product no longer offered
 /process-mining-het-hoe-wat-en-waarom/;post 2020;Process mining: het hoe, wat en waarom;redirect;process-science;Process Science;"Blog left out; most relevant page"
-/risico-aan-de-basis-van-internal-control-design/;post 2020;Risico aan de basis van internal control design;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
-/ontwikkelen-van-een-tech-aware-audit-function/;post 2020;Ontwikkelen van een tech-aware audit function;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/risico-aan-de-basis-van-internal-control-design/;post 2020;Risico aan de basis van internal control design;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
+/ontwikkelen-van-een-tech-aware-audit-function/;post 2020;Ontwikkelen van een tech-aware audit function;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /10-manieren-om-crediteurenfraude-te-identificeren/;post 2020;10 manieren om crediteurenfraude te identificeren;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
 /galvanize-door-forrester-research-genoemd-als-leider-onder-grc-platformen/;post 2020;Galvanize door Forrester Research genoemd als leider onder GRC platformen;redirect;diligent;Diligent One;"Blog left out; most relevant page"
-/update-three-lines-model/;post 2020;Update Three Lines Model;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/update-three-lines-model/;post 2020;Update Three Lines Model;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /gratis-highbond-webinar/;post 2020;Gratis HighBond webinar;redirect;diligent;Diligent One;"Blog left out; most relevant page"
 /introductievideos-highbond-platform/;post 2020;Introductievideo’s HighBond platform;redirect;diligent;Diligent One;"Blog left out; most relevant page"
 /acl-robotics-basics-training-op-14-en-15-sept/;post 2020;ACL Robotics Basics training op 14 en 15 september;redirect;training#training-acl;Training #training-acl;"Blog left out; most relevant page"
@@ -124,8 +124,8 @@
 /free-webinar-new-features-in-acl-robotics-including-acl15/;post 2020;Free webinar: New features in ACL Robotics, including ACL15;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
 /een-stevig-fundament-kan-ik-processtappen-missen/;post 2020;Een stevig fundament, kan ik processtappen missen?;redirect;process-science;Process Science;"Blog left out; most relevant page"
 /data-analyseren-daar-word-je-beter-van/;post 2020;Data analyseren, daar word je beter van!;redirect;knime;KNIME;"Blog left out; most relevant page"
-/upcoming-webinar-auditbond/;post 2021;Upcoming webinar in februari 2021;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
-/webinar-how-to-effectively-use-combined-assurance-door-galvanize-iia-zweden/;post 2021;11 februari – Webinar: ‘How to effectively use combined assurance’;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/upcoming-webinar-auditbond/;post 2021;Upcoming webinar in februari 2021;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
+/webinar-how-to-effectively-use-combined-assurance-door-galvanize-iia-zweden/;post 2021;11 februari – Webinar: ‘How to effectively use combined assurance’;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /data-driven-technologie-helpt-je-bedrijf-vooruit/;post 2021;Data-driven technologie helpt je bedrijf vooruit;redirect;technologie;Technologie;"Blog left out; most relevant page"
 /rpa-ingewikkeld-oordeel-zelf/;post 2021;RPA ingewikkeld? Oordeel zelf…;redirect;knime;KNIME;"Blog left out; most relevant page"
 /galvanize-academic-network/;post 2021;Galvanize Academic Network;redirect;training;Training;"Blog left out; most relevant page"
@@ -133,25 +133,25 @@
 /galvanize-en-diligent-sluiten-overeenkomst/;post 2021;Galvanize en Diligent sluiten overeenkomst;redirect;diligent;Diligent One;"Blog left out; most relevant page"
 /highpoint-virtueel-grc-event-van-het-jaar/;post 2021;HighPoint: Virtueel GRC-event van het jaar!;redirect;diligent;Diligent One;"Blog left out; most relevant page"
 /mijn-dag-een-als-ondernemer-en-dromen/;post 2021;Blog: Mijn dag één als ondernemer en dromen;redirect;over-ons;Over ons;"Blog left out; most relevant page"
-/extra-tijd-voor-innovatie-door-het-naleven-van-regelgeving/;post 2021;Extra tijd voor innovatie door het naleven van regelgeving?;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
-/5-redenen-waarom-compliance-vooral-een-businesskans-is/;post 2021;5 redenen waarom compliance vooral een businesskans is;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
-/compliance-wordt-pas-echt-leuk-als-je-het-volledig-automatiseert/;post 2021;Compliance wordt pas echt leuk als je het volledig automatiseert!;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
-/kies-je-voor-transparantie-of-transpiratie/;post 2021;Kies je voor transparantie of transpiratie?;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
+/extra-tijd-voor-innovatie-door-het-naleven-van-regelgeving/;post 2021;Extra tijd voor innovatie door het naleven van regelgeving?;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
+/5-redenen-waarom-compliance-vooral-een-businesskans-is/;post 2021;5 redenen waarom compliance vooral een businesskans is;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
+/compliance-wordt-pas-echt-leuk-als-je-het-volledig-automatiseert/;post 2021;Compliance wordt pas echt leuk als je het volledig automatiseert!;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
+/kies-je-voor-transparantie-of-transpiratie/;post 2021;Kies je voor transparantie of transpiratie?;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /galvanize-webinar-the-power-of-data-analytics-for-internal-audit/;post 2021;Galvanize Webinar: The Power of Data Analytics for Internal Audit;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
 /diligent-leader-in-2021-gartner-magic-quadrant-for-it-vendor-risk-management-tools/;post 2021;Diligent leader in 2021 Gartner Magic Quadrant for IT Vendor Risk Management Tools;redirect;3rdrisk;3rdRisk;"Blog left out; most relevant page"
 /avgonzin-stress-of-succes/;post 2021;AVG…onzin, stress of succes?;redirect;use-cases#avg-gdpr;Use cases #avg-gdpr;"Blog left out; most relevant page"
-/diligent-it-risk-management-leader/;post 2021;Diligent leader in 2021 Gartner Magic Quadrant for IT Risk Management;redirect;risk-security-management;Risk & Security Management;"Blog left out; most relevant page"
+/diligent-it-risk-management-leader/;post 2021;Diligent leader in 2021 Gartner Magic Quadrant for IT Risk Management;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /nieuwsbrief-september-2021/;post 2021;Nieuwsbrief september 2021;redirect;index;Homepage;"Blog left out; most relevant page"
 /zonder-snelheid-raak-je-veel-kwijt-je-klant-bijvoorbeeld/;post 2021;Zonder snelheid raak je veel kwijt, je klant bijvoorbeeld…;redirect;process-science;Process Science;"Blog left out; most relevant page"
 /events-upcoming-webinars/;post 2021;Events – Upcoming webinars;redirect;index;Homepage;"Blog left out; most relevant page"
 /galvanize-is-nu-diligent/;post 2021;Galvanize is nu Diligent;redirect;diligent;Diligent One;"Blog left out; most relevant page"
-/iia-webinar-audit-management-systemen-auditbond/;post 2021;IIA Webinar: Audit Management Systemen – AuditBond;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/iia-webinar-audit-management-systemen-auditbond/;post 2021;IIA Webinar: Audit Management Systemen – AuditBond;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /een-audit-betekent-dat-kauwen-op-data-of/;post 2021;Een audit, betekent dat kauwen op data of…?;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
-/een-grumpy-compliance-officer-of-denk-je-in-kansen/;post 2021;Een ‘grumpy’ compliance officer? Of denk je in kansen…;redirect;compliance-ethics;Compliance & Ethics;"Blog left out; most relevant page"
+/een-grumpy-compliance-officer-of-denk-je-in-kansen/;post 2021;Een ‘grumpy’ compliance officer? Of denk je in kansen…;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /upcoming-webinars-2022/;post 2021;Upcoming webinars 2022;redirect;index;Homepage;"Blog left out; most relevant page"
 /apache-log4j-update/;post 2021;Apache Log4J Update  ;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
 /come-join-us/;post 2022;Come join us!;redirect;over-ons#vacatures;Over ons #vacatures;"Blog left out; most relevant page"
-/diligent-leader-in-categorie-audit-management-software/;post 2022;Diligent Leader in categorie Audit Management Software;redirect;audit-controls-management;Audit & Controls Management;"Blog left out; most relevant page"
+/diligent-leader-in-categorie-audit-management-software/;post 2022;Diligent Leader in categorie Audit Management Software;redirect;diligent;Diligent One Platform;"Blog left out; most relevant page"
 /whats-new-in-acl-16/;post 2022;What’s new in ACL 16.0?;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
 /process-mining-inzetten-voor-audit/;post 2022;Process mining inzetten voor audit;redirect;process-science;Process Science;"Blog left out; most relevant page"
 /on-demand-webinar-acl-16-0/;post 2022;On demand webinar ACL 16.0;redirect;acl-analytics;ACL Analytics;"Blog left out; most relevant page"
@@ -175,8 +175,8 @@
 /tag/acl-analytics/;tag;acl-analytics;redirect;acl-analytics;ACL Analytics;Blog archive
 /tag/acl-robotics/;tag;acl-robotics;redirect;acl-analytics;ACL Analytics;Blog archive
 /tag/advanced-analytics/;tag;advanced-analytics;redirect;technologie;Technologie;Blog archive
-/tag/audit/;tag;audit;redirect;audit-controls-management;Audit & Controls Management;Blog archive
-/tag/auditbond/;tag;auditbond;redirect;audit-controls-management;Audit & Controls Management;Blog archive
+/tag/audit/;tag;audit;redirect;diligent;Diligent One Platform;Blog archive
+/tag/auditbond/;tag;auditbond;redirect;diligent;Diligent One Platform;Blog archive
 /tag/big-data-expo/;tag;big-data-expo;redirect;index;Homepage;Blog archive
 /tag/dab/;tag;dab;redirect;technologie;Technologie;Blog archive
 /tag/data2grc/;tag;data2grc;redirect;use-cases#continuous-control-monitoring;Use cases #continuous-control-monitoring;Blog archive
@@ -187,7 +187,7 @@
 /tag/highbond/;tag;highbond;redirect;diligent;Diligent One;Blog archive
 /tag/infogix/;tag;infogix;redirect;technologie;Technologie;Blog archive
 /tag/iso27001/;tag;iso27001;redirect;use-cases#iso27001;Use cases #iso27001;Blog archive
-/tag/itrmbond/;tag;itrmbond;redirect;risk-security-management;Risk & Security Management;Blog archive
+/tag/itrmbond/;tag;itrmbond;redirect;diligent;Diligent One Platform;Blog archive
 /tag/join-the-team/;tag;join-the-team;redirect;over-ons#vacatures;Over ons #vacatures;Blog archive
 /tag/kyp-ai/;tag;kyp-ai;redirect;technologie;Technologie;Blog archive
 /tag/microsoft/;tag;microsoft;redirect;process-science;Process Science;Blog archive
