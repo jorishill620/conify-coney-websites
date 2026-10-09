@@ -814,9 +814,6 @@ strong,b{font-weight:600}
 .iconrow .glyph{width:44px;height:44px;color:var(--p);stroke-width:1.5}
 .iconrow span{font-family:var(--font-head);font-weight:600;font-size:1.1rem;line-height:1.25;letter-spacing:-.01em;max-width:12em}
 /* Three promises across, the fourth centred on its own row underneath. */
-.iconrow--3plus1{grid-template-columns:repeat(3,minmax(0,1fr))}
-.iconrow--3plus1 li:nth-child(4){grid-column:1 / -1}
-@media (max-width:640px){.iconrow--3plus1{grid-template-columns:1fr}}
 
 /* 16 STATS --------------------------------------------------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px 40px}
