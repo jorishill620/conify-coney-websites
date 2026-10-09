@@ -1040,10 +1040,19 @@
     });
     var G = null, inside = false, ticking = 0, frozen = false, frozenAt = 0;
     var isHero = hs.classList.contains('tile--hero');   // only the hero glides
+    // .hs--loop has no camera and no desk: the acts just repeat while the
+    // section is on screen, and the scene box is the picture.
+    var loop = hs.classList.contains('hs--loop');
 
     function measure() {
       var sc = root.getBoundingClientRect(), st = stage.getBoundingClientRect();
       if (!sc.width || !st.width || !st.height) { G = null; return; }
+      if (loop) {
+        var ls = hs.style;
+        ls.setProperty('--uw', sc.width + 'px'); ls.setProperty('--uh', sc.height + 'px');
+        ls.setProperty('--kk', 1); ls.setProperty('--z', 1); ls.setProperty('--copy', 1);
+        G = null; return;
+      }
       // The drawing keeps its 1200x760 shape inside the scene box (SVG "meet"),
       // so work from that fitted rectangle, not from the box itself.
       var u = Math.min(sc.width / 1400, sc.height / 480);
@@ -1082,7 +1091,8 @@
        the camera move costs a flick instead of a screenful of scrolling. */
     var ZOOM_TO = 0.45, CARD_FROM = 0.5, CARD_TO = 0.68, SNAP = 0.72, SNAP_MS = 750;
 
-    /* Phase 2: one turn of the film, in seconds. */
+    /* Phase 2: one turn of the film, in seconds. In loop mode the turn starts
+       at act 2, so the clock never visits act 1. */
     var CYCLE = 15.0,
         A1_OUT = 4.4,
         A2_IN = 4.6, A2_FROM = 5.0, A2_TO = 8.6, A2_OUT = 8.8,
@@ -1171,9 +1181,9 @@
       cancelAnimationFrame(raf); clearTimeout(timer);
       if (!running || frozen) return;
       var now = performance.now();
-      clock = (clock + Math.min(0.25, (now - last) / 1000)) % (landed ? CYCLE : WALK_END);
+      clock = (clock + Math.min(0.25, (now - last) / 1000)) % (loop ? CYCLE - A2_IN : landed ? CYCLE : WALK_END);
       last = now;
-      acts(clock);
+      acts(loop ? A2_IN + clock : clock);
       schedule();
     }
     function runLoop(on) {
@@ -1185,6 +1195,7 @@
 
     function update() {
       if (frozen) return;            // ?desk=… holds one frame
+      if (loop) { landed = true; if (visible) runLoop(true); return; }
       var r = hs.getBoundingClientRect(), span = r.height - stage.offsetHeight;
       var p = span > 0 ? cl(-r.top / span) : 0;
       camera(cl(p / ZOOM_TO));
@@ -1260,8 +1271,20 @@
     addEventListener('resize', remeasure);
     if (REDUCED) return;            // still hero: desk, dashboard, no film
 
-    acts(0);
+    acts(loop ? A2_IN : 0);
     update();
+    if (loop) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) {
+          visible = e[0].isIntersecting;
+          if (!visible) runLoop(false); else { last = performance.now(); update(); }
+        }, { threshold: 0.05 }).observe(stage);
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) runLoop(false); else { last = performance.now(); update(); }
+      });
+      return;
+    }
 
     var frameAt = new URLSearchParams(location.search).get('desk');
     if (frameAt !== null) { frozen = true; running = false; frozenAt = parseFloat(frameAt) || 0; camera(1); shape(1); acts(frozenAt); return; }

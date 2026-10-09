@@ -743,6 +743,10 @@ strong,b{font-weight:600}
 .js .scrub .w.on{color:var(--fg)}
 .scrub .w.hl.on{color:var(--p)}
 .theme-light .scrub .w.hl.on,.theme-grey .scrub .w.hl.on{color:color-mix(in srgb,var(--p) 78%,#000)}
+/* Brand yellow as text on white is 1.7:1, and the darkening above still leaves
+   it under the 3:1 minimum for large text. A highlight that has to read yellow
+   on a light section uses this gold instead: 4.4:1 on white. */
+.theme-light .scrub--gold .w.hl.on,.theme-grey .scrub--gold .w.hl.on{color:#977306}
 
 .statement{font-family:var(--font-head);font-weight:600;font-size:clamp(2.4rem,6vw,5rem);line-height:1.05;letter-spacing:-.03em;text-align:center;text-wrap:balance}
 .statement span{display:block}
@@ -1614,6 +1618,23 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .qa .hs__stage{position:relative;height:auto;min-height:clamp(600px,52vw,760px)}
 .no-js .hs__screen{display:none}
 
+/* .hs--loop: the same scene without the cinema. No desk, no camera, no extra
+   scroll height — the screen is simply the picture and the acts play on
+   repeat while the section is on screen. modules.desk measures against the
+   scene box instead of the stage for this variant. */
+.hs--loop{height:auto!important}
+.js .hs--loop .hs__stage{position:relative;top:auto;height:auto;min-height:0}
+.hs--loop .hs__room{display:none}
+/* The acts are absolutely positioned, so the screen cannot grow with them:
+   the box has to be tall enough for the tallest act (the dashboard). */
+.hs--loop .hs__scene{min-height:clamp(430px,42vw,560px)}
+@media (max-width:734px){.hs--loop .hs__scene{min-height:470px}}
+.hs--loop .hs__screen{left:0;top:0;width:100%;height:100%;transform:none;border-radius:clamp(16px,2vw,24px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 30px 70px rgba(0,0,0,.35)}
+.hs--loop .hs__ui{transform:none}
+.hs--loop .hs__caps{position:static;margin-top:clamp(14px,2vh,24px)}
+.hs--loop .hs__caps::before{display:none}
+.no-js .hs--loop .hs__screen{display:block}
+
 /* Room: desk, person, monitor frame. Fades out once the camera is inside. */
 .hs__room{position:absolute;inset:0;transform:var(--t);transform-origin:var(--ox,50%) var(--oy,30%);opacity:calc(1 - clamp(0,(var(--z) - .45) * 2.4,1))}
 .hs.is-inside .hs__room{display:none}
@@ -1734,9 +1755,10 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .hs__caps::before{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * clamp(12px,2vh,22px));height:calc(100% + clamp(40px,7vh,72px));background:linear-gradient(to top,color-mix(in srgb,var(--bg) 88%,transparent) 30%,transparent);z-index:-1}
 .hs__cap{grid-area:1/1;max-width:46ch;text-align:center;font-size:clamp(.95rem,1.4vw,1.15rem);color:var(--fg-2)}
 .hs__cap b{color:var(--fg);font-family:var(--font-head);font-weight:600}
-.hs__cap:nth-child(1){opacity:var(--a1)}
-.hs__cap:nth-child(2){opacity:var(--a2)}
-.hs__cap:nth-child(3){opacity:var(--a3)}
+/* By act, not by position: a scene that drops an act keeps the rest aligned. */
+.hs__cap[data-act="1"]{opacity:var(--a1)}
+.hs__cap[data-act="2"]{opacity:var(--a2)}
+.hs__cap[data-act="3"]{opacity:var(--a3)}
 /* Still state (no scrub): the caption sits under the scene instead of over it. */
 .qa .hs__caps,.no-js .hs__caps{position:static;margin-top:clamp(12px,2vh,22px)}
 .qa .hs__caps::before,.no-js .hs__caps::before{display:none}

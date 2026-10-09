@@ -1,6 +1,6 @@
-<!-- Desk scene: raw data → workflow → dashboard.
-     Scrolling pins the stage and moves the camera into the screen; once there
-     it settles into a card and the three acts play on a loop.
+<!-- Desk scene: workflow → dashboard.
+     On a .hs section the camera moves into the screen as you scroll; on a
+     .hs--loop section there is no camera and the acts simply play on repeat.
      Driven by modules.desk in js/viz.js; styles are section 31 of conify.css.
      Without JS, under ?qa and under prefers-reduced-motion the scene stands
      still with the dashboard on the screen. -->
@@ -12,18 +12,6 @@
        monitor until the camera has arrived. -->
   <div class="hs__screen" aria-hidden="true">
     <div class="hs__ui">
-
-      <!-- ACT 1: raw data, scattered over systems and spreadsheets ---------- -->
-      <div class="hs__act dk1">
-        <figure class="dks dks--1"><span class="dks__bar"><i></i>Grootboek_2026.xlsx</span><span class="dks__grid"><b class="dks__row dks__row--head"><i>Rek.</i><i>Omschrijving</i><i>Bedrag</i><i>Datum</i></b><b class="dks__row"><i>4010</i><i>Inkoop materiaal</i><i>12.480,00</i><i>04-01</i></b><b class="dks__row"><i>4300</i><i>Transportkosten</i><i>3.215,50</i><i>07-01</i></b><b class="dks__row"><i>7000</i><i>Voorraadmutatie</i><i>48.902,10</i><i>09-01</i></b><b class="dks__row"><i>4110</i><i>Onderhoud</i><i>1.940,00</i><i>11-01</i></b><b class="dks__scan"></b></span></figure>
-        <figure class="dks dks--2"><span class="dks__bar"><i></i>Inkoop_orders.csv</span><span class="dks__grid"><b class="dks__row dks__row--head"><i>Order</i><i>Leverancier</i><i>Bedrag</i><i>Status</i></b><b class="dks__row"><i>PO-4412</i><i>Vermeer BV</i><i>8.750,00</i><i>open</i></b><b class="dks__row"><i>PO-4413</i><i>Kramer Staal</i><i class="is-bad">-2.100,00</i><i class="is-bad">boeking</i></b><b class="dks__row"><i>PO-4415</i><i>Nordic Parts</i><i>15.300,00</i><i>open</i></b><b class="dks__row"><i>PO-4418</i><i>Vermeer BV</i><i class="is-bad">0,00</i><i>open</i></b></span><span class="dks__flag">312 afwijkingen</span></figure>
-        <figure class="dks dks--3"><span class="dks__bar"><i></i>Leveranciers_export.xlsx</span><span class="dks__grid"><b class="dks__row dks__row--head"><i>Nr.</i><i>Naam</i><i>IBAN</i><i>Land</i></b><b class="dks__row"><i>L-208</i><i>Kramer Staal</i><i>NL91 INGB 0417</i><i>NL</i></b><b class="dks__row is-dup"><i>L-311</i><i>Vermeer BV</i><i>NL22 RABO 0188</i><i>NL</i></b><b class="dks__row is-dup is-copy"><i>L-311</i><i>Vermeer BV</i><i>NL22 RABO 0188</i><i>NL</i></b><b class="dks__row"><i>L-402</i><i>Nordic Parts</i><i>SE45 5000 0000</i><i>SE</i></b></span><span class="dks__flag dks__flag--warn">dubbele regels</span></figure>
-        <figure class="dks dks--4"><span class="dks__bar"><i></i>Journaalposten_Q1.csv</span><span class="dks__grid"><b class="dks__row dks__row--head"><i>Boekstuk</i><i>Grootboek</i><i>Debet</i><i>Credit</i></b><b class="dks__row"><i>J-1102</i><i>4010</i><i>12.480,00</i><i class="is-empty"></i></b><b class="dks__row"><i>J-1103</i><i>1300</i><i class="is-empty"></i><i>12.480,00</i></b><b class="dks__row"><i>J-1108</i><i>4300</i><i>3.215,50</i><i class="is-empty"></i></b><b class="dks__row"><i>J-1111</i><i class="is-empty"></i><i>980,00</i><i class="is-empty"></i></b></span></figure>
-        <figure class="dks dks--5"><span class="dks__bar"><i></i>Autorisaties_SAP.csv</span><span class="dks__grid"><b class="dks__row dks__row--head"><i>Gebruiker</i><i>Rol</i><i>Systeem</i><i>Geldig</i></b><b class="dks__row"><i>m.hendriks</i><i>Inkoper</i><i>SAP-P01</i><i>ja</i></b><b class="dks__row"><i>j.devries</i><i class="is-bad">Betaler + Inkoper</i><i>SAP-P01</i><i class="is-bad">ja</i></b><b class="dks__row"><i>s.okoye</i><i>Crediteuren</i><i>SAP-P01</i><i class="is-empty"></i></b><b class="dks__row"><i>extern01</i><i class="is-bad">Beheerder</i><i>SAP-P01</i><i>ja</i></b></span><span class="dks__flag dks__flag--warn">lege velden</span></figure>
-        <figure class="dks dks--6"><span class="dks__bar"><i></i>Betalingen_maart.xlsx</span><span class="dks__grid"><b class="dks__row dks__row--head"><i>Betaling</i><i>Leverancier</i><i>Bedrag</i><i>Datum</i></b><b class="dks__row"><i>B-9021</i><i>Nordic Parts</i><i>15.300,00</i><i>02-03</i></b><b class="dks__row"><i>B-9033</i><i>Kramer Staal</i><i>7.845,20</i><i>09-03</i></b><b class="dks__row"><i>B-9041</i><i>Vermeer BV</i><i>8.750,00</i><i>18-03</i></b><b class="dks__row"><i>B-9052</i><i>Hofman Logistiek</i><i>2.380,75</i><i>27-03</i></b><b class="dks__scan" style="animation-delay:1.6s"></b></span></figure>
-        <!-- Someone clicking through the files; position comes from js/viz.js. -->
-        <span class="dks__cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 10-6.2.9L15.6 20l-2.9 1.2-2.7-6.6L5 18.7z"/></svg></span>
-      </div>
 
       <!-- ACT 2: workflows that check and transform the data ---------------- -->
       <div class="hs__act dk2">
@@ -96,7 +84,6 @@
 
   <!-- The story in words: readable on its own, also without the animation. -->
   <ol class="hs__caps">
-    <li class="hs__cap" style="--i:1"><b>Ruwe data<span class="yellow-dot">.</span></b> Verspreid over systemen, exports en spreadsheets.</li>
-    <li class="hs__cap" style="--i:2"><b>Workflows<span class="yellow-dot">.</span></b> Controleren, koppelen en transformeren, elke keer hetzelfde.</li>
-    <li class="hs__cap" style="--i:3"><b>Eén dashboard<span class="yellow-dot">.</span></b> Actueel inzicht, signalen en bewijs. Illustratief voorbeeld.</li>
+    <li class="hs__cap" data-act="2" style="--i:2"><b>Workflows<span class="yellow-dot">.</span></b> Controleren, koppelen en transformeren, elke keer hetzelfde.</li>
+    <li class="hs__cap" data-act="3" style="--i:3"><b>Eén dashboard<span class="yellow-dot">.</span></b> Actueel inzicht, signalen en bewijs. Illustratief voorbeeld.</li>
   </ol>
