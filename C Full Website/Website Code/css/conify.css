@@ -599,8 +599,16 @@ strong,b{font-weight:600}
 
 /* 10 PRODUCT HERO -------------------------------------------- */
 .phero{padding-top:calc(var(--ln-h) + clamp(44px,6vw,88px));text-align:center;overflow:hidden}
-.phero__name{font-family:var(--font-head);font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-.01em;margin-bottom:.5rem}
-.phero__title{font-size:var(--fs-hero);line-height:1.04;letter-spacing:-.028em;max-width:18ch;margin-inline:auto;text-wrap:balance}
+/* Every product hero reads the same way: the brand above, then the product
+   and the claim in one headline. The accent lands once, on the product name,
+   so the brand line above it stays quiet. */
+.phero__name{font-family:var(--font-head);font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:600;letter-spacing:-.01em;margin-bottom:.5rem;color:var(--fg-2)}
+.phero__title{font-size:var(--fs-hero);line-height:1.04;letter-spacing:-.028em;max-width:28ch;margin-inline:auto;text-wrap:balance}
+.phero__product{color:var(--p)}
+/* On a light hero the accent has to clear 3:1 against white. KNIME amber is
+   1.9:1, so that page hands the headline a darker ink (4.9:1). */
+.phero.theme-light .phero__product{color:var(--p-ink,var(--p))}
+.p-knime{--p-ink:#916a00}
 .phero__lead{margin:1.3rem auto 0;max-width:36em}
 .phero .btn-row{justify-content:center;margin-top:1.8rem}
 .phero__art{width:min(1120px,calc(100% - 2 * var(--gutter)));margin:clamp(48px,6vw,80px) auto 0;transform-origin:50% 0}
@@ -1146,6 +1154,11 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .booking__note{margin-top:1.2rem;color:var(--fg-2);font-size:.9375rem;line-height:1.5}
 .booking__note a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--link) 55%,transparent)}
 .booking__note a:hover{text-decoration-color:var(--link)}
+
+/* Partner logos on a dark section: each sits on its own white plate, so both
+   brands keep their own colours instead of being recoloured to fit. */
+.logoplate{display:inline-flex;align-items:center;justify-content:center;height:clamp(56px,5.5vw,70px);padding:0 clamp(16px,2vw,22px);border-radius:14px;background:#fff}
+.logoplate img{display:block;width:auto;height:clamp(24px,2.4vw,32px)}
 
 /* 24 FOOTER ---------------------------------------------------- */
 .gf{background:var(--grey);color:var(--ink-2);font-size:.75rem;line-height:1.4}
