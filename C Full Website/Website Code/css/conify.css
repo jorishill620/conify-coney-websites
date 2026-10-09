@@ -1449,8 +1449,6 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .included__panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:stretch;padding:clamp(32px,5vw,72px);border-radius:var(--radius);background:var(--navy);color:var(--fg);position:relative;overflow:hidden}
 .included__panel::before{content:"";position:absolute;right:-12%;top:-40%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(252,192,10,.16),transparent 65%);pointer-events:none}
 .included__main,.included__training{position:relative}
-.included__badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 14px 6px 10px;border-radius:40px;background:var(--yellow);color:var(--night);font-size:.875rem;font-weight:600}
-.included__badge .glyph{width:18px;height:18px;stroke-width:2.2}
 .included__steps{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:28px 0 30px}
 .included__steps li{display:flex;align-items:center;gap:12px;font-size:1rem;color:var(--fg)}
 .included__steps .glyph{width:22px;height:22px;color:var(--yellow);flex:none}
