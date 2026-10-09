@@ -253,6 +253,22 @@ function conify_site_admin_page() {
 
 	/* 1. Pages ------------------------------------------------------------ */
 	echo '<h2>1. Pages</h2>';
+
+	// A plugin update that adds a page does not connect it: the template is only
+	// put on a page by "Connect". Say so loudly instead of leaving it to the table.
+	$waiting = array();
+	foreach ( conify_site( 'pages' ) as $key => $spec ) {
+		$id = conify_site_setup_target( $key, $spec );
+		if ( ! $id || get_page_template_slug( $id ) !== $spec['template'] ) {
+			$waiting[] = $templates[ $spec['template'] ];
+		}
+	}
+	if ( ! empty( $connected ) && $waiting ) {
+		echo '<div class="notice notice-warning"><p><strong>' . count( $waiting ) . ' page(s) still show the old design:</strong> ';
+		echo esc_html( implode( ', ', $waiting ) );
+		echo '. Press <em>Connect again</em> below &mdash; an update that adds a page does not connect it by itself.</p></div>';
+	}
+
 	echo '<p>Existing pages keep their URL, Yoast settings and old content (hidden, restored by Undo). Missing pages are created.</p>';
 	echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>New design</th><th>WordPress page</th><th>Status</th><th>Template now</th></tr></thead><tbody>';
 	foreach ( conify_site( 'pages' ) as $key => $spec ) {
