@@ -719,17 +719,42 @@
     var s = $('.ch__svg', root), side = $('.ch__side', root);
     var btn = { conc: $('[data-act="conc"]', root), inc: $('[data-act="incident"]', root), reset: $('[data-act="reset"]', root) };
     var NODES = [
-      { id: 'org', name: 'Jouw organisatie', x: 380, y: 230, r: 36, tier: 0 },
-      { id: 'nimbus', name: 'Nimbus Cloud', x: 230, y: 110, r: 25, tier: 1, cat: 'ICT-dienstverlening', land: 'Nederland', score: 82, cert: 'ISO 27001 (verloopt)', acts: 2 },
-      { id: 'paylane', name: 'Paylane', x: 520, y: 100, r: 25, tier: 1, cat: 'Betalingen', land: 'België', score: 71, cert: 'PCI DSS, SOC 2', acts: 1 },
-      { id: 'hr', name: 'HR Online', x: 600, y: 260, r: 25, tier: 1, cat: 'HR-software (SaaS)', land: 'Ierland', score: 58, cert: 'ISO 27001', acts: 0 },
-      { id: 'logi', name: 'Logistiek Noord', x: 190, y: 330, r: 25, tier: 1, cat: 'Logistiek', land: 'Nederland', score: 44, cert: 'ISO 9001', acts: 1 },
-      { id: 'office', name: 'Office Supply', x: 400, y: 395, r: 25, tier: 1, cat: 'Inkoop', land: 'Duitsland', score: 25, cert: 'EcoVadis zilver', acts: 0 },
-      { id: 'core', name: 'CloudCore Hosting', x: 715, y: 200, r: 20, tier: 2, cat: 'Hosting (subverwerker)', land: 'Ierland', score: 76, cert: 'SOC 2 Type II', acts: 3, parents: ['nimbus', 'paylane', 'hr'] },
-      { id: 'mail', name: 'SecureMail', x: 70, y: 60, r: 18, tier: 2, cat: 'E-mail (subverwerker)', land: 'Verenigde Staten', score: 40, cert: 'SOC 2', acts: 0, parents: ['nimbus'] },
-      { id: 'fraud', name: 'FraudShield', x: 470, y: 20, r: 18, tier: 2, cat: 'Fraudedetectie', land: 'Verenigd Koninkrijk', score: 35, cert: 'ISO 27001', acts: 0, parents: ['paylane'] },
-      { id: 'trans', name: 'Transport Oost', x: 60, y: 420, r: 18, tier: 2, cat: 'Transport', land: 'Polen', score: 52, cert: '—', acts: 1, parents: ['logi'] },
-      { id: 'print', name: 'PrintPartners', x: 560, y: 440, r: 18, tier: 2, cat: 'Drukwerk', land: 'Nederland', score: 20, cert: 'FSC', acts: 0, parents: ['office'] }
+      { id: 'org', name: 'Jouw organisatie', x: 440.0, y: 250.0, r: 58, tier: 0 },
+      { id: 'nimbus-cloud', name: 'Nimbus Cloud', x: 406.6, y: 154.5, r: 31, tier: 1, cat: 'ICT-dienstverlening', land: 'Nederland', score: 82, cert: 'ISO 27001 (verloopt)', acts: 2 },
+      { id: 'paylane', name: 'Paylane', x: 518.3, y: 184.1, r: 37, tier: 1, cat: 'Betalingen', land: 'België', score: 71, cert: 'PCI DSS, SOC 2', acts: 1 },
+      { id: 'hr-online', name: 'HR Online', x: 586.4, y: 228.5, r: 36, tier: 1, cat: 'HR-software (SaaS)', land: 'Ierland', score: 58, cert: 'ISO 27001', acts: 0 },
+      { id: 'logistiek-noord', name: 'Logistiek Noord', x: 577.6, y: 309.3, r: 35, tier: 1, cat: 'Logistiek', land: 'Nederland', score: 44, cert: 'ISO 9001', acts: 1 },
+      { id: 'office-supply-co', name: 'Office Supply Co.', x: 471.7, y: 348.2, r: 34, tier: 1, cat: 'Inkoop', land: 'Duitsland', score: 25, cert: 'EcoVadis zilver', acts: 0 },
+      { id: 'datakluis-archief', name: 'Datakluis Archief', x: 353.9, y: 337.2, r: 34, tier: 1, cat: 'Archivering', land: 'Nederland', score: 63, cert: 'ISO 27001', acts: 1 },
+      { id: 'veldman-facilitair', name: 'Veldman Facilitair', x: 277.7, y: 272.7, r: 33, tier: 1, cat: 'Facilitair', land: 'Nederland', score: 18, cert: '—', acts: 0 },
+      { id: 'koers-accountants', name: 'Koers Accountants', x: 312.1, y: 195.3, r: 32, tier: 1, cat: 'Accountancy', land: 'Nederland', score: 31, cert: '—', acts: 0 },
+      { id: 'bergmann-energie', name: 'Bergmann Energie', x: 499.4, y: 69.2, r: 28, tier: 1, cat: 'Energie', land: 'Duitsland', score: 56, cert: 'ISO 14001', acts: 1 },
+      { id: 'zuiderhaven-expeditie', name: 'Zuiderhaven Expeditie', x: 621.5, y: 127.7, r: 32, tier: 1, cat: 'Expeditie', land: 'Nederland', score: 38, cert: 'AEO', acts: 0 },
+      { id: 'fenix-interim', name: 'Fenix Interim', x: 707.2, y: 189.0, r: 29, tier: 1, cat: 'Inhuur personeel', land: 'Nederland', score: 47, cert: 'NEN 4400-1', acts: 1 },
+      { id: 'kade-9-opslag', name: 'Kade 9 Opslag', x: 719.4, y: 288.4, r: 33, tier: 1, cat: 'Warehousing', land: 'Nederland', score: 22, cert: '—', acts: 0 },
+      { id: 'meridian-legal', name: 'Meridian Legal', x: 626.4, y: 379.2, r: 30, tier: 1, cat: 'Juridisch advies', land: 'Verenigd Koninkrijk', score: 29, cert: '—', acts: 0 },
+      { id: 'stroomlijn-telecom', name: 'Stroomlijn Telecom', x: 524.1, y: 417.4, r: 34, tier: 1, cat: 'Telecom', land: 'Nederland', score: 51, cert: 'ISO 27001', acts: 0 },
+      { id: 'vector-marketing', name: 'Vector Marketing', x: 380.6, y: 430.8, r: 31, tier: 1, cat: 'Marketing', land: 'België', score: 16, cert: '—', acts: 0 },
+      { id: 'helder-schoonmaak', name: 'Helder Schoonmaak', x: 264.4, y: 376.2, r: 29, tier: 1, cat: 'Schoonmaak', land: 'Nederland', score: 12, cert: '—', acts: 0 },
+      { id: 'arcadis-verzekert', name: 'Arcadis Verzekert', x: 181.3, y: 304.4, r: 32, tier: 1, cat: 'Verzekeringen', land: 'Nederland', score: 34, cert: '—', acts: 0 },
+      { id: 'noordzee-catering', name: 'Noordzee Catering', x: 160.6, y: 211.6, r: 30, tier: 1, cat: 'Catering', land: 'Nederland', score: 14, cert: '—', acts: 0 },
+      { id: 'pixelwerk-studio', name: 'Pixelwerk Studio', x: 244.9, y: 136.4, r: 33, tier: 1, cat: 'Webdesign', land: 'Nederland', score: 21, cert: '—', acts: 0 },
+      { id: 'kwadrant-opleidingen', name: 'Kwadrant Opleidingen', x: 336.8, y: 79.7, r: 31, tier: 1, cat: 'Opleidingen', land: 'Nederland', score: 19, cert: '—', acts: 0 },
+      { id: 'tramontana-metaal', name: 'Tramontana Metaal', x: 415.1, y: 31.0, r: 26, tier: 1, cat: 'Grondstoffen', land: 'Italië', score: 67, cert: '—', acts: 2 },
+      { id: 'baltic-components', name: 'Baltic Components', x: 647.0, y: 54.7, r: 30, tier: 1, cat: 'Componenten', land: 'Polen', score: 73, cert: 'ISO 9001', acts: 2 },
+      { id: 'saffier-chemie', name: 'Saffier Chemie', x: 790.5, y: 162.3, r: 28, tier: 1, cat: 'Chemie', land: 'België', score: 61, cert: 'ISO 14001', acts: 1 },
+      { id: 'linea-verpakking', name: 'Linea Verpakking', x: 825.1, y: 309.4, r: 27, tier: 1, cat: 'Verpakking', land: 'Duitsland', score: 27, cert: 'FSC', acts: 0 },
+      { id: 'orion-transport', name: 'Orion Transport', x: 677.0, y: 425.3, r: 30, tier: 1, cat: 'Transport', land: 'Polen', score: 52, cert: '—', acts: 1 },
+      { id: 'delta-drukwerk', name: 'Delta Drukwerk', x: 466.4, y: 466.2, r: 29, tier: 1, cat: 'Drukwerk', land: 'Nederland', score: 20, cert: 'FSC', acts: 0 },
+      { id: 'westpoort-beveiliging', name: 'Westpoort Beveiliging', x: 229.7, y: 458.4, r: 27, tier: 1, cat: 'Beveiliging', land: 'Nederland', score: 43, cert: '—', acts: 0 },
+      { id: 'ravelijn-ict', name: 'Ravelijn ICT', x: 101.8, y: 334.6, r: 31, tier: 1, cat: 'Werkplekbeheer', land: 'Nederland', score: 49, cert: 'ISO 27001', acts: 1 },
+      { id: 'cobalt-analytics', name: 'Cobalt Analytics', x: 73.2, y: 193.4, r: 29, tier: 1, cat: 'Data-analyse', land: 'Ierland', score: 36, cert: 'SOC 2', acts: 0 },
+      { id: 'hanze-groothandel', name: 'Hanze Groothandel', x: 184.9, y: 61.8, r: 28, tier: 1, cat: 'Groothandel', land: 'Nederland', score: 24, cert: '—', acts: 0 },
+      { id: 'cloudcore-hosting', name: 'CloudCore Hosting', x: 585.3, y: 71.9, r: 27, tier: 2, cat: 'Hosting (subverwerker)', land: 'Ierland', score: 76, cert: 'SOC 2 Type II', acts: 3, parents: ['nimbus-cloud', 'paylane', 'hr-online'] },
+      { id: 'securemail', name: 'SecureMail', x: 400.5, y: 89.5, r: 27, tier: 2, cat: 'E-mail (subverwerker)', land: 'Verenigde Staten', score: 40, cert: 'SOC 2', acts: 0, parents: ['nimbus-cloud'] },
+      { id: 'fraudshield', name: 'FraudShield', x: 555.0, y: 124.3, r: 27, tier: 2, cat: 'Fraudedetectie', land: 'Verenigd Koninkrijk', score: 35, cert: 'ISO 27001', acts: 0, parents: ['paylane'] },
+      { id: 'transport-oost', name: 'Transport Oost', x: 647.2, y: 318.6, r: 27, tier: 2, cat: 'Transport (subverwerker)', land: 'Polen', score: 52, cert: '—', acts: 1, parents: ['logistiek-noord'] },
+      { id: 'loonbureau-zuid', name: 'Loonbureau Zuid', x: 657.0, y: 227.8, r: 27, tier: 2, cat: 'Salarisverwerking', land: 'Nederland', score: 44, cert: 'NEN 4400-1', acts: 0, parents: ['hr-online'] }
     ];
     var byId = {};
     NODES.forEach(function (n) { byId[n.id] = n; });
@@ -744,18 +769,24 @@
       var a = byId[e.a], b = byId[e.b];
       e.el = svg('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'ch-edge' }, gE);
     });
+    // The name sits inside the circle and is cut to what fits, the way the
+    // platform's own ecosystem view does it; the full name is in the label and
+    // in the panel beside it.
+    function fit(name, r, px) {
+      var max = Math.floor((r * 2 - 10) / (px * 0.56));
+      return name.length <= max ? name : name.slice(0, Math.max(3, max - 1)).replace(/[\s,.]+$/, '') + '\u2026';
+    }
     NODES.forEach(function (n) {
-      var g = svg('g', { class: 'ch-node', tabindex: '0', role: 'button', 'aria-label': n.name + (n.score ? ', risicoscore ' + n.score : ''), transform: 'translate(' + n.x + ' ' + n.y + ')' }, gN);
+      var g = svg('g', { class: 'ch-node' + (n.tier === 0 ? ' t0' : ''), tabindex: '0', role: 'button', 'aria-label': n.name + (n.score ? ', risicoscore ' + n.score : ''), transform: 'translate(' + n.x + ' ' + n.y + ')' }, gN);
       svg('circle', { class: 'pulse-ring', r: n.r }, g);
-      svg('circle', { class: 'halo', r: n.r + 6 }, g);
-      svg('circle', { class: 'body', r: n.r, stroke: n.tier === 0 ? '#1d1838' : col(n.score) }, g);
+      svg('circle', { class: 'halo', r: n.r + 7 }, g);
+      svg('circle', { class: 'body', r: n.r }, g);
       if (n.tier === 0) {
-        svg('circle', { r: n.r - 8, fill: '#1d1838' }, g);
-        svg('circle', { r: 7, fill: '#fcc00a' }, g);
+        svg('text', { class: 'nm', y: 4 }, g).textContent = n.name;
       } else {
-        svg('text', { class: 'score', y: 4 }, g).textContent = n.score;
+        svg('text', { class: 'nm', y: 1 }, g).textContent = fit(n.name, n.r, 10);
+        svg('rect', { class: 'bar', x: -Math.round(n.r * 0.42), y: 8, width: Math.round(n.r * 0.84), height: 2.6, rx: 1.3, fill: col(n.score) }, g);
       }
-      svg('text', { y: n.r + 16 }, g).textContent = n.name;
       n.g = g;
       g.addEventListener('click', function () { profile(n.id); });
       g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); profile(n.id); } });
@@ -774,7 +805,7 @@
     }
     function intro() {
       side.innerHTML = '';
-      side.appendChild(html('p', 't-label', 'Keten · 11 partijen, 2 niveaus'));
+      side.appendChild(html('p', 't-label', 'Keten · 35 partijen, 2 niveaus'));
       side.appendChild(html('h3', '', 'Klik op een leverancier'));
       side.appendChild(html('p', 'viz__hint', 'Of bekijk waar je keten kwetsbaar is: toon het concentratierisico, of simuleer een incident bij een subverwerker.'));
       var legend = html('div', 'ch__meta', '<dt><span style="color:#e5473d">●</span></dt><dd>Hoog risico (70+)</dd><dt><span style="color:#f37837">●</span></dt><dd>Verhoogd (45 tot 70)</dd><dt><span style="color:#2f9e5f">●</span></dt><dd>Laag</dd>');
@@ -796,14 +827,14 @@
     function concentration() {
       clear();
       btn.conc.setAttribute('aria-pressed', 'true');
-      var keep = ['org', 'core', 'nimbus', 'paylane', 'hr'];
+      var keep = ['org', 'cloudcore-hosting', 'nimbus-cloud', 'paylane', 'hr-online'];
       NODES.forEach(function (n) { n.g.classList.toggle('is-dim', keep.indexOf(n.id) < 0); });
       EDGES.forEach(function (e) {
         var on = keep.indexOf(e.a) > -1 && keep.indexOf(e.b) > -1;
         e.el.classList.toggle('is-dim', !on);
         e.el.classList.toggle('is-hot', on);
       });
-      byId.core.g.classList.add('is-selected');
+      byId['cloudcore-hosting'].g.classList.add('is-selected');
       side.innerHTML = '';
       side.appendChild(html('p', 't-label', 'Concentratierisico'));
       side.appendChild(html('h3', '', '3 leveranciers, 1 hostingpartij'));
@@ -819,13 +850,13 @@
       var feed = html('div', 'ch__feed');
       side.appendChild(feed);
       function post(text, time) { feed.insertBefore(html('div', '', '<span>' + text + '<small>' + time + '</small></span>'), feed.firstChild); }
-      byId.core.g.classList.add('is-alert');
+      byId['cloudcore-hosting'].g.classList.add('is-alert');
       post('Datalek gemeld bij CloudCore Hosting', 'zojuist');
       var chain = wait(900);
-      ['nimbus', 'paylane', 'hr'].forEach(function (p) {
+      ['nimbus-cloud', 'paylane', 'hr-online'].forEach(function (p) {
         chain = chain.then(function () {
           if (id !== busy) return;
-          EDGES.forEach(function (e) { if (e.a === p && e.b === 'core') e.el.classList.add('is-alert'); });
+          EDGES.forEach(function (e) { if (e.a === p && e.b === 'cloudcore-hosting') e.el.classList.add('is-alert'); });
           byId[p].g.classList.add('is-alert');
           post(byId[p].name + ' geraakt via CloudCore', 'automatisch gekoppeld');
           return wait(650);
@@ -833,7 +864,7 @@
       });
       chain.then(function () {
         if (id !== busy) return;
-        EDGES.forEach(function (e) { if (e.a === 'org' && ['nimbus', 'paylane', 'hr'].indexOf(e.b) > -1) e.el.classList.add('is-alert'); });
+        EDGES.forEach(function (e) { if (e.a === 'org' && ['nimbus-cloud', 'paylane', 'hr-online'].indexOf(e.b) > -1) e.el.classList.add('is-alert'); });
         byId.org.g.classList.add('is-alert');
         post('Actieplan gestart · eigenaar CISO, vragenlijst naar 3 leveranciers', 'binnen 1 minuut');
       });
@@ -842,7 +873,6 @@
     btn.inc.addEventListener('click', incident);
     btn.reset.addEventListener('click', function () { clear(); intro(); });
     intro();
-    if (REDUCED) concentration(); else onView(root, function () { setTimeout(concentration, 900); }, 0.5);
   };
 
 

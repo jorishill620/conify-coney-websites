@@ -1413,18 +1413,21 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 
 /* 3rdRisk supply chain ------------------------------------------------- */
 .ch__svg{display:block;width:100%;height:auto;padding:10px}
-.ch-edge{stroke:color-mix(in srgb,var(--fg) 22%,transparent);stroke-width:1.6;fill:none;transition:stroke .4s,opacity .4s,stroke-width .3s}
+/* The ecosystem: one dark hub, every third party a filled circle around it
+   with its name inside and a status bar under the name. */
+.ch-edge{stroke:color-mix(in srgb,var(--p) 34%,transparent);stroke-width:1;fill:none;transition:stroke .4s,opacity .4s,stroke-width .3s}
 .ch-edge.is-hot{stroke:var(--p);stroke-width:2.6}
 .ch-edge.is-alert{stroke:#e5473d;stroke-width:2.6;stroke-dasharray:6 6;animation:dash 1s linear infinite}
 .ch-node{cursor:pointer;outline:none;transition:opacity .4s}
-.ch-node circle.body{fill:#fff;stroke-width:3;transition:stroke .3s}
-.ch-node circle.halo{fill:none;stroke:var(--p);stroke-width:2;opacity:0;transition:opacity .2s}
+.ch-node circle.body{fill:var(--p);transition:fill .3s}
+.ch-node.t0 circle.body{fill:#1d1838}
+.ch-node circle.halo{fill:none;stroke:var(--ink);stroke-width:2.5;opacity:0;transition:opacity .2s}
 .ch-node:hover circle.halo,.ch-node.is-selected circle.halo,.ch-node:focus-visible circle.halo{opacity:1}
-.ch-node text{font:500 11.5px var(--font-body);fill:var(--fg);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
-.ch-node text.score{stroke:none}
-.ch-node text.score{font:600 11px var(--font-mono)}
+.ch-node text.nm{font:600 10px var(--font-body);fill:#fff;text-anchor:middle;pointer-events:none}
+.ch-node.t0 text.nm{font-size:12px}
+.ch-node rect.bar{pointer-events:none}
 .ch-node.is-dim,.ch-edge.is-dim{opacity:.18}
-.ch-node.is-alert circle.body{stroke:#e5473d}
+.ch-node.is-alert circle.body{fill:#e5473d}
 .ch-node.is-alert circle.pulse-ring{animation:chpulse 1.4s var(--ease-out) infinite}
 .ch-node circle.pulse-ring{fill:none;stroke:#e5473d;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
 @keyframes chpulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2)}}
