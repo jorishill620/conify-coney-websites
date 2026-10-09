@@ -125,7 +125,8 @@ check( conify_site_url( 'diligent' ) === 'https://stage.test/diligent-one-grc/',
 conify_site_setup_apply();
 $con = get_option( 'conify_site_pages' );
 $main = array_filter( array_keys( $con ), function ( $k ) { return 0 !== strpos( $k, 'text:' ); } );
-check( 17 === count( $main ), 'all 17 pages connected (got ' . count( $main ) . ')' );
+$expect_pages = count( conify_site( 'pages' ) );  // from the generated data, so adding a page does not fail the test
+check( $expect_pages === count( $main ), 'all ' . $expect_pages . ' pages connected (got ' . count( $main ) . ')' );
 check( 3 === count( $con ) - count( $main ), 'text pages connected (' . ( count( $con ) - count( $main ) ) . ')' );
 check( 45 === $con['index'], 'homepage reuses the front page' );
 check( 103 === $con['diligent'], 'diligent reuses diligent-one-grc' );

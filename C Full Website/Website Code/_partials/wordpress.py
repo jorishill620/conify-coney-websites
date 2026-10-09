@@ -55,6 +55,7 @@ PAGES = {
     "over-ons": ("Conify – Over ons", "over-ons", "Over ons", [], []),
     "contact": ("Conify – Contact", "contact", "Contact", [], []),
     "vind-een-match": ("Conify – Vind een match", "vind-een-match", "Vind een match voor mij", [], []),
+    "maak-een-afspraak": ("Conify – Maak een afspraak", "maak-een-afspraak", "Maak een afspraak", [], []),
 }
 
 # Old pages the new design merged into another page: old slug → (page, #anchor).
@@ -64,7 +65,6 @@ REDIRECTS = {
     "ons-team": ("over-ons", ""),
     "vacatures": ("over-ons", "#vacatures"),
     "hoe-wij-werken": ("over-ons", "#werkwijze"),
-    "maak-een-afspraak": ("contact", ""),
     "nieuwsbrief": ("contact", "#nieuwsbrief"),
 }
 

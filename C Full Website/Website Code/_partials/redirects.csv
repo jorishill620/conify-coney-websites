@@ -71,7 +71,7 @@
 /juridisch/;page;Juridisch;keep (text page);;;Stays, in the new design (text stays editable in WordPress)
 /knime-workflows/;page;KNIME Workflows;redirect;knime;KNIME;
 /kyp-ai/;page;KYP.ai;redirect;technologie;Technologie;Product no longer offered
-/maak-een-afspraak/;page;Maak een afspraak;redirect (already on);contact;Contact;Merged into the new page
+/maak-een-afspraak/;page;Maak een afspraak;keep (own page);;;Keeps its own page in the new design, with the Bookings agenda
 /nieuws/;page;Nieuws;redirect;index;Homepage;News left out of the new site
 /nieuwsbrief/;page;Nieuwsbrief;redirect (already on);contact#nieuwsbrief;Contact #nieuwsbrief;Merged into the new page
 /offerteaanvraag-acl-analytics-advanced/;page;Offerteaanvraag ACL Analytics Advanced;redirect;training#training-acl;Training #training-acl;Quote request form

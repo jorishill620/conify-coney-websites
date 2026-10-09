@@ -1,0 +1,39 @@
+<!--meta
+title: Maak een afspraak · Conify
+desc:  Plan direct een afspraak met een specialist van Conify. Kies een onderwerp en een moment dat jou uitkomt, vrijblijvend.
+slug:  maak-een-afspraak
+nav:
+body:  page
+crumbs: Maak een afspraak
+-->
+
+<main id="main">
+
+  <section class="section theme-light" aria-labelledby="hero-h" style="padding-bottom:clamp(28px,3.5vw,48px)">
+    <div class="wrap">
+      <h1 id="hero-h" class="t-hero" data-reveal>Maak een afspraak<span class="yellow-dot">.</span></h1>
+      <p class="t-intro mt-2" style="max-width:34em" data-reveal data-delay="1">Kies een onderwerp en een moment dat jou uitkomt. Je spreekt een specialist van Conify, <strong>vrijblijvend.</strong></p>
+    </div>
+  </section>
+
+  <!-- AGENDA ==================================================================
+       Microsoft Bookings, embedded. The booking mailbox is
+       conifybookings@coneysolutions.nl; the same agenda opens standalone on the
+       link below, which is also the fallback when the frame is blocked. -->
+  <section class="section theme-light" aria-label="Agenda" style="padding-top:0">
+    <div class="wrap">
+      <div class="booking" data-reveal>
+        <!-- Behind the frame: what you see while it loads, and what stays
+             visible if a browser or policy refuses to frame Microsoft at all. -->
+        <div class="booking__standby">
+          <p>De agenda wordt geladen.</p>
+          <a class="btn" href="https://bookings.cloud.microsoft/book/conifybookings@coneysolutions.nl/" target="_blank" rel="noopener">Open de agenda</a>
+        </div>
+        <iframe src="https://bookings.cloud.microsoft/book/conifybookings@coneysolutions.nl/"
+                title="Agenda van Conify: kies een onderwerp en een tijd" loading="lazy"></iframe>
+      </div>
+      <p class="booking__note">Zie je de agenda hierboven niet? <a href="https://bookings.cloud.microsoft/book/conifybookings@coneysolutions.nl/" target="_blank" rel="noopener">Open hem in een nieuw tabblad</a>. Liever eerst iets vragen? <a href="contact.html">Stuur ons een bericht</a> of bel <a href="tel:+31208519700">020 851 97 00</a>.</p>
+    </div>
+  </section>
+
+</main>

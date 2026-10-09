@@ -1131,6 +1131,18 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .newsletter .btn{min-height:52px}
 .newsletter .form-status{flex-basis:100%}
 
+/* Microsoft Bookings, embedded on the appointment page. The booking flow
+   scrolls inside the frame and never reports its height to us, so the frame
+   gets a fixed one instead of growing with its content. */
+.booking{position:relative;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line-c)}
+.booking__standby{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:18px;padding:var(--gutter);text-align:center;color:var(--fg-2)}
+/* No background on the frame itself: the Bookings page brings its own white and
+   covers the standby layer, while a blocked frame leaves it showing. */
+.booking iframe{position:relative;z-index:1;display:block;width:100%;height:clamp(720px,88vh,1040px);border:0}
+.booking__note{margin-top:1.2rem;color:var(--fg-2);font-size:.9375rem;line-height:1.5}
+.booking__note a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--link) 55%,transparent)}
+.booking__note a:hover{text-decoration-color:var(--link)}
+
 /* 24 FOOTER ---------------------------------------------------- */
 .gf{background:var(--grey);color:var(--ink-2);font-size:.75rem;line-height:1.4}
 .gf__inner{max-width:calc(1024px + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
