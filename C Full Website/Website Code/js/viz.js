@@ -172,6 +172,10 @@
 
     var gEdges = svg('g', {}, stage), gPackets = svg('g', {}, stage), gNodes = svg('g', {}, stage);
     var byId = {}, nodes = [], edges = [], current = null, runId = 0, selected = null, built = false;
+    // The demo plays itself once so a passing visitor sees the whole story;
+    // the first click anywhere hands control over and it never returns.
+    var auto = false, touched = false, ghost = null;
+    function taken() { touched = true; auto = false; if (ghost) { ghost.remove(); ghost = null; } }
 
     function makeNode(n) {
       var c = COLORS[n.cat];
@@ -203,6 +207,18 @@
       edges.push(e);
       return e;
     }
+    function placeholder(show) {
+      if (ghost) { ghost.remove(); ghost = null; }
+      if (!show) return;
+      ghost = svg('g', { class: 'kn-ghost', tabindex: '0', role: 'button', 'aria-label': 'Kies een opdracht, dan zet K-AI hier de nodes neer', transform: 'translate(225 154)' }, gNodes);
+      svg('rect', { x: 0, y: 0, width: 60, height: 60, rx: 11 }, ghost);
+      svg('path', { d: 'M30 18v24 M18 30h24' }, ghost);
+      svg('text', { class: 'kn-note', x: 30, y: 86 }, ghost).textContent = 'K-AI zet hier je nodes neer';
+      function go() { taken(); chooser(true); var f = $('.kai__prompt', side); if (f) f.focus(); }
+      ghost.addEventListener('click', go);
+      ghost.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+    }
+
     function clearBuilt() {
       nodes.filter(function (n) { return n.built; }).forEach(function (n) { n.g.remove(); delete byId[n.id]; });
       nodes = nodes.filter(function (n) { return !n.built; });
@@ -230,19 +246,21 @@
     /* ---- the panel beside the canvas ---- */
     function panel(parts) { side.innerHTML = ''; parts.forEach(function (p) { side.appendChild(p); }); }
 
-    function chooser() {
+    function chooser(nudge, order) {
       deselect();
-      var list = html('div', 'kai__prompts');
-      PROMPTS.forEach(function (p, i) {
-        var b = html('button', 'kai__prompt', esc(p.ask));
+      var list = html('div', 'kai__prompts' + (nudge ? ' is-nudged' : ''));
+      (order || [0, 1, 2]).forEach(function (i) {
+        var b = html('button', 'kai__prompt', '<span>' + esc(PROMPTS[i].ask) + '</span>');
         b.type = 'button';
-        b.addEventListener('click', function () { permission(i); });
+        b.addEventListener('click', function () { taken(); permission(i); });
         list.appendChild(b);
       });
       panel([
         html('p', 't-label', 'K-AI Build mode'),
-        html('h3', '', 'Wat moet er gebeuren?'),
-        html('p', 'viz__hint', 'Kies een opdracht in gewone taal. K-AI vraagt eerst toestemming om de kolommen van je bestanden te lezen en zet daarna de nodes neer.'),
+        html('h3', '', nudge ? 'Probeer het zelf' : 'Wat moet er gebeuren?'),
+        html('p', 'viz__hint', nudge
+          ? 'Kies een andere opdracht. K-AI vraagt opnieuw toestemming en bouwt een andere workflow.'
+          : 'Kies een opdracht in gewone taal. K-AI vraagt eerst toestemming om de kolommen van je bestanden te lezen en zet daarna de nodes neer.'),
         list,
         html('p', 'kai__fine', 'K-AI kan fouten maken. Je houdt zelf de regie over de workflow.')
       ]);
@@ -250,6 +268,7 @@
 
     function permission(i) {
       var p = PROMPTS[i];
+      placeholder(false);
       promptText.textContent = p.ask;
       var perms = html('ul', 'kai__perm',
         '<li class="is-on">Explore workflow<span>Toegestaan</span></li>' +
@@ -268,7 +287,8 @@
         ]);
         promptText.textContent = 'Toestemming geweigerd. K-AI heeft niets gelezen.';
       });
-      yes.addEventListener('click', function () { build(i); });
+      yes.addEventListener('click', function () { taken(); build(i); });
+      if (auto) { yes.classList.add('is-auto'); }
       panel([
         html('p', 't-label', 'K-AI vraagt toestemming'),
         html('h3', '', 'Schema van de bestanden lezen'),
@@ -347,6 +367,7 @@
 
     function build(i) {
       var id = ++runId, p = PROMPTS[i];
+      placeholder(false);
       current = p; built = false; lock(true);
       clearBuilt();
       READERS.forEach(function (n) { setState(n, 'configured'); });
@@ -408,16 +429,53 @@
       current = null; built = false;
       READERS.forEach(function (n) { setState(n, 'configured'); });
       deselect();
-      promptText.textContent = 'Kies rechts een opdracht om K-AI de workflow te laten bouwen.';
+      promptText.textContent = 'Kies een opdracht om K-AI de workflow te laten bouwen.';
       chooser();
+      placeholder(true);
       lock(false);
     }
 
     READERS.forEach(makeNode);
-    btn.run.addEventListener('click', run);
-    btn.reset.addEventListener('click', reset);
+    btn.run.addEventListener('click', function () { taken(); run(); });
+    btn.reset.addEventListener('click', function () { taken(); reset(); });
+
+    /* The demo plays one instruction by itself, pressing the buttons where the
+       visitor would, and then steps back and asks them to pick another. */
+    function autoDemo() {
+      if (touched || REDUCED) return;
+      auto = true;
+      chooser();
+      var chips = $$('.kai__prompt', side);
+      if (chips[0]) chips[0].classList.add('is-auto');
+      wait(1100).then(function () {
+        if (!auto) return;
+        permission(0);
+        return wait(1500).then(function () {
+          if (!auto) return;
+          var yes = $('.kai__ask .vbtn--primary', side);
+          if (yes) yes.classList.add('is-pressed');
+          return wait(260).then(function () {
+            if (!auto) return;
+            return build(0).then(function () {
+              if (!auto) return;
+              return wait(500).then(function () { if (auto) return run(); });
+            });
+          });
+        });
+      }).then(function () {
+        if (!auto) return;
+        auto = false;
+        promptText.textContent = 'Zo bouwt K-AI een workflow. Kies een andere opdracht om het zelf te proberen.';
+        chooser(true, [1, 2, 0]);
+      });
+    }
+
     reset();
-    if (REDUCED) { build(0).then(run); }
+    if (REDUCED) { build(0).then(run); } else {
+      // On a phone the whole visual is taller than the screen, so watch the
+      // canvas rather than the block: 40% of the block never comes into view.
+      onView($('.kviz__stage', root) || root, autoDemo, 0.25);
+    }
   };
 
   /* ---------------------------------------------------------------
