@@ -94,7 +94,8 @@ FORMS = {
 }
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700"
-         "&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap")
+         "&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500"
+         "&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap")
 
 PHP = shutil.which("php") or "/opt/homebrew/bin/php"
 
@@ -171,9 +172,16 @@ def convert(path, label):
     # Absolute links to the current site → this WordPress (staging stays on staging).
     body = re.sub(r'href="https://www\.conify\.nl/([^"]*)"',
                   lambda m: 'href="<?php echo esc_url( home_url( %s ) ); ?>"' % php_str("/" + m.group(1)), body)
-    # Images and icons → the plugin's assets folder.
-    body = re.sub(r'(src|href)="assets/([^"]+)"',
+    # Images, icons and any data-* attribute that points at a file (the KNIME
+    # demo passes its sprite that way) → the plugin's assets folder.
+    body = re.sub(r'([\w-]+)="assets/([^"]+)"',
                   lambda m: '%s="<?php echo esc_url( conify_site_asset( %s ) ); ?>"' % (m.group(1), php_str(m.group(2))), body)
+
+    # A path the rewrite missed would 404 in WordPress while the local preview
+    # looks fine, so it stops the build instead.
+    stray = re.search(r'[\w-]+="(assets/[^"]+)"', body)
+    if stray:
+        raise SystemExit("%s: %s was not rewritten to a plugin asset" % (path, stray.group(1)))
 
     php = """<?php
 /**
@@ -307,7 +315,7 @@ def main():
         shutil.copy(os.path.join(SITE, "css", css), os.path.join(OUT, "assets", "css", css))
     for js in ("conify.js", "viz.js"):
         shutil.copy(os.path.join(SITE, "js", js), os.path.join(OUT, "assets", "js", js))
-    for sub in ("logos", "icons"):
+    for sub in ("logos", "icons", "viz"):
         shutil.copytree(os.path.join(SITE, "assets", sub), os.path.join(OUT, "assets", sub))
 
     zpath = os.path.join(OUT_ROOT, PLUGIN + ".zip")

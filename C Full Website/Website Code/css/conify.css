@@ -1226,7 +1226,13 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .pulse{animation:pulse 2.4s var(--ease) infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-.qa *,.qa *::before,.qa *::after{transition:none!important;animation:none!important}
+/* ?qa freezes the site's own motion so screenshots are deterministic. The
+   delivered product visuals (section 33) drive themselves and reach their own
+   end state; freezing them leaves the 3rdRisk canvas empty, so .viz-embed and
+   everything in it is left alone. */
+.qa *:not(.viz-embed,.viz-embed *),
+.qa *:not(.viz-embed,.viz-embed *)::before,
+.qa *:not(.viz-embed,.viz-embed *)::after{transition:none!important;animation:none!important}
 .qa .phero__art{transform:none!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
@@ -1289,82 +1295,6 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .vstat b{font-family:var(--font-head);font-size:2rem;font-weight:600;letter-spacing:-.03em;line-height:1}
 .vstat span{font-size:.8125rem;color:var(--fg-2)}
 
-/* KNIME workflow runner --------------------------------------------- */
-.kviz__stage{min-height:440px;background-image:radial-gradient(color-mix(in srgb,var(--fg) 9%,transparent) 1.2px,transparent 1.2px);background-size:22px 22px}
-.kviz__prompt{display:flex;align-items:center;gap:10px;margin:18px 18px 0;padding:10px 14px;border-radius:14px;background:var(--card-2);font-size:.9rem;min-height:44px}
-/* K-AI Build mode panel: pick an instruction, grant the permission it asks
-   for, then read back what it put on the canvas. */
-.kai__prompts{display:grid;gap:8px;margin-top:4px}
-.kai__prompt{display:block;width:100%;padding:12px 14px;border-radius:14px;text-align:left;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line-c);color:var(--fg);font-size:.875rem;line-height:1.4;transition:background-color .2s,box-shadow .2s}
-.kai__prompt:hover,.kai__prompt:focus-visible{background:var(--seg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 55%,transparent)}
-.kai__perm{display:grid;gap:8px;margin-top:4px;font-size:.8125rem}
-.kai__perm li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:12px;background:var(--card-2);color:var(--fg-2)}
-.kai__perm li span{font-family:var(--font-mono);font-size:.6875rem;color:var(--fg-3)}
-.kai__perm li.is-on{color:var(--fg)}
-.kai__perm li.is-on span{color:#3dc98a}
-.kai__ask{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.kai__list{display:grid;gap:8px;margin-top:4px;font-size:.8125rem}
-.kai__list li{padding:9px 12px;border-radius:12px;background:var(--card-2)}
-.kai__list b{display:block;font-family:var(--font-head);font-size:.875rem;color:var(--fg)}
-.kai__list span{color:var(--fg-3);line-height:1.4}
-.kai__fine{font-size:.6875rem;color:var(--fg-3);line-height:1.45}
-.kai__back{align-self:start;font-size:.8125rem;color:var(--fg-3);transition:color .2s}
-.kai__back:hover{color:var(--fg)}
-/* Affordances: the prompts look pressable, the one the demo is "choosing"
-   lights up, and after the demo the list asks for a turn. */
-.kai__prompt{position:relative;display:flex;gap:10px;align-items:flex-start}
-.kai__prompt::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:color-mix(in srgb,var(--p) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 50%,transparent)}
-.kai__prompt::after{content:"";position:absolute;left:18px;top:50%;width:6px;height:6px;margin-top:-3px;border-right:2px solid var(--p);border-bottom:2px solid var(--p);transform:translate(-50%,-50%) rotate(-45deg);opacity:.85}
-.kai__prompt.is-auto{background:var(--seg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 70%,transparent)}
-.kai__prompts.is-nudged .kai__prompt{animation:kaiNudge 2.4s var(--ease) 3}
-.kai__prompts.is-nudged .kai__prompt:nth-child(2){animation-delay:.18s}
-.kai__prompts.is-nudged .kai__prompt:nth-child(3){animation-delay:.36s}
-@keyframes kaiNudge{0%,100%{box-shadow:inset 0 0 0 1px var(--line-c)}12%{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 80%,transparent),0 0 0 4px color-mix(in srgb,var(--p) 16%,transparent)}}
-.vbtn.is-pressed{transform:scale(.94);box-shadow:0 0 0 5px color-mix(in srgb,var(--fg) 22%,transparent)}
-/* The empty spot on the canvas, dashed like a node you have not placed yet. */
-.kn-ghost{cursor:pointer;outline:none}
-.kn-ghost rect{fill:none;stroke:color-mix(in srgb,var(--fg) 30%,transparent);stroke-width:2;stroke-dasharray:6 6}
-.kn-ghost path{fill:none;stroke:color-mix(in srgb,var(--fg) 45%,transparent);stroke-width:2.5;stroke-linecap:round}
-.kn-ghost text{fill:var(--fg-3);font:500 11px var(--font-body);text-anchor:middle}
-.kn-ghost:hover rect,.kn-ghost:focus-visible rect{stroke:var(--p)}
-.kn-ghost:hover path,.kn-ghost:focus-visible path{stroke:var(--p)}
-@media (prefers-reduced-motion:reduce){.kai__prompts.is-nudged .kai__prompt{animation:none}}
-.kviz__kai{flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:24px;background:var(--p);color:#1a1a1a;font-size:.75rem;font-weight:600}
-.kviz__text{color:var(--fg-2)}
-.kviz__text.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--p);animation:caret .8s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
-.kviz__svg{display:block;width:100%;height:auto;padding:6px 10px 16px}
-.kn-node{cursor:pointer;outline:none}
-.kn-pop{transition:opacity .35s var(--ease),transform .45s var(--ease-out);transform-box:fill-box;transform-origin:center}
-.kn-node.is-hidden .kn-pop{opacity:0;transform:scale(.6)}
-.kn-node .kn-body{stroke-width:1.5}
-.kn-node .kn-label{font:500 13px var(--font-body);fill:var(--fg);text-anchor:middle}
-.kn-node .kn-note{font:400 11px var(--font-mono);fill:var(--fg-3);text-anchor:middle}
-.kn-node .kn-ico{fill:none;stroke:#2b2b2b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.78}
-.kn-node .kn-sel{fill:none;stroke:var(--p);stroke-width:2;opacity:0;transition:opacity .2s}
-.kn-node:hover .kn-sel{opacity:.45}
-.kn-node.is-selected .kn-sel,.kn-node:focus-visible .kn-sel{opacity:1}
-.kn-node .kn-ring{fill:none;stroke:var(--p);stroke-width:3;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;opacity:0;transform-box:fill-box;transform-origin:center;transform:rotate(-90deg)}
-.kn-node.is-running .kn-ring{opacity:1;animation:knring .8s linear forwards}
-@keyframes knring{to{stroke-dashoffset:0}}
-.kn-light{fill:color-mix(in srgb,var(--fg) 16%,transparent);transition:fill .25s}
-.kn-node.is-configured .kn-light.y,.kn-node.is-running .kn-light.y{fill:#f2c230}
-.kn-node.is-running .kn-light.y{animation:blinky .4s steps(1) infinite}
-.kn-node.is-done .kn-light.g{fill:#3cc47c}
-.kn-node.is-empty .kn-light.r{fill:#e5473d}
-@keyframes blinky{50%{fill:color-mix(in srgb,var(--fg) 16%,transparent)}}
-.kn-edge{fill:none;stroke:color-mix(in srgb,var(--fg) 45%,transparent);stroke-width:1.8;transition:stroke .3s}
-.kn-edge.is-live{stroke:color-mix(in srgb,var(--p) 75%,var(--fg))}
-.kn-count{font:500 11px var(--font-mono);fill:var(--p);text-anchor:middle;opacity:0;transition:opacity .4s;paint-order:stroke;stroke:var(--card);stroke-width:6px;stroke-linejoin:round}
-.kn-count.is-on{opacity:1}
-.kn-packet{fill:var(--p)}
-.kbars{display:grid;gap:10px;margin-top:6px}
-.kbars div{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:10px;font-size:.78rem}
-.kbars span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg-2)}
-.kbars i{display:block;height:10px;border-radius:5px;background:var(--p);transform-origin:0 50%;animation:kbar .8s var(--ease-out) both}
-.kbars b{font:500 .75rem var(--font-mono)}
-@keyframes kbar{from{transform:scaleX(0)}}
-
 /* Diligent risk matrix ----------------------------------------------- */
 .rm{position:relative;padding:26px 26px 44px 58px}
 .rm__grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:6px;aspect-ratio:1.28}
@@ -1386,112 +1316,6 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .rm__controls{display:grid;gap:6px;font-size:.85rem}
 .rm__controls li{display:flex;gap:8px;align-items:center}
 .rm__controls li::before{content:"";width:6px;height:6px;border-radius:50%;background:#2f9e5f}
-
-/* ACL test runner ---------------------------------------------------- */
-.ar{display:grid;grid-template-columns:250px minmax(0,1fr)}
-.ar__tests{display:grid;align-content:start;gap:6px;padding:16px;border-right:1px solid var(--line-c)}
-.ar__tests button{display:grid;gap:2px;padding:12px 14px;border-radius:12px;text-align:left;transition:background-color .2s}
-.ar__tests button b{font-weight:500;font-size:.9rem}
-.ar__tests button small{font-size:.75rem;color:var(--fg-3)}
-.ar__tests button:hover{background:var(--card-2)}
-.ar__tests button[aria-pressed="true"]{background:color-mix(in srgb,var(--p) 18%,var(--card-2));box-shadow:inset 3px 0 0 var(--p)}
-.ar__main{display:grid;grid-template-rows:auto auto 1fr;min-width:0}
-.ar__code{margin:0;padding:18px 20px;min-height:118px;border-bottom:1px solid var(--line-c);font:400 .8125rem/1.9 var(--font-mono);color:#cdd3ea;white-space:pre-wrap;word-break:break-word}
-.ar__code .k{color:var(--orange)}
-.ar__code .s{color:var(--yellow)}
-.ar__code .c{color:#6f7898}
-.ar__prog{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line-c);font:500 .75rem var(--font-mono);color:var(--fg-3)}
-.ar__prog i{flex:1;height:4px;border-radius:4px;background:var(--line-c);overflow:hidden}
-.ar__prog i::after{content:"";display:block;height:100%;width:calc(var(--pc,0) * 100%);background:var(--p)}
-.ar__out{padding:16px 20px 20px;min-height:260px}
-.ar__sum{margin-bottom:12px;font-size:.9rem}
-.ar__sum b{color:var(--orange);font-weight:600}
-.benford{width:100%;height:auto;display:block}
-.benford .bar{fill:color-mix(in srgb,var(--fg) 26%,transparent);transform-box:fill-box;transform-origin:bottom;animation:bgrow .7s var(--ease-out) both}
-.benford .bar.hit{fill:var(--orange)}
-.benford .exp{fill:none;stroke:var(--yellow);stroke-width:2.2;stroke-dasharray:4 5}
-.benford text{font:400 11px var(--font-mono);fill:var(--fg-3)}
-@keyframes bgrow{from{transform:scaleY(0)}}
-@media (max-width:900px){.ar{grid-template-columns:1fr}.ar__tests{grid-template-columns:1fr 1fr;border-right:0;border-bottom:1px solid var(--line-c)}}
-
-/* Process Science live map ------------------------------------------ */
-.pf__controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 26px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line-c)}
-.pf__range{display:grid;gap:8px}
-.pf__range label{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--fg-2)}
-.pf__range label b{color:var(--fg);font-weight:600}
-.pf__range input{width:100%;accent-color:var(--p)}
-.pf__kpis{display:flex;gap:22px;flex-wrap:wrap}
-.pf__kpis div{display:grid;gap:2px}
-.pf__kpis b{font-family:var(--font-head);font-size:1.35rem;font-weight:600;letter-spacing:-.02em;line-height:1}
-.pf__kpis span{font-size:.72rem;color:var(--fg-3)}
-.pf__svg{display:block;width:100%;height:auto;padding:12px 14px 18px}
-.pf-node rect{fill:var(--p);transition:fill .3s}
-.pf-node text{font:600 12.5px var(--font-body);fill:#fff;text-anchor:middle}
-.pf-node.side rect{fill:var(--card-2);stroke:var(--orange);stroke-width:1.5}
-.pf-node.side text{fill:color-mix(in srgb,var(--orange) 80%,var(--fg))}
-.pf-edge{fill:none;stroke:color-mix(in srgb,var(--p) 40%,transparent);stroke-linecap:round;transition:stroke .4s,opacity .5s}
-.pf-edge.side{stroke:color-mix(in srgb,var(--orange) 55%,transparent);stroke-dasharray:5 6}
-.pf-edge.slow{stroke:color-mix(in srgb,#e5473d 70%,transparent)}
-.pf-lvl{transition:opacity .5s var(--ease)}
-.pf-lvl.is-off{opacity:0;pointer-events:none}
-.pf-token{fill:var(--p)}
-.pf-token.side{fill:var(--orange)}
-.pf-token.slow{fill:#e5473d}
-.pf-lab{font:500 11px var(--font-mono);fill:var(--fg-3);text-anchor:middle}
-.pf-slowlab{opacity:0;transition:opacity .4s}
-.pf-slowlab.is-on{opacity:1}
-@media (max-width:720px){.pf__controls{grid-template-columns:1fr}}
-
-/* Evidant refinery ---------------------------------------------------- */
-.er{display:grid;grid-template-columns:minmax(0,1.15fr) 250px minmax(0,1fr);min-height:420px}
-.er > div{padding:18px;min-width:0}
-.er__ref{border-inline:1px solid var(--line-c);background:color-mix(in srgb,var(--p) 5%,transparent)}
-.er h4{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:500 .72rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
-.er__steps{display:grid;gap:8px;counter-reset:er}
-.er__steps li{position:relative;padding:10px 12px 10px 38px;border-radius:12px;background:var(--card-2);font-size:.84rem;transition:background-color .3s,box-shadow .3s,opacity .3s}
-.er__steps li::before{counter-increment:er;content:counter(er);position:absolute;left:10px;top:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:600 .66rem var(--font-mono);background:var(--line-c);color:var(--fg-2)}
-.er__steps li small{display:block;color:var(--fg-3);font-size:.72rem;margin-top:1px}
-.er__steps li.is-active{box-shadow:inset 0 0 0 1.5px var(--p)}
-.er__steps li.is-done::before,.er__steps li.is-lin::before{content:"✓";background:var(--p);color:#fff}
-.er__steps li.is-lin{box-shadow:inset 0 0 0 1.5px var(--p)}
-.er .vtable td{transition:color .3s,background-color .3s}
-.er .flash{animation:erflash .9s var(--ease)}
-@keyframes erflash{0%{background:color-mix(in srgb,var(--p) 45%,transparent);color:var(--fg)}100%{background:transparent}}
-.er tr.dup td{text-decoration:line-through;opacity:.35}
-.er tr.gone{display:none}
-.er tr.is-lin td{background:color-mix(in srgb,var(--p) 16%,transparent);color:var(--fg)}
-.er__out tbody tr{cursor:default}
-.er__targets{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-@media (max-width:1000px){.er{grid-template-columns:1fr}.er__ref{border-inline:0;border-block:1px solid var(--line-c)}}
-
-/* 3rdRisk supply chain ------------------------------------------------- */
-.ch__svg{display:block;width:100%;height:auto;padding:10px}
-/* The ecosystem: one dark hub, every third party a filled circle around it
-   with its name inside and a status bar under the name. */
-.ch-edge{stroke:color-mix(in srgb,var(--p) 34%,transparent);stroke-width:1;fill:none;transition:stroke .4s,opacity .4s,stroke-width .3s}
-.ch-edge.is-hot{stroke:var(--p);stroke-width:2.6}
-.ch-edge.is-alert{stroke:#e5473d;stroke-width:2.6;stroke-dasharray:6 6;animation:dash 1s linear infinite}
-.ch-node{cursor:pointer;outline:none;transition:opacity .4s}
-.ch-node circle.body{fill:var(--p);transition:fill .3s}
-.ch-node.t0 circle.body{fill:#1d1838}
-.ch-node circle.halo{fill:none;stroke:var(--ink);stroke-width:2.5;opacity:0;transition:opacity .2s}
-.ch-node:hover circle.halo,.ch-node.is-selected circle.halo,.ch-node:focus-visible circle.halo{opacity:1}
-.ch-node text.nm{font:600 10px var(--font-body);fill:#fff;text-anchor:middle;pointer-events:none}
-.ch-node.t0 text.nm{font-size:12px}
-.ch-node rect.bar{pointer-events:none}
-.ch-node.is-dim,.ch-edge.is-dim{opacity:.18}
-.ch-node.is-alert circle.body{fill:#e5473d}
-.ch-node.is-alert circle.pulse-ring{animation:chpulse 1.4s var(--ease-out) infinite}
-.ch-node circle.pulse-ring{fill:none;stroke:#e5473d;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
-@keyframes chpulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2)}}
-.ch__feed{display:grid;gap:8px}
-.ch__feed div{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card-2);font-size:.82rem;animation:vrow .45s var(--ease-out) both}
-.ch__feed div::before{content:"";width:8px;height:8px;margin-top:5px;border-radius:50%;background:#e5473d}
-.ch__feed small{display:block;font-family:var(--font-mono);color:var(--fg-3);font-size:.7rem}
-.ch__bar{height:8px;border-radius:8px;background:var(--line-c);overflow:hidden}
-.ch__bar i{display:block;height:100%;border-radius:8px;transition:width .6s var(--ease-out)}
-.ch__meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.84rem}
-.ch__meta dt{color:var(--fg-3)}
 
 /* Document scan (AI) ---------------------------------------------------- */
 .docscan{position:relative;width:min(240px,100%);aspect-ratio:.78;margin-inline:auto;padding:22px 20px;border-radius:14px;background:#fff;box-shadow:0 18px 40px -18px rgba(11,15,34,.35);overflow:hidden}
@@ -1959,3 +1783,22 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
   .tr__findings li{opacity:1}
   .tr__progress i{width:100%}
 }
+
+/* 33 DELIVERED PRODUCT VISUALS ------------------------------------
+   The five product demos were built by the developers and are kept whole in
+   _partials/viz/ (knime-kai, acl-run, evidant-dtr, process-map,
+   3rdrisk-ecosystem), each scoped to its own class: .kai-demo, .acl-run,
+   .dtrfp, .psf, .cfe. Nothing here styles them. This is only where they meet
+   the site, so a new delivery can be pasted over the partial without losing
+   it. Each sits in a .viz-embed wrapper. */
+
+/* KNIME: the step bar, the replay button and the caption sit outside the white
+   canvas, on the dark section's own ground, so they take its ink. The two
+   places where that colour lands on a light fill keep a dark one. */
+.theme-dark .kai-demo,.theme-navy .kai-demo{--kai-ink:var(--fg);--kai-muted:var(--fg-2);--kai-line:rgba(255,255,255,.22)}
+.theme-dark .kai-demo .kai-ctrl button,.theme-navy .kai-demo .kai-ctrl button,
+.theme-dark .kai-demo .kai-step.is-active .kai-n,.theme-navy .kai-demo .kai-step.is-active .kai-n{color:#22201f}
+
+/* ACL: its caption is a fixed grey built for a light page. On the dark section
+   it measures 3.7:1, so it takes the site's own muted ink (7.8:1). */
+.theme-dark .acl-run__caption,.theme-navy .acl-run__caption{color:var(--fg-2)}

@@ -49,7 +49,9 @@ Everything below is relative to `C Full Website/Website Code/`.
 | A lineup card (Technologie page) | `_partials/lineup/<product>.html` |
 | The implementation + training block on product pages | `_partials/included.html` (one text, each page passes `product`, `training`, `training_text`) |
 | Conify's role on the Diligent page | `_partials/diligent-role.html` |
-| An interactive visual | markup in `_partials/viz/`, behaviour in `js/viz.js` (one module each), styles in section 27 of `css/conify.css` |
+| A product visual (KNIME, ACL, Process Science, Evidant, 3rdRisk) | the whole self-contained component in `_partials/viz/`; see `_proposals/newviz/README.md` before changing one |
+| The Diligent risk matrix, the keuzehulp, the parked desk film | markup in `_partials/viz/`, behaviour in `js/viz.js`, styles in section 27 of `css/conify.css` |
+| How a delivered component meets the site (themes, `?qa`) | section 33 of `css/conify.css`, never the partial |
 | Colours, type scale, spacing | the token block at the top of `css/conify.css` |
 | Anything else visual | `css/conify.css`, numbered sections — find the right one, don't append at the bottom |
 | Behaviour (nav, tabs, modals, scrub, reveal) | `js/conify.js` |
@@ -182,6 +184,14 @@ changed that he did not ask for, and what you deliberately left alone.
 - **Microsoft Bookings cannot be framed over http** (`frame-ancestors https:`),
   so the agenda on `maak-een-afspraak.html` always shows its standby layer in
   the local preview. That is the fallback working, not a bug.
+- **`?qa` freezes animation with `!important`,** which killed the delivered
+  product visuals (3rdRisk rendered an empty canvas). They are excluded through
+  the `.viz-embed` wrapper. Anything new that drives its own motion needs that
+  wrapper too.
+- **The WordPress asset rewrite only knew `src=` and `href=`** until the KNIME
+  sprite arrived on a `data-` attribute. It now takes any attribute, and the
+  build stops if a path is left pointing at `assets/` — which would 404 live
+  while the local preview looked perfect.
 
 ## Open questions and current state
 

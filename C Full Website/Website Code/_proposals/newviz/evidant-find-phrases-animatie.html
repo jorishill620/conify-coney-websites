@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidant DTR: Find Phrases animatie</title>
+<!--
+  Nieuwe animatie voor de sectie "Ruwe systeemdata erin. Een betrouwbaar event log eruit." (stage2.conify.nl/evidant).
+
+  Inbouwen: neem de drie blokken tussen de COMPONENT-markeringen over (CSS, HTML en JS).
+  Alles is gescoped op .dtrfp, zonder externe libraries of fonts. Kleuren staan als variabelen bovenaan de CSS.
+
+  Data aanpassen: regels en rijen staan gewoon in de HTML.
+  - Per rij in de output-tabel zegt data-rule welke regel de naam maakt.
+  - In subtaskDetail1 markeert .dtrfp-k (behouden) en .dtrfp-x (weggelaten) welke delen terugkomen in subtaskName.
+  - De tellers per regel en de teksten in de statusregel rekent de JS zelf uit.
+-->
+<style>
+  /* Alleen voor deze demopagina */
+  body { margin: 0; background: #eef1f4; color: #14212b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .demo { max-width: 1160px; margin: 0 auto; padding: 56px 24px 72px; }
+
+  /* ===================== COMPONENT CSS: begin ===================== */
+  .dtrfp {
+    --dtrfp-bg: #000;
+    --dtrfp-panel: #1d1d1d;
+    --dtrfp-line: #262626;
+    --dtrfp-text: #f3f3f3;
+    --dtrfp-muted: #b3b3b3;
+    --dtrfp-blue: #29abe2;      /* accent van de tool: knoppen, tabs, voortgang */
+    --dtrfp-green: #2fc25b;     /* transformer, actieve regel */
+    --dtrfp-start-h: #e6d31e;   /* kolomkoppen Start-groep */
+    --dtrfp-start: #9fd630;
+    --dtrfp-start-s: #cfe236;
+    --dtrfp-end: #ffa42b;       /* End-groep */
+    --dtrfp-red: #f2453d;
+    --dtrfp-src: #72cff5;       /* bronveld subtaskDetail1 */
+    --dtrfp-tgt: #62e08c;       /* doelveld subtaskName */
+    --dtrfp-note: #ffc61a;      /* uitleglaag (tellers, statusregel): hier het Conify-geel invullen */
+    --dtrfp-font: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --dtrfp-step: 120ms;
+    container-type: inline-size;
+    display: block;
+  }
+  .dtrfp.dtrfp { margin: 0; padding: 0; border: 0; max-width: none; }
+  .dtrfp, .dtrfp *, .dtrfp *::before, .dtrfp *::after { box-sizing: border-box; }
+  .dtrfp :where(h4, h5, p, table, thead, tbody, tr, th, td, button, figcaption) {
+    margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
+    font: inherit; color: inherit; letter-spacing: normal; text-transform: none; text-align: left; line-height: inherit;
+  }
+  .dtrfp .dtrfp-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .dtrfp .dtrfp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Venster */
+  .dtrfp .dtrfp-app {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr);
+    background: var(--dtrfp-bg); color: var(--dtrfp-text);
+    font-family: var(--dtrfp-font); font-size: 13px; font-weight: 400; line-height: 1.4; text-align: left;
+    border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 36px 70px -36px rgba(6, 18, 34, .6), 0 2px 8px rgba(6, 18, 34, .14);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  .dtrfp .dtrfp-rail { display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 30px 0; border-right: 1px solid #1f1f1f; }
+  .dtrfp .dtrfp-rail svg { display: block; width: 22px; height: 22px; fill: #fff; }
+  .dtrfp .dtrfp-main { min-width: 0; padding: 22px 26px 14px; }
+
+  /* Kop van de transformer */
+  .dtrfp .dtrfp-head { display: flex; align-items: center; gap: 12px 14px; }
+  .dtrfp .dtrfp-head__icon { flex: none; width: 36px; height: 42px; }
+  .dtrfp .dtrfp-head__txt { flex: 1 1 auto; min-width: 0; }
+  .dtrfp .dtrfp-title { margin: 0; font-family: var(--dtrfp-font); font-size: 21px; font-weight: 400; line-height: 1.2; color: var(--dtrfp-green); }
+  .dtrfp .dtrfp-crumbs { display: flex; flex-wrap: wrap; gap: 2px 22px; margin: 6px 0 0; font-family: var(--dtrfp-font); font-size: 13px; font-weight: 500; color: #fff; }
+  .dtrfp .dtrfp-crumb__k { margin-right: 5px; font-weight: 400; color: var(--dtrfp-muted); }
+  .dtrfp .dtrfp-crumb__on { color: var(--dtrfp-green); }
+  .dtrfp .dtrfp-run {
+    flex: none; display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 15px 8px 10px;
+    border: 1px solid rgba(255, 255, 255, .18); border-radius: 6px; background: rgba(255, 255, 255, .03);
+    color: #fff; font: 500 14px/1.1 var(--dtrfp-font); cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, opacity .2s ease;
+  }
+  .dtrfp .dtrfp-run svg { width: 20px; height: 20px; fill: #25d04b; }
+  .dtrfp .dtrfp-run:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .32); }
+  .dtrfp .dtrfp-run:focus-visible { outline: 2px solid var(--dtrfp-blue); outline-offset: 2px; }
+  .dtrfp .dtrfp-run[aria-disabled="true"] { opacity: .45; cursor: default; }
+
+  /* Parameters */
+  .dtrfp .dtrfp-params { display: flex; flex-wrap: wrap; gap: 16px 56px; margin: 22px 0 0; }
+  .dtrfp .dtrfp-field { flex: 0 1 250px; min-width: 0; }
+  .dtrfp .dtrfp-field__label { display: block; font-size: 11px; letter-spacing: .08em; color: #e7e7e7; }
+  .dtrfp .dtrfp-req { margin-left: 2px; font-style: normal; color: var(--dtrfp-red); }
+  .dtrfp .dtrfp-field__value { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0 5px; border-bottom: 1px solid #8c8c8c; font-size: 17px; }
+  .dtrfp .dtrfp-field--src .dtrfp-field__value > span { color: var(--dtrfp-src); }
+  .dtrfp .dtrfp-field--tgt .dtrfp-field__value > span { color: var(--dtrfp-tgt); }
+  .dtrfp .dtrfp-field__value svg { flex: none; width: 20px; height: 20px; }
+
+  /* Sectiekoppen */
+  .dtrfp .dtrfp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 24px 0 10px; }
+  .dtrfp .dtrfp-h { margin: 0; font-family: var(--dtrfp-font); font-size: 15px; font-weight: 500; line-height: 1.3; color: #fff; }
+  .dtrfp .dtrfp-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 6px; border-radius: 4px; background: var(--dtrfp-blue); color: #fff; font-size: 13px; font-weight: 500; letter-spacing: .03em; line-height: 1; }
+  .dtrfp .dtrfp-btn svg { width: 19px; height: 19px; }
+
+  /* Rules-tabel */
+  .dtrfp .dtrfp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #454545 transparent; }
+  .dtrfp .dtrfp-rules { width: 100%; min-width: 900px; border: 0; border-collapse: collapse; border-spacing: 0; font-size: 13px; }
+  .dtrfp .dtrfp-rules th, .dtrfp .dtrfp-rules thead td {
+    padding: 10px 10px 9px; border: 0; background: var(--dtrfp-panel); color: #ececec;
+    font-family: inherit; font-weight: 500; white-space: nowrap; vertical-align: bottom;
+  }
+  .dtrfp .dtrfp-rules tbody td {
+    height: 34px; padding: 0 10px; border: 0; border-top: 1px solid var(--dtrfp-line); background: transparent;
+    color: var(--dtrfp-text); font-family: inherit; white-space: nowrap; vertical-align: middle;
+  }
+  .dtrfp .dtrfp-rules tbody tr { background: transparent; transition: background-color .18s ease, opacity .25s ease; }
+  .dtrfp .dtrfp-rules tbody td:first-child, .dtrfp .dtrfp-rules tbody td.r-no { transition: box-shadow .18s ease; }
+  .dtrfp .dtrfp-rules .r-ctl { width: 78px; padding-right: 2px; }
+  .dtrfp .dtrfp-rules .r-no { width: 46px; }
+  .dtrfp .dtrfp-rules th.r-s { color: var(--dtrfp-start-h); }
+  .dtrfp .dtrfp-rules th.r-e { color: var(--dtrfp-end); }
+  .dtrfp .dtrfp-rules .r-g1 { border-left: 1px solid rgba(230, 211, 30, .55); }
+  .dtrfp .dtrfp-rules .r-g2 { border-left: 1px solid rgba(255, 164, 43, .55); }
+  .dtrfp .dtrfp-rules tbody td.r-src { color: var(--dtrfp-src); }
+  .dtrfp .dtrfp-rules tbody td.r-tgt { color: var(--dtrfp-tgt); }
+  .dtrfp .dtrfp-rules tbody td.r-s { color: var(--dtrfp-start); }
+  .dtrfp .dtrfp-rules tbody td.r-str { color: var(--dtrfp-start-s); }
+  .dtrfp .dtrfp-rules tbody td.r-e { color: var(--dtrfp-end); }
+  .dtrfp .dtrfp-ph { color: #8a8a8a; }
+  .dtrfp .dtrfp-sel { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 120px; }
+  .dtrfp .dtrfp-caret { flex: none; width: 18px; height: 18px; fill: #e8e8e8; }
+  .dtrfp .dtrfp-val { transition: box-shadow .2s ease; }
+  .dtrfp .dtrfp-ctl { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+  .dtrfp .dtrfp-ctl svg { width: 20px; height: 20px; }
+  .dtrfp .dtrfp-ctl .i-drag, .dtrfp .dtrfp-ctl .i-add { fill: var(--dtrfp-blue); }
+  .dtrfp .dtrfp-ctl .i-del { fill: var(--dtrfp-red); }
+  .dtrfp .dtrfp-hits {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px;
+    margin-left: 9px; padding: 0 6px; border-radius: 9px; background: var(--dtrfp-note); color: #1d1600;
+    font-size: 11px; font-weight: 700; line-height: 1; vertical-align: 1px;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .dtrfp .dtrfp-hits.is-zero { background: #2a2a2a; color: #8d8d8d; }
+  .dtrfp .dtrfp-hits.is-bump { animation: dtrfp-bump .4s ease; }
+  @keyframes dtrfp-bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+  /* Regel-states: controleren, past niet, past */
+  .dtrfp .dtrfp-rules tbody tr.is-check { background: rgba(255, 255, 255, .08); }
+  .dtrfp .dtrfp-rules tbody tr.is-check > td:first-child { box-shadow: inset 3px 0 0 #a9a9a9; }
+  .dtrfp .dtrfp-rules tbody tr.is-miss .dtrfp-rname { color: #7a7a7a; text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, .4); }
+  .dtrfp .dtrfp-rules tbody tr.is-match, .dtrfp .dtrfp-rules tbody tr.is-trace { background: rgba(47, 194, 91, .16); }
+  .dtrfp .dtrfp-rules tbody tr.is-match > td:first-child, .dtrfp .dtrfp-rules tbody tr.is-trace > td:first-child { box-shadow: inset 3px 0 0 var(--dtrfp-green); }
+  .dtrfp .dtrfp-rules tbody tr.is-match .dtrfp-rname, .dtrfp .dtrfp-rules tbody tr.is-trace .dtrfp-rname { color: var(--dtrfp-tgt); }
+  .dtrfp .dtrfp-rules tbody tr.is-match .dtrfp-val, .dtrfp .dtrfp-rules tbody tr.is-trace .dtrfp-val { box-shadow: inset 0 -2px 0 var(--dtrfp-src); }
+  .dtrfp .dtrfp-rules tbody.has-trace tr:not(.is-trace) { opacity: .38; }
+  .dtrfp .dtrfp-rules tbody tr:focus-visible { outline: 2px solid var(--dtrfp-blue); outline-offset: -2px; }
+
+  /* Data Farm Preview */
+  .dtrfp .dtrfp-bar--preview { margin: 26px 0 2px; }
+  .dtrfp .dtrfp-ticker { flex: 1 1 260px; display: flex; align-items: center; justify-content: flex-end; gap: 9px; min-width: 0; margin: 0; font-family: var(--dtrfp-font); font-size: 12.5px; line-height: 1.35; color: #e2e2e2; }
+  .dtrfp .dtrfp-ticker__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--dtrfp-note); }
+  .dtrfp.is-running .dtrfp-ticker__dot { animation: dtrfp-pulse 1.2s ease-in-out infinite; }
+  @keyframes dtrfp-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 198, 26, .6); } 55% { box-shadow: 0 0 0 6px rgba(255, 198, 26, 0); } }
+  .dtrfp .dtrfp-ticker__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .dtrfp .dtrfp-tablist { position: relative; display: flex; margin: 0 0 12px; border-bottom: 1px solid #303030; overflow-x: auto; scrollbar-width: none; }
+  .dtrfp .dtrfp-tablist::-webkit-scrollbar { display: none; }
+  .dtrfp .dtrfp-tab { flex: none; margin: 0; padding: 11px 18px 12px; border: 0; border-radius: 0; background: transparent; color: #c9c9c9; font: 400 14.5px/1.2 var(--dtrfp-font); white-space: nowrap; }
+  .dtrfp button.dtrfp-tab { cursor: pointer; }
+  .dtrfp button.dtrfp-tab:hover { color: #fff; background: rgba(255, 255, 255, .04); }
+  .dtrfp .dtrfp-tab.is-on { color: #fff; }
+  .dtrfp .dtrfp-tab:focus-visible { outline: 2px solid var(--dtrfp-blue); outline-offset: -3px; }
+  .dtrfp .dtrfp-ink { position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--dtrfp-blue); transition: transform .32s cubic-bezier(.35, 0, .25, 1), width .32s cubic-bezier(.35, 0, .25, 1); }
+
+  .dtrfp .dtrfp-tablewrap { position: relative; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #454545 transparent; }
+  .dtrfp .dtrfp-progress { position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 2px; background: rgba(41, 171, 226, .2); opacity: 0; transition: opacity .3s ease; }
+  .dtrfp .dtrfp-progress > span { display: block; height: 100%; background: var(--dtrfp-blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease; }
+  .dtrfp.is-running .dtrfp-progress { opacity: 1; }
+
+  .dtrfp .dtrfp-out { width: 100%; min-width: 760px; border: 0; border-collapse: collapse; border-spacing: 0; font-size: 13px; }
+  .dtrfp .dtrfp-out th {
+    position: relative; padding: 8px 32px 8px 12px; border: 0; background: var(--dtrfp-panel); color: var(--dtrfp-text);
+    font-family: inherit; font-weight: 400; vertical-align: top; white-space: nowrap;
+  }
+  .dtrfp .dtrfp-out td {
+    height: 29px; padding: 4px 12px; border: 0; border-top: 1px solid var(--dtrfp-line); background: transparent;
+    color: var(--dtrfp-text); font-family: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: middle;
+  }
+  .dtrfp .dtrfp-out tbody tr { background: transparent; transition: background-color .2s ease, opacity .25s ease; }
+  .dtrfp .dtrfp-hn { display: block; color: #f1f1f1; }
+  .dtrfp .dtrfp-ht { display: block; font-size: 12px; color: #b9b9b9; }
+  .dtrfp .dtrfp-filter { position: absolute; top: 9px; right: 10px; width: 15px; height: 15px; fill: #e3e3e3; }
+  /* Vaste kolombreedtes, zodat de tabel niet verspringt terwijl subtaskName wordt gevuld */
+  .dtrfp .dtrfp-out .c-ts { width: 22%; }
+  .dtrfp .dtrfp-out .c-src { width: 40%; }
+  .dtrfp .dtrfp-out .c-tgt { width: 34%; }
+  .dtrfp .dtrfp-out .c-gap { width: 44px; padding-left: 0; padding-right: 0; text-align: center; color: #6f6f6f; }
+  .dtrfp .dtrfp-out th.c-gap { vertical-align: middle; font-size: 16px; color: #d0d0d0; }
+  .dtrfp .dtrfp-out th.c-src { background: #172c36; box-shadow: inset 0 2px 0 var(--dtrfp-src); }
+  .dtrfp .dtrfp-out th.c-tgt { background: #182f22; box-shadow: inset 0 2px 0 var(--dtrfp-tgt); transition: background-color .35s ease, box-shadow .35s ease; }
+  .dtrfp .dtrfp-out th.c-tgt > * { transition: opacity .35s ease; }
+  .dtrfp .dtrfp-out th.c-src .dtrfp-hn { color: var(--dtrfp-src); }
+  .dtrfp .dtrfp-out th.c-tgt .dtrfp-hn { color: var(--dtrfp-tgt); }
+  .dtrfp .dtrfp-out td.c-src { background: rgba(41, 171, 226, .075); }
+  .dtrfp .dtrfp-out td.c-tgt { background: rgba(47, 194, 91, .075); transition: background-color .35s ease; }
+
+  /* Invoer-weergave: subtaskName bestaat nog niet */
+  .dtrfp.is-input .dtrfp-out th.c-tgt { background: var(--dtrfp-panel); box-shadow: none; }
+  .dtrfp.is-input .dtrfp-out td.c-tgt { background: transparent; }
+  .dtrfp.is-input .dtrfp-out th.c-tgt > *, .dtrfp.is-input .dtrfp-out td.c-tgt > * { opacity: 0; }
+
+  /* Rij die verwerkt of uitgelicht wordt */
+  .dtrfp .dtrfp-out tbody tr.is-active td, .dtrfp .dtrfp-out tbody tr.is-trace td { background-color: rgba(255, 255, 255, .06); }
+  .dtrfp .dtrfp-out tbody tr.is-active td.c-src, .dtrfp .dtrfp-out tbody tr.is-trace td.c-src { background-color: rgba(41, 171, 226, .2); }
+  .dtrfp .dtrfp-out tbody tr.is-active td.c-tgt, .dtrfp .dtrfp-out tbody tr.is-trace td.c-tgt { background-color: rgba(47, 194, 91, .2); }
+  .dtrfp .dtrfp-out tbody tr.is-active > td:first-child, .dtrfp .dtrfp-out tbody tr.is-trace > td:first-child { box-shadow: inset 2px 0 0 var(--dtrfp-blue); }
+  .dtrfp .dtrfp-out tbody.has-trace tr:not(.is-trace) { opacity: .3; }
+
+  /* Delen van de ruwe code: behouden (k) en weggelaten (x) */
+  .dtrfp .dtrfp-k, .dtrfp .dtrfp-x {
+    display: inline-block;
+    background-image: linear-gradient(var(--dtrfp-src), var(--dtrfp-src)); background-repeat: no-repeat;
+    background-position: 1px 100%; background-size: 0 2px;
+    transition: color .25s ease, background-size .3s ease;
+  }
+  .dtrfp .is-split .dtrfp-x { color: #5d5d5d; }
+  .dtrfp .is-split .dtrfp-k { color: #eef9ff; background-size: calc(100% - 2px) 2px; }
+
+  /* Woorden van de nieuwe naam */
+  .dtrfp .dtrfp-w {
+    display: inline-block; color: var(--dtrfp-tgt); opacity: 0; transform: translateX(-6px);
+    transition: opacity .22s ease calc(var(--i, 0) * var(--dtrfp-step)), transform .22s ease calc(var(--i, 0) * var(--dtrfp-step)), color .6s ease;
+  }
+  .dtrfp .is-in .dtrfp-w { opacity: 1; transform: none; }
+  .dtrfp .is-set .dtrfp-w { color: var(--dtrfp-text); }
+
+  /* Paginering */
+  .dtrfp .dtrfp-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 28px; padding: 12px 2px 4px; font-size: 13px; color: #d9d9d9; }
+  .dtrfp .dtrfp-pager__per { display: inline-flex; align-items: center; gap: 14px; }
+  .dtrfp .dtrfp-pager__sel { display: inline-flex; align-items: center; gap: 22px; padding: 0 0 3px 4px; border-bottom: 1px solid #8c8c8c; color: #fff; }
+  .dtrfp .dtrfp-pager__nav { display: inline-flex; align-items: center; gap: 14px; }
+  .dtrfp .dtrfp-pager__nav svg { width: 22px; height: 22px; fill: #fff; }
+
+  /* Onderschrift: neemt lettertype en kleur van de pagina over */
+  .dtrfp .dtrfp-caption { display: block; margin: 14px 2px 0; padding: 0; font-family: inherit; font-size: 14px; font-style: normal; line-height: 1.5; text-align: left; opacity: .72; }
+
+  /* Responsief, op de breedte van de component zelf */
+  @container (max-width: 980px) {
+    .dtrfp .dtrfp-app { grid-template-columns: minmax(0, 1fr); }
+    .dtrfp .dtrfp-rail { display: none; }
+  }
+  @container (max-width: 820px) {
+    .dtrfp .dtrfp-rules .r-ctl, .dtrfp .dtrfp-rules .r-src, .dtrfp .dtrfp-rules .r-tgt { display: none; }
+    .dtrfp .dtrfp-rules { min-width: 600px; }
+    .dtrfp .dtrfp-rules tbody tr.is-check > td.r-no { box-shadow: inset 3px 0 0 #a9a9a9; }
+    .dtrfp .dtrfp-rules tbody tr.is-match > td.r-no, .dtrfp .dtrfp-rules tbody tr.is-trace > td.r-no { box-shadow: inset 3px 0 0 var(--dtrfp-green); }
+    .dtrfp .dtrfp-out { min-width: 0; }
+    .dtrfp .dtrfp-out th, .dtrfp .dtrfp-out td { white-space: normal; }
+    .dtrfp .dtrfp-out td.c-ts { white-space: nowrap; }
+  }
+  @container (max-width: 620px) {
+    .dtrfp .dtrfp-main { padding: 18px 16px 12px; }
+    .dtrfp .dtrfp-head { flex-wrap: wrap; align-items: flex-start; }
+    .dtrfp .dtrfp-head__txt { flex-basis: calc(100% - 50px); }
+    .dtrfp .dtrfp-run { margin-left: 50px; }
+    .dtrfp .dtrfp-title { font-size: 18px; }
+    .dtrfp .dtrfp-crumbs { gap: 2px 14px; font-size: 12.5px; }
+    .dtrfp .dtrfp-params { gap: 14px 28px; margin-top: 18px; }
+    .dtrfp .dtrfp-field__value { font-size: 16px; }
+    .dtrfp .dtrfp-ticker { flex-basis: 100%; justify-content: flex-start; }
+    .dtrfp .dtrfp-ticker__txt { white-space: normal; }
+    .dtrfp .dtrfp-tab--static { display: none; }
+    .dtrfp .dtrfp-tab { padding: 10px 14px 11px; font-size: 14px; }
+    .dtrfp .dtrfp-out, .dtrfp .dtrfp-rules { font-size: 12.5px; }
+  }
+  @container (max-width: 560px) {
+    .dtrfp .dtrfp-out .c-ts { display: none; }
+    .dtrfp .dtrfp-out .c-gap { width: 30px; }
+    .dtrfp .dtrfp-out .c-src { width: 54%; }
+    .dtrfp .dtrfp-out .c-tgt { width: 46%; }
+    .dtrfp .dtrfp-out th { padding-right: 28px; }
+    .dtrfp .dtrfp-out tbody tr.is-active > td.c-gap, .dtrfp .dtrfp-out tbody tr.is-trace > td.c-gap { box-shadow: inset 2px 0 0 var(--dtrfp-blue); }
+  }
+  @container (max-width: 440px) {
+    .dtrfp .dtrfp-field { flex-basis: 100%; }
+    .dtrfp .dtrfp-pager__per { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dtrfp *, .dtrfp *::before, .dtrfp *::after { transition: none !important; animation: none !important; }
+  }
+  /* ===================== COMPONENT CSS: einde ===================== */
+</style>
+</head>
+<body>
+<main class="demo">
+
+<!-- ===================== COMPONENT HTML: begin ===================== -->
+<figure class="dtrfp" data-dtrfp>
+  <svg class="dtrfp-sprite" aria-hidden="true" focusable="false">
+    <symbol id="dtrfp-i-filter" viewBox="0 0 24 24"><path d="M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39c.51-.66.04-1.61-.79-1.61H5.04c-.83 0-1.3.95-.79 1.61z"/></symbol>
+    <symbol id="dtrfp-i-caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></symbol>
+    <symbol id="dtrfp-i-drag" viewBox="0 0 24 24"><path d="M3 15h18v-2H3v2zm0 4h18v-2H3v2zm0-8h18V9H3v2zm0-6v2h18V5H3z"/></symbol>
+    <symbol id="dtrfp-i-add" viewBox="0 0 24 24"><path d="M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7zm-1-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+    <symbol id="dtrfp-i-del" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm2.46-7.12l1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14l-2.13-2.12zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+    <symbol id="dtrfp-i-first" viewBox="0 0 24 24"><path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></symbol>
+    <symbol id="dtrfp-i-prev" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+    <symbol id="dtrfp-i-next" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+    <symbol id="dtrfp-i-last" viewBox="0 0 24 24"><path d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></symbol>
+    <symbol id="dtrfp-i-pick" viewBox="0 0 24 24"><path fill="#9b9b9b" d="M3 5h12v2H3zM3 9h12v2H3zM3 13h8v2H3z"/><path fill="#2fc25b" d="M16 8h3v7h2.5l-4 5-4-5H16z"/></symbol>
+  </svg>
+
+  <div class="dtrfp-app" role="group" aria-label="Illustratie: de Find Phrases-transformer in de Evidant Data Transform Refinery zet ruwe systeemcodes om naar leesbare eventnamen">
+    <div class="dtrfp-rail" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M10 10.02h5V21h-5zM17 21h3c1.1 0 2-.9 2-2v-9h-5v11zm3-18H5c-1.1 0-2 .9-2 2v3h19V5c0-1.1-.9-2-2-2zM3 19c0 1.1.9 2 2 2h3V10H3v9z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15.01l1.41 1.41L11 14.84V19h2v-4.16l1.59 1.59L16 15.01 12.01 11 8 15.01z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    </div>
+
+    <div class="dtrfp-main" lang="en">
+      <div class="dtrfp-head">
+        <svg class="dtrfp-head__icon" viewBox="0 0 40 46" aria-hidden="true">
+          <rect x="6" y="1.5" width="28" height="43" rx="5" fill="none" stroke="#2fc25b" stroke-width="2.4"/>
+          <path d="M12 10h16M12 16h16M12 22h16M12 28h9" fill="none" stroke="#2fc25b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M1 36h13" fill="none" stroke="#f2453d" stroke-width="2.8"/>
+          <path d="M13 31.5l6.5 4.5-6.5 4.5z" fill="#f2453d"/>
+          <rect x="21" y="30.5" width="16" height="11" rx="2" fill="#000" stroke="#fff" stroke-width="2"/>
+          <path d="M25 36h8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="dtrfp-head__txt">
+          <h4 class="dtrfp-title">Find Phrases (Row Extractor Transform)</h4>
+          <p class="dtrfp-crumbs">
+            <span><span class="dtrfp-crumb__k">Refinery Name:</span>RSN</span>
+            <span><span class="dtrfp-crumb__k">Node 1.3:</span>Phase 1.1 Processing</span>
+            <span>T1: Find Phrases --&gt; <span class="dtrfp-crumb__on">T2: Find Phrases</span></span>
+          </p>
+        </div>
+        <button type="button" class="dtrfp-run" data-dtrfp-run title="Speel de animatie opnieuw af">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Run Transformer
+        </button>
+      </div>
+
+      <div class="dtrfp-params">
+        <div class="dtrfp-field dtrfp-field--src">
+          <span class="dtrfp-field__label">Default Source Field<i class="dtrfp-req" aria-hidden="true">*</i></span>
+          <span class="dtrfp-field__value"><span>subtaskDetail1</span><svg aria-hidden="true"><use href="#dtrfp-i-pick"/></svg></span>
+        </div>
+        <div class="dtrfp-field dtrfp-field--tgt">
+          <span class="dtrfp-field__label">Default Target Field<i class="dtrfp-req" aria-hidden="true">*</i></span>
+          <span class="dtrfp-field__value"><span>subtaskName</span><svg aria-hidden="true"><use href="#dtrfp-i-pick"/></svg></span>
+        </div>
+      </div>
+
+      <div class="dtrfp-bar">
+        <h5 class="dtrfp-h">Rules</h5>
+        <span class="dtrfp-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#10324a"/><path d="M11 7h2v4h4v2h-4v4h-2v-4H7v-2h4z" fill="#fff"/></svg>ADD RULE</span>
+      </div>
+
+      <div class="dtrfp-scroll">
+        <table class="dtrfp-rules">
+          <thead>
+            <tr>
+              <td class="r-ctl" aria-hidden="true"></td>
+              <th class="r-no" scope="col">Rule</th>
+              <th class="r-name" scope="col">Rule Name</th>
+              <th class="r-src" scope="col">Source Field</th>
+              <th class="r-tgt" scope="col">Target Field</th>
+              <th class="r-s r-g1" scope="col">Start Rule</th>
+              <th class="r-s" scope="col">Start String<i class="dtrfp-req" aria-hidden="true">*</i></th>
+              <th class="r-e r-g2" scope="col">End Rule</th>
+              <th class="r-e" scope="col">End String</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-rule="1">
+              <td class="r-ctl"><span class="dtrfp-ctl" aria-hidden="true"><svg class="i-drag"><use href="#dtrfp-i-drag"/></svg><svg class="i-add"><use href="#dtrfp-i-add"/></svg><svg class="i-del"><use href="#dtrfp-i-del"/></svg></span></td>
+              <td class="r-no">1</td>
+              <td class="r-name"><span class="dtrfp-rname">File Attached</span><span class="dtrfp-hits" title="1 treffer in deze 10 rijen"><span class="dtrfp-hits__n">1</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
+              <td class="r-src">subtaskDetail1</td>
+              <td class="r-tgt">subtaskName</td>
+              <td class="r-s r-g1"><span class="dtrfp-sel">Beginning<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-s r-str"><span class="dtrfp-val">File</span></td>
+              <td class="r-e r-g2"><span class="dtrfp-sel">Ends With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-e"><span class="dtrfp-val">Attached</span></td>
+            </tr>
+            <tr data-rule="2">
+              <td class="r-ctl"><span class="dtrfp-ctl" aria-hidden="true"><svg class="i-drag"><use href="#dtrfp-i-drag"/></svg><svg class="i-add"><use href="#dtrfp-i-add"/></svg><svg class="i-del"><use href="#dtrfp-i-del"/></svg></span></td>
+              <td class="r-no">2</td>
+              <td class="r-name"><span class="dtrfp-rname">Completed</span><span class="dtrfp-hits" title="4 treffers in deze 10 rijen"><span class="dtrfp-hits__n">4</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
+              <td class="r-src">subtaskDetail1</td>
+              <td class="r-tgt">subtaskName</td>
+              <td class="r-s r-g1"><span class="dtrfp-sel">Starts With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-s r-str"><span class="dtrfp-val">Completed</span></td>
+              <td class="r-e r-g2"><span class="dtrfp-sel">Find Phrases<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-e"><span class="dtrfp-ph">Phrase Ends Before</span></td>
+            </tr>
+            <tr data-rule="3">
+              <td class="r-ctl"><span class="dtrfp-ctl" aria-hidden="true"><svg class="i-drag"><use href="#dtrfp-i-drag"/></svg><svg class="i-add"><use href="#dtrfp-i-add"/></svg><svg class="i-del"><use href="#dtrfp-i-del"/></svg></span></td>
+              <td class="r-no">3</td>
+              <td class="r-name"><span class="dtrfp-rname">Routed</span><span class="dtrfp-hits" title="3 treffers in deze 10 rijen"><span class="dtrfp-hits__n">3</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
+              <td class="r-src">subtaskDetail1</td>
+              <td class="r-tgt">subtaskName</td>
+              <td class="r-s r-g1"><span class="dtrfp-sel">Starts With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-s r-str"><span class="dtrfp-val">Routed</span></td>
+              <td class="r-e r-g2"><span class="dtrfp-sel">Find Phrases<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-e"><span class="dtrfp-ph">Phrase Ends Before</span></td>
+            </tr>
+            <tr data-rule="4">
+              <td class="r-ctl"><span class="dtrfp-ctl" aria-hidden="true"><svg class="i-drag"><use href="#dtrfp-i-drag"/></svg><svg class="i-add"><use href="#dtrfp-i-add"/></svg><svg class="i-del"><use href="#dtrfp-i-del"/></svg></span></td>
+              <td class="r-no">4</td>
+              <td class="r-name"><span class="dtrfp-rname">Catch All</span><span class="dtrfp-hits" title="2 treffers in deze 10 rijen"><span class="dtrfp-hits__n">2</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
+              <td class="r-src">subtaskDetail1</td>
+              <td class="r-tgt">subtaskName</td>
+              <td class="r-s r-g1"><span class="dtrfp-sel">Beginning<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-s r-str"></td>
+              <td class="r-e r-g2"><span class="dtrfp-sel">Find Phrases<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="r-e"><span class="dtrfp-ph">Phrase Ends Before</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dtrfp-bar dtrfp-bar--preview">
+        <h5 class="dtrfp-h">Data Farm Preview</h5>
+        <p class="dtrfp-ticker" lang="nl" aria-hidden="true"><span class="dtrfp-ticker__dot"></span><span class="dtrfp-ticker__txt" data-dtrfp-ticker>10 rijen benoemd. Per rij telt de eerste regel die past.</span></p>
+      </div>
+
+      <div class="dtrfp-tablist">
+        <button type="button" class="dtrfp-tab" data-dtrfp-tab="input" aria-pressed="false">Input (15)</button>
+        <button type="button" class="dtrfp-tab is-on" data-dtrfp-tab="output" aria-pressed="true">Output (16)</button>
+        <span class="dtrfp-tab dtrfp-tab--static">Summary (Input)</span>
+        <span class="dtrfp-tab dtrfp-tab--static">Summary (Output)</span>
+        <span class="dtrfp-ink" aria-hidden="true"></span>
+      </div>
+
+      <div class="dtrfp-tablewrap">
+        <div class="dtrfp-progress" aria-hidden="true"><span></span></div>
+        <table class="dtrfp-out">
+          <thead>
+            <tr>
+              <th class="c-ts" scope="col"><span class="dtrfp-hn">subtaskTimestamp</span><span class="dtrfp-ht">(datetime64[us])</span><svg class="dtrfp-filter" aria-hidden="true"><use href="#dtrfp-i-filter"/></svg></th>
+              <th class="c-gap" scope="col" title="Overige kolommen weggelaten"><span aria-hidden="true">&hellip;</span><span class="dtrfp-sr" lang="nl">Overige kolommen weggelaten</span></th>
+              <th class="c-src" scope="col"><span class="dtrfp-hn">subtaskDetail1</span><span class="dtrfp-ht">(string)</span><svg class="dtrfp-filter" aria-hidden="true"><use href="#dtrfp-i-filter"/></svg></th>
+              <th class="c-tgt" scope="col"><span class="dtrfp-hn">subtaskName</span><span class="dtrfp-ht">(string)</span><svg class="dtrfp-filter" aria-hidden="true"><use href="#dtrfp-i-filter"/></svg></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-rule="2"><td class="c-ts">2026-05-13 10:39:01.911</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-x">Assignment</span><span class="dtrfp-k">Completed</span><span class="dtrfp-k">Intake</span></td><td class="c-tgt">Completed Intake</td></tr>
+            <tr data-rule="3"><td class="c-ts">2026-05-13 10:39:01.965</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-x">Assignment</span><span class="dtrfp-k">Routed</span><span class="dtrfp-x">X</span></td><td class="c-tgt">Routed</td></tr>
+            <tr data-rule="1"><td class="c-ts">2026-05-13 10:39:12.408</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-k">File</span><span class="dtrfp-x">_IMG_0412.jpg_</span><span class="dtrfp-k">Attached</span></td><td class="c-tgt">File Attached</td></tr>
+            <tr data-rule="4"><td class="c-ts">2026-05-13 10:39:19.732</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-k">Duplicate</span><span class="dtrfp-k">Check</span><span class="dtrfp-k">Passed</span></td><td class="c-tgt">Duplicate Check Passed</td></tr>
+            <tr data-rule="2"><td class="c-ts">2026-05-13 10:39:28.590</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-x">Assignment</span><span class="dtrfp-k">Completed</span><span class="dtrfp-k">Select</span><span class="dtrfp-k">Driver</span></td><td class="c-tgt">Completed Select Driver</td></tr>
+            <tr data-rule="3"><td class="c-ts">2026-05-13 10:39:30.241</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-x">Assignment</span><span class="dtrfp-k">Routed</span><span class="dtrfp-x">Xto</span><span class="dtrfp-k">Select</span><span class="dtrfp-k">Service</span><span class="dtrfp-k">Partner</span></td><td class="c-tgt">Routed Select Service Partner</td></tr>
+            <tr data-rule="2"><td class="c-ts">2026-05-13 10:39:34.394</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-x">Assignment</span><span class="dtrfp-k">Completed</span><span class="dtrfp-k">Select</span><span class="dtrfp-k">Service</span><span class="dtrfp-k">Partner</span></td><td class="c-tgt">Completed Select Service Partner</td></tr>
+            <tr data-rule="3"><td class="c-ts">2026-05-13 10:39:34.513</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-x">Assignment</span><span class="dtrfp-k">Routed</span><span class="dtrfp-x">X</span><span class="dtrfp-k">Enter</span><span class="dtrfp-k">Detail</span><span class="dtrfp-k">Request</span></td><td class="c-tgt">Routed Enter Detail Request</td></tr>
+            <tr data-rule="2"><td class="c-ts">2026-05-13 10:39:53.936</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-x">Assignment</span><span class="dtrfp-k">Completed</span><span class="dtrfp-k">Enter</span><span class="dtrfp-k">Detail</span><span class="dtrfp-k">Request</span></td><td class="c-tgt">Completed Enter Detail Request</td></tr>
+            <tr data-rule="4"><td class="c-ts">2026-05-13 10:39:59.347</td><td class="c-gap">&hellip;</td><td class="c-src"><span class="dtrfp-k">Callback</span><span class="dtrfp-k">Scheduled</span></td><td class="c-tgt">Callback Scheduled</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dtrfp-pager" aria-hidden="true">
+        <span class="dtrfp-pager__per">Items per page:<span class="dtrfp-pager__sel">10<svg class="dtrfp-caret"><use href="#dtrfp-i-caret"/></svg></span></span>
+        <span class="dtrfp-pager__range">1 - 10 of 28869</span>
+        <span class="dtrfp-pager__nav"><svg><use href="#dtrfp-i-first"/></svg><svg><use href="#dtrfp-i-prev"/></svg><svg><use href="#dtrfp-i-next"/></svg><svg><use href="#dtrfp-i-last"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="dtrfp-caption">Interactief voorbeeld met fictieve data. Beweeg na afloop over een rij of regel om de herkomst te zien. Illustratie, geen schermafbeelding van het platform.</figcaption>
+</figure>
+<!-- ===================== COMPONENT HTML: einde ===================== -->
+
+</main>
+
+<!-- ===================== COMPONENT JS: begin ===================== -->
+<script>
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  /* Tempo: de eerste rijen rustig, zodat je ziet dat de regels van boven naar beneden worden getest. Daarna sneller. */
+  var TEMPO = {
+    slow:   { check: 380, miss: 260, split: 240, step: 120, hold: 560, after: 220, talk: true },
+    medium: { check: 200, miss: 120, split: 150, step: 80,  hold: 340, after: 140, talk: true },
+    fast:   { check: 70,  miss: 35,  split: 60,  step: 40,  hold: 150, after: 70,  talk: false }
+  };
+  function tempoFor(i) { return i < 2 ? TEMPO.slow : (i < 4 ? TEMPO.medium : TEMPO.fast); }
+
+  function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  function init(root) {
+    var runBtn = root.querySelector('[data-dtrfp-run]');
+    var ticker = root.querySelector('[data-dtrfp-ticker]');
+    var tablist = root.querySelector('.dtrfp-tablist');
+    var ink = root.querySelector('.dtrfp-ink');
+    var tabs = root.querySelectorAll('[data-dtrfp-tab]');
+    var bar = root.querySelector('.dtrfp-progress > span');
+    var rulesBody = root.querySelector('.dtrfp-rules tbody');
+    var outBody = root.querySelector('.dtrfp-out tbody');
+    var watch = root.querySelector('.dtrfp-tablewrap');
+    if (!runBtn || !ticker || !rulesBody || !outBody) return;
+
+    var rules = {}, ruleIds = [];
+    each(rulesBody.rows, function (tr) {
+      var id = Number(tr.getAttribute('data-rule'));
+      rules[id] = {
+        tr: tr,
+        name: tr.querySelector('.dtrfp-rname').textContent.trim(),
+        pill: tr.querySelector('.dtrfp-hits'),
+        num: tr.querySelector('.dtrfp-hits__n'),
+        count: 0
+      };
+      ruleIds.push(id);
+    });
+    ruleIds.sort(function (a, b) { return a - b; });
+
+    var rows = [];
+    each(outBody.rows, function (tr, i) {
+      var tgt = tr.querySelector('td.c-tgt');
+      var phrase = tgt.textContent.replace(/\s+/g, ' ').trim();
+      rows.push({
+        n: i + 1, tr: tr, src: tr.querySelector('td.c-src'), tgt: tgt,
+        phrase: phrase, words: phrase.split(' '), rule: Number(tr.getAttribute('data-rule'))
+      });
+    });
+
+    var running = false, started = false, done = true, view = 'output';
+    var DONE = rows.length + ' rijen benoemd. Per rij telt de eerste regel die past.';
+
+    function say(text) { ticker.textContent = text; }
+    function label(id) { return 'regel ' + id + ' (' + rules[id].name + ')'; }
+    function rowText(r) { return 'Rij ' + r.n + ': ' + label(r.rule) + ' \u2192 ' + r.phrase; }
+
+    function placeInk() {
+      if (!ink || !tablist) return;
+      var on = tablist.querySelector('.dtrfp-tab.is-on');
+      if (!on) return;
+      ink.style.width = on.offsetWidth + 'px';
+      ink.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    }
+    function setView(v) {
+      view = v;
+      root.classList.toggle('is-input', v === 'input');
+      each(tabs, function (t) {
+        var on = t.getAttribute('data-dtrfp-tab') === v;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      placeInk();
+    }
+    function setHits(id, n) {
+      var r = rules[id];
+      r.count = n;
+      r.num.textContent = n;
+      r.pill.classList.toggle('is-zero', n === 0);
+      r.pill.title = n + (n === 1 ? ' treffer' : ' treffers') + ' in deze ' + rows.length + ' rijen';
+    }
+    function bump(id) {
+      var pill = rules[id].pill;
+      setHits(id, rules[id].count + 1);
+      pill.classList.remove('is-bump');
+      void pill.offsetWidth;
+      pill.classList.add('is-bump');
+    }
+    function fill(r, instant) {
+      var cell = r.tgt;
+      cell.classList.remove('is-in', 'is-set');
+      cell.textContent = '';
+      r.words.forEach(function (w, i) {
+        if (i) cell.appendChild(document.createTextNode(' '));
+        var s = document.createElement('span');
+        s.className = 'dtrfp-w';
+        s.style.setProperty('--i', String(i));
+        s.textContent = w;
+        cell.appendChild(s);
+      });
+      if (instant) { cell.classList.add('is-in', 'is-set'); return; }
+      void cell.offsetWidth;
+      cell.classList.add('is-in');
+    }
+    function setProgress(p) { if (bar) bar.style.transform = 'scaleX(' + p + ')'; }
+    function clearMarks() {
+      ruleIds.forEach(function (id) { rules[id].tr.classList.remove('is-check', 'is-miss', 'is-match', 'is-trace'); });
+      rows.forEach(function (r) { r.tr.classList.remove('is-active', 'is-trace'); r.src.classList.remove('is-split'); });
+      rulesBody.classList.remove('has-trace');
+      outBody.classList.remove('has-trace');
+    }
+    function setDone(on) {
+      done = on;
+      root.classList.toggle('is-done', on);
+      ruleIds.forEach(function (id) {
+        if (on) rules[id].tr.setAttribute('tabindex', '0');
+        else rules[id].tr.removeAttribute('tabindex');
+      });
+    }
+    function reset() {
+      clearMarks();
+      rows.forEach(function (r) { r.tgt.textContent = ''; r.tgt.classList.remove('is-in', 'is-set'); });
+      ruleIds.forEach(function (id) { setHits(id, 0); });
+      setProgress(0);
+      setView('input');
+      setDone(false);
+      say('Invoer: ruwe systeemcodes in subtaskDetail1');
+    }
+    function finish() {
+      clearMarks();
+      ruleIds.forEach(function (id) { setHits(id, 0); });
+      rows.forEach(function (r) { fill(r, true); setHits(r.rule, rules[r.rule].count + 1); });
+      setProgress(1);
+      setView('output');
+      setDone(true);
+      say(DONE);
+    }
+
+    /* Eén rij: regels van boven naar beneden testen, de eerste die past maakt de naam. */
+    async function step(r, T) {
+      root.style.setProperty('--dtrfp-step', T.step + 'ms');
+      r.tr.classList.add('is-active');
+      for (var k = 0; k < ruleIds.length; k++) {
+        var id = ruleIds[k], tr = rules[id].tr;
+        tr.classList.add('is-check');
+        if (T.talk) say('Rij ' + r.n + ': past ' + label(id) + '?');
+        await sleep(T.check);
+        if (id === r.rule) break;
+        tr.classList.remove('is-check');
+        tr.classList.add('is-miss');
+        if (T.talk) say('Rij ' + r.n + ': ' + label(id) + ' past niet');
+        await sleep(T.miss);
+        tr.classList.remove('is-miss');
+      }
+      var hit = rules[r.rule].tr;
+      hit.classList.remove('is-check');
+      hit.classList.add('is-match');
+      bump(r.rule);
+      say(rowText(r));
+      r.src.classList.add('is-split');
+      await sleep(T.split);
+      fill(r, false);
+      await sleep(r.words.length * T.step + T.hold);
+      r.src.classList.remove('is-split');
+      hit.classList.remove('is-match');
+      r.tr.classList.remove('is-active');
+      r.tgt.classList.add('is-set');
+      await sleep(T.after);
+    }
+
+    async function run() {
+      if (running) return;
+      started = true;
+      if (reduce && reduce.matches) { finish(); return; }
+      running = true;
+      root.classList.add('is-running');
+      runBtn.setAttribute('aria-disabled', 'true');
+      reset();
+      say('Run Transformer: de regels gaan van boven naar beneden');
+      await sleep(700);
+      setView('output');
+      say('Uitvoer: nieuwe kolom subtaskName');
+      await sleep(800);
+      for (var i = 0; i < rows.length; i++) {
+        await step(rows[i], tempoFor(i));
+        setProgress((i + 1) / rows.length);
+      }
+      await sleep(300);
+      root.classList.remove('is-running');
+      runBtn.removeAttribute('aria-disabled');
+      running = false;
+      setDone(true);
+      say(DONE);
+    }
+
+    /* Herkomst: over een rij of regel bewegen laat zien wat bij elkaar hoort. */
+    function canTrace() { return done && !running && view === 'output'; }
+    function traceRow(r) {
+      clearMarks();
+      outBody.classList.add('has-trace');
+      rulesBody.classList.add('has-trace');
+      r.tr.classList.add('is-trace');
+      r.src.classList.add('is-split');
+      rules[r.rule].tr.classList.add('is-trace');
+      say(rowText(r));
+    }
+    function traceRule(id) {
+      clearMarks();
+      outBody.classList.add('has-trace');
+      rulesBody.classList.add('has-trace');
+      rules[id].tr.classList.add('is-trace');
+      rows.forEach(function (r) {
+        if (r.rule === id) { r.tr.classList.add('is-trace'); r.src.classList.add('is-split'); }
+      });
+      say('Regel ' + id + ' (' + rules[id].name + '): ' + rules[id].count + ' van de ' + rows.length + ' rijen');
+    }
+    function untrace() { if (!canTrace()) return; clearMarks(); say(DONE); }
+
+    rows.forEach(function (r) {
+      r.tr.addEventListener('mouseenter', function () { if (canTrace()) traceRow(r); });
+      r.tr.addEventListener('mouseleave', untrace);
+    });
+    ruleIds.forEach(function (id) {
+      var tr = rules[id].tr;
+      tr.addEventListener('mouseenter', function () { if (canTrace()) traceRule(id); });
+      tr.addEventListener('mouseleave', untrace);
+      tr.addEventListener('focus', function () { if (canTrace()) traceRule(id); });
+      tr.addEventListener('blur', untrace);
+    });
+
+    each(tabs, function (t) {
+      t.addEventListener('click', function () {
+        if (running) return;
+        var v = t.getAttribute('data-dtrfp-tab');
+        if (!done) { if (v === 'output') run(); return; }
+        if (v === view) return;
+        clearMarks();
+        setView(v);
+        say(v === 'input' ? 'Invoer: 15 kolommen, nog zonder subtaskName' : 'Uitvoer: 16 kolommen, subtaskName is nieuw');
+      });
+    });
+
+    runBtn.addEventListener('click', function () { if (!running) run(); });
+
+    if (window.ResizeObserver && tablist) new ResizeObserver(placeInk).observe(tablist);
+    window.addEventListener('resize', placeInk);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInk);
+
+    /* Start: zonder animatievoorkeur direct de eindstand, anders afspelen zodra de tabel in beeld komt. */
+    if (reduce && reduce.matches) {
+      finish();
+    } else {
+      reset();
+      if (window.IntersectionObserver && watch) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && !started) {
+              io.disconnect();
+              setTimeout(function () { if (!started) run(); }, 300);
+            }
+          });
+        }, { threshold: 0.4 });
+        io.observe(watch);
+      } else {
+        run();
+      }
+    }
+  }
+
+  function boot() { each(document.querySelectorAll('[data-dtrfp]'), init); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- ===================== COMPONENT JS: einde ===================== -->
+</body>
+</html>

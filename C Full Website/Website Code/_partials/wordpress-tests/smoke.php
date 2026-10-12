@@ -161,14 +161,24 @@ $IS_ADMIN = false;
 // Which pages carry an interactive visual is derived from the pages
 // themselves, so parking one (over-ons, Oct 2026) cannot fail this test. What
 // stays asserted is the rule: every product page has one.
-// conify_site('viz') holds template paths ("conify-site/knime.php"); the loop
-// below works in slugs.
+// conify_site('viz') holds template paths ("conify-site/diligent.php"); the
+// loop below works in slugs.
 $viz_pages = array_map(
 	function ( $tpl ) { return basename( $tpl, '.php' ); },
 	conify_site( 'viz' )
 );
-check( array() === array_diff( array( 'knime', 'diligent', 'acl-analytics', 'process-science', 'evidant', '3rdrisk' ), $viz_pages ),
-	'every product page has an interactive visual' );
+// Since October 2026 five of the six product visuals are self-contained
+// components delivered by the developers, so they no longer go through
+// js/viz.js. What still has to hold is that every product page carries its
+// visual: each one is checked by its own root class further down.
+$product_viz = array(
+	'knime'           => 'kai-demo',
+	'diligent'        => 'data-viz="riskmap"',
+	'acl-analytics'   => 'acl-run',
+	'process-science' => 'psf-frame',
+	'evidant'         => 'dtrfp-app',
+	'3rdrisk'         => 'cfe-stage',
+);
 foreach ( array_intersect_key( $con, array_flip( $main ) ) as $key => $id ) {
 	$Q = array( 'id' => $id ); $ENQ = array();
 	$file = apply_filters( 'template_include', '/theme/page.php' );
@@ -179,6 +189,9 @@ foreach ( array_intersect_key( $con, array_flip( $main ) ) as $key => $id ) {
 	check( in_array( 'script:conify-site', $ENQ, true ), "$key loads conify.js" );
 	if ( in_array( $key, $viz_pages, true ) ) {
 		check( in_array( 'script:conify-site-viz', $ENQ, true ), "$key loads viz.js" );
+	}
+	if ( isset( $product_viz[ $key ] ) ) {
+		check( strpos( $html, $product_viz[ $key ] ) !== false, "$key renders its product visual" );
 	}
 	if ( 'contact' === $key ) {
 		check( strpos( $html, 'conify-form-fallback' ) !== false, 'contact shows a mail link before forms are chosen' );

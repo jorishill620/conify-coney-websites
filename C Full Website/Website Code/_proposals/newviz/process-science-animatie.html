@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Science · procesanimatie</title>
+<style>
+  /* Alleen voor deze voorbeeldpagina, niet meekopiëren */
+  body { margin: 0; padding: 48px 24px; background: #ffffff; }
+</style>
+</head>
+<body>
+
+<!-- ===== Process Science procesanimatie: begin embed ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap">
+<style>
+.psf{--az:#0086ff;--az-l:#b2d9fb;--red:#e5484d;--green:#22c55e;--ink:#0a0a0a;--mut:#6b6b75;--line:#ececee;--canvas:#f8f9fb;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;line-height:1.35;color:var(--ink);
+  max-width:1200px;margin:0 auto;-webkit-font-smoothing:antialiased;text-align:left}
+.psf *,.psf *::before,.psf *::after{box-sizing:border-box}
+.psf button{all:unset;box-sizing:border-box;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.psf button:focus-visible,.psf input:focus-visible{outline:2px solid var(--az);outline-offset:2px;border-radius:6px}
+.psf ul{list-style:none;margin:0;padding:0}
+.psf li{margin:0;padding:0}
+.psf li::before,.psf li::after{content:none!important;display:none!important}
+.psf h3,.psf h4,.psf p{margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+.psf svg{display:block;overflow:visible}
+.psf .psf-ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.psf .psf-frame{display:flex;height:680px;border:1px solid #e7e7e9;border-radius:14px;overflow:hidden;background:#fff}
+.psf .psf-side{flex:none;width:186px;background:#111115;color:#b6b6b9;display:flex;flex-direction:column;padding:16px 8px 12px;transition:width .25s ease;overflow:hidden}
+.psf .psf-brand{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 4px 0 8px}
+.psf .psf-brand-name{font-size:12.5px;font-weight:600;color:#f4f4f5;letter-spacing:-.01em;white-space:nowrap}
+.psf .psf-collapse{width:26px;height:26px;display:grid!important;place-items:center;border-radius:6px;color:#c8c8cc}
+.psf .psf-collapse:hover{background:#1d1d22}
+.psf .psf-project{display:flex;align-items:center;justify-content:space-between;height:30px;margin-top:16px;padding:0 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.psf .psf-nav{margin-top:8px}
+.psf .psf-nav li{display:flex;align-items:center;gap:10px;height:31px;padding:0 10px;border-radius:7px;font-size:12px;white-space:nowrap;color:#b6b6b9}
+.psf .psf-nav li .psf-ic{color:#a9a9ad}
+.psf .psf-nav + .psf-nav{margin-top:12px}
+.psf .psf-sep{height:1px;background:#232327;margin:10px 6px}
+.psf .psf-side-foot{margin-top:auto}
+.psf .psf-side-foot div{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;font-size:12.5px;white-space:nowrap}
+.psf .psf-avatar{width:18px;height:18px;border-radius:50%;background:var(--az);color:#fff;font-size:9.5px;font-weight:600;display:grid;place-items:center;flex:none}
+.psf .psf-intel span{flex:1;text-align:center}
+.psf .psf-side.is-collapsed{width:56px}
+.psf .psf-side.is-collapsed .psf-brand{justify-content:center;padding:0}
+.psf .psf-side.is-collapsed .psf-brand-name,.psf .psf-side.is-collapsed .psf-project,.psf .psf-side.is-collapsed .psf-label,.psf .psf-side.is-collapsed .psf-intel span,.psf .psf-side.is-collapsed .psf-intel .psf-chev{display:none}
+.psf .psf-side.is-collapsed .psf-nav li,.psf .psf-side.is-collapsed .psf-side-foot div{justify-content:center;padding:0}
+.psf .psf-side.is-collapsed .psf-nav{margin-top:54px}
+.psf .psf-side.is-collapsed .psf-nav + .psf-nav{margin-top:12px}
+.psf .psf-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.psf .psf-top{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line)}
+.psf .psf-title{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.psf .psf-top-right{display:flex;align-items:center;gap:18px;font-size:12.5px}
+.psf .psf-alldata{display:flex;align-items:center;gap:7px;color:#8a929c}
+.psf .psf-filter{display:flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid #e4e4e7;border-radius:7px;font-weight:500;color:var(--ink)}
+.psf .psf-body{flex:1;min-height:0;display:flex}
+.psf .psf-mapwrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.psf .psf-canvas{position:relative;flex:1;min-height:0;background:var(--canvas);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.psf .psf-canvas.is-drag{cursor:grabbing}
+.psf .psf-svg{position:absolute;inset:0;width:100%;height:100%}
+.psf .psf-svg text{text-rendering:geometricPrecision;font-kerning:normal}
+.psf .psf-tools{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:4px;background:#fff;border:1px solid #ececee;border-radius:9px;box-shadow:0 2px 8px rgba(17,17,21,.07);cursor:default;z-index:2}
+.psf .psf-tool{width:28px;height:28px;display:grid!important;place-items:center;border-radius:6px;color:#52525b}
+.psf .psf-tool:hover{background:#f4f4f5;color:#18181b}
+.psf .psf-seg{display:flex;gap:2px;padding:2px;background:#f2f3f5;border-radius:7px}
+.psf .psf-seg .psf-tool{width:27px;height:24px}
+.psf .psf-seg .psf-tool[aria-pressed="true"]{background:#fff;color:#18181b;box-shadow:0 1px 2px rgba(17,17,21,.14)}
+.psf .psf-hint{position:absolute;left:12px;bottom:12px;display:none;align-items:center;gap:6px;padding:5px 10px;font-size:11.5px;color:#3f3f46;background:rgba(255,255,255,.92);border:1px solid #ececee;border-radius:999px;pointer-events:none;z-index:2}
+.psf .psf-kpis{flex:none;height:76px;display:flex;align-items:center;gap:34px;padding:0 24px;border-top:1px solid var(--line);background:#fff}
+.psf .psf-kpi b{display:block;font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#000;font-variant-numeric:tabular-nums}
+.psf .psf-kpi span{display:block;margin-top:3px;font-size:11.5px;color:#52525b;white-space:nowrap}
+.psf .psf-play{margin-left:auto;display:flex!important;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid #e4e4e7;border-radius:7px;font-size:12px;font-weight:500;color:#18181b;white-space:nowrap}
+.psf .psf-play:hover{background:#f7f7f8}
+.psf .psf-panel{flex:none;width:262px;border-left:1px solid var(--line);padding:18px 14px 0 16px;display:flex;flex-direction:column;min-height:0;background:#fff}
+.psf .psf-h{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.psf .psf-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.psf .psf-small{font-size:11.5px;color:var(--mut)}
+.psf .psf-n{font-size:11.5px;color:#3f3f46;font-variant-numeric:tabular-nums}
+.psf .psf-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;margin:8px 0 8px;background:transparent;cursor:pointer;--p:0%}
+.psf .psf-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--az) 0,var(--az) var(--p),#ecebf1 var(--p),#ecebf1 100%)}
+.psf .psf-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#fff;border:4px solid var(--az);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.psf .psf-range::-moz-range-track{height:6px;border-radius:3px;background:#ecebf1}
+.psf .psf-range::-moz-range-progress{height:6px;border-radius:3px;background:var(--az)}
+.psf .psf-range::-moz-range-thumb{width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#fff;border:4px solid var(--az)}
+.psf .psf-reset{height:26px;padding:0 11px!important;border-radius:7px;background:#ebecf0;color:#a1a7b0;font-size:11.5px;font-weight:500}
+.psf .psf-reset:not([disabled]){background:#e4e6ea;color:#18181b}
+.psf .psf-reset[disabled]{cursor:default}
+.psf .psf-display{margin-top:18px}
+.psf .psf-toggles{margin-top:6px;display:flex;flex-direction:column;gap:1px}
+.psf .psf-toggle{display:flex!important;align-items:center;gap:9px;height:25px;font-size:12px;color:#18181b}
+.psf .psf-switch{position:relative;flex:none;width:30px;height:17px;border-radius:999px;background:#d4d4d8;transition:background .2s}
+.psf .psf-switch::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.psf .psf-toggle[aria-checked="true"] .psf-switch{background:var(--az)}
+.psf .psf-toggle[aria-checked="true"] .psf-switch::after{transform:translateX(13px);background:radial-gradient(circle,var(--az) 0 2.3px,#fff 2.8px)}
+.psf .psf-toggle.is-bn[aria-checked="true"] .psf-switch{background:var(--red)}
+.psf .psf-toggle.is-bn[aria-checked="true"] .psf-switch::after{background:radial-gradient(circle,var(--red) 0 2.3px,#fff 2.8px)}
+.psf .psf-list{margin-top:10px;flex:1;min-height:0;overflow:auto;padding:0 6px 10px 0;scrollbar-width:thin}
+.psf .psf-var{display:grid;grid-template-columns:16px 30px 1fr 44px;align-items:center;gap:8px;height:27px;padding:0 4px;border-radius:6px;cursor:pointer}
+.psf .psf-var:hover,.psf .psf-var.is-hover{background:#f6f7f9}
+.psf .psf-check{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin:0;border:1.5px solid #d4d4d8;border-radius:4px;background:#fff center/11px 11px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+.psf .psf-check:checked{background-color:var(--az);border-color:var(--az);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3 5 8.7l4.6-5.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.psf .psf-vid{font-family:'Roboto Mono',ui-monospace,Menlo,monospace;font-size:12px;font-weight:500;color:#18181b}
+.psf .psf-bar{height:6px;border-radius:3px;background:#f3f4f6;overflow:hidden}
+.psf .psf-bar i{display:block;height:100%;border-radius:3px;background:var(--az-l);transition:background .2s}
+.psf .psf-var.is-on .psf-bar i{background:var(--az)}
+.psf .psf-cnt{font-size:11.5px;color:#52525b;text-align:right;font-variant-numeric:tabular-nums}
+.psf .psf-caption{margin-top:12px!important;font-size:13px;color:#71717a;text-align:center}
+.psf .psf-e{fill:none;stroke:#b4b4b8;stroke-width:1.3;transition:stroke .25s,stroke-width .25s}
+.psf .psf-ah{fill:#a8a8ae;transition:fill .25s}
+.psf .psf-edge,.psf .psf-node,.psf .psf-lbl,.psf .psf-dot{transition:opacity .35s}
+.psf .psf-edge.is-off,.psf .psf-node.is-off,.psf .psf-lbl.is-off{opacity:0;pointer-events:none}
+.psf .psf-box{fill:#fff;stroke:#e4e4e7;stroke-width:1}
+.psf .psf-t{font-size:10.5px;font-weight:600;fill:#18181b}
+.psf .psf-c{font-size:10px;fill:#8b8b93}
+.psf .psf-divl{stroke:#efefef;stroke-width:1}
+.psf .psf-status{transition:opacity .25s}
+.psf.psf--noconf .psf-status{opacity:0}
+.psf .psf-pill rect{fill:#fff;stroke:#dcdce0;stroke-width:.8}
+.psf .psf-pill text{font-size:9px;font-weight:500;fill:#52525b}
+.psf .psf-pill .psf-clk{fill:none;stroke:#52525b;stroke-width:.9;stroke-linecap:round}
+.psf.psf--nodur .psf-dur{display:none}
+.psf .psf-bnp{display:none}
+.psf .psf-bnp rect{fill:var(--red);stroke:none}
+.psf .psf-bnp text{font-size:9.5px;font-weight:600;fill:#fff}
+.psf.psf--bn .psf-bnp{display:inline}
+.psf.psf--bn .psf-edge.is-bn .psf-e{stroke:var(--red);stroke-width:3}
+.psf.psf--bn .psf-edge.is-bn .psf-ah{fill:var(--red)}
+.psf.psf--bn .psf-lbl.is-bn{display:none}
+.psf .psf-dot{fill:var(--az);stroke:#fff}
+.psf .psf-dot.is-red{fill:var(--red)}
+.psf .psf-svg.is-hl .psf-edge:not(.is-hl):not(.is-off),.psf .psf-svg.is-hl .psf-lbl:not(.is-hl):not(.is-off){opacity:.18}
+.psf .psf-svg.is-hl .psf-node:not(.is-hl):not(.is-off){opacity:.35}
+.psf .psf-svg.is-hl .psf-dot:not(.is-hl){opacity:.15}
+.psf .psf-svg.is-hl .psf-edge.is-hl .psf-e{stroke:var(--az);stroke-width:2.2}
+.psf .psf-svg.is-hl .psf-edge.is-hl .psf-ah{fill:var(--az)}
+.psf .psf-svg.is-hl .psf-edge.is-hl.is-off,.psf .psf-svg.is-hl .psf-node.is-hl.is-off{opacity:.75}
+.psf.psf--mid .psf-panel{width:244px}
+.psf.psf--narrow .psf-side{display:none}
+.psf.psf--narrow .psf-panel{width:232px}
+.psf.psf--narrow .psf-kpis{gap:22px;padding:0 16px}
+.psf.psf--mobile .psf-side{display:none}
+.psf.psf--mobile .psf-frame{height:auto}
+.psf.psf--mobile .psf-body{flex-direction:column}
+.psf.psf--mobile .psf-canvas{flex:none;height:480px}
+.psf.psf--mobile .psf-kpis{height:auto;flex-wrap:wrap;gap:14px 22px;padding:14px 16px}
+.psf.psf--mobile .psf-kpi{width:calc(50% - 11px)}
+.psf.psf--mobile .psf-play{margin-left:0}
+.psf.psf--mobile .psf-panel{width:auto;border-left:0;border-top:1px solid var(--line);padding:16px 16px 0}
+.psf.psf--mobile .psf-list{max-height:250px}
+.psf.psf--mobile .psf-hint{display:flex}
+.psf.psf--mobile .psf-top{padding:0 14px}
+.psf.psf--mobile .psf-alldata{display:none}
+@media (prefers-reduced-motion: reduce){.psf *{transition:none!important}}
+</style>
+
+<div class="psf" data-psf>
+  <div class="psf-frame">
+    <aside class="psf-side">
+      <div class="psf-brand">
+        <span class="psf-brand-name">Process Science</span>
+        <button type="button" class="psf-collapse" aria-label="Zijbalk inklappen" aria-expanded="true"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.6" width="11.6" height="10.8" rx="1.8"></rect><path d="M6.3 2.6v10.8"></path></svg></button>
+      </div>
+      <div class="psf-project" aria-hidden="true"><span>SAP - P2P</span><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 6.1 8 9.7l3.6-3.6"></path></svg></div>
+      <ul class="psf-nav" aria-hidden="true">
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.1 8 2.6l5.4 4.5v6.1a1.1 1.1 0 0 1-1.1 1.1H3.7a1.1 1.1 0 0 1-1.1-1.1z"></path><path d="M6.3 14.3v-4h3.4v4"></path></svg><span class="psf-label">Home</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 10.1a1.4 1.4 0 0 1-1.4 1.4H4.9L2 14.2V3.4A1.4 1.4 0 0 1 3.4 2h9.2A1.4 1.4 0 0 1 14 3.4z"></path></svg><span class="psf-label">Chat</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.8" rx="5.2" ry="1.9"></ellipse><path d="M2.8 3.8v8.4c0 1 2.3 1.9 5.2 1.9s5.2-.9 5.2-1.9V3.8"></path><path d="M2.8 8c0 1 2.3 1.9 5.2 1.9s5.2-.9 5.2-1.9"></path></svg><span class="psf-label">Dataset</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 7.2A5.7 5.7 0 1 1 8.8 2.4"></path><path d="M10.8 7.6A2.9 2.9 0 1 1 8.4 5.2"></path><path d="M8 8l5-5M10.6 2.9H13v2.4"></path></svg><span class="psf-label">Grondoorzaken</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.1 11.3V7.4a3.9 3.9 0 0 1 7.8 0v3.9l1.2 1.4H2.9z"></path><path d="M6.6 14.1a1.6 1.6 0 0 0 2.8 0"></path></svg><span class="psf-label">Meldingen</span></li>
+      </ul>
+      <ul class="psf-nav" aria-hidden="true">
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.3" y="2.3" width="4.7" height="4.7" rx="1"></rect><rect x="9" y="2.3" width="4.7" height="4.7" rx="1"></rect><rect x="2.3" y="9" width="4.7" height="4.7" rx="1"></rect><rect x="9" y="9" width="4.7" height="4.7" rx="1"></rect></svg><span class="psf-label">Dashboards</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3.2" r="1.6"></circle><circle cx="3.4" cy="11.6" r="1.6"></circle><circle cx="12.6" cy="11.6" r="1.6"></circle><path d="M7.2 4.6 4.2 10.2M8.8 4.6l3 5.6M5 11.6h6"></path></svg><span class="psf-label">Procesmodel</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="12.2" r="1.7"></circle><circle cx="12" cy="3.8" r="1.7"></circle><path d="M5.7 12.2h4.1a2.2 2.2 0 0 0 0-4.4H6.2a2.2 2.2 0 0 1 0-4.4h4.1"></path></svg><span class="psf-label">Conformiteit / varianten</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.3" y="2.6" width="11.4" height="10.8" rx="1.4"></rect><path d="M2.3 6.3h11.4M2.3 9.8h11.4M6.2 6.3v7.1"></path></svg><span class="psf-label">Cases</span></li>
+      </ul>
+      <div class="psf-sep"></div>
+      <ul class="psf-nav" aria-hidden="true" style="margin-top:0">
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.3" y="5.3" width="8.5" height="8.5" rx="1.4"></rect><path d="M3.3 10.6h-.2a1 1 0 0 1-1-1V3.2a1 1 0 0 1 1-1h6.4a1 1 0 0 1 1 1v.2"></path></svg><span class="psf-label">Alle projecten</span></li>
+        <li><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.61 6.05 L14.55 6.60 L14.55 9.40 L12.61 9.95 L12.63 9.88 L13.62 11.65 L11.65 13.62 L9.88 12.63 L9.95 12.61 L9.40 14.55 L6.60 14.55 L6.05 12.61 L6.12 12.63 L4.35 13.62 L2.38 11.65 L3.37 9.88 L3.39 9.95 L1.45 9.40 L1.45 6.60 L3.39 6.05 L3.37 6.12 L2.38 4.35 L4.35 2.38 L6.12 3.37 L6.05 3.39 L6.60 1.45 L9.40 1.45 L9.95 3.39 L9.88 3.37 L11.65 2.38 L13.62 4.35 L12.63 6.12 Z"></path><circle cx="8" cy="8" r="2.2"></circle></svg><span class="psf-label">Instellingen</span></li>
+      </ul>
+      <div class="psf-side-foot" aria-hidden="true">
+        <div><span class="psf-label">NL</span></div>
+        <div class="psf-intel"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.6" width="12" height="8.4" rx="1.3"></rect><path d="M8 11v2.6M5.4 13.6h5.2M4.8 8.4l2-2.1 1.7 1.4 2.7-2.9"></path></svg><span>Intelligence</span><span class="psf-chev"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.4 6.1 8 9.7l3.6-3.6"></path></svg></span></div>
+        <div><span class="psf-avatar">D</span><span class="psf-label">Demo</span></div>
+      </div>
+    </aside>
+
+    <div class="psf-main">
+      <div class="psf-top">
+        <h3 class="psf-title">Procesmodel</h3>
+        <div class="psf-top-right" aria-hidden="true">
+          <span class="psf-alldata"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.8" rx="5.2" ry="1.9"></ellipse><path d="M2.8 3.8v8.4c0 1 2.3 1.9 5.2 1.9s5.2-.9 5.2-1.9V3.8"></path><path d="M2.8 8c0 1 2.3 1.9 5.2 1.9s5.2-.9 5.2-1.9"></path></svg>Alle data</span>
+          <span class="psf-filter"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 2.9h11.2L9.3 8v4.6l-2.6 1.3V8z"></path></svg>Filter</span>
+        </div>
+      </div>
+      <div class="psf-body">
+        <div class="psf-mapwrap">
+          <div class="psf-canvas">
+            <svg class="psf-svg" role="img" aria-label="Procesmodel van het inkoopproces: elke stip is een order die door het proces loopt">
+              <defs>
+                <filter id="psf-sh" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#111115" flood-opacity=".09"/></filter>
+              </defs>
+              <g class="psf-g-edges"></g>
+              <g class="psf-g-dots"></g>
+              <g class="psf-g-nodes"></g>
+              <g class="psf-g-labels"></g>
+            </svg>
+            <div class="psf-tools" role="toolbar" aria-label="Weergave procesmodel">
+              <button type="button" class="psf-tool" data-act="out" aria-label="Uitzoomen"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"></circle><path d="M13.5 13.5l-3.2-3.2M5 7h4"></path></svg></button>
+              <button type="button" class="psf-tool" data-act="fit" aria-label="Passend maken"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="3.2" width="9.6" height="7.6" rx="1.4"></rect><rect x="7" y="8" width="6.6" height="5.2" rx="1.2"></rect></svg></button>
+              <button type="button" class="psf-tool" data-act="in" aria-label="Inzoomen"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"></circle><path d="M13.5 13.5l-3.2-3.2M5 7h4M7 5v4"></path></svg></button>
+              <div class="psf-seg" role="group" aria-label="Overlay">
+                <button type="button" class="psf-tool" data-ov="none" aria-pressed="true" aria-label="Geen overlay"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6"></circle><path d="M4 12l8-8"></path></svg></button>
+                <button type="button" class="psf-tool" data-ov="freq" aria-pressed="false" aria-label="Frequentie"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 2.6v10.8h10.8"></path><path d="M6 11V8.4M9 11V5.4M12 11V7.4"></path></svg></button>
+                <button type="button" class="psf-tool" data-ov="perf" aria-pressed="false" aria-label="Doorlooptijd"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"></circle><path d="M8 4.8V8l2.2 1.4"></path></svg></button>
+              </div>
+              <div class="psf-seg" role="group" aria-label="Richting">
+                <button type="button" class="psf-tool" data-or="h" aria-pressed="false" aria-label="Horizontaal"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M5 5.5 2.5 8 5 10.5M11 5.5 13.5 8 11 10.5"></path></svg></button>
+                <button type="button" class="psf-tool" data-or="v" aria-pressed="true" aria-label="Verticaal"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M5.5 5 8 2.5 10.5 5M5.5 11 8 13.5 10.5 11"></path></svg></button>
+              </div>
+            </div>
+            <div class="psf-hint" aria-hidden="true"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M5 5.5 2.5 8 5 10.5M11 5.5 13.5 8 11 10.5"></path></svg>Veeg om het hele proces te zien</div>
+          </div>
+          <div class="psf-kpis">
+            <div class="psf-kpi"><b data-k="dur">37d</b><span>Gem. doorlooptijd</span></div>
+            <div class="psf-kpi"><b data-k="cases">18k</b><span>#Cases</span></div>
+            <div class="psf-kpi"><b data-k="share">28%</b><span>Cases in beeld</span></div>
+            <div class="psf-kpi"><b data-k="rework">0%</b><span>Rework</span></div>
+            <button type="button" class="psf-play" aria-pressed="false"><span class="psf-play-ic"><svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 3.6v8.8M10.4 3.6v8.8"></path></svg></span><span class="psf-play-t">Pauzeer</span></button>
+          </div>
+        </div>
+
+        <div class="psf-panel">
+          <h4 class="psf-h">Varianten</h4>
+          <div class="psf-row" style="margin-top:4px"><label class="psf-small" for="psf-range">Topvarianten</label><span class="psf-n" data-k="topn">1 / 100</span></div>
+          <input id="psf-range" class="psf-range" type="range" min="1" max="100" step="1" value="1">
+          <div class="psf-row"><span class="psf-small" data-k="cutoff">Volgt de cutoff</span><button type="button" class="psf-reset" disabled>Reset</button></div>
+          <h4 class="psf-h psf-display">Weergave</h4>
+          <div class="psf-toggles">
+            <button type="button" class="psf-toggle" role="switch" aria-checked="true" data-tg="dur"><span class="psf-switch"></span><span>Doorlooptijden tonen</span></button>
+            <button type="button" class="psf-toggle" role="switch" aria-checked="true" data-tg="conf"><span class="psf-switch"></span><span>Conformiteit markeren</span></button>
+            <button type="button" class="psf-toggle is-bn" role="switch" aria-checked="false" data-tg="bn"><span class="psf-switch"></span><span>Knelpunt tonen</span></button>
+          </div>
+          <ul class="psf-list" aria-label="Varianten"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="psf-caption">Interactief voorbeeld met fictieve data. Illustratie, geen schermafbeelding van het platform.</p>
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-psf]');
+  if (!root || root.__psf) return;
+  root.__psf = true;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var VARIANTS = [{"s":"SABCDEFZ","n":18420,"name":"Standaard (hoofdroute)"},{"s":"SABHCDEFZ","n":7960,"name":"Prijswijziging"},{"s":"SBCDEFZ","n":5880,"name":"Zonder inkoopaanvraag"},{"s":"SABCKDEFZ","n":3870,"name":"Met leveringsbericht"},{"s":"SABCDEIFZ","n":2940,"name":"Factuur geblokkeerd"},{"s":"SABCJZ","n":2310,"name":"Orderregel verwijderd"},{"s":"SGBCDEFZ","n":1950,"name":"Factuur vóór order"},{"s":"SABDEFZ","n":1310,"name":"Zonder orderbevestiging"},{"s":"SBHCDEFZ","n":1110,"name":"Zonder inkoopaanvraag, prijswijziging"},{"s":"SABHBHCDEFZ","n":980,"name":"2× prijswijziging"},{"s":"SBCKDEFZ","n":880,"name":"Zonder inkoopaanvraag, met leveringsbericht"},{"s":"SABHCKDEFZ","n":790,"name":"Prijswijziging, met leveringsbericht"},{"s":"SGBHCDEFZ","n":720,"name":"Factuur vóór order, prijswijziging"},{"s":"SBCDEIFZ","n":660,"name":"Zonder inkoopaanvraag, factuur geblokkeerd"},{"s":"SABHCDEIFZ","n":610,"name":"Prijswijziging, factuur geblokkeerd"},{"s":"SBDEFZ","n":570,"name":"Zonder inkoopaanvraag, zonder orderbevestiging"},{"s":"SABHBDEFZ","n":530,"name":"Prijswijziging, zonder orderbevestiging"},{"s":"SGBCKDEFZ","n":490,"name":"Factuur vóór order, met leveringsbericht"},{"s":"SABCDEIEIFZ","n":460,"name":"2× factuur geblokkeerd"},{"s":"SBCJZ","n":430,"name":"Zonder inkoopaanvraag, orderregel verwijderd"},{"s":"SABHCJZ","n":410,"name":"Prijswijziging, orderregel verwijderd"},{"s":"SBHBHCDEFZ","n":390,"name":"Zonder inkoopaanvraag, 2× prijswijziging"},{"s":"SABCKDEIFZ","n":370,"name":"Met leveringsbericht, factuur geblokkeerd"},{"s":"SGBCDEIFZ","n":350,"name":"Factuur vóór order, factuur geblokkeerd"},{"s":"SABHBHBHCDEFZ","n":330,"name":"3× prijswijziging"},{"s":"SBHCKDEFZ","n":320,"name":"Zonder inkoopaanvraag, prijswijziging, met leveringsbericht"},{"s":"SGBDEFZ","n":300,"name":"Factuur vóór order, zonder orderbevestiging"},{"s":"SABHBHCKDEFZ","n":290,"name":"2× prijswijziging, met leveringsbericht"},{"s":"SGBCJZ","n":280,"name":"Factuur vóór order, orderregel verwijderd"},{"s":"SABDEIFZ","n":270,"name":"Zonder orderbevestiging, factuur geblokkeerd"},{"s":"SGBHBHCDEFZ","n":260,"name":"Factuur vóór order, 2× prijswijziging"},{"s":"SBHCDEIFZ","n":250,"name":"Zonder inkoopaanvraag, prijswijziging, factuur geblokkeerd"},{"s":"SABHBHCDEIFZ","n":240,"name":"2× prijswijziging, factuur geblokkeerd"},{"s":"SBHBDEFZ","n":230,"name":"Zonder inkoopaanvraag, prijswijziging, zonder orderbevestiging"},{"s":"SBCDEIEIFZ","n":220,"name":"Zonder inkoopaanvraag, 2× factuur geblokkeerd"},{"s":"SGBHCKDEFZ","n":220,"name":"Factuur vóór order, prijswijziging, met leveringsbericht"},{"s":"SABHCDEIEIFZ","n":210,"name":"Prijswijziging, 2× factuur geblokkeerd"},{"s":"SABHBHBDEFZ","n":200,"name":"2× prijswijziging, zonder orderbevestiging"},{"s":"SBHCJZ","n":200,"name":"Zonder inkoopaanvraag, prijswijziging, orderregel verwijderd"},{"s":"SBCKDEIFZ","n":190,"name":"Zonder inkoopaanvraag, met leveringsbericht, factuur geblokkeerd"},{"s":"SABHBHCJZ","n":190,"name":"2× prijswijziging, orderregel verwijderd"},{"s":"SABHCKDEIFZ","n":180,"name":"Prijswijziging, met leveringsbericht, factuur geblokkeerd"},{"s":"SGBHCDEIFZ","n":180,"name":"Factuur vóór order, prijswijziging, factuur geblokkeerd"},{"s":"SBHBHBHCDEFZ","n":170,"name":"Zonder inkoopaanvraag, 3× prijswijziging"},{"s":"SABCKDEIEIFZ","n":170,"name":"Met leveringsbericht, 2× factuur geblokkeerd"},{"s":"SGBHBDEFZ","n":160,"name":"Factuur vóór order, prijswijziging, zonder orderbevestiging"},{"s":"SGBCDEIEIFZ","n":160,"name":"Factuur vóór order, 2× factuur geblokkeerd"},{"s":"SBHBHCKDEFZ","n":150,"name":"Zonder inkoopaanvraag, 2× prijswijziging, met leveringsbericht"},{"s":"SGBHCJZ","n":150,"name":"Factuur vóór order, prijswijziging, orderregel verwijderd"},{"s":"SBDEIFZ","n":150,"name":"Zonder inkoopaanvraag, zonder orderbevestiging, factuur geblokkeerd"},{"s":"SABHBDEIFZ","n":140,"name":"Prijswijziging, zonder orderbevestiging, factuur geblokkeerd"},{"s":"SGBCKDEIFZ","n":140,"name":"Factuur vóór order, met leveringsbericht, factuur geblokkeerd"},{"s":"SABHBHBHCKDEFZ","n":140,"name":"3× prijswijziging, met leveringsbericht"},{"s":"SBHBHCDEIFZ","n":130,"name":"Zonder inkoopaanvraag, 2× prijswijziging, factuur geblokkeerd"},{"s":"SABDEIEIFZ","n":130,"name":"Zonder orderbevestiging, 2× factuur geblokkeerd"},{"s":"SGBHBHBHCDEFZ","n":130,"name":"Factuur vóór order, 3× prijswijziging"},{"s":"SBHCDEIEIFZ","n":130,"name":"Zonder inkoopaanvraag, prijswijziging, 2× factuur geblokkeerd"},{"s":"SBHBHBDEFZ","n":120,"name":"Zonder inkoopaanvraag, 2× prijswijziging, zonder orderbevestiging"},{"s":"SGBHBHCKDEFZ","n":120,"name":"Factuur vóór order, 2× prijswijziging, met leveringsbericht"},{"s":"SABHBHBHCDEIFZ","n":120,"name":"3× prijswijziging, factuur geblokkeerd"},{"s":"SABHBHCDEIEIFZ","n":120,"name":"2× prijswijziging, 2× factuur geblokkeerd"},{"s":"SBHBHCJZ","n":110,"name":"Zonder inkoopaanvraag, 2× prijswijziging, orderregel verwijderd"},{"s":"SBHCKDEIFZ","n":110,"name":"Zonder inkoopaanvraag, prijswijziging, met leveringsbericht, factuur geblokkeerd"},{"s":"SGBDEIFZ","n":110,"name":"Factuur vóór order, zonder orderbevestiging, factuur geblokkeerd"},{"s":"SABHBHCKDEIFZ","n":110,"name":"2× prijswijziging, met leveringsbericht, factuur geblokkeerd"},{"s":"SABHBHBHBDEFZ","n":110,"name":"3× prijswijziging, zonder orderbevestiging"},{"s":"SGBHBHCDEIFZ","n":100,"name":"Factuur vóór order, 2× prijswijziging, factuur geblokkeerd"},{"s":"SBCKDEIEIFZ","n":100,"name":"Zonder inkoopaanvraag, met leveringsbericht, 2× factuur geblokkeerd"},{"s":"SABHBHBHCJZ","n":100,"name":"3× prijswijziging, orderregel verwijderd"},{"s":"SABHCKDEIEIFZ","n":100,"name":"Prijswijziging, met leveringsbericht, 2× factuur geblokkeerd"},{"s":"SGBHCDEIEIFZ","n":100,"name":"Factuur vóór order, prijswijziging, 2× factuur geblokkeerd"},{"s":"SGBHBHBDEFZ","n":100,"name":"Factuur vóór order, 2× prijswijziging, zonder orderbevestiging"},{"s":"SBHBDEIFZ","n":90,"name":"Zonder inkoopaanvraag, prijswijziging, zonder orderbevestiging, factuur geblokkeerd"},{"s":"SGBHBHCJZ","n":90,"name":"Factuur vóór order, 2× prijswijziging, orderregel verwijderd"},{"s":"SGBHCKDEIFZ","n":90,"name":"Factuur vóór order, prijswijziging, met leveringsbericht, factuur geblokkeerd"},{"s":"SABHBHBDEIFZ","n":90,"name":"2× prijswijziging, zonder orderbevestiging, factuur geblokkeerd"},{"s":"SBHBHBHCKDEFZ","n":90,"name":"Zonder inkoopaanvraag, 3× prijswijziging, met leveringsbericht"},{"s":"SBDEIEIFZ","n":90,"name":"Zonder inkoopaanvraag, zonder orderbevestiging, 2× factuur geblokkeerd"},{"s":"SABHBDEIEIFZ","n":90,"name":"Prijswijziging, zonder orderbevestiging, 2× factuur geblokkeerd"},{"s":"SGBCKDEIEIFZ","n":80,"name":"Factuur vóór order, met leveringsbericht, 2× factuur geblokkeerd"},{"s":"SBHBHCDEIEIFZ","n":80,"name":"Zonder inkoopaanvraag, 2× prijswijziging, 2× factuur geblokkeerd"},{"s":"SBHBHBHCDEIFZ","n":80,"name":"Zonder inkoopaanvraag, 3× prijswijziging, factuur geblokkeerd"},{"s":"SGBHBDEIFZ","n":80,"name":"Factuur vóór order, prijswijziging, zonder orderbevestiging, factuur geblokkeerd"},{"s":"SBHBHCKDEIFZ","n":80,"name":"Zonder inkoopaanvraag, 2× prijswijziging, met leveringsbericht, factuur geblokkeerd"},{"s":"SBHBHBHBDEFZ","n":80,"name":"Zonder inkoopaanvraag, 3× prijswijziging, zonder orderbevestiging"},{"s":"SGBHBHBHCKDEFZ","n":80,"name":"Factuur vóór order, 3× prijswijziging, met leveringsbericht"},{"s":"SABHBHBHCDEIEIFZ","n":80,"name":"3× prijswijziging, 2× factuur geblokkeerd"},{"s":"SBHBHBHCJZ","n":80,"name":"Zonder inkoopaanvraag, 3× prijswijziging, orderregel verwijderd"},{"s":"SBHCKDEIEIFZ","n":70,"name":"Zonder inkoopaanvraag, prijswijziging, met leveringsbericht, 2× factuur geblokkeerd"},{"s":"SGBDEIEIFZ","n":70,"name":"Factuur vóór order, zonder orderbevestiging, 2× factuur geblokkeerd"},{"s":"SABHBHCKDEIEIFZ","n":70,"name":"2× prijswijziging, met leveringsbericht, 2× factuur geblokkeerd"},{"s":"SABHBHBHCKDEIFZ","n":70,"name":"3× prijswijziging, met leveringsbericht, factuur geblokkeerd"},{"s":"SGBHBHCDEIEIFZ","n":70,"name":"Factuur vóór order, 2× prijswijziging, 2× factuur geblokkeerd"},{"s":"SGBHBHBHCDEIFZ","n":70,"name":"Factuur vóór order, 3× prijswijziging, factuur geblokkeerd"},{"s":"SBHBHBDEIFZ","n":70,"name":"Zonder inkoopaanvraag, 2× prijswijziging, zonder orderbevestiging, factuur geblokkeerd"},{"s":"SGBHBHCKDEIFZ","n":70,"name":"Factuur vóór order, 2× prijswijziging, met leveringsbericht, factuur geblokkeerd"},{"s":"SGBHBHBHBDEFZ","n":70,"name":"Factuur vóór order, 3× prijswijziging, zonder orderbevestiging"},{"s":"SBHBDEIEIFZ","n":70,"name":"Zonder inkoopaanvraag, prijswijziging, zonder orderbevestiging, 2× factuur geblokkeerd"},{"s":"SGBHBHBHCJZ","n":70,"name":"Factuur vóór order, 3× prijswijziging, orderregel verwijderd"},{"s":"SGBHCKDEIEIFZ","n":70,"name":"Factuur vóór order, prijswijziging, met leveringsbericht, 2× factuur geblokkeerd"}];
+  var TOTAL = VARIANTS.reduce(function (a, v) { return a + v.n; }, 0);
+
+  // activities: layer = step along the flow, lane = position across it
+  var NODES = {
+    S: { t: 'Start', layer: 0, lane: 0, pill: true, ok: true },
+    A: { t: 'Inkoopaanvraag aangemaakt', layer: 1, lane: 0, ok: true },
+    G: { t: 'Leverancier maakt factuur', layer: 1, lane: -1, ok: false },
+    B: { t: 'Inkooporder aangemaakt', layer: 2, lane: 0, ok: true },
+    H: { t: 'Prijs gewijzigd', layer: 2, lane: -1, ok: false },
+    C: { t: 'Orderbevestiging ontvangen', layer: 3, lane: 0, ok: true },
+    K: { t: 'Leveringsbericht ontvangen', layer: 3, lane: 1, ok: true },
+    D: { t: 'Goederenontvangst geboekt', layer: 4, lane: 0, ok: true },
+    J: { t: 'Orderregel verwijderd', layer: 4.5, lane: 1, ok: false },
+    E: { t: 'Factuurontvangst geboekt', layer: 5, lane: 0, ok: true },
+    I: { t: 'Factuur geblokkeerd', layer: 5, lane: -1, ok: false },
+    F: { t: 'Factuur vereffend', layer: 6, lane: 0, ok: true },
+    Z: { t: 'Einde', layer: 7, lane: 0, pill: true, ok: true }
+  };
+  // [from, to, kind, options, average days]
+  var EDGE_DEFS = [
+    ['S', 'A', 'flow', {}, 0], ['A', 'B', 'flow', {}, 2.1], ['B', 'C', 'flow', {}, 2.8], ['C', 'D', 'flow', {}, 6.2],
+    ['D', 'E', 'flow', {}, 14.2], ['E', 'F', 'flow', {}, 11.8], ['F', 'Z', 'flow', {}, 0],
+    ['S', 'B', 'det', { ef: 0.36, nf: 0.36, via: 0.7 }, 0],
+    ['S', 'G', 'flow', { ef: -0.36 }, 0], ['G', 'B', 'flow', { nf: -0.36 }, 6.5],
+    ['B', 'H', 'lat', { af: -0.45 }, 1.6], ['H', 'B', 'lat', { af: 0.45 }, 2.2], ['H', 'C', 'flow', { nf: -0.36 }, 3.9],
+    ['C', 'K', 'lat', { af: 0 }, 4.1], ['K', 'D', 'flow', { nf: 0.36 }, 2.3],
+    ['C', 'J', 'flow', { ef: 0.36 }, 9.7], ['J', 'Z', 'corner', { lt: 0.32 }, 0],
+    ['E', 'I', 'lat', { af: -0.45 }, 3.0], ['I', 'E', 'lat', { af: 0.45 }, 2.6], ['I', 'F', 'flow', { nf: -0.36 }, 16.5],
+    ['B', 'D', 'det', { ef: -0.5, nf: -0.5, via: -0.7 }, 8.4]
+  ];
+  var BOTTLENECK = 'D>E';
+  var GEO = {
+    v: { layer: 76, lane: 262, along: 38, across: 192, pAlong: 26, pAcross: 76 },
+    h: { layer: 230, lane: 74, along: 192, across: 38, pAlong: 76, pAcross: 26 }
+  };
+  var NODE_W = 192, NODE_H = 38, PILL_W = 76, PILL_H = 26;
+
+  var q = function (s) { return root.querySelector(s); };
+  var svg = q('.psf-svg'), gEdges = q('.psf-g-edges'), gDots = q('.psf-g-dots'), gNodes = q('.psf-g-nodes'), gLabels = q('.psf-g-labels');
+  var canvas = q('.psf-canvas'), range = q('.psf-range'), list = q('.psf-list'), resetBtn = q('.psf-reset');
+  var side = q('.psf-side'), playBtn = q('.psf-play');
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmtInt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function fmtK(n) {
+    if (n >= 10000) return Math.round(n / 1000) + 'k';
+    if (n >= 1000) return (Math.round(n / 100) / 10).toString().replace('.', ',') + 'k';
+    return String(Math.round(n));
+  }
+
+  // ---------- state ----------
+  var orient = 'v', overlay = 'none', showDur = true, showConf = true, showBn = false;
+  var topN = 1, selected = new Set([0]), custom = false;
+  var running = true, visible = true, inView = true, pageOn = true, raf = 0, last = 0;
+  var view = { cx: 0, cy: 0, s: 1 }, autoFit = true, mode = 'wide', userCollapsed = null;
+  var edgeStats = {}, nodeStats = {}, share = 0;
+
+  // ---------- model ----------
+  var EDGES = {};
+  EDGE_DEFS.forEach(function (d) {
+    EDGES[d[0] + '>' + d[1]] = { key: d[0] + '>' + d[1], from: d[0], to: d[1], kind: d[2], o: d[3], days: d[4] };
+  });
+  VARIANTS.forEach(function (v) {
+    v.seq = v.s.split('');
+    v.days = 0; v.rework = new Set(v.seq).size < v.seq.length;
+    for (var i = 0; i < v.seq.length - 1; i++) v.days += EDGES[v.seq[i] + '>' + v.seq[i + 1]].days;
+  });
+
+  // ---------- geometry ----------
+  function ng(id) {
+    var n = NODES[id], o = GEO[orient];
+    return { u: n.layer * o.layer, v: n.lane * o.lane,
+      A: (n.pill ? o.pAlong : o.along) / 2, C: (n.pill ? o.pAcross : o.across) / 2 };
+  }
+  function xy(u, v) { return orient === 'v' ? [v, u] : [u, v]; }
+  function segs(e) {
+    var s = ng(e.from), t = ng(e.to), o = e.o, L = GEO[orient].lane;
+    if (e.kind === 'flow') {
+      var p0 = [s.u + s.A, s.v + (o.ef || 0) * s.C], p3 = [t.u - t.A, t.v + (o.nf || 0) * t.C], du = p3[0] - p0[0];
+      return [[p0, [p0[0] + du * 0.5, p0[1]], [p3[0] - du * 0.5, p3[1]], p3]];
+    }
+    if (e.kind === 'lat') {
+      var sg = t.v > s.v ? 1 : -1;
+      var a0 = [s.u + o.af * s.A, s.v + sg * s.C], a3 = [t.u + o.af * t.A, t.v - sg * t.C];
+      return [[a0, a0, a3, a3]];
+    }
+    if (e.kind === 'det') {
+      var d0 = [s.u + s.A, s.v + o.ef * s.C], w = [(s.u + t.u) / 2, o.via * L], d3 = [t.u - t.A, t.v + o.nf * t.C];
+      var k1 = (w[0] - d0[0]) * 0.55, k2 = (d3[0] - w[0]) * 0.55;
+      return [[d0, [d0[0] + k1, d0[1]], [w[0] - k1, w[1]], w], [w, [w[0] + k2, w[1]], [d3[0] - k2, d3[1]], d3]];
+    }
+    var sgn = s.v > t.v ? 1 : -1;
+    var c0 = [s.u + s.A, s.v], c3 = [t.u, t.v + sgn * t.C], cc = [c3[0], c0[1]];
+    return [[c0, cc, cc, c3]];
+  }
+  function pathD(sg) {
+    var d = '';
+    sg.forEach(function (c, i) {
+      var p = c.map(function (pt) { return xy(pt[0], pt[1]); });
+      if (i === 0) d += 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+      d += 'C' + p[1][0].toFixed(1) + ' ' + p[1][1].toFixed(1) + ' ' + p[2][0].toFixed(1) + ' ' + p[2][1].toFixed(1) + ' ' + p[3][0].toFixed(1) + ' ' + p[3][1].toFixed(1);
+    });
+    return d;
+  }
+
+  // ---------- build svg ----------
+  var edgeEls = {}, nodeEls = {}, labelEls = {}, bnPill, titles = [];
+  function fitTitles() {
+    titles.forEach(function (p) {
+      var t = p[0]; t.style.fontSize = '';
+      var w = t.getComputedTextLength ? t.getComputedTextLength() : 0;
+      if (w > p[1]) t.style.fontSize = Math.max(8.5, 10.5 * p[1] / w).toFixed(2) + 'px';
+    });
+  }
+  function build() {
+    gEdges.textContent = ''; gNodes.textContent = ''; gLabels.textContent = '';
+    Object.keys(EDGES).forEach(function (k) {
+      var e = EDGES[k], g = el('g', { 'class': 'psf-edge' + (k === BOTTLENECK ? ' is-bn' : '') }, gEdges);
+      var p = el('path', { 'class': 'psf-e', d: pathD(segs(e)) }, g);
+      var ah = el('polygon', { 'class': 'psf-ah' }, g);
+      edgeEls[k] = { g: g, path: p, ah: ah, len: p.getTotalLength() };
+      placeArrow(k);
+      var lg = el('g', { 'class': 'psf-lbl' + (k === BOTTLENECK ? ' is-bn' : '') }, gLabels);
+      var cp = el('g', { 'class': 'psf-pill' }, lg);
+      var cr = el('rect', { height: 13, rx: 3 }, cp), ct = el('text', { y: 9.4, 'text-anchor': 'middle' }, cp);
+      var dp = null, dr = null, dt = null;
+      if (e.days > 0) {
+        dp = el('g', { 'class': 'psf-pill psf-dur' }, lg);
+        dr = el('rect', { height: 13, rx: 3 }, dp);
+        el('circle', { 'class': 'psf-clk', cx: 6.5, cy: 6.5, r: 3 }, dp);
+        el('path', { 'class': 'psf-clk', d: 'M6.5 5v1.7l1.1.7' }, dp);
+        dt = el('text', { x: 11.5, y: 9.4 }, dp);
+        dt.textContent = Math.round(e.days) + 'd';
+      }
+      labelEls[k] = { g: lg, cp: cp, cr: cr, ct: ct, dp: dp, dr: dr, dt: dt };
+    });
+    bnPill = el('g', { 'class': 'psf-bnp' }, gLabels);
+    el('rect', { height: 17, rx: 4, width: 128 }, bnPill);
+    var bt = el('text', { x: 64, y: 12, 'text-anchor': 'middle' }, bnPill);
+    bt.textContent = 'Knelpunt · Ø 14,2 dagen';
+
+    Object.keys(NODES).forEach(function (id) {
+      var n = NODES[id], g = el('g', { 'class': 'psf-node' }, gNodes), w = n.pill ? PILL_W : NODE_W, h = n.pill ? PILL_H : NODE_H;
+      el('rect', { 'class': 'psf-box', width: w, height: h, rx: 3, filter: 'url(#psf-sh)' }, g);
+      var cnt = null;
+      if (n.pill) {
+        var tt = el('text', { 'class': 'psf-t', x: 14, y: 17 }, g); tt.textContent = n.t;
+        el('circle', { 'class': 'psf-status', cx: w - 14, cy: 13, r: 3, fill: n.ok ? '#22c55e' : '#ff3e43' }, g);
+      } else {
+        var t1 = el('text', { 'class': 'psf-t', x: 9, y: 13.2 }, g); t1.textContent = n.t; titles.push([t1, w - 30]);
+        el('circle', { 'class': 'psf-status', cx: w - 11, cy: 9.5, r: 3, fill: n.ok ? '#22c55e' : '#ff3e43' }, g);
+        el('line', { 'class': 'psf-divl', x1: 0, x2: w, y1: 19.5, y2: 19.5 }, g);
+        var t2 = el('text', { 'class': 'psf-c', x: 9, y: 32 }, g); t2.textContent = 'Aantal';
+        cnt = el('text', { 'class': 'psf-c', x: w - 9, y: 32, 'text-anchor': 'end' }, g);
+      }
+      nodeEls[id] = { g: g, w: w, h: h, cnt: cnt };
+    });
+    layout();
+  }
+  function placeArrow(k) {
+    var E = edgeEls[k], L = E.len, a = E.path.getPointAtLength(L), b = E.path.getPointAtLength(Math.max(0, L - 2));
+    var dx = a.x - b.x, dy = a.y - b.y, m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+    var bx = a.x - dx * 6.5, by = a.y - dy * 6.5;
+    E.ah.setAttribute('points', [a.x, a.y, bx - dy * 3.2, by + dx * 3.2, bx + dy * 3.2, by - dx * 3.2].map(function (v) { return v.toFixed(1); }).join(' '));
+  }
+  function layout() {
+    Object.keys(NODES).forEach(function (id) {
+      var g = ng(id), p = xy(g.u, g.v), N = nodeEls[id];
+      N.g.setAttribute('transform', 'translate(' + (p[0] - N.w / 2).toFixed(1) + ' ' + (p[1] - N.h / 2).toFixed(1) + ')');
+    });
+    Object.keys(EDGES).forEach(function (k) {
+      var E = edgeEls[k];
+      E.path.setAttribute('d', pathD(segs(EDGES[k])));
+      var oldLen = E.len; E.len = E.path.getTotalLength();
+      if (oldLen && dots) dots.forEach(function (d) { if (d.k === k) d.pos *= E.len / oldLen; });
+      placeArrow(k);
+    });
+    placeLabels();
+  }
+  function placeLabels() {
+    Object.keys(EDGES).forEach(function (k) {
+      var e = EDGES[k], E = edgeEls[k], Lb = labelEls[k];
+      var pt = E.path.getPointAtLength(E.len * (e.o.lt || 0.5));
+      var cw = Lb.ct.textContent.length * 5.2 + 9;
+      Lb.cr.setAttribute('width', cw.toFixed(1)); Lb.ct.setAttribute('x', (cw / 2).toFixed(1));
+      var dw = Lb.dp ? Lb.dt.textContent.length * 5.2 + 17 : 0, gap = Lb.dp ? 3 : 0, tot = cw + gap + dw;
+      var cx, cy, dx, dy, lat = e.kind === 'lat', up = lat && (e.o.af || 0) <= 0;
+      if (orient === 'v') {
+        if (lat) { cx = pt.x - tot / 2; cy = up ? pt.y - 17 : pt.y + 4; }
+        else { cx = pt.x + 7; cy = pt.y - 6.5; }
+        dx = cx + cw + gap; dy = cy;
+      } else {
+        if (lat) { cx = up ? pt.x - tot - 5 : pt.x + 5; cy = pt.y - 6.5; dx = cx + cw + gap; dy = cy; }
+        else { cx = pt.x - cw / 2; cy = pt.y - 18; dx = pt.x - dw / 2; dy = pt.y + 5; }
+      }
+      Lb.cp.setAttribute('transform', 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')');
+      if (Lb.dp) {
+        Lb.dr.setAttribute('width', dw.toFixed(1));
+        Lb.dp.setAttribute('transform', 'translate(' + dx.toFixed(1) + ' ' + dy.toFixed(1) + ')');
+      }
+      if (k === BOTTLENECK) {
+        var bw = 128, bx = orient === 'v' ? pt.x + 10 : pt.x - bw / 2, by = orient === 'v' ? pt.y - 8.5 : pt.y + 9;
+        bnPill.setAttribute('transform', 'translate(' + bx.toFixed(1) + ' ' + by.toFixed(1) + ')');
+      }
+    });
+  }
+  function bounds() {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    Object.keys(NODES).forEach(function (id) {
+      var g = ng(id), p = xy(g.u, g.v), N = nodeEls[id];
+      x0 = Math.min(x0, p[0] - N.w / 2); x1 = Math.max(x1, p[0] + N.w / 2);
+      y0 = Math.min(y0, p[1] - N.h / 2); y1 = Math.max(y1, p[1] + N.h / 2);
+    });
+    return { x0: x0 - 18, y0: y0 - 18, x1: x1 + 18, y1: y1 + 18 };
+  }
+
+  // ---------- view ----------
+  function size() { return { w: canvas.clientWidth || 1, h: canvas.clientHeight || 1 }; }
+  function fit() {
+    var b = bounds(), sz = size(), pad = 16;
+    var top = 54, bot = mode === 'mobile' ? 46 : pad;
+    var s = Math.min((sz.w - pad * 2) / (b.x1 - b.x0), (sz.h - top - bot) / (b.y1 - b.y0));
+    s = Math.min(s, 1.15);
+    if (mode === 'mobile') s = Math.max(s, orient === 'v' ? 0.62 : 0.5);
+    view.s = s;
+    view.cx = (b.x0 + b.x1) / 2;
+    view.cy = (b.y0 + b.y1) / 2 - (top - bot) / 2 / s;
+    if (mode === 'mobile' && orient === 'v') view.cx = 0;
+    autoFit = true;
+    applyView();
+  }
+  function applyView() {
+    var sz = size(), w = sz.w / view.s, h = sz.h / view.s;
+    svg.setAttribute('viewBox', (view.cx - w / 2).toFixed(1) + ' ' + (view.cy - h / 2).toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1));
+    dotR = (2.2 + 1.2 * Math.min(1, view.s)) / view.s;
+    dots.forEach(function (d) { d.el.setAttribute('r', dotR.toFixed(2)); d.el.setAttribute('stroke-width', (dotR * 0.3).toFixed(2)); });
+  }
+  function zoom(f) { view.s = Math.min(2.5, Math.max(0.25, view.s * f)); autoFit = false; applyView(); }
+
+  // ---------- selection ----------
+  function recompute() {
+    var cases = 0, durSum = 0, rw = 0;
+    edgeStats = {}; nodeStats = {};
+    selected.forEach(function (i) {
+      var v = VARIANTS[i];
+      cases += v.n; durSum += v.n * v.days; if (v.rework) rw += v.n;
+      v.seq.forEach(function (a) { nodeStats[a] = (nodeStats[a] || 0) + v.n; });
+      for (var j = 0; j < v.seq.length - 1; j++) {
+        var k = v.seq[j] + '>' + v.seq[j + 1];
+        edgeStats[k] = (edgeStats[k] || 0) + v.n;
+      }
+    });
+    share = cases / TOTAL;
+    var maxE = 0; Object.keys(edgeStats).forEach(function (k) { maxE = Math.max(maxE, edgeStats[k]); });
+    Object.keys(EDGES).forEach(function (k) {
+      var on = !!edgeStats[k], E = edgeEls[k], Lb = labelEls[k];
+      E.g.classList.toggle('is-off', !on); Lb.g.classList.toggle('is-off', !on);
+      if (on) Lb.ct.textContent = fmtK(edgeStats[k]);
+      var w = 1.3, c = '';
+      if (overlay === 'freq' && on) w = 1.2 + 5.2 * edgeStats[k] / maxE;
+      if (overlay === 'perf') { var d = EDGES[k].days; c = d >= 12 ? '#e5484d' : d >= 8 ? '#f08a3c' : d >= 4 ? '#f5b14c' : ''; w = c ? 2.2 : 1.3; }
+      E.path.style.strokeWidth = w; E.path.style.stroke = c; E.ah.style.fill = c;
+    });
+    var bnOn = !!edgeStats[BOTTLENECK];
+    bnPill.style.opacity = bnOn ? '' : '0';
+    Object.keys(NODES).forEach(function (id) {
+      var N = nodeEls[id], on = !!nodeStats[id];
+      N.g.classList.toggle('is-off', !on);
+      if (N.cnt) N.cnt.textContent = on ? fmtK(nodeStats[id]) : '0';
+    });
+    placeLabels();
+    setK('dur', cases ? Math.round(durSum / cases) + 'd' : '0d');
+    setK('cases', fmtK(cases));
+    setK('share', Math.round(share * 100) + '%');
+    setK('rework', cases ? Math.round(rw / cases * 100) + '%' : '0%');
+    setK('topn', topN + ' / ' + VARIANTS.length);
+    setK('cutoff', custom ? 'Eigen selectie' : 'Volgt de cutoff');
+    resetBtn.disabled = !custom;
+    range.value = topN;
+    range.style.setProperty('--p', ((topN - 1) / (VARIANTS.length - 1) * 100).toFixed(2) + '%');
+    rows.forEach(function (r, i) { var on = selected.has(i); r.li.classList.toggle('is-on', on); r.cb.checked = on; });
+    dots.forEach(function (d) { if (!selected.has(d.vi) && !d.dead) { d.dead = true; var j = queue.indexOf(d); if (j >= 0) queue.splice(j, 1); } });
+  }
+  function setK(k, v) { var e = root.querySelector('[data-k="' + k + '"]'); if (e) e.textContent = v; }
+  function setTop(n) {
+    topN = n; selected = new Set(); for (var i = 0; i < n; i++) selected.add(i);
+    custom = false; recompute();
+  }
+
+  // ---------- variant list ----------
+  var rows = [], maxN = VARIANTS[0].n;
+  VARIANTS.forEach(function (v, i) {
+    var li = document.createElement('li'); li.className = 'psf-var';
+    li.title = '#' + i + ' · ' + v.name + ' · ' + fmtInt(v.n) + ' cases';
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'psf-check';
+    cb.setAttribute('aria-label', 'Variant ' + i + ': ' + v.name + ', ' + fmtInt(v.n) + ' cases');
+    var id = document.createElement('span'); id.className = 'psf-vid'; id.textContent = '#' + i;
+    var bar = document.createElement('span'); bar.className = 'psf-bar';
+    var fill = document.createElement('i'); fill.style.width = Math.max(1.5, v.n / maxN * 100).toFixed(1) + '%'; bar.appendChild(fill);
+    var cnt = document.createElement('span'); cnt.className = 'psf-cnt'; cnt.textContent = fmtInt(v.n);
+    li.appendChild(cb); li.appendChild(id); li.appendChild(bar); li.appendChild(cnt);
+    list.appendChild(li);
+    li.addEventListener('click', function (ev) { if (ev.target !== cb) { cb.checked = !cb.checked; onCheck(i, cb.checked); } });
+    cb.addEventListener('change', function () { onCheck(i, cb.checked); });
+    li.addEventListener('mouseenter', function () { highlight(i); });
+    li.addEventListener('mouseleave', function () { highlight(-1); });
+    cb.addEventListener('focus', function () { highlight(i); });
+    cb.addEventListener('blur', function () { highlight(-1); });
+    rows.push({ li: li, cb: cb });
+  });
+  function onCheck(i, on) {
+    if (on) selected.add(i); else selected.delete(i);
+    var same = selected.size === topN;
+    if (same) for (var j = 0; j < topN; j++) if (!selected.has(j)) { same = false; break; }
+    custom = !same;
+    recompute();
+  }
+  var hlIndex = -1;
+  function highlight(i) {
+    hlIndex = i;
+    svg.classList.toggle('is-hl', i >= 0);
+    rows.forEach(function (r, j) { r.li.classList.toggle('is-hover', j === i); });
+    var es = {}, ns = {};
+    if (i >= 0) { var s = VARIANTS[i].seq; s.forEach(function (a) { ns[a] = 1; }); for (var j = 0; j < s.length - 1; j++) es[s[j] + '>' + s[j + 1]] = 1; }
+    Object.keys(EDGES).forEach(function (k) { edgeEls[k].g.classList.toggle('is-hl', !!es[k]); labelEls[k].g.classList.toggle('is-hl', !!es[k]); });
+    Object.keys(NODES).forEach(function (id) { nodeEls[id].g.classList.toggle('is-hl', !!ns[id]); });
+    dots.forEach(function (d) { d.el.classList.toggle('is-hl', d.vi === i); });
+  }
+
+  // ---------- orders (dots) ----------
+  // Every order moves at the same speed. Only at the bottleneck (when shown) do orders wait in line.
+  var SPEED = 64, MAX_DOTS = 40;
+  var dots = [], spawnAcc = 0, dotR = 3.4, queue = [], serveT = 2.4;
+  function pick() {
+    var tot = 0; selected.forEach(function (i) { tot += VARIANTS[i].n; });
+    var r = Math.random() * tot, res = -1;
+    selected.forEach(function (i) { if (res < 0) { r -= VARIANTS[i].n; if (r <= 0) res = i; } });
+    return res;
+  }
+  function nodeTime(id) { return 2 * ng(id).A / SPEED; }
+  function enterEdge(d) {
+    d.k = d.seq[d.i] + '>' + d.seq[d.i + 1]; d.pos = 0;
+    if (d.k === BOTTLENECK) queue.push(d);
+  }
+  function leaveEdge(d) {
+    if (d.k === BOTTLENECK) { var j = queue.indexOf(d); if (j >= 0) queue.splice(j, 1); }
+    d.i++;
+    if (d.i >= d.seq.length - 1) return true;
+    d.dwell = nodeTime(d.seq[d.i]);
+    return false;
+  }
+  function drop(d) {
+    var j = queue.indexOf(d); if (j >= 0) queue.splice(j, 1);
+    var n = dots.indexOf(d); if (n >= 0) dots.splice(n, 1);
+    d.el.remove();
+  }
+  function spawn() {
+    if (!selected.size || dots.length >= MAX_DOTS) return;
+    var vi = pick(); if (vi < 0) return;
+    var c = el('circle', { 'class': 'psf-dot', r: dotR.toFixed(2), 'stroke-width': (dotR * 0.3).toFixed(2) }, gDots);
+    var d = { vi: vi, seq: VARIANTS[vi].seq, i: 0, pos: 0, dwell: 0, el: c, dead: false, fade: 1 };
+    enterEdge(d);
+    if (hlIndex >= 0) c.classList.toggle('is-hl', vi === hlIndex);
+    dots.push(d);
+  }
+  function step(dt) {
+    spawnAcc += dt * (1.0 + 1.0 * share);
+    while (spawnAcc >= 1) { spawnAcc -= 1; spawn(); }
+    var mv = SPEED * dt, done = [];
+    for (var n = 0; n < dots.length; n++) {
+      var d = dots[n];
+      if (d.dead) { d.fade -= dt * 4; if (d.fade <= 0) done.push(d); continue; }
+      if (d.dwell > 0) { d.dwell -= dt; if (d.dwell <= 0) { d.dwell = 0; enterEdge(d); } continue; }
+      if (d.k === BOTTLENECK) continue;
+      var L = edgeEls[d.k].len;
+      d.pos = Math.min(L, d.pos + mv);
+      if (d.pos >= L && leaveEdge(d)) done.push(d);
+    }
+    // bottleneck: same speed, but orders keep their distance and line up before the next step
+    var BL = edgeEls[BOTTLENECK].len, gap = dotR * 2 + 1.5, cap = Math.max(1, Math.floor(BL / gap));
+    for (var j = 0; j < queue.length; j++) {
+      var q2 = queue[j], target = j === 0 ? BL : Math.min(BL, queue[j - 1].pos - gap);
+      if (target > q2.pos) q2.pos = Math.min(target, q2.pos + mv);
+    }
+    if (queue.length && queue[0].pos >= BL) {
+      var front = queue[0], go = !showBn;
+      if (showBn) { serveT -= dt; if (serveT <= 0) { go = true; serveT = queue.length - 1 > cap ? 0.5 : 2.4; } }
+      if (go && leaveEdge(front)) done.push(front);
+    }
+    done.forEach(drop);
+  }
+  function render() {
+    for (var n = 0; n < dots.length; n++) {
+      var d = dots[n], E = edgeEls[d.k];
+      var hide = d.dwell > 0 || (d.k === BOTTLENECK && d.pos < dotR);
+      d.el.style.visibility = hide ? 'hidden' : '';
+      if (hide) continue;
+      var p = E.path.getPointAtLength(Math.min(d.pos, E.len));
+      d.el.setAttribute('cx', p.x.toFixed(1)); d.el.setAttribute('cy', p.y.toFixed(1));
+      d.el.classList.toggle('is-red', showBn && d.k === BOTTLENECK);
+      d.el.style.opacity = d.dead ? Math.max(0, d.fade) : '';
+    }
+  }
+  function loop(ts) {
+    raf = 0;
+    if (!running || !visible) return;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
+    step(dt); render();
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (!raf && running && visible) { last = 0; raf = requestAnimationFrame(loop); } }
+  function setRunning(r) {
+    running = r;
+    playBtn.setAttribute('aria-pressed', r ? 'false' : 'true');
+    q('.psf-play-t').textContent = r ? 'Pauzeer' : 'Afspelen';
+    q('.psf-play-ic').innerHTML = r ? '<svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 3.6v8.8M10.4 3.6v8.8"></path></svg>' : '<svg class="psf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 3.4v9.2L12.4 8z"></path></svg>';
+    if (r) start();
+  }
+
+  // ---------- controls ----------
+  range.addEventListener('input', function () { setTop(parseInt(range.value, 10)); });
+  resetBtn.addEventListener('click', function () { setTop(topN); });
+  root.querySelectorAll('[data-tg]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-checked') !== 'true';
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      var t = b.getAttribute('data-tg');
+      if (t === 'dur') { showDur = on; root.classList.toggle('psf--nodur', !on); }
+      if (t === 'conf') { showConf = on; root.classList.toggle('psf--noconf', !on); }
+      if (t === 'bn') { showBn = on; root.classList.toggle('psf--bn', on); render(); }
+    });
+  });
+  root.querySelectorAll('[data-ov]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      overlay = b.getAttribute('data-ov');
+      root.querySelectorAll('[data-ov]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      recompute();
+    });
+  });
+  root.querySelectorAll('[data-or]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var o = b.getAttribute('data-or'); if (o === orient) return;
+      orient = o;
+      root.querySelectorAll('[data-or]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      layout(); fit(); render();
+    });
+  });
+  root.querySelectorAll('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-act');
+      if (a === 'in') zoom(1.25); else if (a === 'out') zoom(0.8); else fit();
+    });
+  });
+  playBtn.addEventListener('click', function () { setRunning(!running); });
+  q('.psf-collapse').addEventListener('click', function () {
+    var c = !side.classList.contains('is-collapsed');
+    userCollapsed = c; side.classList.toggle('is-collapsed', c);
+    q('.psf-collapse').setAttribute('aria-expanded', c ? 'false' : 'true');
+    q('.psf-collapse').setAttribute('aria-label', c ? 'Zijbalk uitklappen' : 'Zijbalk inklappen');
+  });
+  side.addEventListener('transitionend', function (ev) { if (ev.propertyName === 'width' && autoFit) fit(); });
+
+  // drag to pan
+  var drag = null;
+  canvas.addEventListener('pointerdown', function (ev) {
+    if (ev.target.closest('.psf-tools') || ev.button > 0) return;
+    drag = { x: ev.clientX, y: ev.clientY, cx: view.cx, cy: view.cy, id: ev.pointerId };
+    canvas.classList.add('is-drag');
+  });
+  window.addEventListener('pointermove', function (ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    view.cx = drag.cx - (ev.clientX - drag.x) / view.s;
+    view.cy = drag.cy - (ev.clientY - drag.y) / view.s;
+    autoFit = false; applyView();
+  });
+  function endDrag() { drag = null; canvas.classList.remove('is-drag'); }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // responsive modes based on the component's own width
+  function setMode() {
+    var w = root.clientWidth, m = w >= 1080 ? 'wide' : w >= 860 ? 'mid' : w >= 640 ? 'narrow' : 'mobile';
+    if (m !== mode) {
+      root.classList.remove('psf--' + mode); mode = m; root.classList.add('psf--' + mode);
+    }
+    var col = userCollapsed !== null ? userCollapsed : mode !== 'wide';
+    side.classList.toggle('is-collapsed', col);
+    if (autoFit) fit(); else applyView();
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(setMode).observe(root);
+  else window.addEventListener('resize', setMode);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; visible = inView && pageOn; if (visible) start(); }, { threshold: 0.05 }).observe(root);
+  }
+  document.addEventListener('visibilitychange', function () { pageOn = !document.hidden; visible = inView && pageOn; if (visible) start(); });
+
+  // ---------- init ----------
+  root.classList.add('psf--' + mode);
+  build();
+  fitTitles();
+  setMode();
+  setTop(1);
+  for (var w = 0; w < 240; w++) step(0.05);
+  render();
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setRunning(!reduce);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTitles(); placeLabels(); });
+})();
+</script>
+<!-- ===== Process Science procesanimatie: einde embed ===== -->
+
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!-- ACL Analytics: pick a test, watch it run on the whole population.
+     Built by the developers and delivered as acl-analytics-demo.html.
+     The component is self-contained: its own CSS, markup and script, all
+     scoped to .acl-run, no libraries. Keep it that way — when they send a new
+     version, replace everything below this comment and redo only the Conify
+     changes listed here.
+
+     Conify changes to this delivery:
+     - the caption and the "Kies een analyse" label are retinted for the
+       dark section they sit in (see the overrides at the end).
+-->
+<!-- BEGIN ACL Analytics demo -->
+<style>
+.acl-run{
+  --acl-ink:#1f2535;
+  --acl-muted:#646d82;
+  --acl-faint:#a3a9b7;
+  --acl-line:#e2e5eb;
+  --acl-chrome:#f5f6f8;
+  --acl-surface:#ffffff;
+  --acl-gutter:#f7f8fa;
+  --acl-band:#4a4580;
+  --acl-band-ink:#f1effa;
+  --acl-band-soft:#e9e6f3;
+  --acl-select:#e7eaf0;
+  --acl-green:#3c9a5f;
+  --acl-cmd:#2347c5;
+  --acl-kw:#3a8bd2;
+  --acl-comment:#2d8a45;
+  --acl-red:#d64848;
+  --acl-amber:#d39b33;
+  --acl-blue:#2f6fdb;
+  --acl-mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  container-type:inline-size;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+}
+.acl-run *,.acl-run *::before,.acl-run *::after{box-sizing:border-box}
+.acl-run i{font-style:normal}
+
+/* Iconen: één masker per icoon, de kleur komt uit currentColor */
+.acl-run .acl-i{display:inline-block;flex:none;width:1.15em;height:1.15em;background-color:currentColor;
+  -webkit-mask-image:var(--i);mask-image:var(--i);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:contain;mask-size:contain}
+.acl-run .acl-i--app{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' stroke='none' d='M.75 13 5.75 4.5l2.75 4.5 2-2.75L15.25 13z'/%3E%3C/svg%3E")}
+.acl-run .acl-i--min{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10'/%3E%3C/svg%3E")}
+.acl-run .acl-i--max{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='9' height='9' rx='.75'/%3E%3C/svg%3E")}
+.acl-run .acl-i--winx{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9'/%3E%3C/svg%3E")}
+.acl-run .acl-i--folder{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 4.25a1 1 0 0 1 1-1h3.1l1.4 1.5h6a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H2.75a1 1 0 0 1-1-1z'/%3E%3C/svg%3E")}
+.acl-run .acl-i--folderopen{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 12.25V4.25a1 1 0 0 1 1-1h3.1l1.4 1.5h5.25a1 1 0 0 1 1 1v1.5'/%3E%3Cpath d='M1.75 12.25l1.7-4.4a1 1 0 0 1 .93-.6h10a.6.6 0 0 1 .56.82l-1.6 4.03a1 1 0 0 1-.93.6H2.25'/%3E%3C/svg%3E")}
+.acl-run .acl-i--folderplus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 4.25a1 1 0 0 1 1-1h3.1l1.4 1.5h6a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H2.75a1 1 0 0 1-1-1z'/%3E%3Cpath d='M8 7.25v4M6 9.25h4'/%3E%3C/svg%3E")}
+.acl-run .acl-i--project{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' stroke='none' d='M1.25 4a1.25 1.25 0 0 1 1.25-1.25h3.6l1.5 1.6h5.9A1.25 1.25 0 0 1 14.75 5.6v6.9a1.25 1.25 0 0 1-1.25 1.25h-11A1.25 1.25 0 0 1 1.25 12.5z'/%3E%3C/svg%3E")}
+.acl-run .acl-i--scissors{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='4.25' cy='11.75' r='2'/%3E%3Ccircle cx='11.75' cy='11.75' r='2'/%3E%3Cpath d='M5.6 10.3 12 2.25M10.4 10.3 4 2.25'/%3E%3C/svg%3E")}
+.acl-run .acl-i--copy{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='5.5' width='8.5' height='8.5' rx='1.2'/%3E%3Cpath d='M10.5 5.5V3.2a1.2 1.2 0 0 0-1.2-1.2H3.2A1.2 1.2 0 0 0 2 3.2v6.1a1.2 1.2 0 0 0 1.2 1.2h2.3'/%3E%3C/svg%3E")}
+.acl-run .acl-i--paste{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.75' y='3' width='10.5' height='11.5' rx='1.2'/%3E%3Cpath d='M5.75 3V1.75h4.5V3M5.5 7.25h5M5.5 10.25h5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--undo{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.75 3.75 2.75 6.75l3 3'/%3E%3Cpath d='M2.75 6.75h6.5a3.75 3.75 0 0 1 0 7.5H7.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--delete{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='2.1' d='M3.75 3.75l8.5 8.5M12.25 3.75l-8.5 8.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--table{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2.5' width='12.5' height='11' rx='1.2'/%3E%3Cpath d='M1.75 6h12.5M1.75 9.75h12.5M6 6v7.5M10 6v7.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--sigma{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.25H4l4.25 4.75L4 12.75h8'/%3E%3C/svg%3E")}
+.acl-run .acl-i--checklist{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.25 4.75l1.25 1.25 2.25-2.5M2.25 10.75l1.25 1.25 2.25-2.5M8 4.75h5.75M8 10.75h5.75'/%3E%3C/svg%3E")}
+.acl-run .acl-i--chart{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 13.75h12'/%3E%3Cpath d='M2.75 11.25l3.25-4 2.75 2.25 4.75-6'/%3E%3C/svg%3E")}
+.acl-run .acl-i--search{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.75' cy='6.75' r='4.25'/%3E%3Cpath d='M9.9 9.9 14 14'/%3E%3C/svg%3E")}
+.acl-run .acl-i--join{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2.5' width='7.5' height='6.5' rx='1'/%3E%3Crect x='7' y='7' width='7.5' height='6.5' rx='1'/%3E%3C/svg%3E")}
+.acl-run .acl-i--sort{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.75 2.5v11M2.25 11l2.5 2.5 2.5-2.5M9.25 4h5M9.25 7.75h3.75M9.25 11.5h2.25'/%3E%3C/svg%3E")}
+.acl-run .acl-i--addcol{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2.5' width='9' height='11' rx='1.2'/%3E%3Cpath d='M1.75 6h9M6.25 6v7.5M13.5 6.25v4.5M11.25 8.5h4.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--pencil{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.75 2.25l3 3-8 8H2.75v-3z'/%3E%3Cpath d='M9.25 3.75l3 3'/%3E%3C/svg%3E")}
+.acl-run .acl-i--printer{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.75V2h7v3.75'/%3E%3Crect x='1.75' y='5.75' width='12.5' height='5.75' rx='1.2'/%3E%3Cpath d='M4.5 9.25h7v4.75h-7z'/%3E%3C/svg%3E")}
+.acl-run .acl-i--help{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M6.2 6.2a1.85 1.85 0 1 1 2.55 1.72c-.5.2-.75.6-.75 1.1v.35M8 11.5h.01'/%3E%3C/svg%3E")}
+.acl-run .acl-i--plus{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='1.8' d='M8 3v10M3 8h10'/%3E%3C/svg%3E")}
+.acl-run .acl-i--trash{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.25h11M6 4.25V2.75h4v1.5M3.9 4.25l.75 9.5h6.7l.75-9.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--ok{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M5.1 8.2l2 2 3.8-4.1'/%3E%3C/svg%3E")}
+.acl-run .acl-i--cancel{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4'/%3E%3C/svg%3E")}
+.acl-run .acl-i--script{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 1.75h6l3 3v9.5H4z'/%3E%3Cpath d='M10 1.75v3h3M6.25 7.5h4.5M6.25 10.25h4.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--log{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.75' y='1.75' width='9.5' height='12.5' rx='1.2'/%3E%3Cpath d='M6.25 5h4.5M6.25 8h4.5M6.25 11h2.75M2.25 4.75h3M2.25 8h3M2.25 11.25h3'/%3E%3C/svg%3E")}
+.acl-run .acl-i--pin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.75 2h4.5M6.75 2v4.25L4.5 8.5h7L9.25 6.25V2M8 8.5v5.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--x{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--chevl{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5 5.5 8l4.5 4.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--chevr{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--expopen{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='11' height='11' rx='1.5'/%3E%3Cpath d='M5.5 8h5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--expclosed{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='11' height='11' rx='1.5'/%3E%3Cpath d='M5.5 8h5M8 5.5v5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--record{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Ccircle cx='8' cy='8' r='3.25' fill='%23000' stroke='none'/%3E%3C/svg%3E")}
+.acl-run .acl-i--outline{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.25' y='2.25' width='11.5' height='11.5' rx='1.2'/%3E%3Cpath d='M4.75 5.25h6.5M4.75 8h6.5M4.75 10.75h4'/%3E%3C/svg%3E")}
+.acl-run .acl-i--link{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l3-3'/%3E%3Cpath d='M7.25 4.75l1.1-1.1a2.6 2.6 0 0 1 3.7 3.7l-1.1 1.1M8.75 11.25l-1.1 1.1a2.6 2.6 0 0 1-3.7-3.7l1.1-1.1'/%3E%3C/svg%3E")}
+.acl-run .acl-i--step{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' stroke='none' d='M3 3.25v9.5l6.75-4.75z'/%3E%3Cpath stroke-width='1.8' d='M12.5 3.25v9.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--run{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' stroke='none' d='M4.25 2.75v10.5l8.5-5.25z'/%3E%3C/svg%3E")}
+.acl-run .acl-i--check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='2.1' d='M2.75 8.5l3.25 3.25 7.25-7.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--wrap{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.25 5.25h9.5l-2-2M13.75 10.75h-9.5l2 2'/%3E%3C/svg%3E")}
+.acl-run .acl-i--folderstack{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 5.5a1 1 0 0 1 1-1h2.4l1.2 1.25h4.9a1 1 0 0 1 1 1v5.75a1 1 0 0 1-1 1H4.75a1 1 0 0 1-1-1z'/%3E%3Cpath d='M1.75 10.75V4a1 1 0 0 1 1-1h2.25'/%3E%3C/svg%3E")}
+.acl-run .acl-i--relate{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2' width='5.75' height='5' rx='.9'/%3E%3Crect x='8.75' y='9' width='5.75' height='5' rx='.9'/%3E%3Cpath d='M4.4 7v4.5h4.35'/%3E%3C/svg%3E")}
+.acl-run .acl-i--merge{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 2.5v3.75a3 3 0 0 0 3 3h7.25M3 13.5v-1.25a3 3 0 0 1 3-3M10.75 6.75l2.5 2.5-2.5 2.5'/%3E%3C/svg%3E")}
+.acl-run .acl-i--summarize{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2.5' width='12.5' height='11' rx='1.2'/%3E%3Cpath d='M10.5 5.5H5.75l2.5 2.5-2.5 2.5h4.75'/%3E%3C/svg%3E")}
+.acl-run .acl-i--extract{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2.5' width='8.5' height='11' rx='1.2'/%3E%3Cpath d='M1.75 6h8.5M6 6v7.5M11.5 8.5h3.5M13.4 6.9l1.6 1.6-1.6 1.6'/%3E%3C/svg%3E")}
+.acl-run .acl-i--window{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2.75' width='12.5' height='10.5' rx='1.2'/%3E%3Cpath d='M1.75 5.75h12.5M4 4.25h.01M5.75 4.25h.01'/%3E%3C/svg%3E")}
+.acl-run .acl-i--preview{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.75V2h7v3.75'/%3E%3Cpath d='M4.5 11.5H2.95a1.2 1.2 0 0 1-1.2-1.2V6.95a1.2 1.2 0 0 1 1.2-1.2h10.1a1.2 1.2 0 0 1 1.2 1.2v1.3'/%3E%3Ccircle cx='10.25' cy='11' r='2.25'/%3E%3Cpath d='M11.9 12.65 14 14.75'/%3E%3C/svg%3E")}
+.acl-run .acl-i--chevd{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")}
+.acl-run .acl-i--checkbox{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.75' y='2.75' width='10.5' height='10.5' rx='2'/%3E%3C/svg%3E")}
+.acl-run .acl-i--results{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='12' height='12' rx='1.5'/%3E%3Cpath d='M5 11.25V8.5M8 11.25V4.75M11 11.25V7'/%3E%3C/svg%3E")}
+.acl-run .acl-i--logentry{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 2.25h8.5v11.5h-8.5z'/%3E%3Cpath d='M5.75 5.25h4.5M5.75 7.75h4.5M5.75 10.25h2.75'/%3E%3C/svg%3E")}
+.acl-run .is-amber{color:var(--acl-amber)}
+.acl-run .is-red{color:var(--acl-red)}
+.acl-run .is-blue{color:var(--acl-blue)}
+
+/* Venster: alles schaalt mee met de breedte van het blok, net als een afbeelding */
+.acl-run .acl-run__window{
+  font-size:12px;
+  font-size:1cqi;              /* 100em = de breedte van het blok */
+  aspect-ratio:2495/1484;      /* verhouding van het echte Analytics-venster */
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  line-height:1.3;
+  letter-spacing:normal;
+  text-transform:none;
+  color:var(--acl-ink);
+  background:var(--acl-surface);
+  border:1px solid rgba(24,30,48,.12);
+  border-radius:.9em;
+  box-shadow:0 1px 2px rgba(24,30,48,.06),0 1.75em 3.5em -1.25em rgba(24,30,48,.3);
+  overflow:hidden;
+  text-align:left;
+}
+
+/* Titelbalk */
+.acl-run .acl-run__titlebar{display:flex;align-items:center;gap:.6em;height:2.5em;padding-left:.85em;background:var(--acl-chrome);border-bottom:1px solid var(--acl-line)}
+.acl-run .acl-run__app{width:1.25em;height:1.25em;color:var(--acl-band)}
+.acl-run .acl-run__title{min-width:0;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acl-run .acl-run__winctl{display:flex;height:100%;margin-left:auto;color:var(--acl-muted)}
+.acl-run .acl-run__winctl span{display:grid;place-items:center;width:3em;height:100%}
+.acl-run .acl-run__winctl .acl-i{width:.95em;height:.95em}
+
+/* Menubalk en werkbalk */
+.acl-run .acl-run__menu{display:flex;align-items:center;gap:1.4em;height:2.25em;padding:0 1em;white-space:nowrap;overflow:hidden;border-bottom:1px solid var(--acl-line)}
+/* wat niet past, loopt zacht weg in plaats van hard af te breken */
+.acl-run .acl-run__menu,.acl-run .acl-run__toolbar{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 3em);mask-image:linear-gradient(to left,transparent 0,#000 3em)}
+.acl-run .acl-run__menu span{flex:none;font-size:.92em}
+.acl-run .acl-run__toolbar{display:flex;align-items:center;gap:.6em;height:2.75em;padding:0 .9em;overflow:hidden;color:var(--acl-muted);border-bottom:1px solid var(--acl-line)}
+.acl-run .acl-run__toolbar .acl-i{width:1.4em;height:1.4em}
+.acl-run .acl-run__sep{flex:none;width:1px;height:1.6em;margin:0 .2em;background:var(--acl-line)}
+.acl-run .acl-run__ff{flex:none;font-size:1.15em;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--acl-ink)}
+
+/* Werkgebied: Navigator links, Command Line en tabbladen rechts */
+.acl-run .acl-run__body{flex:1;min-height:0;display:grid;grid-template-columns:18.4% minmax(0,1fr)}
+.acl-run .acl-run__band{display:flex;align-items:center;gap:.6em;height:2.1em;padding:0 .75em;background:var(--acl-band);color:var(--acl-band-ink)}
+.acl-run .acl-run__band-label{font-size:.78em;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.acl-run .acl-run__band-tools{display:flex;gap:.5em;margin-left:auto}
+.acl-run .acl-run__band-tools .acl-i{width:1em;height:1em;opacity:.85}
+
+.acl-run .acl-run__nav{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border-right:1px solid var(--acl-line)}
+.acl-run .acl-run__tree{flex:1;min-height:0;overflow:hidden;padding:.45em 0;font-size:.95em}
+.acl-run .acl-run__node{display:flex;align-items:center;gap:.45em;height:1.62em;padding:0 .6em 0 .7em;white-space:nowrap;overflow:hidden}
+.acl-run .acl-run__node .acl-i{width:1.1em;height:1.1em;color:var(--acl-muted)}
+.acl-run .acl-run__node .acl-i--expopen,.acl-run .acl-run__node .acl-i--expclosed{width:.95em;height:.95em;color:var(--acl-faint)}
+.acl-run .acl-run__node--root{font-weight:650}
+.acl-run .acl-run__node--root .acl-i{color:var(--acl-ink)}
+.acl-run .acl-run__node--folder{padding-left:.85em}
+.acl-run .acl-run__node--item{padding-left:3.3em}
+.acl-run .acl-run__node.is-open{font-weight:650}
+.acl-run .acl-run__node.is-selected{font-weight:650;background:var(--acl-select)}
+.acl-run .acl-run__node.is-selected .acl-i{color:var(--acl-green)}
+.acl-run .acl-run__navtabs{display:flex;gap:.3em;padding:.45em .55em;background:var(--acl-chrome);border-top:1px solid var(--acl-line)}
+.acl-run .acl-run__navtabs span{padding:.28em .65em;border-radius:.3em;font-size:.92em;color:var(--acl-muted)}
+.acl-run .acl-run__navtabs .is-active{background:var(--acl-green);color:#fff}
+
+.acl-run .acl-run__main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.acl-run .acl-run__cmd{display:flex;align-items:center;gap:.55em;padding:.5em .75em;background:var(--acl-band-soft)}
+.acl-run .acl-run__cmd-input{flex:1;min-width:0;height:1.75em;background:var(--acl-surface);border:1px solid rgba(74,69,128,.22);border-radius:.3em}
+.acl-run .acl-run__cmd .acl-i{width:1.3em;height:1.3em;color:var(--acl-band);opacity:.75}
+
+.acl-run .acl-run__tabs{display:flex;align-items:flex-end;gap:.3em;height:2.4em;padding:0 .55em;background:var(--acl-band)}
+.acl-run .acl-run__tab{display:flex;align-items:center;gap:.5em;height:2em;padding:0 .7em;border-radius:.45em .45em 0 0;white-space:nowrap;color:var(--acl-band-ink)}
+.acl-run .acl-run__tab .acl-i{width:1.05em;height:1.05em}
+.acl-run .acl-run__tab .acl-i--pin,.acl-run .acl-run__tab .acl-i--x{width:.85em;height:.85em;opacity:.55}
+.acl-run .acl-run__tab.is-active{background:var(--acl-surface);color:var(--acl-ink)}
+.acl-run .acl-run__tab.is-active .acl-i--script{color:var(--acl-muted)}
+.acl-run .acl-run__tabs-nav{display:flex;align-self:center;gap:.6em;margin-left:auto;color:var(--acl-band-ink);opacity:.8}
+.acl-run .acl-run__tabs-nav .acl-i{width:.9em;height:.9em}
+
+.acl-run .acl-run__stools{display:flex;align-items:center;gap:.6em;height:2.35em;padding:0 .75em;overflow:hidden;color:var(--acl-ink);border-bottom:1px solid var(--acl-line)}
+.acl-run .acl-run__stools .acl-i{width:1.25em;height:1.25em;opacity:.8}
+.acl-run .acl-run__glyph{flex:none;display:inline-grid;place-items:center;font-size:.85em;font-style:italic;line-height:1;opacity:.8}
+.acl-run .acl-run__glyph--ring{width:1.55em;height:1.55em;border:1.4px solid currentColor;border-radius:50%;font-size:.78em}
+
+/* Scripteditor */
+.acl-run .acl-run__editor{position:relative;flex:1;min-height:0;overflow:hidden;padding:.6em 0;font-family:var(--acl-mono);font-size:.9em;line-height:1.65;font-variant-ligatures:none;counter-reset:acl-line;
+  background:linear-gradient(to right,var(--acl-gutter) 0 3.2em,var(--acl-line) 3.2em calc(3.2em + 1px),var(--acl-surface) calc(3.2em + 1px))}
+.acl-run .acl-run__line{position:relative;min-height:1.65em;padding-left:4.2em;white-space:pre;counter-increment:acl-line}
+.acl-run .acl-run__line::before{content:counter(acl-line);position:absolute;left:0;width:2.55em;text-align:right;color:var(--acl-faint)}
+.acl-run .acl-run__c{color:var(--acl-comment)}
+.acl-run .acl-run__k{color:var(--acl-cmd)}
+.acl-run .acl-run__p{color:var(--acl-kw)}
+/* horizontale scrollbalk onderin de editor, zoals in het echte venster */
+.acl-run .acl-run__editor::after{content:"";position:absolute;left:4.2em;bottom:.55em;width:52%;height:.32em;border-radius:.2em;background:#cfd3dc}
+.acl-run .acl-run__caret{display:inline-block;width:1.5px;height:1.2em;margin-left:1px;vertical-align:-.25em;background:var(--acl-ink)}
+
+/* Statusbalk */
+.acl-run .acl-run__status{display:flex;align-items:stretch;height:2.15em;overflow:hidden;white-space:nowrap;color:var(--acl-muted);background:var(--acl-chrome);border-top:1px solid var(--acl-line)}
+.acl-run .acl-run__status>span{display:flex;align-items:center;gap:.45em;padding:0 .9em;font-size:.9em;border-right:1px solid var(--acl-line)}
+.acl-run .acl-run__status .acl-i{width:1.05em;height:1.05em;color:var(--acl-green)}
+.acl-run .acl-run__status-strong{color:var(--acl-ink)}
+.acl-run .acl-run__status>.acl-run__status-note{margin-left:auto;border-right:0;border-left:1px solid var(--acl-line)}
+
+.acl-run .acl-run__caption{margin:.8em 0 0;font-size:.8125rem;line-height:1.4;color:var(--acl-muted)}
+
+/* Smalle schermen (mobiel): compacte versie zonder Navigator, zodat het script leesbaar blijft */
+@container (max-width:640px){
+  .acl-run .acl-run__window{font-size:clamp(7px,2.1cqi,12px);aspect-ratio:auto}
+  .acl-run .acl-run__editor::after{display:none}
+  .acl-run .acl-run__body{grid-template-columns:minmax(0,1fr)}
+  .acl-run .acl-run__nav{display:none}
+  .acl-run .acl-run__status>.acl-run__status-note{display:none}
+}
+
+/* ---------- Testkeuze boven het venster ---------- */
+.acl-run .acl-run__controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .9rem}
+.acl-run .acl-run__controls-label{flex-basis:100%;margin:0;font-size:.875rem;font-weight:600;line-height:1.3;opacity:.75}
+.acl-run .acl-run__tests{flex:1 1 34rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.acl-run .acl-run__test{appearance:none;-webkit-appearance:none;display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .6rem;
+  min-width:0;margin:0;padding:.55rem .85rem;border:1px solid rgba(31,37,53,.16);border-radius:.6rem;background:#fff;
+  color:var(--acl-ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.acl-run .acl-run__test:hover{border-color:rgba(74,69,128,.5)}
+.acl-run .acl-run__test[aria-pressed="true"]{border-color:var(--acl-band);box-shadow:inset 0 0 0 1px var(--acl-band);background:#f7f6fc}
+.acl-run .acl-run__test-name{font-size:.95rem;font-weight:600;line-height:1.25}
+.acl-run .acl-run__test-cmd{font-family:var(--acl-mono);font-size:.75rem;line-height:1.2;color:var(--acl-band)}
+.acl-run .acl-run__play{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:12.5rem;margin:0;padding:.55rem 1rem;
+  border:1px solid rgba(31,37,53,.16);border-radius:999px;background:#fff;color:var(--acl-ink);font:inherit;font-size:.9rem;line-height:1.2;cursor:pointer;white-space:nowrap}
+.acl-run .acl-run__play:hover{border-color:rgba(74,69,128,.5)}
+.acl-run .acl-run__play svg{width:.9rem;height:.9rem;flex:none}
+.acl-run .acl-run__test:focus-visible,.acl-run .acl-run__play:focus-visible{outline:2px solid var(--acl-band);outline-offset:2px}
+.acl-run [hidden]{display:none !important}
+.acl-run .acl-run__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Van script tot uitzonderingen: stappen onder het venster ---------- */
+.acl-run .acl-run__track{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem;margin:.9rem 0 0}
+.acl-run .acl-run__steps{flex:1 1 32rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.acl-run .acl-run__step{position:relative;min-width:0;padding-top:.6rem}
+.acl-run .acl-run__step::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:rgba(31,37,53,.13)}
+.acl-run .acl-run__step-bar{position:absolute;left:0;top:0;width:0;height:3px;border-radius:3px;background:var(--acl-band);transition:width .12s linear}
+.acl-run .acl-run__step-label{display:block;font-size:.8125rem;line-height:1.3;font-weight:600;opacity:.62;transition:opacity .2s}
+.acl-run .acl-run__step-label b{margin-right:.4rem;color:var(--acl-band)}
+.acl-run .acl-run__step-value{display:block;margin-top:.1rem;font-size:1rem;line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acl-run .acl-run__step.is-active .acl-run__step-label,.acl-run .acl-run__step.is-done .acl-run__step-label{opacity:1}
+
+/* ---------- Venster ---------- */
+.acl-run .acl-run__window{position:relative;aspect-ratio:21/10}
+.acl-run .acl-run__navpane{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.acl-run .acl-run__node.is-selected .acl-i{color:var(--acl-muted)}
+.acl-run .acl-run__node.is-active{font-weight:650}
+.acl-run .acl-run__node.is-active .acl-i{color:var(--acl-green)}
+.acl-run .acl-run__node.is-new,.acl-run .acl-run__lrow.is-new{animation:acl-run-flash 1.8s ease-out}
+@keyframes acl-run-flash{0%,25%{background-color:#fbecc0}100%{background-color:transparent}}
+.acl-run .acl-run__navtabs span{transition:background-color .15s}
+.acl-run .acl-run__navtabs span.is-pressed{background:var(--acl-band-soft)}
+
+.acl-run .acl-run__tab>span{overflow:hidden;text-overflow:ellipsis}
+.acl-run .acl-run__display{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.acl-run .acl-run__pane{flex:1;min-height:0;display:flex;flex-direction:column}
+
+/* Scripteditor */
+.acl-run .acl-run__btn{display:inline-grid;place-items:center;width:1.85em;height:1.85em;margin:0 -.3em;border-radius:.3em;transition:background-color .15s}
+.acl-run .acl-run__btn.is-pressed{background:var(--acl-band-soft)}
+.acl-run .acl-run__btn .acl-i{opacity:1}
+.acl-run .acl-run__editor.is-idle .acl-run__caret{animation:acl-run-blink 1.06s steps(1) infinite}
+@keyframes acl-run-blink{50%{opacity:0}}
+.acl-run .acl-run__ac{position:absolute;z-index:3;min-width:11em;padding:.2em 0;background:#fff;border:1px solid #c6cbd6;border-radius:.25em;
+  box-shadow:0 .4em 1.1em rgba(24,30,48,.18);font-size:.95em;line-height:1.55;white-space:nowrap}
+.acl-run .acl-run__ac div{padding:0 .75em}
+.acl-run .acl-run__ac b{font-weight:700}
+.acl-run .acl-run__ac .is-sel{background:#dbe6f9}
+.acl-run .acl-run__fh{position:absolute;z-index:3;padding:.2em .6em;background:#fffdf2;border:1px solid #d8d1ae;border-radius:.2em;
+  box-shadow:0 .3em .9em rgba(24,30,48,.14);font-size:.92em;line-height:1.5;white-space:nowrap;color:var(--acl-ink)}
+.acl-run .acl-run__fh em{font-style:italic;color:var(--acl-muted)}
+.acl-run .acl-run__fh span{margin-left:.7em;padding-left:.7em;border-left:1px solid #e2dcc0;color:var(--acl-muted)}
+
+/* View-tab met tabel */
+.acl-run .acl-run__viewbar{display:flex;align-items:center;gap:.55em;height:2.35em;padding:0 .75em;border-bottom:1px solid var(--acl-line);color:var(--acl-muted)}
+.acl-run .acl-run__viewbar>span{font-size:.92em}
+.acl-run .acl-run__field{display:flex;align-items:center;justify-content:flex-end;height:1.7em;padding:0 .35em;background:#fff;border:1px solid #cfd3dc;border-radius:.2em;color:var(--acl-ink)}
+.acl-run .acl-run__field--filter{flex:0 1 24em}
+.acl-run .acl-run__field--index{width:8.5em;justify-content:space-between;font-size:.92em}
+.acl-run .acl-run__field .acl-i{width:.8em;height:.8em;color:var(--acl-muted)}
+.acl-run .acl-run__viewbar .acl-run__lbl-index{margin-left:.6em}
+.acl-run .acl-run__grid{flex:1;min-height:0;overflow:hidden;background:#fff;font-size:.95em}
+.acl-run .acl-run__gr{display:grid;grid-template-columns:var(--cols);height:1.86em;border-bottom:1px solid #edf0f4}
+.acl-run .acl-run__gr>span{display:flex;align-items:center;min-width:0;padding:0 .65em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-right:1px solid #edf0f4}
+.acl-run .acl-run__gr>span.is-num{justify-content:flex-end;font-variant-numeric:tabular-nums}
+.acl-run .acl-run__gr>span:first-child{justify-content:flex-end;padding-right:.55em;background:var(--acl-chrome);color:var(--acl-muted);font-variant-numeric:tabular-nums}
+.acl-run .acl-run__gr--head{background:var(--acl-chrome);border-bottom-color:var(--acl-line)}
+.acl-run .acl-run__gr--head>span{display:block;line-height:1.86em;font-weight:600;color:var(--acl-ink)}
+.acl-run .acl-run__gr--head>span.is-num{text-align:right}
+.acl-run .acl-run__gr.is-sel>span:first-child{background:var(--acl-green);color:#fff}
+
+/* Results-tab: tekst en grafiek */
+.acl-run .acl-run__res{flex:1;min-height:0;overflow:hidden;padding:.85em 1.2em;background:#fff;font-family:var(--acl-mono);font-size:.9em;line-height:1.45;white-space:pre;color:var(--acl-ink);font-variant-ligatures:none}
+.acl-run .acl-run__lnk{color:#2347c5;text-decoration:underline;text-underline-offset:.15em}
+.acl-run .acl-run__res .is-out{background:#fdeedd}
+.acl-run .acl-run__res.is-graph{display:flex;align-items:center;justify-content:center;padding:1em 1.5em;font-family:inherit;white-space:normal}
+.acl-run .acl-run__res svg{display:block;width:100%;height:100%;max-height:30em}
+.acl-run .acl-run__res svg text{font-family:inherit;font-size:11px;fill:var(--acl-muted)}
+.acl-run .acl-run__res svg .g{stroke:#e6e8ee;stroke-width:1}
+.acl-run .acl-run__res svg .ax{stroke:#c9ceda;stroke-width:1}
+.acl-run .acl-run__res svg .yl{text-anchor:end}
+.acl-run .acl-run__res svg .xl{text-anchor:middle;fill:var(--acl-ink)}
+.acl-run .acl-run__res svg .b{fill:#8f89c4}
+.acl-run .acl-run__res svg .b.o{fill:#dd8a2f}
+.acl-run .acl-run__res svg .e{fill:none;stroke:var(--acl-ink);stroke-width:1.6}
+.acl-run .acl-run__res svg .ed{fill:#fff;stroke:var(--acl-ink);stroke-width:1.6}
+.acl-run .acl-run__res svg .ol{text-anchor:middle;fill:#a85410;font-weight:700}
+.acl-run .acl-run__res svg .at{text-anchor:middle}
+.acl-run .acl-run__res svg .tt{font-size:12.5px;font-weight:600;fill:var(--acl-ink)}
+.acl-run .acl-run__resbar{display:flex;gap:.3em;padding:.35em .6em;background:var(--acl-chrome);border-top:1px solid var(--acl-line)}
+.acl-run .acl-run__resbar span{padding:.15em .85em;border:1px solid transparent;border-radius:.25em;font-size:.92em;color:var(--acl-muted);transition:background-color .15s}
+.acl-run .acl-run__resbar .is-active{background:#fff;border-color:var(--acl-line);color:var(--acl-ink)}
+.acl-run .acl-run__resbar .is-pressed{background:var(--acl-band-soft)}
+
+/* Log-tab in de Navigator */
+.acl-run .acl-run__log{flex:1;min-height:0;overflow:hidden;padding:.45em 0;font-size:.95em}
+.acl-run .acl-run__lrow{display:flex;align-items:center;gap:.4em;height:1.62em;padding:0 .6em 0 .7em;white-space:nowrap;overflow:hidden}
+.acl-run .acl-run__lrow .acl-i{width:1em;height:1em;color:var(--acl-muted)}
+.acl-run .acl-run__lrow .acl-i--expopen,.acl-run .acl-run__lrow .acl-i--checkbox{width:.9em;height:.9em;color:var(--acl-faint)}
+.acl-run .acl-run__lrow--session{padding-left:1.55em}
+.acl-run .acl-run__lrow--entry{padding-left:2.75em}
+.acl-run .acl-run__lrow>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.acl-run .acl-run__lrow--entry>span{font-family:var(--acl-mono);font-size:.9em}
+
+/* Statusbalk tijdens en na het draaien */
+.acl-run .acl-run__status .acl-run__status-idle{min-width:12em}
+.acl-run .acl-run__st-run .acl-i{color:var(--acl-band)}
+.acl-run .acl-run__bar{display:block;width:9em;height:.5em;overflow:hidden;border-radius:.25em;background:#dfe2ea}
+.acl-run .acl-run__bar i{display:block;width:0;height:100%;background:var(--acl-band)}
+.acl-run .acl-run__st-count{min-width:11em;font-variant-numeric:tabular-nums;color:var(--acl-ink)}
+.acl-run .acl-run__st-ok{color:var(--acl-ink)}
+
+/* Muis */
+.acl-run .acl-run__mouse{position:absolute;left:0;top:0;z-index:6;width:1.5em;height:2.05em;pointer-events:none;opacity:0;
+  transform:translate(0,0);transition:transform .7s cubic-bezier(.45,.05,.25,1),opacity .25s ease}
+.acl-run .acl-run__mouse.is-on{opacity:1}
+.acl-run .acl-run__mouse svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .08em .12em rgba(0,0,0,.35))}
+.acl-run .acl-run__mouse::after{content:"";position:absolute;left:-.85em;top:-.85em;width:1.7em;height:1.7em;border:2px solid var(--acl-band);border-radius:50%;opacity:0}
+.acl-run .acl-run__mouse.is-click::after{animation:acl-run-ripple .45s ease-out}
+@keyframes acl-run-ripple{0%{opacity:.85;transform:scale(.3)}100%{opacity:0;transform:scale(1.25)}}
+
+@media (prefers-reduced-motion:reduce){
+  .acl-run .acl-run__caret,.acl-run .acl-run__node,.acl-run .acl-run__lrow,.acl-run .acl-run__mouse::after{animation:none !important}
+}
+
+/* Smalle schermen */
+@container (max-width:640px){
+  .acl-run .acl-run__window{font-size:clamp(7px,2.1cqi,12px);aspect-ratio:auto}
+  .acl-run .acl-run__body{flex:none;grid-template-columns:minmax(0,1fr);height:27em}
+  .acl-run .acl-run__nav{display:none}
+  .acl-run .acl-run__line{white-space:pre-wrap;overflow-wrap:anywhere}
+  .acl-run .acl-run__tests{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acl-run .acl-run__play{flex:1 1 100%}
+  .acl-run .acl-run__steps{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .acl-run .acl-run__step{display:flex;align-items:baseline;gap:.6rem;padding-top:.45rem}
+  .acl-run .acl-run__step-label{flex:none;width:8.75rem}
+  .acl-run .acl-run__step-value{min-width:0;margin-top:0;font-size:.9rem}
+  .acl-run .acl-run__status>.acl-run__status-note{display:flex}
+  .acl-run .acl-run__bar{width:5em}
+  .acl-run .acl-run__st-count{min-width:0}
+  .acl-run .acl-run__editor::after{display:none}
+}
+</style>
+<figure class="acl-run" data-acl-run="">
+  <div class="acl-run__controls">
+    <p class="acl-run__controls-label">Kies een analyse</p>
+    <div class="acl-run__tests" role="group" aria-label="Kies een analyse"><button type="button" class="acl-run__test" data-test="dup" aria-pressed="true"><span class="acl-run__test-name">Dubbele betalingen</span><span class="acl-run__test-cmd">DUPLICATES</span></button><button type="button" class="acl-run__test" data-test="fs" aria-pressed="false"><span class="acl-run__test-name">Functiescheiding</span><span class="acl-run__test-cmd">EXTRACT</span></button><button type="button" class="acl-run__test" data-test="benford" aria-pressed="false"><span class="acl-run__test-name">Benford-analyse</span><span class="acl-run__test-cmd">BENFORD</span></button><button type="button" class="acl-run__test" data-test="weekend" aria-pressed="false"><span class="acl-run__test-name">Weekendboekingen</span><span class="acl-run__test-cmd">DOW</span></button></div>
+  </div>
+  <div class="acl-run__window" role="img" aria-label="Animatie van ACL Analytics: het script Test_Duplicaten wordt geschreven en uitgevoerd op 4.812.339 facturen en zet 62 records, 31 paren, in de tabel Dubbel.">
+    <div class="acl-run__titlebar"><i class="acl-i acl-i--app acl-run__app"></i><span class="acl-run__title">Crediteuren_2026.ACL - Analytics</span><span class="acl-run__winctl"><span><i class="acl-i acl-i--min"></i></span><span><i class="acl-i acl-i--max"></i></span><span><i class="acl-i acl-i--winx"></i></span></span></div>
+    <div class="acl-run__menu"><span>File</span><span>Edit</span><span>Import</span><span>Data</span><span>Analyze</span><span>Machine Learning</span><span>Sampling</span><span>Applications</span><span>Tools</span><span>Server</span><span>Window</span><span>Help</span></div>
+    <div class="acl-run__toolbar"><i class="acl-i acl-i--folderopen is-amber"></i><i class="acl-i acl-i--folderplus is-amber"></i><i class="acl-i acl-i--folderstack is-amber"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--scissors"></i><i class="acl-i acl-i--copy"></i><i class="acl-i acl-i--paste"></i><i class="acl-i acl-i--undo is-blue"></i><i class="acl-i acl-i--delete is-red"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--table"></i><i class="acl-i acl-i--sigma"></i><i class="acl-i acl-i--checklist"></i><i class="acl-i acl-i--chart"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--search"></i><i class="acl-i acl-i--search"></i><i class="acl-i acl-i--search"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--relate"></i><i class="acl-i acl-i--join"></i><i class="acl-i acl-i--merge"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--sort"></i><i class="acl-i acl-i--summarize"></i><i class="acl-i acl-i--addcol"></i><i class="acl-i acl-i--extract"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--pencil"></i><span class="acl-run__ff">Ff</span><i class="acl-i acl-i--copy"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--preview"></i><i class="acl-i acl-i--printer"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--window"></i><i class="acl-i acl-i--help is-blue"></i></div>
+    <div class="acl-run__body">
+      <div class="acl-run__nav">
+        <div class="acl-run__band"><span class="acl-run__band-label">Navigator</span><span class="acl-run__band-tools"><i class="acl-i acl-i--plus"></i><i class="acl-i acl-i--trash"></i></span></div>
+        <div class="acl-run__navpane" data-nav-overview="" hidden=""><div class="acl-run__tree" data-tree=""><div class="acl-run__node acl-run__node--root"><i class="acl-i acl-i--project"></i>Crediteuren_2026.ACL</div><div class="acl-run__node acl-run__node--folder"><i class="acl-i acl-i--expopen"></i><i class="acl-i acl-i--folder"></i>Crediteuren</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--table"></i>AP_Facturen</div><div class="acl-run__node acl-run__node--item is-selected is-active"><i class="acl-i acl-i--table"></i>Dubbel</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--table"></i>Gebruikers</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--table"></i>Leveranciers</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--script"></i>Test_Benford</div><div class="acl-run__node acl-run__node--item is-open"><i class="acl-i acl-i--script"></i>Test_Duplicaten</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--script"></i>Test_Functiescheiding</div><div class="acl-run__node acl-run__node--folder"><i class="acl-i acl-i--expopen"></i><i class="acl-i acl-i--folder"></i>Grootboek</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--table"></i>Grootboek_2026</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--script"></i>Test_Weekend</div><div class="acl-run__node acl-run__node--folder"><i class="acl-i acl-i--expopen"></i><i class="acl-i acl-i--folder"></i>zLogs</div><div class="acl-run__node acl-run__node--item"><i class="acl-i acl-i--log"></i>Crediteuren_2026</div></div></div>
+        <div class="acl-run__navpane" data-nav-log=""><div class="acl-run__log" data-log=""><div class="acl-run__lrow"><i class="acl-i acl-i--expopen"></i><i class="acl-i acl-i--checkbox"></i><span>12-10-2026</span></div><div class="acl-run__lrow acl-run__lrow--session"><i class="acl-i acl-i--expopen"></i><i class="acl-i acl-i--checkbox"></i><span>09:50:47</span></div><div class="acl-run__lrow acl-run__lrow--entry"><i class="acl-i acl-i--checkbox"></i><i class="acl-i acl-i--logentry"></i><span>OPEN AP_Facturen</span></div><div class="acl-run__lrow acl-run__lrow--entry"><i class="acl-i acl-i--checkbox"></i><i class="acl-i acl-i--logentry"></i><span>DUPLICATES ON Leverancier_ID Factuur_Nr Bedrag OTHER Factuurdatum ADDGROUP PRESORT TO "Dubbel.fil" OPEN</span></div></div></div>
+        <div class="acl-run__navtabs"><span class="" data-navtab="overview">Overview</span><span data-navtab="log" class="is-active">Log</span><span>Variables</span></div>
+      </div>
+      <div class="acl-run__main">
+        <div class="acl-run__band"><span class="acl-run__band-label">Command Line</span><span class="acl-run__band-tools"><i class="acl-i acl-i--x"></i></span></div>
+        <div class="acl-run__cmd"><span class="acl-run__cmd-input"></span><i class="acl-i acl-i--ok"></i><i class="acl-i acl-i--cancel"></i><i class="acl-i acl-i--pencil"></i></div>
+        <div class="acl-run__tabs" data-tabs=""><span class="acl-run__tab"><i class="acl-i acl-i--script"></i><span>Test_Duplicaten</span><i class="acl-i acl-i--pin"></i><i class="acl-i acl-i--x"></i></span><span class="acl-run__tab is-active"><i class="acl-i acl-i--table"></i><span>Dubbel</span><i class="acl-i acl-i--pin"></i><i class="acl-i acl-i--x"></i></span><span class="acl-run__tabs-nav"><i class="acl-i acl-i--chevl"></i><i class="acl-i acl-i--chevr"></i><i class="acl-i acl-i--x"></i></span></div>
+        <div class="acl-run__display">
+          <div class="acl-run__pane" data-pane="script" hidden="">
+            <div class="acl-run__stools"><i class="acl-i acl-i--record"></i><i class="acl-i acl-i--outline"></i><span class="acl-run__sep"></span><span class="acl-run__glyph acl-run__glyph--ring">fx</span><span class="acl-run__glyph">(x)</span><i class="acl-i acl-i--pencil"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--link"></i><span class="acl-run__btn"><i class="acl-i acl-i--step"></i></span><span class="acl-run__btn" data-run=""><i class="acl-i acl-i--run"></i></span><span class="acl-run__sep"></span><i class="acl-i acl-i--check"></i><span class="acl-run__sep"></span><i class="acl-i acl-i--wrap"></i><i class="acl-i acl-i--pencil"></i></div>
+            <div class="acl-run__editor" data-editor=""><div class="acl-run__line"><span class="acl-run__c">COMMENT Alle crediteurenfacturen van 2026, geen steekproef.</span></div><div class="acl-run__line"><span class="acl-run__k">OPEN</span> AP_Facturen</div><div class="acl-run__line"></div><div class="acl-run__line"><span class="acl-run__c">COMMENT Zelfde leverancier, factuurnummer en bedrag.</span></div><div class="acl-run__line"><span class="acl-run__k">DUPLICATES</span> <span class="acl-run__p">ON</span> Leverancier_ID Factuur_Nr Bedrag <span class="acl-run__p">OTHER</span> Factuurdatum <span class="acl-run__p">ADDGROUP</span> <span class="acl-run__p">PRESORT</span> <span class="acl-run__p">TO</span> "Dubbel.fil" <span class="acl-run__p">OPEN</span></div></div>
+          </div>
+          <div class="acl-run__pane" data-pane="view">
+            <div class="acl-run__viewbar"><span>Filter:</span><span class="acl-run__field acl-run__field--filter"><i class="acl-i acl-i--chevd"></i></span><span class="acl-run__lbl-index">Index:</span><span class="acl-run__field acl-run__field--index">(None)<i class="acl-i acl-i--chevd"></i></span></div>
+            <div class="acl-run__grid" data-grid="" style="--cols: 3.9em 0.7fr 1.1fr 1.25fr 1fr 1.1fr;"><div class="acl-run__gr acl-run__gr--head"><span></span><span class="is-num">GROUP_NUM</span><span class="">Leverancier_ID</span><span class="">Factuur_Nr</span><span class="is-num">Bedrag</span><span class="">Factuurdatum</span></div><div class="acl-run__gr is-sel"><span>1</span><span class="is-num">1</span><span class="">V-10233</span><span class="">F-2026-0117</span><span class="is-num">1.250,00</span><span class="">08-01-2026</span></div><div class="acl-run__gr"><span>2</span><span class="is-num">1</span><span class="">V-10233</span><span class="">F-2026-0117</span><span class="is-num">1.250,00</span><span class="">22-01-2026</span></div><div class="acl-run__gr"><span>3</span><span class="is-num">2</span><span class="">V-10871</span><span class="">2026/00412</span><span class="is-num">7.845,60</span><span class="">14-01-2026</span></div><div class="acl-run__gr"><span>4</span><span class="is-num">2</span><span class="">V-10871</span><span class="">2026/00412</span><span class="is-num">7.845,60</span><span class="">14-01-2026</span></div><div class="acl-run__gr"><span>5</span><span class="is-num">3</span><span class="">V-11502</span><span class="">INV-55813</span><span class="is-num">432,18</span><span class="">03-02-2026</span></div><div class="acl-run__gr"><span>6</span><span class="is-num">3</span><span class="">V-11502</span><span class="">INV-55813</span><span class="is-num">432,18</span><span class="">17-02-2026</span></div><div class="acl-run__gr"><span>7</span><span class="is-num">4</span><span class="">V-12096</span><span class="">F-2026-0451</span><span class="is-num">18.900,00</span><span class="">09-02-2026</span></div><div class="acl-run__gr"><span>8</span><span class="is-num">4</span><span class="">V-12096</span><span class="">F-2026-0451</span><span class="is-num">18.900,00</span><span class="">10-02-2026</span></div><div class="acl-run__gr"><span>9</span><span class="is-num">5</span><span class="">V-13447</span><span class="">88123419</span><span class="is-num">2.975,00</span><span class="">02-03-2026</span></div><div class="acl-run__gr"><span>10</span><span class="is-num">5</span><span class="">V-13447</span><span class="">88123419</span><span class="is-num">2.975,00</span><span class="">16-03-2026</span></div><div class="acl-run__gr"><span>11</span><span class="is-num">6</span><span class="">V-15210</span><span class="">F-2026-0098</span><span class="is-num">615,40</span><span class="">05-03-2026</span></div><div class="acl-run__gr"><span>12</span><span class="is-num">6</span><span class="">V-15210</span><span class="">F-2026-0098</span><span class="is-num">615,40</span><span class="">12-03-2026</span></div><div class="acl-run__gr"><span>13</span><span class="is-num">7</span><span class="">V-20417</span><span class="">F-2026-0381</span><span class="is-num">12.480,00</span><span class="">03-03-2026</span></div><div class="acl-run__gr"><span>14</span><span class="is-num">7</span><span class="">V-20417</span><span class="">F-2026-0381</span><span class="is-num">12.480,00</span><span class="">17-03-2026</span></div><div class="acl-run__gr"><span>15</span><span class="is-num">8</span><span class="">V-21986</span><span class="">0000871</span><span class="is-num">3.218,75</span><span class="">19-03-2026</span></div><div class="acl-run__gr"><span>16</span><span class="is-num">8</span><span class="">V-21986</span><span class="">0000871</span><span class="is-num">3.218,75</span><span class="">26-03-2026</span></div><div class="acl-run__gr"><span>17</span><span class="is-num">9</span><span class="">V-22410</span><span class="">F-2026-0733</span><span class="is-num">940,00</span><span class="">23-03-2026</span></div><div class="acl-run__gr"><span>18</span><span class="is-num">9</span><span class="">V-22410</span><span class="">F-2026-0733</span><span class="is-num">940,00</span><span class="">06-04-2026</span></div><div class="acl-run__gr"><span>19</span><span class="is-num">10</span><span class="">V-23077</span><span class="">INV-61207</span><span class="is-num">26.450,00</span><span class="">25-03-2026</span></div><div class="acl-run__gr"><span>20</span><span class="is-num">10</span><span class="">V-23077</span><span class="">INV-61207</span><span class="is-num">26.450,00</span><span class="">25-03-2026</span></div><div class="acl-run__gr"><span>21</span><span class="is-num">11</span><span class="">V-24519</span><span class="">2026/01188</span><span class="is-num">1.587,32</span><span class="">30-03-2026</span></div><div class="acl-run__gr"><span>22</span><span class="is-num">11</span><span class="">V-24519</span><span class="">2026/01188</span><span class="is-num">1.587,32</span><span class="">13-04-2026</span></div><div class="acl-run__gr"><span>23</span><span class="is-num">12</span><span class="">V-26302</span><span class="">F-2026-0907</span><span class="is-num">4.125,00</span><span class="">02-04-2026</span></div><div class="acl-run__gr"><span>24</span><span class="is-num">12</span><span class="">V-26302</span><span class="">F-2026-0907</span><span class="is-num">4.125,00</span><span class="">09-04-2026</span></div><div class="acl-run__gr"><span>25</span><span class="is-num">13</span><span class="">V-28841</span><span class="">77001352</span><span class="is-num">368,90</span><span class="">07-04-2026</span></div><div class="acl-run__gr"><span>26</span><span class="is-num">13</span><span class="">V-28841</span><span class="">77001352</span><span class="is-num">368,90</span><span class="">21-04-2026</span></div></div>
+          </div>
+          <div class="acl-run__pane" data-pane="results" hidden="">
+            <div class="acl-run__res" data-res=""></div>
+            <div class="acl-run__resbar"><span class="is-active" data-resbtn="text">Text</span><span data-resbtn="graph">Graph</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="acl-run__status" data-status=""><span class="acl-run__status-strong"><i class="acl-i acl-i--table"></i>Dubbel</span><span>Records: 62</span><span class="acl-run__status-note acl-run__st-ok"><i class="acl-i acl-i--ok"></i>Test_Duplicaten</span></div>
+    <div class="acl-run__mouse" data-mouse="" aria-hidden="true"><svg viewBox="0 0 12 17"><path d="M1 1v13.2l3.3-3.1 2.1 4.9 2.3-1-2.1-4.8h4.6z" fill="#fff" stroke="#1f2535" stroke-width="1.1" stroke-linejoin="round"></path></svg></div>
+  </div>
+  <div class="acl-run__track">
+    <div class="acl-run__steps"><div class="acl-run__step is-done" data-step="script"><span class="acl-run__step-bar" style="width: 100%;"></span><span class="acl-run__step-label"><b>1</b>Script</span><span class="acl-run__step-value">OPEN en DUPLICATES</span></div><div class="acl-run__step is-done" data-step="pop"><span class="acl-run__step-bar" style="width: 100%;"></span><span class="acl-run__step-label"><b>2</b>Volledige populatie</span><span class="acl-run__step-value">alle 4.812.339 facturen</span></div><div class="acl-run__step is-done" data-step="exc"><span class="acl-run__step-bar" style="width: 100%;"></span><span class="acl-run__step-label"><b>3</b>Uitzonderingen</span><span class="acl-run__step-value">62 records, 31 paren</span></div></div>
+    <button type="button" class="acl-run__play" data-play="" hidden=""><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.5v2.75h2.75"></path></svg><span>Opnieuw uitvoeren</span></button>
+  </div>
+  <p class="acl-run__sr" aria-live="polite" data-live=""></p>
+  <figcaption class="acl-run__caption"><em>Interactief voorbeeld met fictieve data. Scripts in ACLScript. Illustratie, geen schermafbeelding van het platform.</em></figcaption>
+</figure>
+<script>
+(function () {
+  "use strict";
+  var DATA = {"project":"Crediteuren_2026.ACL","tree":[{"label":"Crediteuren","items":[{"type":"table","label":"AP_Facturen"},{"type":"table","label":"Dubbel","out":"dup"},{"type":"table","label":"FS_Uitzondering","out":"fs"},{"type":"table","label":"Gebruikers"},{"type":"table","label":"Leveranciers"},{"type":"script","label":"Test_Benford"},{"type":"script","label":"Test_Duplicaten"},{"type":"script","label":"Test_Functiescheiding"}]},{"label":"Grootboek","items":[{"type":"table","label":"Grootboek_2026"},{"type":"script","label":"Test_Weekend"},{"type":"table","label":"Weekend","out":"weekend"}]},{"label":"zLogs","items":[{"type":"log","label":"Crediteuren_2026"}]}],"tests":{"dup":{"id":"dup","label":"Dubbele betalingen","script":"Test_Duplicaten","source":"AP_Facturen","ms":2100,"lines":["COMMENT Alle crediteurenfacturen van 2026, geen steekproef.","OPEN AP_Facturen","","COMMENT Zelfde leverancier, factuurnummer en bedrag.","DUPLICATES ON Leverancier_ID Factuur_Nr Bedrag OTHER Factuurdatum ADDGROUP PRESORT TO \"Dubbel.fil\" OPEN"],"ac":{"word":"DUPLICATES","list":["DUMP","DUPLICATES"],"accept":3},"out":{"kind":"table","name":"Dubbel"},"track":{"script":"OPEN en DUPLICATES","unit":"facturen","n":62,"excUnit":"records","exc":"62 records, 31 paren"},"aria":"Animatie van ACL Analytics: het script Test_Duplicaten wordt geschreven en uitgevoerd op 4.812.339 facturen en zet 62 records, 31 paren, in de tabel Dubbel.","done":"Dubbele betalingen: alle 4.812.339 facturen getoetst, 62 records, 31 paren, staan in de tabel Dubbel."},"fs":{"id":"fs","label":"Functiescheiding","script":"Test_Functiescheiding","source":"AP_Facturen","ms":1800,"lines":["COMMENT Alle crediteurenfacturen van 2026, geen steekproef.","OPEN AP_Facturen","","COMMENT Ingevoerd en goedgekeurd door dezelfde gebruiker.","EXTRACT RECORD IF UPPER(Ingevoerd_door) = UPPER(Goedgekeurd_door) TO \"FS_Uitzondering.fil\" OPEN"],"ac":{"word":"EXTRACT","list":["EXECUTE","EXPORT","EXTRACT"],"accept":3},"out":{"kind":"table","name":"FS_Uitzondering"},"track":{"script":"OPEN en EXTRACT","unit":"facturen","n":58,"excUnit":"facturen","exc":"58 facturen"},"aria":"Animatie van ACL Analytics: het script Test_Functiescheiding wordt geschreven en uitgevoerd op 4.812.339 facturen en zet 58 records in de tabel FS_Uitzondering.","done":"Functiescheiding: alle 4.812.339 facturen getoetst, 58 facturen zijn ingevoerd en goedgekeurd door dezelfde gebruiker."},"benford":{"id":"benford","label":"Benford-analyse","script":"Test_Benford","source":"AP_Facturen","ms":2200,"lines":["COMMENT Alle crediteurenfacturen van 2026, geen steekproef.","OPEN AP_Facturen","","COMMENT Eerste cijfer van alle positieve bedragen.","BENFORD ON Bedrag LEADING 1 IF Bedrag > 0 BOUNDS TO SCREEN"],"ac":{"word":"BENFORD","list":["BENFORD"],"accept":2},"out":{"kind":"results"},"track":{"script":"OPEN en BENFORD","unit":"facturen","exc":"ongewoon veel bedragen met een 4"},"aria":"Animatie van ACL Analytics: het script Test_Benford wordt geschreven en uitgevoerd op 4.812.339 facturen. De cijfers 4 en 5 vallen buiten de grenzen van de Benford-verdeling.","done":"Benford-analyse op alle 4.812.339 facturen: ongewoon veel bedragen beginnen met een 4, en de cijfers 4 en 5 vallen buiten de grenzen."},"weekend":{"id":"weekend","label":"Weekendboekingen","script":"Test_Weekend","source":"Grootboek_2026","ms":1700,"lines":["COMMENT Alle journaalposten van 2026, geen steekproef.","OPEN Grootboek_2026","","COMMENT DOW geeft 1 voor zondag en 7 voor zaterdag.","EXTRACT RECORD IF DOW(Boekdatum) = 1 OR DOW(Boekdatum) = 7 TO \"Weekend.fil\" OPEN"],"ac":{"word":"EXTRACT","list":["EXECUTE","EXPORT","EXTRACT"],"accept":3},"out":{"kind":"table","name":"Weekend"},"track":{"script":"OPEN en EXTRACT met DOW( )","unit":"journaalposten","n":214,"excUnit":"journaalposten","exc":"214 journaalposten"},"aria":"Animatie van ACL Analytics: het script Test_Weekend wordt geschreven en uitgevoerd op 2.318.406 journaalposten en zet 214 records in de tabel Weekend.","done":"Weekendboekingen: alle 2.318.406 journaalposten getoetst, 214 zijn geboekt op zaterdag of zondag."}},"tables":{"AP_Facturen":{"records":4812339,"cols":[{"name":"Factuur_Nr","w":1.25},{"name":"Leverancier_ID","w":1.1},{"name":"Factuurdatum","w":1.1},{"name":"Bedrag","w":1.0,"num":true},{"name":"Ingevoerd_door","w":1.15},{"name":"Goedgekeurd_door","w":1.25}],"rows":[["INV-75303","V-19824","02-01-2026","8.739,71","j.bakker","m.devries"],["2026/56291","V-14879","02-01-2026","311,12","t.vermeulen","a.jansen"],["INV-81766","V-23112","02-01-2026","422,00","s.peters","j.bakker"],["28272877","V-25951","05-01-2026","149,87","s.peters","r.visser"],["34456937","V-13317","05-01-2026","4.862,76","j.bakker","k.mulder"],["30170500","V-12149","05-01-2026","1.605,64","r.visser","j.bakker"],["INV-00379","V-21828","06-01-2026","55,42","s.peters","j.bakker"],["INV-95563","V-10073","06-01-2026","2.601,21","m.devries","l.smit"],["2026/90120","V-24897","06-01-2026","293,69","l.smit","m.devries"],["2026/15169","V-17584","07-01-2026","270,12","a.jansen","j.bakker"],["2026/46197","V-18415","07-01-2026","73,19","s.peters","k.mulder"],["2026/29840","V-19066","07-01-2026","49,26","a.jansen","j.bakker"],["2026/04924","V-14106","08-01-2026","5.507,63","r.visser","e.bos"],["83912690","V-13972","08-01-2026","44,30","e.bos","r.visser"],["2026/88379","V-11706","08-01-2026","105,71","s.peters","l.smit"],["INV-96645","V-10079","09-01-2026","1.247,34","k.mulder","l.smit"],["F-2026-0311","V-17392","09-01-2026","17.632,02","k.mulder","t.vermeulen"],["INV-47905","V-13587","09-01-2026","2.693,06","k.mulder","s.peters"],["85070551","V-11632","12-01-2026","637,83","m.devries","k.mulder"],["F-2026-7939","V-29792","12-01-2026","3.658,86","r.visser","t.vermeulen"],["2026/98966","V-11734","12-01-2026","177,00","m.devries","k.mulder"],["89028335","V-26142","13-01-2026","363,74","e.bos","a.jansen"],["2026/63786","V-23520","13-01-2026","230,38","s.peters","l.smit"],["76979952","V-11496","13-01-2026","2.324,42","s.peters","m.devries"],["F-2026-5087","V-18844","14-01-2026","782,76","a.jansen","r.visser"],["2026/57312","V-25265","14-01-2026","193,65","k.mulder","a.jansen"]]},"Dubbel":{"records":62,"cols":[{"name":"GROUP_NUM","w":0.7,"num":true},{"name":"Leverancier_ID","w":1.1},{"name":"Factuur_Nr","w":1.25},{"name":"Bedrag","w":1.0,"num":true},{"name":"Factuurdatum","w":1.1}],"rows":[["1","V-10233","F-2026-0117","1.250,00","08-01-2026"],["1","V-10233","F-2026-0117","1.250,00","22-01-2026"],["2","V-10871","2026/00412","7.845,60","14-01-2026"],["2","V-10871","2026/00412","7.845,60","14-01-2026"],["3","V-11502","INV-55813","432,18","03-02-2026"],["3","V-11502","INV-55813","432,18","17-02-2026"],["4","V-12096","F-2026-0451","18.900,00","09-02-2026"],["4","V-12096","F-2026-0451","18.900,00","10-02-2026"],["5","V-13447","88123419","2.975,00","02-03-2026"],["5","V-13447","88123419","2.975,00","16-03-2026"],["6","V-15210","F-2026-0098","615,40","05-03-2026"],["6","V-15210","F-2026-0098","615,40","12-03-2026"],["7","V-20417","F-2026-0381","12.480,00","03-03-2026"],["7","V-20417","F-2026-0381","12.480,00","17-03-2026"],["8","V-21986","0000871","3.218,75","19-03-2026"],["8","V-21986","0000871","3.218,75","26-03-2026"],["9","V-22410","F-2026-0733","940,00","23-03-2026"],["9","V-22410","F-2026-0733","940,00","06-04-2026"],["10","V-23077","INV-61207","26.450,00","25-03-2026"],["10","V-23077","INV-61207","26.450,00","25-03-2026"],["11","V-24519","2026/01188","1.587,32","30-03-2026"],["11","V-24519","2026/01188","1.587,32","13-04-2026"],["12","V-26302","F-2026-0907","4.125,00","02-04-2026"],["12","V-26302","F-2026-0907","4.125,00","09-04-2026"],["13","V-28841","77001352","368,90","07-04-2026"],["13","V-28841","77001352","368,90","21-04-2026"]]},"FS_Uitzondering":{"records":58,"cols":[{"name":"Factuur_Nr","w":1.25},{"name":"Leverancier_ID","w":1.1},{"name":"Factuurdatum","w":1.1},{"name":"Bedrag","w":1.0,"num":true},{"name":"Ingevoerd_door","w":1.15},{"name":"Goedgekeurd_door","w":1.25}],"rows":[["INV-22394","V-11961","09-01-2026","400,94","j.bakker","J.BAKKER"],["2026/83724","V-20177","12-01-2026","1.301,80","m.devries","m.devries"],["F-2026-4860","V-19500","14-01-2026","1.111,34","S.PETERS","s.peters"],["INV-03314","V-16385","16-01-2026","6.485,78","a.jansen","a.jansen"],["72450483","V-22677","19-01-2026","2.605,01","k.mulder","K.Mulder"],["F-2026-6218","V-15124","22-01-2026","13.172,43","j.bakker","j.bakker"],["F-2026-5227","V-20337","26-01-2026","24.061,56","r.visser","R.VISSER"],["79617796","V-27616","29-01-2026","412,22","m.devries","M.DEVRIES"],["INV-39493","V-17232","02-02-2026","45.844,96","j.bakker","J.BAKKER"],["92801741","V-22041","05-02-2026","11.339,77","m.devries","m.devries"],["2026/89931","V-14108","09-02-2026","6.016,50","S.PETERS","s.peters"],["F-2026-7245","V-23048","10-02-2026","501,90","a.jansen","a.jansen"],["2026/78706","V-24479","13-02-2026","10.526,19","k.mulder","K.Mulder"],["INV-46802","V-23557","16-02-2026","7.442,55","j.bakker","j.bakker"],["F-2026-5467","V-28666","19-02-2026","769,91","r.visser","R.VISSER"],["F-2026-1028","V-11347","23-02-2026","2.205,45","m.devries","M.DEVRIES"],["2026/43378","V-12450","25-02-2026","508,54","j.bakker","J.BAKKER"],["F-2026-4097","V-11035","27-02-2026","2.507,90","m.devries","m.devries"],["2026/72973","V-21598","02-03-2026","20.071,30","S.PETERS","s.peters"],["2026/37332","V-14539","03-03-2026","12.514,32","a.jansen","a.jansen"],["16091041","V-18522","05-03-2026","3.464,47","k.mulder","K.Mulder"],["24011442","V-26712","06-03-2026","948,69","j.bakker","j.bakker"],["54972424","V-28720","09-03-2026","5.297,95","r.visser","R.VISSER"],["2026/60605","V-15173","10-03-2026","4.236,86","m.devries","M.DEVRIES"],["INV-09459","V-20749","12-03-2026","678,81","j.bakker","J.BAKKER"],["2026/21608","V-15825","16-03-2026","498,54","m.devries","m.devries"]]},"Grootboek_2026":{"records":2318406,"cols":[{"name":"Boekstuk_Nr","w":1.15},{"name":"Boekdatum","w":1.0},{"name":"Rekening","w":0.8},{"name":"Omschrijving","w":2.1},{"name":"Bedrag","w":1.0,"num":true},{"name":"Ingevoerd_door","w":1.1}],"rows":[["MEM-26-100120","02-01-2026","4120","Inkoopfactuur IT-licenties","1.958,99","l.smit"],["MEM-26-100127","02-01-2026","8000","Accrual accountantskosten","35.109,43","m.devries"],["MEM-26-100134","02-01-2026","4010","Correctie kostenplaats","-27.724,71","m.devries"],["MEM-26-100141","02-01-2026","4610","Accrual accountantskosten","-1.214,85","r.visser"],["MEM-26-100148","05-01-2026","4610","Btw-aangifte december","586,01","s.peters"],["MEM-26-100155","05-01-2026","4610","Afschrijving inventaris","11.012,53","s.peters"],["MEM-26-100162","05-01-2026","4120","Inkoopfactuur schoonmaak","44.655,44","e.bos"],["MEM-26-100169","05-01-2026","4500","Memoriaal energiekosten","32.822,98","r.visser"],["MEM-26-100176","06-01-2026","4500","Inkoopfactuur IT-licenties","297,51","t.vermeulen"],["MEM-26-100183","06-01-2026","4120","Salarisjournaal week 1","107,95","s.peters"],["MEM-26-100190","06-01-2026","4300","Btw-aangifte december","164,40","s.peters"],["MEM-26-100197","06-01-2026","4610","Inkoopfactuur schoonmaak","168,19","m.devries"],["MEM-26-100204","07-01-2026","4300","Btw-aangifte december","-4.195,35","s.peters"],["MEM-26-100211","07-01-2026","8000","Accrual accountantskosten","6.142,42","j.bakker"],["MEM-26-100218","07-01-2026","4120","Accrual accountantskosten","48,70","l.smit"],["MEM-26-100225","07-01-2026","4610","Inkoopfactuur schoonmaak","12.220,74","t.vermeulen"],["MEM-26-100232","08-01-2026","8000","Bankkosten januari","-2.396,57","e.bos"],["MEM-26-100239","08-01-2026","8000","Inkoopfactuur schoonmaak","50.300,35","a.jansen"],["MEM-26-100246","08-01-2026","1600","Correctie kostenplaats","27.568,41","l.smit"],["MEM-26-100253","08-01-2026","8000","Btw-aangifte december","47.351,37","a.jansen"],["MEM-26-100260","09-01-2026","4500","Bankkosten januari","64,91","m.devries"],["MEM-26-100267","09-01-2026","4500","Correctie kostenplaats","1.360,65","e.bos"],["MEM-26-100274","09-01-2026","8000","Bankkosten januari","2.679,70","t.vermeulen"],["MEM-26-100281","09-01-2026","4010","Memoriaal energiekosten","332,31","r.visser"],["MEM-26-100288","12-01-2026","4500","Salarisjournaal week 1","1.792,37","s.peters"],["MEM-26-100295","12-01-2026","4500","Inkoopfactuur kantoorartikelen","215,49","a.jansen"]]},"Weekend":{"records":214,"cols":[{"name":"Boekstuk_Nr","w":1.15},{"name":"Boekdatum","w":1.0},{"name":"Rekening","w":0.8},{"name":"Omschrijving","w":2.1},{"name":"Bedrag","w":1.0,"num":true},{"name":"Ingevoerd_door","w":1.1}],"rows":[["MEM-26-100340","03-01-2026","8000","Handmatige accrual","-7.342,13","e.bos"],["MEM-26-101527","04-01-2026","4500","Afboeking debiteur","65.634,40","admin_fin"],["MEM-26-102714","10-01-2026","1300","Herclassificatie kosten","5.634,09","admin_fin"],["MEM-26-103901","11-01-2026","4010","Herclassificatie kosten","-5.539,79","e.bos"],["MEM-26-105088","17-01-2026","1999","Handmatige memoriaalpost","11.957,06","admin_fin"],["MEM-26-106275","18-01-2026","4010","Overboeking tussenrekening","647,63","t.vermeulen"],["MEM-26-107462","24-01-2026","1300","Afboeking debiteur","43.508,88","admin_fin"],["MEM-26-108649","25-01-2026","1300","Afboeking debiteur","-3.981,67","t.vermeulen"],["MEM-26-109836","31-01-2026","4010","Overboeking tussenrekening","831,66","e.bos"],["MEM-26-111023","01-02-2026","1300","Tegenboeking kas","3.513,72","e.bos"],["MEM-26-112210","07-02-2026","8000","Correctie voorraadwaardering","2.888,60","admin_fin"],["MEM-26-113397","08-02-2026","8000","Overboeking tussenrekening","51.020,76","admin_fin"],["MEM-26-114584","14-02-2026","4010","Tegenboeking kas","4.873,95","e.bos"],["MEM-26-115771","15-02-2026","1999","Tegenboeking kas","16.760,76","e.bos"],["MEM-26-116958","21-02-2026","8000","Correctie omzet vorige periode","-700,24","e.bos"],["MEM-26-118145","22-02-2026","1300","Correctie voorraadwaardering","12.088,77","e.bos"],["MEM-26-119332","28-02-2026","8000","Tegenboeking kas","-84.174,81","r.visser"],["MEM-26-120519","01-03-2026","1999","Herclassificatie kosten","632,90","admin_fin"],["MEM-26-121706","07-03-2026","1999","Herclassificatie kosten","504,40","e.bos"],["MEM-26-122893","08-03-2026","4010","Afboeking debiteur","-8.757,30","admin_fin"],["MEM-26-124080","14-03-2026","8000","Handmatige accrual","-46.691,70","e.bos"],["MEM-26-125267","15-03-2026","1300","Overboeking tussenrekening","-1.215,60","t.vermeulen"],["MEM-26-126454","21-03-2026","4500","Correctie omzet vorige periode","-57.436,22","r.visser"],["MEM-26-127641","22-03-2026","1999","Afboeking debiteur","-742,12","t.vermeulen"],["MEM-26-128828","28-03-2026","8000","Overboeking tussenrekening","1.119,39","r.visser"],["MEM-26-130015","29-03-2026","4010","Correctie omzet vorige periode","-10.156,86","admin_fin"]]}},"benford":{"command":"BENFORD ON Bedrag LEADING 1 IF Bedrag > 0 BOUNDS TO SCREEN","table":"AP_Facturen","total":4797118,"rows":[{"d":1,"actual":1444498,"expected":1444076,"z":0.419,"lo":1442107,"hi":1446046,"out":false},{"d":2,"actual":843996,"expected":844731,"z":0.88,"lo":843095,"hi":846366,"out":false},{"d":3,"actual":599570,"expected":599346,"z":0.309,"lo":597926,"hi":600766,"out":false},{"d":4,"actual":487605,"expected":464889,"z":35.058,"lo":463618,"hi":466159,"out":true},{"d":5,"actual":357748,"expected":379842,"z":37.357,"lo":378682,"hi":381001,"out":true},{"d":6,"actual":320539,"expected":321152,"z":1.118,"lo":320078,"hi":322225,"out":false},{"d":7,"actual":278486,"expected":278194,"z":0.569,"lo":277190,"hi":279198,"out":false},{"d":8,"actual":245076,"expected":245385,"z":0.639,"lo":244438,"hi":246331,"out":false},{"d":9,"actual":219600,"expected":219504,"z":0.208,"lo":218607,"hi":220402,"out":false}]}};
+  var CMDS = ["OPEN", "COMMENT", "DUPLICATES", "EXTRACT", "BENFORD", "COUNT", "TOTAL", "ASSIGN", "SET", "CLOSE"];
+  var KEYS = ["ON", "OTHER", "ADDGROUP", "PRESORT", "TO", "OPEN", "IF", "OR", "AND", "NOT", "RECORD", "FIELDS", "ALL", "LEADING", "BOUNDS", "SCREEN", "FILTER"];
+  var FUNCS = {UPPER: ["string", "Character"], DOW: ["date/datetime", "Numeric"]};
+  var CANCEL = {cancelled: true};
+  var CARET = '<span class="acl-run__caret"></span>';
+  var PLAY = {
+    play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.5 2.8v10.4l8.3-5.2z"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.75h2.75v10.5H4zM9.25 2.75H12v10.5H9.25z"/></svg>',
+    replay: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.5v2.75h2.75"/></svg>'
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function ic(n) { return '<i class="acl-i acl-i--' + n + '"></i>'; }
+  function nl(n) { return Number(n).toLocaleString("nl-NL"); }
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function day(d) { return two(d.getDate()) + "-" + two(d.getMonth() + 1) + "-" + d.getFullYear(); }
+  function time(d) { return two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds()); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function padL(s, n) { s = String(s); while (s.length < n) s = " " + s; return s; }
+  function padR(s, n) { s = String(s); while (s.length < n) s += " "; return s; }
+  function commands(T) { return T.lines.filter(function (l) { return l && l.indexOf("COMMENT") !== 0; }); }
+
+  /* Syntaxkleuren zoals in de Script Editor: commando donkerblauw, sleutelwoorden lichtblauw, COMMENT groen */
+  function hl(raw) {
+    if (/^COMMENT(\s|$)/.test(raw)) return '<span class="acl-run__c">' + esc(raw) + "</span>";
+    var re = /("[^"]*"?)|([A-Za-z_][A-Za-z0-9_]*)|(\s+)|([^\sA-Za-z_"]+)/g, m, out = "", first = true;
+    while ((m = re.exec(raw))) {
+      if (m[2]) {
+        var w = m[2];
+        if (first && CMDS.indexOf(w) > -1) out += '<span class="acl-run__k">' + w + "</span>";
+        else if (!first && KEYS.indexOf(w) > -1) out += '<span class="acl-run__p">' + w + "</span>";
+        else out += esc(w);
+        first = false;
+      } else if (m[3]) { out += m[3]; }
+      else { out += esc(m[1] || m[4]); first = false; }
+    }
+    return out;
+  }
+
+  function benfordText(asOf) {
+    var B = DATA.benford;
+    var out = "As of: " + asOf + "\n\nCommand: " + esc(B.command) + "\nTable:   " + B.table + "\n\n";
+    out += padR("Leading", 9) + padL("Actual", 12) + padL("Expected", 13) + padL("Zstat", 10) + padL("Lower", 13) + padL("Upper", 13) + "\n";
+    out += padR("Digits", 9) + padL("Count", 12) + padL("Count", 13) + padL("Ratio", 10) + padL("Bound", 13) + padL("Bound", 13) + "\n";
+    out += padR("------", 9) + padL("----------", 12) + padL("----------", 13) + padL("-------", 10) + padL("----------", 13) + padL("----------", 13) + "\n";
+    out += B.rows.map(function (x) {
+      var a = nl(x.actual);
+      var line = padR(String(x.d), 9) + padL("", 12 - a.length) + '<span class="acl-run__lnk">' + a + "</span>" +
+        padL(nl(x.expected), 13) + padL(x.z.toFixed(3).replace(".", ","), 10) + padL(nl(x.lo), 13) + padL(nl(x.hi), 13);
+      return x.out ? '<span class="is-out">' + line + "</span>" : line;
+    }).join("\n");
+    return out;
+  }
+
+  function benfordGraph() {
+    var rows = DATA.benford.rows, W = 640, H = 310, L = 72, R = 18, T = 46, Bm = 42;
+    var pw = W - L - R, ph = H - T - Bm, max = 1600000, step = pw / rows.length;
+    function y(v) { return T + ph - v / max * ph; }
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+    s += '<text x="' + L + '" y="18" class="tt">BENFORD ON Bedrag</text>';
+    for (var g = 0; g <= 4; g++) {
+      var v = g * 400000, yy = y(v).toFixed(1);
+      s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="' + (g ? "g" : "ax") + '"/>';
+      s += '<text x="' + (L - 8) + '" y="' + (+yy + 4) + '" class="yl">' + nl(v) + "</text>";
+    }
+    rows.forEach(function (x, k) {
+      var bx = L + k * step + step * .2, bw = step * .6, by = y(x.actual);
+      s += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (T + ph - by).toFixed(1) + '" class="b' + (x.out ? " o" : "") + '"/>';
+      s += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (T + ph + 17) + '" class="xl">' + x.d + "</text>";
+    });
+    s += '<polyline class="e" points="' + rows.map(function (x, k) { return (L + k * step + step / 2).toFixed(1) + "," + y(x.expected).toFixed(1); }).join(" ") + '"/>';
+    rows.forEach(function (x, k) {
+      var cx = (L + k * step + step / 2).toFixed(1);
+      s += '<circle cx="' + cx + '" cy="' + y(x.expected).toFixed(1) + '" r="3.3" class="ed"/>';
+      if (x.out) {
+        var dlt = x.actual - x.expected;
+        s += '<text x="' + cx + '" y="' + (y(Math.max(x.actual, x.expected)) - 10).toFixed(1) + '" class="ol">' + (dlt > 0 ? "+" : "-") + nl(Math.abs(dlt)) + "</text>";
+      }
+    });
+    s += '<text x="' + (L + pw / 2) + '" y="' + (H - 6) + '" class="at">Leading Digits</text>';
+    var lx = W - R - 330;
+    s += '<rect x="' + lx + '" y="9" width="11" height="11" class="b"/><text x="' + (lx + 16) + '" y="18">Actual Count</text>';
+    s += '<rect x="' + (lx + 104) + '" y="9" width="11" height="11" class="b o"/><text x="' + (lx + 120) + '" y="18">Outside bounds</text>';
+    s += '<line x1="' + (lx + 222) + '" x2="' + (lx + 240) + '" y1="14.5" y2="14.5" class="e"/><circle cx="' + (lx + 231) + '" cy="14.5" r="3.3" class="ed"/><text x="' + (lx + 246) + '" y="18">Expected Count</text>';
+    return s + "</svg>";
+  }
+
+  function init(root) {
+    if (root.getAttribute("data-acl-ready")) return;
+    root.setAttribute("data-acl-ready", "1");
+    var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var reduce = !!(mq && mq.matches);
+    function q(s) { return root.querySelector(s); }
+    var win = q(".acl-run__window"), tree = q("[data-tree]"), logEl = q("[data-log]"), tabsEl = q("[data-tabs]"),
+      editor = q("[data-editor]"), runBtn = q("[data-run]"), grid = q("[data-grid]"), res = q("[data-res]"),
+      status = q("[data-status]"), mouse = q("[data-mouse]"), live = q("[data-live]"), playBtn = q("[data-play]");
+    var navPanes = {overview: q("[data-nav-overview]"), log: q("[data-nav-log]")};
+    var panes = {script: q('[data-pane="script"]'), view: q('[data-pane="view"]'), results: q('[data-pane="results"]')};
+    var testBtns = root.querySelectorAll("[data-test]");
+    function step_(key, pct, value, state) {
+      var el = q('[data-step="' + key + '"]');
+      if (!el) return;
+      if (state !== undefined) el.className = "acl-run__step" + (state ? " " + state : "");
+      if (pct !== null) el.querySelector(".acl-run__step-bar").style.width = Math.min(100, pct).toFixed(1) + "%";
+      if (value !== undefined && value !== null) el.querySelector(".acl-run__step-value").textContent = value;
+    }
+    function steps_(T, done) {
+      var pop = DATA.tables[T.source].records;
+      step_("script", done ? 100 : 0, T.track.script, done ? "is-done" : "is-active");
+      step_("pop", done ? 100 : 0, (done ? "alle " : "") + nl(pop) + " " + T.track.unit, done ? "is-done" : "");
+      step_("exc", done ? 100 : 0, done ? T.track.exc : "nog niet bekend", done ? "is-done" : "");
+    }
+    var S = {token: 0, paused: false, phase: "idle", current: "dup", outputs: {}, log: [], fresh: 0, session: null, interacted: false};
+    var acEl = null, fhEl = null;
+
+    /* ---- wachten, met pauze en annuleren ---- */
+    function sleep(ms, t) {
+      return new Promise(function (resolve, reject) {
+        var left = ms, last = performance.now();
+        function step() {
+          if (t !== S.token) return reject(CANCEL);
+          var now = performance.now();
+          if (!S.paused) left -= now - last;
+          last = now;
+          if (left <= 0) return resolve();
+          setTimeout(step, Math.min(left, 40));
+        }
+        setTimeout(step, Math.min(ms, 40));
+      });
+    }
+
+    /* ---- weergave ---- */
+    function tree_(o) {
+      var h = '<div class="acl-run__node acl-run__node--root">' + ic("project") + esc(DATA.project) + "</div>";
+      DATA.tree.forEach(function (f) {
+        h += '<div class="acl-run__node acl-run__node--folder">' + ic("expopen") + ic("folder") + esc(f.label) + "</div>";
+        f.items.forEach(function (it) {
+          if (it.out && !S.outputs[it.out]) return;
+          var c = "";
+          if (it.label === o.open) c += " is-open";
+          if (it.label === o.sel) c += " is-selected";
+          if (it.label === o.act) c += " is-active";
+          if (it.label === o.fresh) c += " is-new";
+          h += '<div class="acl-run__node acl-run__node--item' + c + '">' + ic(it.type) + esc(it.label) + "</div>";
+        });
+      });
+      tree.innerHTML = h;
+    }
+    function tabs_(list) {
+      tabsEl.innerHTML = list.map(function (x) {
+        return '<span class="acl-run__tab' + (x.a ? " is-active" : "") + '">' + ic(x.k === "script" ? "script" : x.k === "view" ? "table" : "results") +
+          "<span>" + esc(x.l) + "</span>" + ic("pin") + ic("x") + "</span>";
+      }).join("") + '<span class="acl-run__tabs-nav">' + ic("chevl") + ic("chevr") + ic("x") + "</span>";
+    }
+    function pane_(name) { Object.keys(panes).forEach(function (k) { panes[k].hidden = k !== name; }); }
+    function nav_(name) {
+      Object.keys(navPanes).forEach(function (k) { navPanes[k].hidden = k !== name; });
+      root.querySelectorAll("[data-navtab]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-navtab") === name); });
+    }
+    function resBtn_(name) { root.querySelectorAll("[data-resbtn]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-resbtn") === name); }); }
+    function grid_(name) {
+      var tb = DATA.tables[name];
+      grid.style.setProperty("--cols", "3.9em " + tb.cols.map(function (c) { return c.w + "fr"; }).join(" "));
+      var h = '<div class="acl-run__gr acl-run__gr--head"><span></span>' + tb.cols.map(function (c) { return '<span class="' + (c.num ? "is-num" : "") + '">' + esc(c.name) + "</span>"; }).join("") + "</div>";
+      tb.rows.forEach(function (r, k) {
+        h += '<div class="acl-run__gr' + (k === 0 ? " is-sel" : "") + '"><span>' + (k + 1) + "</span>" +
+          r.map(function (v, j) { return '<span class="' + (tb.cols[j].num ? "is-num" : "") + '">' + esc(v) + "</span>"; }).join("") + "</div>";
+      });
+      grid.innerHTML = h;
+    }
+    function status_(st) {
+      var h = st.table ? '<span class="acl-run__status-strong">' + ic("table") + esc(st.table) + "</span><span>Records: " + nl(st.records) + "</span>"
+        : '<span class="acl-run__status-idle"></span>';
+      if (st.run) h += '<span class="acl-run__status-note acl-run__st-run">' + ic("script") + esc(st.run.name) + '<span class="acl-run__bar"><i></i></span><span class="acl-run__st-count">' + (st.run.total ? "0 / " + nl(st.run.total) : "") + "</span></span>";
+      else if (st.ok) h += '<span class="acl-run__status-note acl-run__st-ok">' + ic("ok") + esc(st.ok) + "</span>";
+      status.innerHTML = h;
+    }
+    function session() { if (!S.session) { var d = new Date(); S.session = {date: day(d), time: time(d)}; } }
+    function log_() {
+      session();
+      var h = '<div class="acl-run__lrow">' + ic("expopen") + ic("checkbox") + "<span>" + S.session.date + "</span></div>" +
+        '<div class="acl-run__lrow acl-run__lrow--session">' + ic("expopen") + ic("checkbox") + "<span>" + S.session.time + "</span></div>";
+      var list = S.log.slice(-16), n = list.length;
+      list.forEach(function (e, k) {
+        h += '<div class="acl-run__lrow acl-run__lrow--entry' + (k >= n - S.fresh ? " is-new" : "") + '">' + ic("checkbox") + ic("logentry") + "<span>" + esc(e) + "</span></div>";
+      });
+      logEl.innerHTML = h;
+    }
+    function pressed_(id) { testBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-test") === id ? "true" : "false"); }); }
+    function phase_(p) {
+      S.phase = p;
+      var m = {idle: ["play", "Uitvoeren"], playing: ["pause", "Pauzeer"], paused: ["play", "Hervat"], done: ["replay", "Opnieuw uitvoeren"]}[p];
+      playBtn.innerHTML = PLAY[m[0]] + "<span>" + m[1] + "</span>";
+    }
+    function hidePop() { if (acEl) { acEl.remove(); acEl = null; } if (fhEl) { fhEl.remove(); fhEl = null; } }
+
+    /* ---- popups bij de cursor: code completion en hulp bij functieparameters ---- */
+    function place(el, line) {
+      var c = editor.querySelector(".acl-run__caret");
+      if (!c) return;
+      var er = editor.getBoundingClientRect(), cr = c.getBoundingClientRect(), x = cr.left - er.left - 4;
+      if (line) x = line.getBoundingClientRect().left - er.left + parseFloat(getComputedStyle(line).paddingLeft) - 4;
+      el.style.left = Math.max(0, x) + "px";
+      el.style.top = (cr.bottom - er.top + 3) + "px";
+    }
+    function showAC(list, prefix, sel, line) {
+      if (!acEl) { acEl = document.createElement("div"); acEl.className = "acl-run__ac"; editor.appendChild(acEl); }
+      acEl.innerHTML = list.map(function (w) { return "<div" + (w === sel ? ' class="is-sel"' : "") + "><b>" + esc(w.slice(0, prefix.length)) + "</b>" + esc(w.slice(prefix.length)) + "</div>"; }).join("");
+      place(acEl, line);
+    }
+    function showFH(fn) {
+      if (!fhEl) { fhEl = document.createElement("div"); fhEl.className = "acl-run__fh"; editor.appendChild(fhEl); }
+      fhEl.innerHTML = esc(fn) + "( <em>" + esc(FUNCS[fn][0]) + "</em> )<span>" + esc(FUNCS[fn][1]) + "</span>";
+      place(fhEl);
+    }
+
+    /* ---- typen ---- */
+    function delay(ch, comment) {
+      var d = comment ? rnd(7, 13) : rnd(13, 23);
+      if (ch === " ") d += comment ? 4 : 11;
+      if (/[,.:(]/.test(ch)) d += 30;
+      return d;
+    }
+    async function typeLine(el, text, ac, t, onType) {
+      var typed = "", closers = "", i = 0, comment = text.indexOf("COMMENT") === 0;
+      function draw() { el.innerHTML = hl(typed) + CARET + esc(closers); if (onType) onType(i); }
+      draw();
+      await sleep(text ? 150 : 80, t);
+      while (i < text.length) {
+        if (ac && i === 0 && text.indexOf(ac.word) === 0) {
+          for (var k = 0; k < ac.accept; k++) {
+            typed += text[i++]; draw();
+            if (typed.length >= 2) {
+              var hits = ac.list.filter(function (w) { return w.indexOf(typed) === 0; });
+              showAC(hits, typed, hits[0], el);
+            }
+            await sleep(rnd(90, 140), t);
+          }
+          showAC([ac.word], typed, ac.word, el);
+          await sleep(380, t);
+          typed = ac.word; i = ac.word.length;
+          if (acEl) { acEl.remove(); acEl = null; }
+          draw();
+          await sleep(160, t);
+          continue;
+        }
+        var ch = text[i];
+        if (closers && ch === closers[0]) {
+          typed += ch; closers = closers.slice(1); i++;
+          if (ch === ")" && fhEl) { fhEl.remove(); fhEl = null; }
+          draw(); await sleep(delay(ch, comment), t); continue;
+        }
+        typed += ch; i++;
+        if (ch === '"') closers = '"' + closers;
+        if (ch === "(") {
+          closers = ")" + closers;
+          var fn = (typed.match(/([A-Z_]+)\($/) || [])[1];
+          draw();
+          if (fn && FUNCS[fn]) { showFH(fn); await sleep(520, t); continue; }
+        }
+        draw();
+        await sleep(delay(ch, comment), t);
+      }
+      hidePop();
+    }
+    async function typeScript(T, t) {
+      editor.classList.remove("is-idle");
+      editor.innerHTML = "";
+      var total = T.lines.join("").length, base = 0;
+      function onType(n) { step_("script", (base + n) / total * 100); }
+      for (var li = 0; li < T.lines.length; li++) {
+        var el = document.createElement("div");
+        el.className = "acl-run__line";
+        editor.appendChild(el);
+        var last = li === T.lines.length - 1;
+        await typeLine(el, T.lines[li], last ? T.ac : null, t, onType);
+        base += T.lines[li].length;
+        if (!last) { el.innerHTML = hl(T.lines[li]); await sleep(T.lines[li] ? 160 : 70, t); }
+      }
+      editor.classList.add("is-idle");
+    }
+
+    /* ---- muis ---- */
+    function visible(el) { return !!(el && el.offsetParent); }
+    function pt(el) {
+      var w = win.getBoundingClientRect(), r = el.getBoundingClientRect();
+      return [r.left - w.left + r.width * .5, r.top - w.top + r.height * .55];
+    }
+    async function mouseTo(el, ms, t) {
+      if (!visible(el)) return false;
+      var p = pt(el);
+      if (!mouse.classList.contains("is-on")) {
+        var w = win.getBoundingClientRect();
+        mouse.style.transition = "none";
+        mouse.style.transform = "translate(" + Math.min(p[0] + w.width * .14, w.width - 30) + "px," + Math.min(p[1] + w.height * .16, w.height - 40) + "px)";
+        void mouse.offsetWidth;
+        mouse.style.transition = "";
+        mouse.classList.add("is-on");
+        await sleep(160, t);
+      }
+      mouse.style.transitionDuration = ms + "ms, 250ms";
+      mouse.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
+      await sleep(ms + 40, t);
+      return true;
+    }
+    async function click(el, t) {
+      mouse.classList.remove("is-click"); void mouse.offsetWidth; mouse.classList.add("is-click");
+      el.classList.add("is-pressed");
+      await sleep(180, t);
+      el.classList.remove("is-pressed");
+      await sleep(90, t);
+    }
+
+    /* ---- uitvoeren ---- */
+    async function progress(total, ms, t) {
+      var bar = status.querySelector(".acl-run__bar i"), cnt = status.querySelector(".acl-run__st-count");
+      var steps = Math.max(10, Math.round(ms / 60));
+      for (var k = 1; k <= steps; k++) {
+        var e = 1 - Math.pow(1 - k / steps, 1.7);
+        if (bar) bar.style.width = (e * 100).toFixed(1) + "%";
+        if (cnt) cnt.textContent = nl(Math.round(total * e)) + " / " + nl(total);
+        step_("pop", e * 100, nl(Math.round(total * e)) + " van " + nl(total));
+        await sleep(ms / steps, t);
+      }
+    }
+    async function countUp(T, t) {
+      if (T.track.n) {
+        for (var k = 1; k <= 12; k++) {
+          step_("exc", k / 12 * 100, nl(Math.round(T.track.n * k / 12)) + " " + T.track.excUnit);
+          await sleep(38, t);
+        }
+      }
+      step_("exc", 100, T.track.exc, "is-done");
+    }
+    async function runScript(T, t) {
+      var cmds = commands(T), src = DATA.tables[T.source];
+      var st = {table: null, records: 0, run: {name: T.script, total: 0}, ok: null};
+      session();
+      status_(st);
+      await sleep(380, t);
+      S.log.push(cmds[0]); S.fresh = 1;
+      tabs_([{k: "script", l: T.script}, {k: "view", l: T.source, a: true}]);
+      grid_(T.source); pane_("view");
+      tree_({open: T.script, sel: T.source, act: T.source});
+      st.table = T.source; st.records = src.records; status_(st);
+      step_("pop", 0, nl(src.records) + " " + T.track.unit, "is-active");
+      await sleep(850, t);
+      S.log.push(cmds[1]); S.fresh = 2;
+      st.run.total = src.records; status_(st);
+      await progress(src.records, T.ms, t);
+      step_("pop", 100, "alle " + nl(src.records) + " " + T.track.unit, "is-done");
+      step_("exc", 0, "wordt bepaald", "is-active");
+      if (T.out.kind === "table") {
+        var name = T.out.name, isNew = !S.outputs[T.id];
+        S.outputs[T.id] = true;
+        tree_({open: T.script, sel: name, act: name, fresh: isNew ? name : null});
+        await sleep(360, t);
+        tabs_([{k: "script", l: T.script}, {k: "view", l: name, a: true}]);
+        grid_(name);
+        st.table = name; st.records = DATA.tables[name].records;
+        await countUp(T, t);
+      } else {
+        tabs_([{k: "script", l: T.script}, {k: "view", l: T.source}, {k: "results", l: "Results", a: true}]);
+        var d = new Date();
+        res.classList.remove("is-graph"); res.innerHTML = benfordText(day(d) + " " + time(d));
+        resBtn_("text"); pane_("results");
+        await countUp(T, t);
+      }
+      st.run = null; st.ok = T.script; status_(st);
+    }
+
+    /* ---- beginstand en eindstand ---- */
+    function renderStart(T) {
+      hidePop(); mouse.classList.remove("is-on");
+      nav_("overview");
+      tree_({open: T.script, sel: T.script});
+      tabs_([{k: "script", l: T.script, a: true}]);
+      pane_("script");
+      editor.innerHTML = '<div class="acl-run__line">' + CARET + "</div>";
+      editor.classList.add("is-idle");
+      status_({table: null});
+      steps_(T, false);
+      S.current = T.id; pressed_(T.id);
+      win.setAttribute("aria-label", T.aria);
+    }
+    function renderFinal(T) {
+      S.token++; S.paused = false; hidePop(); mouse.classList.remove("is-on");
+      var cmds = commands(T);
+      S.log.push(cmds[0], cmds[1]); S.fresh = 0;
+      editor.innerHTML = T.lines.map(function (l) { return '<div class="acl-run__line">' + hl(l) + "</div>"; }).join("");
+      editor.classList.remove("is-idle");
+      var st = {table: null, records: 0, run: null, ok: T.script};
+      if (T.out.kind === "table") {
+        S.outputs[T.id] = true;
+        tree_({open: T.script, sel: T.out.name, act: T.out.name});
+        tabs_([{k: "script", l: T.script}, {k: "view", l: T.out.name, a: true}]);
+        grid_(T.out.name); pane_("view");
+        st.table = T.out.name; st.records = DATA.tables[T.out.name].records;
+      } else {
+        tree_({open: T.script, sel: T.source, act: T.source});
+        tabs_([{k: "script", l: T.script}, {k: "view", l: T.source}, {k: "results", l: "Results", a: true}]);
+        grid_(T.source);
+        res.classList.add("is-graph"); res.innerHTML = benfordGraph(); resBtn_("graph"); pane_("results");
+        st.table = T.source; st.records = DATA.tables[T.source].records;
+      }
+      status_(st); log_(); nav_("log"); steps_(T, true);
+      S.current = T.id; pressed_(T.id);
+      win.setAttribute("aria-label", T.aria);
+      phase_("done");
+    }
+
+    /* ---- het afspelen ---- */
+    async function play(id) {
+      var t = ++S.token, T = DATA.tests[id];
+      S.paused = false; phase_("playing");
+      try {
+        renderStart(T);
+        await sleep(450, t);
+        await typeScript(T, t);
+        step_("script", 100, null, "is-done");
+        await sleep(520, t);
+        if (await mouseTo(runBtn, 680, t)) await click(runBtn, t);
+        mouse.classList.remove("is-on");
+        editor.classList.remove("is-idle");
+        await runScript(T, t);
+        await sleep(750, t);
+        if (T.out.kind === "results") {
+          var g = q('[data-resbtn="graph"]');
+          if (await mouseTo(g, 620, t)) {
+            await click(g, t);
+            res.classList.add("is-graph"); res.innerHTML = benfordGraph(); resBtn_("graph");
+            mouse.classList.remove("is-on");
+            await sleep(1300, t);
+          }
+        }
+        var lt = q('[data-navtab="log"]');
+        if (await mouseTo(lt, 760, t)) { await click(lt, t); log_(); nav_("log"); }
+        await sleep(1000, t);
+        mouse.classList.remove("is-on");
+        live.textContent = T.done;
+        phase_("done");
+      } catch (e) {
+        if (e !== CANCEL) throw e;
+      }
+    }
+
+    testBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        S.interacted = true;
+        var id = b.getAttribute("data-test");
+        if (reduce) { renderFinal(DATA.tests[id]); live.textContent = DATA.tests[id].done; }
+        else play(id);
+      });
+    });
+    playBtn.addEventListener("click", function () {
+      S.interacted = true;
+      if (S.phase === "playing") { S.paused = true; phase_("paused"); }
+      else if (S.phase === "paused") { S.paused = false; phase_("playing"); }
+      else play(S.current);
+    });
+
+    if (reduce) {
+      playBtn.hidden = true;
+      renderFinal(DATA.tests.dup);
+    } else {
+      playBtn.hidden = false;
+      renderStart(DATA.tests.dup);
+      phase_("idle");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            io.disconnect();
+            if (!S.interacted && S.phase === "idle") play("dup");
+          }
+        }, {threshold: 0.45});
+        io.observe(win);
+      } else {
+        play("dup");
+      }
+    }
+  }
+
+  function boot() { document.querySelectorAll("[data-acl-run]").forEach(init); }
+  boot();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+})();
+</script>
+<!-- EINDE ACL Analytics demo -->
