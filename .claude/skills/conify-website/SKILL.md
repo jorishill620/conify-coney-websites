@@ -192,6 +192,13 @@ changed that he did not ask for, and what you deliberately left alone.
   sprite arrived on a `data-` attribute. It now takes any attribute, and the
   build stops if a path is left pointing at `assets/` — which would 404 live
   while the local preview looked perfect.
+- **`standalone.py` matched the asset tags as literal text**, so once build.py
+  started stamping `?v=…` on them it silently inlined nothing and produced a
+  file that still linked to `css/conify.css`. Opened anywhere but the project
+  folder it was an unstyled wall of text. It matches by pattern now and stops
+  with an error if it does not inline all three. **Always open a standalone
+  file before sending it** — the failure is silent and the file still looks
+  plausible on disk.
 
 ## Open questions and current state
 

@@ -22,14 +22,22 @@ MIME = {".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg",
 def inline(name):
     with open(os.path.join(SITE, name), encoding="utf-8") as f:
         html = f.read()
-    for tag, path, wrap in (
-        ('<link rel="stylesheet" href="css/conify.css">', "css/conify.css", "<style>\n%s\n</style>"),
-        ('<script src="js/conify.js"></script>', "js/conify.js", "<script>\n%s\n</script>"),
-        ('<script src="js/viz.js"></script>', "js/viz.js", "<script>\n%s\n</script>"),
+    # build.py stamps a cache-buster onto these (css/conify.css?v=1791809124),
+    # so the tag is matched by pattern, not by literal text. Matching literally
+    # failed silently and produced a file that still linked to the originals.
+    found = 0
+    for pattern, path, wrap in (
+        (r'<link rel="stylesheet" href="css/conify\.css(?:\?v=\d+)?">', "css/conify.css", "<style>\n%s\n</style>"),
+        (r'<script src="js/conify\.js(?:\?v=\d+)?"></script>', "js/conify.js", "<script>\n%s\n</script>"),
+        (r'<script src="js/viz\.js(?:\?v=\d+)?"></script>', "js/viz.js", "<script>\n%s\n</script>"),
     ):
-        if tag in html:
-            with open(os.path.join(SITE, path), encoding="utf-8") as f:
-                html = html.replace(tag, wrap % f.read())
+        with open(os.path.join(SITE, path), encoding="utf-8") as f:
+            body = f.read()
+        html, n = re.subn(pattern, lambda m: wrap % body.replace("\\", "\\\\"), html, count=1)
+        found += n
+    if found != 3:
+        raise SystemExit("standalone: inlined %d of 3 assets in %s — the tags in "
+                         "build.py's page template must have changed" % (found, name))
 
     def asset(m):
         path = os.path.join(SITE, m.group(2))
