@@ -70,6 +70,7 @@
   --p-process:#3b7ddd;
   --p-evidant:#14a39a;
   --p-3rdrisk:#7a5af5;
+  --p-policy:#3f9142;
   --p:var(--yellow);
 
   /* Type */
@@ -151,6 +152,7 @@ strong,b{font-weight:600}
 .p-process{--p:var(--p-process)}
 .p-evidant{--p:var(--p-evidant)}
 .p-3rdrisk{--p:var(--p-3rdrisk)}
+.p-policy{--p:var(--p-policy)}
 
 /* 04 TYPOGRAPHY --------------------------------------------- */
 .t-hero{font-size:var(--fs-hero);line-height:1.04;letter-spacing:-.025em}

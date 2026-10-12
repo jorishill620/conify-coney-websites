@@ -170,6 +170,10 @@ def mark_current(header, slug, nav):
 #   <!--since:1.1 hero-film--> ... <!--/since:1.1-->    built from 1.1 onwards
 #   <!--until:1.1 hero-plain--> ... <!--/until:1.1-->   built before 1.1
 #
+# A whole page can be held back the same way, with "since: 1.1" in its meta
+# block. It stays in _src and simply is not built, so it reaches neither the
+# static site nor the WordPress plugin until the version is raised.
+#
 # Raise VERSION to (1, 1) and every "since:1.1" block joins the site while the
 # "until:1.1" stand-ins drop out. BACKLOG.md says what is parked and why.
 VERSION = (1, 0)
@@ -213,8 +217,15 @@ def build():
     footer = expand(read(os.path.join(PARTIALS, "footer.html")).strip())
 
     names = sorted(f for f in os.listdir(SRC) if f.endswith(".html"))
+    held = []
     for name in names:
         meta, main = parse(os.path.join(SRC, name))
+        if meta.get("since") and VERSION < _ver(meta["since"]):
+            held.append("%s (from %s)" % (name, meta["since"]))
+            stale = os.path.join(ROOT, (meta.get("slug") or os.path.splitext(name)[0]) + ".html")
+            if os.path.exists(stale):
+                os.remove(stale)          # never leave a held-back page in the deploy
+            continue
         main = apply_version(main)
         slug = meta.get("slug") or os.path.splitext(name)[0]
         canonical = SITE + "/" if slug == "index" else "%s/%s" % (SITE, slug)
@@ -241,6 +252,9 @@ def build():
         with open(out, "w", encoding="utf-8") as f:
             f.write(html)
         print("built %-36s %7d bytes" % (slug + ".html", len(html)))
+
+    for name in held:
+        print("held back for a later version:         %s" % name)
 
 
 if __name__ == "__main__":

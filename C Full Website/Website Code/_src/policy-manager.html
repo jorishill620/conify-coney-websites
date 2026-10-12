@@ -1,0 +1,328 @@
+<!--meta
+title: Diligent Policy Manager · Conify
+desc:  Diligent Policy Manager via Conify: beleid opstellen, laten goedkeuren, publiceren en laten bevestigen. Eén reviewcyclus, één portaal voor medewerkers en een dossier dat de auditor meteen kan lezen.
+slug:  policy-manager
+nav:   technologie
+body:  page has-ln p-policy
+crumbs: Technologie=technologie.html > Policy Manager
+since: 1.1
+-->
+
+<nav class="ln" aria-label="Policy Manager">
+  <div class="ln__bg"></div>
+  <div class="ln__inner">
+    <div class="ln__title"><a href="#main">Policy Manager</a><a class="ln__parent hide-sm" href="diligent.html">Diligent</a></div>
+    <button class="ln__toggle" type="button" aria-expanded="false" aria-label="Paginamenu"><svg class="glyph"><use href="#g-chevron-down"/></svg></button>
+    <div class="ln__menu">
+      <a href="#cyclus">De cyclus</a>
+      <a href="#waarom">Waarom Policy Manager</a>
+      <a href="#attestatie">Attestatie</a>
+      <a href="#regelgeving">Regelgeving</a>
+      <a href="#voor-wie">Voor wie</a>
+      <a href="#aan-de-slag">Aan de slag</a>
+      <a href="#implementatie">Implementatie</a>
+    </div>
+    <div class="ln__cta"><a class="btn" href="maak-een-afspraak.html"><svg class="glyph" aria-hidden="true"><use href="#g-calendar"/></svg><span>Maak een afspraak</span></a></div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- HERO ================================================================ -->
+  <section class="phero theme-light" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="phero__name" data-reveal>Diligent</p>
+      <h1 id="hero-h" class="phero__title" data-reveal data-delay="1"><span class="phero__product">Policy Manager</span>: Beleid dat aantoonbaar landt.</h1>
+      <p class="phero__lead t-intro" data-reveal data-delay="2">Van eerste concept tot bevestiging door je medewerkers. Eén reviewcyclus, één portaal, en een dossier dat <strong>de auditor meteen kan lezen.</strong></p>
+      <div class="btn-row" data-reveal data-delay="3">
+        <a class="btn" href="maak-een-afspraak.html">Plan een demo</a>
+        <a class="more" href="#cyclus">Zo loopt de cyclus</a>
+      </div>
+    </div>
+    <div class="phero__art">
+      <!--#include renders/policy.html-->
+    </div>
+    <div class="wrap phero__foot">
+      <ul class="iconrow">
+        <li data-reveal><svg class="glyph"><use href="#g-refresh"/></svg><span>Vijf vaste fasen per reviewcyclus</span></li>
+        <li data-reveal data-delay="1"><svg class="glyph"><use href="#g-check-circle"/></svg><span>Attestatie per doelgroep</span></li>
+        <li data-reveal data-delay="2"><svg class="glyph"><use href="#g-search"/></svg><span>AI-zoeken in gewone taal</span></li>
+        <li data-reveal data-delay="3"><svg class="glyph"><use href="#g-diligent"/></svg><span>Onderdeel van Diligent One Platform</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- OVER ================================================================ -->
+  <section class="section theme-light" aria-label="Over Policy Manager" style="padding-top:0">
+    <div class="wrap">
+      <p class="scrub" data-scrub>Beleid schrijven is het makkelijke deel. Het moeilijke deel is aantonen dat de juiste versie is goedgekeurd, gepubliceerd en <strong class="hl">gelezen door de mensen die het aangaat</strong>. Policy Manager maakt van die keten één proces.</p>
+    </div>
+  </section>
+
+  <!-- CYCLUS ================================================================ -->
+  <section class="section theme-dark" id="cyclus" aria-labelledby="cyclus-h">
+    <div class="wrap-wide">
+      <div class="sechead">
+        <h2 id="cyclus-h" class="t-headline" data-reveal>Vijf fasen. Eén keer inrichten.</h2>
+        <p class="t-intro" data-reveal data-delay="1">Elk document doorloopt dezelfde reviewcyclus. Je legt die stroom één keer vast in een <strong>review flow</strong>; daarna weet het systeem bij elk document wie aan zet is. Policy Manager noemt de fasen zo:</p>
+      </div>
+      <div class="steps mt-5" data-reveal>
+        <article class="step">
+          <h3>Drafting</h3>
+          <p>Het eerste concept, of de herziening aan het begin van een nieuwe ronde. Leden van de review queue schrijven samen, tot vijf tegelijk in hetzelfde document.</p>
+        </article>
+        <article class="step">
+          <h3>Revising</h3>
+          <p>Reviewers geven commentaar en passen aan, meestal in een paar rondes. De fase is pas klaar als iedereen dezelfde definitieve tekst heeft goedgekeurd.</p>
+        </article>
+        <article class="step">
+          <h3>Approving</h3>
+          <p>De aangewezen queues keuren goed of af. Wordt er afgekeurd, dan gaat het document terug naar Revising, met de reden erbij.</p>
+        </article>
+        <article class="step">
+          <h3>Publishing</h3>
+          <p>Het document gaat naar het Policy Portal. Hier start ook de attestatiecampagne, en kunnen afhankelijke documenten hun eigen ronde beginnen.</p>
+        </article>
+        <article class="step">
+          <h3>Closure</h3>
+          <p>De ronde wordt afgesloten en vastgelegd. Op basis van de ingestelde reviewfrequentie plant het systeem de volgende ronde zelf in.</p>
+        </article>
+      </div>
+      <div class="split split--top mt-5">
+        <div data-reveal>
+          <h3 class="t-sub">Wie is er aan zet?</h3>
+          <p class="t-intro mt-2">Een <strong>review queue</strong> is een groepje mensen dat een taak krijgt. Iedereen in de queue krijgt bericht, maar één persoon pakt hem op, zodat een taak nooit tussen wal en schip valt. Een queue kan ook alleen eigenaar zijn zonder ooit in te loggen: handig voor een bestuur of commissie dat een document bezit, terwijl een ander team het beheert.</p>
+        </div>
+        <ul class="checks" data-reveal data-delay="1">
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Drafting en Revising: samen schrijven zonder dat iemand de taak hoeft te claimen</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Approving, Publishing en Closure: één eigenaar per taak</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Een taak doorzetten naar een andere queue kan, door elk lid van die taak</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Zodra een ronde loopt, ligt de review flow vast: hij verandert niet onderweg</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Tussentijds herzien kan met een <strong>off-cycle review</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS ============================================================ -->
+  <section class="section theme-grey" id="waarom" aria-labelledby="waarom-h">
+    <div class="wrap sechead">
+      <h2 id="waarom-h" class="t-headline" data-reveal>Waarom Policy Manager.</h2>
+    </div>
+    <div class="gallery" data-gallery>
+      <div class="gallery__track">
+        <article class="gallery__item">
+          <p class="gallery__caption"><strong>Eén overzicht in plaats van rondvragen.</strong> Van elk document zie je in welke fase het zit, wie aan zet is en wanneer de volgende ronde begint. Geen mailwisseling om te achterhalen of iets al is goedgekeurd.</p>
+          <div class="gallery__visual"><div class="zoomcrop" style="--zw:118%;--zx:7%;--zy:10%"><!--#include renders/policy.html--></div></div>
+        </article>
+        <article class="gallery__item">
+          <p class="gallery__caption"><strong>Medewerkers vinden beleid in gewone taal.</strong> In het Policy Portal zoekt AI op de vraag die iemand stelt, niet op de map waarin het document staat. Wie wat mag zien, bepaal je per doelgroep.</p>
+          <div class="gallery__visual">
+            <div class="miniui" aria-hidden="true">
+              <div class="miniui__head"><b>Policy Portal</b><span>zoeken</span></div>
+              <div class="miniui__row"><i class="idle"></i><span>&ldquo;Mag ik een cadeau van een leverancier aannemen?&rdquo;</span><small>vraag</small></div>
+              <div class="miniui__row"><i></i><span>Gedragscode &mdash; hoofdstuk 4, Giften</span><small>treffer</small></div>
+              <div class="miniui__row"><i></i><span>Inkoopbeleid &mdash; 7.2, Relatiegeschenken</span><small>treffer</small></div>
+              <div class="miniui__row"><i></i><span>Meldprocedure integriteit</span><small>gerelateerd</small></div>
+            </div>
+          </div>
+        </article>
+        <article class="gallery__item">
+          <p class="gallery__caption"><strong>Bewijs dat klaarligt.</strong> Elke herziening, goedkeuring en bevestiging wordt vastgelegd. Als de auditor vraagt welke versie in maart gold en wie hem had gelezen, staat het antwoord er al.</p>
+          <div class="gallery__visual">
+            <div class="miniui" aria-hidden="true">
+              <div class="miniui__head"><b>Gedragscode</b><span>versiehistorie</span></div>
+              <div class="miniui__row"><i></i><span>v4.0 gepubliceerd</span><small>12 jan 2026</small></div>
+              <div class="miniui__row"><i></i><span>Goedgekeurd door Raad van Bestuur</span><small>9 jan 2026</small></div>
+              <div class="miniui__row"><i class="idle"></i><span>3 reviewrondes, 11 opmerkingen</span><small>nov &ndash; dec</small></div>
+              <div class="miniui__row"><i></i><span>1.968 bevestigingen</span><small>92%</small></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="repnote">Illustratie, geen schermafbeelding van het platform.</p>
+      <div class="gallery__controls">
+        <div class="dotnav" role="group" aria-label="Kies een highlight"></div>
+        <button class="playpause" type="button" aria-label="Pauzeer highlights">
+          <svg class="glyph i-pause"><use href="#g-pause"/></svg>
+          <svg class="glyph i-play"><use href="#g-play"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTESTATIE ============================================================== -->
+  <section class="section theme-light" id="attestatie" aria-labelledby="att-h">
+    <div class="wrap">
+      <div class="split split--top">
+        <div data-reveal>
+          <p class="t-eyebrow">Attestatie</p>
+          <h2 id="att-h" class="t-headline">Weten dat het gelezen is.</h2>
+          <p class="t-intro mt-2">Publiceren is niet hetzelfde als aankomen. Bij het publiceren start je een <strong>campagne</strong>: de doelgroep krijgt het document en bevestigt dat ze het hebben gelezen, begrepen en zullen naleven. Wie niet reageert, krijgt een herinnering, en jij ziet doorlopend hoe ver de campagne staat.</p>
+          <div class="btn-row mt-3"><a class="btn" href="maak-een-afspraak.html">Plan een demo</a></div>
+        </div>
+        <ul class="checks" data-reveal data-delay="1">
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Doelgroepen samengesteld uit je eigen gebruikersgegevens</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Bevestiging dat het document is gelezen, begrepen en wordt nageleefd</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Openstaande bevestigingen zichtbaar per persoon, met herinnering</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Rapportage te doorzoeken en te exporteren naar Excel</li>
+          <li><svg class="glyph"><use href="#g-check-circle"/></svg>Medewerkers zien in het portaal wat er nog van hen wordt gevraagd</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGELGEVING ============================================================== -->
+  <section class="section theme-dark" id="regelgeving" aria-labelledby="reg-h">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 id="reg-h" class="t-headline" data-reveal>Van artikel naar beleidsstuk.</h2>
+        <p class="t-intro" data-reveal data-delay="1">Een toezichthouder vraagt zelden naar een beleidsstuk. Hij vraagt hoe je aan een verplichting voldoet. Policy Manager legt die link vast, zodat je van een wetsartikel naar het document komt dat het invult &mdash; en terug.</p>
+      </div>
+      <div class="bento">
+        <article class="bento__card bento__card--wide" data-reveal>
+          <svg class="glyph bento__icon"><use href="#g-scale"/></svg>
+          <h3 class="bento__title">Referenties en regelgeving</h3>
+          <p class="bento__text">Leg per document vast welke wet, norm of interne regel het invult. Juridische verwijzingen en kruisverwijzingen tussen documenten horen daarbij, zodat een wijziging in het ene stuk zichtbaar wordt in het andere.</p>
+        </article>
+        <article class="bento__card bento__card--wide" data-reveal data-delay="1">
+          <svg class="glyph bento__icon"><use href="#g-link"/></svg>
+          <h3 class="bento__title">Koppeling met Compliance Maps</h3>
+          <p class="bento__text">Policy Manager synchroniseert met de Compliance Maps van het Diligent One Platform, waar frameworks en verplichtingen al staan uitgewerkt. Je beleid komt daarmee naast de controls die dezelfde eis afdekken.</p>
+        </article>
+        <article class="bento__card" data-reveal>
+          <svg class="glyph bento__icon"><use href="#g-grid"/></svg>
+          <h3 class="bento__title">Sjablonen</h3>
+          <p class="bento__text">Documentsjablonen houden opbouw en huisstijl gelijk, hoeveel auteurs er ook zijn.</p>
+        </article>
+        <article class="bento__card" data-reveal data-delay="1">
+          <svg class="glyph bento__icon"><use href="#g-layers"/></svg>
+          <h3 class="bento__title">Categorie&euml;n en kenmerken</h3>
+          <p class="bento__text">Eigen velden, categorie&euml;n en tags, zodat je beleid filtert op de indeling van je organisatie.</p>
+        </article>
+        <article class="bento__card" data-reveal data-delay="2">
+          <svg class="glyph bento__icon"><use href="#g-database"/></svg>
+          <h3 class="bento__title">Bulkupload</h3>
+          <p class="bento__text">Bestaand beleid in bulk inladen, zodat je niet begint met een leeg systeem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOOR WIE ================================================================ -->
+  <section class="section theme-light" id="voor-wie" aria-labelledby="wie-h">
+    <div class="wrap">
+      <div class="sechead sechead--center">
+        <h2 id="wie-h" class="t-headline" data-reveal>Voor wie is Policy Manager?</h2>
+      </div>
+      <div data-tabs data-reveal>
+        <div class="seg-wrap">
+          <div class="seg" role="tablist" aria-label="Kies je rol">
+            <button type="button" role="tab" id="t-w1" aria-controls="p-w1" aria-selected="true">Compliance</button>
+            <button type="button" role="tab" id="t-w2" aria-controls="p-w2" aria-selected="false">Legal</button>
+            <button type="button" role="tab" id="t-w3" aria-controls="p-w3" aria-selected="false">Internal audit</button>
+            <button type="button" role="tab" id="t-w4" aria-controls="p-w4" aria-selected="false">HR</button>
+            <button type="button" role="tab" id="t-w5" aria-controls="p-w5" aria-selected="false">Risk</button>
+            <button type="button" role="tab" id="t-w6" aria-controls="p-w6" aria-selected="false">IT &amp; Security</button>
+          </div>
+        </div>
+        <div class="tabpanel" id="p-w1" role="tabpanel" aria-labelledby="t-w1">
+          <div class="audience"><div><h3>Compliance</h3><p class="mt-2">Het hele beleidslandschap op één plek, met de reviewcyclus die vanzelf doorloopt en attestatie die aantoont dat beleid is geland. Minder herinneringen sturen, meer tijd voor de inhoud.</p></div><svg class="glyph" aria-hidden="true"><use href="#g-diligent"/></svg></div>
+        </div>
+        <div class="tabpanel" id="p-w2" role="tabpanel" aria-labelledby="t-w2" hidden>
+          <div class="audience"><div><h3>Legal</h3><p class="mt-2">Juridische verwijzingen en kruisverwijzingen tussen documenten, zodat een wetswijziging zichtbaar maakt welke stukken moeten worden herzien.</p></div><svg class="glyph" aria-hidden="true"><use href="#g-scale"/></svg></div>
+        </div>
+        <div class="tabpanel" id="p-w3" role="tabpanel" aria-labelledby="t-w3" hidden>
+          <div class="audience"><div><h3>Internal audit</h3><p class="mt-2">Welke versie gold op welk moment, wie heeft goedgekeurd en wie heeft bevestigd. Het bewijs ligt klaar, in plaats van dat het bij elke audit opnieuw wordt verzameld.</p></div><svg class="glyph" aria-hidden="true"><use href="#g-audit"/></svg></div>
+        </div>
+        <div class="tabpanel" id="p-w4" role="tabpanel" aria-labelledby="t-w4" hidden>
+          <div class="audience"><div><h3>HR</h3><p class="mt-2">Gedragscode, integriteitsregels en personeelsbeleid bij de juiste groepen, met bevestiging per medewerker en een portaal waar iedereen het terugvindt.</p></div><svg class="glyph" aria-hidden="true"><use href="#g-users"/></svg></div>
+        </div>
+        <div class="tabpanel" id="p-w5" role="tabpanel" aria-labelledby="t-w5" hidden>
+          <div class="audience"><div><h3>Risk</h3><p class="mt-2">Beleid naast de risico's en controls die het afdekt, via de koppeling met het Diligent One Platform. Zo is zichtbaar welke beheersmaatregel op papier staat en welke echt werkt.</p></div><svg class="glyph" aria-hidden="true"><use href="#g-gauge"/></svg></div>
+        </div>
+        <div class="tabpanel" id="p-w6" role="tabpanel" aria-labelledby="t-w6" hidden>
+          <div class="audience"><div><h3>IT &amp; security</h3><p class="mt-2">Informatiebeveiligingsbeleid dat aantoonbaar is herzien en bevestigd &mdash; precies wat een ISO 27001-audit of een klantvragenlijst van je vraagt.</p></div><svg class="glyph" aria-hidden="true"><use href="#g-lock"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DILIGENT ================================================================ -->
+  <section class="section theme-grey" aria-labelledby="dil-h">
+    <div class="wrap">
+      <div class="split">
+        <div data-reveal>
+          <p class="t-eyebrow" style="--p:var(--p-diligent)">Onderdeel van Diligent</p>
+          <h2 id="dil-h" class="t-headline">Beleid is één stuk van het geheel.</h2>
+          <p class="t-intro mt-2">Policy Manager is een product binnen het Diligent One Platform. Je kunt het los afnemen, maar het wordt sterker naast de rest: risico's en controls in hetzelfde platform, analyses op je eigen data, en leveranciers in hetzelfde beeld. Welke combinatie past, hangt af van je sector en wat je al hebt staan. <strong>Conify helpt je kiezen.</strong></p>
+        </div>
+        <div class="stack-cards" data-reveal data-delay="1">
+          <a class="card tile-card theme-light" href="diligent.html" style="background:#fff;min-height:0;--p:var(--p-diligent)">
+            <p class="card__label">Diligent</p>
+            <h3>Diligent One Platform</h3>
+            <p>Audit, risk en compliance in één platform. Je beleid komt naast de risico's en controls die dezelfde eis afdekken.</p>
+            <span class="more">Bekijk het platform</span>
+          </a>
+          <a class="card tile-card theme-light" href="3rdrisk.html" style="background:#fff;min-height:0;--p:var(--p-3rdrisk)">
+            <p class="card__label">Diligent</p>
+            <h3>3rdRisk</h3>
+            <p>Derde partijen van onboarding tot monitoring, inclusief de uitbestedingsafspraken waar je beleid iets over zegt.</p>
+            <span class="more">Bekijk het product</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AAN DE SLAG ============================================================== -->
+  <section class="section theme-dark" id="aan-de-slag" aria-labelledby="start-h" style="--p:var(--yellow)">
+    <div class="wrap">
+      <div class="split split--top">
+        <div>
+          <p class="t-eyebrow" data-reveal>Conify &amp; Policy Manager</p>
+          <h2 id="start-h" class="t-headline" data-reveal>Van licentie tot levend beleid.</h2>
+          <p class="t-intro mt-2" data-reveal data-delay="1">De techniek staat snel. Het werk zit in de vraag hoe jouw beleid is ingedeeld, wie goedkeurt en hoe vaak iets herzien moet worden. Conify richt dat met je in, en <strong>blijft betrokken na livegang.</strong></p>
+          <ul class="checks mt-4" data-reveal data-delay="2">
+            <li><svg class="glyph"><use href="#g-check-circle"/></svg>Advies over Policy Manager naast de andere Diligent-producten</li>
+            <li><svg class="glyph"><use href="#g-check-circle"/></svg>Licenties, inrichting en het inladen van bestaand beleid</li>
+            <li><svg class="glyph"><use href="#g-check-circle"/></svg>Review flows, queues en doelgroepen afgestemd op je organisatie</li>
+            <li><svg class="glyph"><use href="#g-check-circle"/></svg>Training voor beheerders, auteurs en goedkeurders</li>
+          </ul>
+        </div>
+        <ol class="timeline" data-reveal data-delay="1">
+          <li><span>Stap 1</span><h3>Inventarisatie</h3><p>Welk beleid heb je, wie is eigenaar en hoe vaak moet het herzien?</p></li>
+          <li><span>Stap 2</span><h3>Inrichting</h3><p>Review flows, queues, sjablonen en doelgroepen, en je bestaande documenten erin.</p></li>
+          <li><span>Stap 3</span><h3>Eerste ronde</h3><p>Eén document volledig door de cyclus, inclusief publicatie en attestatie.</p></li>
+          <li><span>Daarna</span><h3>Uitbreiden</h3><p>De rest van je beleid erbij, en ondersteuning zolang je het gebruikt.</p></li>
+        </ol>
+      </div>
+      <div class="btn-row mt-5" data-reveal><a class="btn" href="maak-een-afspraak.html">Plan een demo</a></div>
+    </div>
+  </section>
+
+  <!-- IMPLEMENTATIE + TRAINING ================================================= -->
+  <!--#include included.html product="Policy Manager" training="training-diligent" training_text="Een training rond je eigen beleidsproces: review flows inrichten, documenten opstellen en attestatiecampagnes draaien."-->
+
+  <section class="section theme-grey" aria-labelledby="lineup-h">
+    <div class="wrap-wide">
+      <div class="sechead sechead--center">
+        <h2 id="lineup-h" class="t-headline" data-reveal>Ontdek meer technologie.</h2>
+      </div>
+      <div class="lineup lineup--4 lineup--compact">
+        <!--#include lineup/diligent.html-->
+        <!--#include lineup/acl.html-->
+        <!--#include lineup/3rdrisk.html-->
+        <!--#include lineup/knime.html-->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--notes
+<ol>
+  <li>De beschrijving van de reviewcyclus, review queues, review flows, doelgroepen, attestatiecampagnes en de koppeling met Compliance Maps is gebaseerd op de productdocumentatie van Diligent (help.diligentoneplatform.com, geraadpleegd oktober 2026). Diligent, Diligent One Platform en Policy Manager zijn handelsmerken van Diligent Corporation.</li>
+  <li>De schermweergave op deze pagina is een illustratie, geen schermafbeelding van het platform. Namen, aantallen en documenten erin zijn fictief.</li>
+</ol>
+-->

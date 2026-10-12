@@ -25,9 +25,31 @@ Build, check, hand over the `.zip` — the same routine as always (`RELEASES.md`
 |---|---|---|
 | Hero film on the homepage (the desk scene with 3rdRisk on the screen) | `_src/index.html` → `since:1.1 hero-film`, scene in `_partials/viz/desk-3rdrisk.html` | A nicer version is going to be made. V1 ships a plain hero with the same words (`_partials/hero-copy.html`), so only the visual changes when it comes back. |
 | "Vind een match voor mij" on the homepage | `_src/index.html` → `since:1.1 keuzehulp` | Hidden for now. **The page itself stays live** at `/vind-een-match/` and keeps working; it is simply not linked from the homepage any more. |
+| Diligent Policy Manager, a whole new product page | `_src/policy-manager.html` → `since: 1.1` in its meta block | Written 12 October 2026, awaiting Joris's approval. A page can now be held back whole, not just a block: `build.py` skips it and deletes any build it left behind, so it reaches neither the static site nor the plugin. Review copy: `_standalone/policy-manager.html`, one file that opens in a browser (not in git; regenerate with `VERSION = (1, 1)` and `python3 _partials/standalone.py policy-manager > _standalone/policy-manager.html`). |
 
 The same desk animation still runs on **Over ons** ("Zo ziet ons werk eruit"),
 so the work is visible on the site and keeps being tested.
+
+### Still to do when Policy Manager goes to 1.1
+
+The page exists and stands on its own; nothing links to it yet, by design.
+Wiring it in means:
+
+- `_partials/wordpress.py` → add `policy-manager` to `PAGES`, so the plugin
+  builds a template for it.
+- `_partials/lineup/policy.html` → a lineup card, then add it to the lineup rows
+  on `technologie.html` and on each product page. Those rows show four products
+  at a time, so decide per page which one it replaces.
+- `_partials/header.html` → the Technologie flyout and the mobile menu, under
+  "Diligent-oplossingen" beside ACL Analytics and 3rdRisk.
+- `_partials/footer.html` → the same two columns.
+- `_src/diligent.html` → "Policy Manager" is already named in the Compliance
+  pillar; make it a link.
+- `_src/technologie.html` → the chapter nav at the top.
+- A homepage tile, if it belongs there at all.
+- `_src/training.html` → a training card, if there is one. The page currently
+  points its training link at the Diligent One Platform training.
+- Raise `VERSION` to `(1, 1)` in `_partials/build.py`.
 
 ## Open decisions, not parked work
 
@@ -43,6 +65,14 @@ a switch:
   quote was removed on review. A real quote needs text, name, role and
   organisation, and the customer's permission before it goes up. Until then the
   slot holds a statement instead of an attributed quote.
+- **Policy Manager's accent colour** is green (`--p-policy:#3f9142`), picked
+  because it sits in the one wide gap left in the set: 78° from KNIME amber and
+  55° from Evidant teal, 3.9:1 on white. One token to change if another colour
+  is wanted.
+- **Diligent publishes no figures for Policy Manager** — no customer counts, no
+  time to value, no ROI. The page therefore carries no statistics block where
+  the other product pages carry three. If Diligent supplies figures, there is
+  room for them.
 - **"12 dagen van eerste gesprek tot livegang"** on the 3rdRisk page — the
   October review corrected the number from 10 to 12, which is now live. It is
   the same delivery promise that was taken off the hero and the homepage on
