@@ -419,7 +419,9 @@ strong,b{font-weight:600}
 }
 .tile__name{font-size:clamp(2.2rem,4vw,3rem);line-height:1.07;letter-spacing:-.022em}
 .tile__name .tile__logo{height:.9em;width:auto;margin:0 auto}
-.tile__sub{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.18;margin-top:.35rem;color:var(--fg);font-weight:400;max-width:26em}
+/* 1.18 was display leading on a paragraph: fine for a one-liner, cramped as
+   soon as a subtitle runs to two or three lines, which most now do. */
+.tile__sub{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.3;margin-top:.45rem;color:var(--fg);font-weight:400;max-width:26em;text-wrap:balance}
 .tile__eyebrow{font-family:var(--font-head);font-size:clamp(.95rem,1.3vw,1.1rem);font-weight:600;color:var(--p);margin-bottom:.35rem}
 .tile__body{font-size:clamp(1rem,1.35vw,1.1875rem);line-height:1.5;margin-top:clamp(14px,1.8vw,22px);color:var(--fg-2);max-width:62ch;text-wrap:pretty}
 .tile__body strong{color:var(--fg);font-weight:600}
@@ -534,7 +536,7 @@ strong,b{font-weight:600}
    differently from the centred product tiles below it. */
 .tile--featured{
   display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;
-  gap:clamp(24px,4vw,64px);text-align:left;
+  gap:clamp(24px,4vw,64px);text-align:center;
   min-height:clamp(460px,38vw,560px);padding:clamp(44px,5vw,80px) 0 0 clamp(28px,5.5vw,96px);
 }
 .tile--featured::before{
@@ -547,7 +549,7 @@ strong,b{font-weight:600}
    the brand line without competing with it, and it stretches to a campaign
    line ("Webinar · 8 oktober") without turning into a box. */
 .feat__badge{
-  display:flex;align-items:center;gap:clamp(10px,1vw,14px);
+  display:flex;align-items:center;justify-content:center;gap:clamp(10px,1vw,14px);
   font-family:var(--font-head);font-size:var(--fs-micro);font-weight:600;
   letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);
   margin-bottom:clamp(18px,2vw,26px);
@@ -555,11 +557,11 @@ strong,b{font-weight:600}
 .feat__badge i{width:clamp(20px,2.4vw,34px);height:2px;flex:none;border-radius:2px;background:var(--p)}
 .tile--featured .tile__eyebrow{margin-bottom:.15rem}
 .tile--featured .tile__name{font-size:clamp(2.6rem,5.2vw,4.4rem);margin-top:0}
-.tile--featured .tile__sub{margin-top:.7rem;color:var(--fg-2);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.4;max-width:30em}
+.tile--featured .tile__sub{margin-top:.7rem;margin-inline:auto;color:var(--fg-2);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.4;max-width:30em}
 .feat__points{display:grid;gap:10px;margin-top:1.5rem}
-.feat__points li{display:flex;align-items:center;gap:10px;font-size:1rem;color:var(--fg)}
+.feat__points li{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1rem;color:var(--fg)}
 .feat__points .glyph{width:20px;height:20px;color:var(--p);stroke-width:2}
-.tile--featured .btn-row{justify-content:flex-start;margin-top:1.8rem}
+.tile--featured .btn-row{justify-content:center;margin-top:1.8rem}
 .feat__art{position:relative;align-self:end;width:112%;margin-bottom:clamp(34px,4.2vw,56px)}
 .tile-grid > .tile:last-child:nth-child(odd){grid-column:1 / -1}
 /* When a featured product leaves the grid, the links tile goes full width: copy left, links right. */
@@ -572,7 +574,7 @@ strong,b{font-weight:600}
   .tile-grid > .tile--links:last-child:nth-child(odd) .tile__links{grid-column:2;grid-row:1 / span 3;align-self:center;margin:0;padding:0;width:100%}
 }
 @media (max-width:900px){
-  .tile--featured{grid-template-columns:1fr;padding:clamp(40px,8vw,64px) var(--gutter) 0;text-align:left}
+  .tile--featured{grid-template-columns:1fr;padding:clamp(40px,8vw,64px) var(--gutter) 0}
   .feat__copy{padding-bottom:0}
   .feat__art{width:108%;margin-left:4%;margin-bottom:clamp(26px,5vw,40px)}
   .tile--featured::before{right:-30%;top:auto;bottom:-10%;width:120%;transform:none}
@@ -750,10 +752,10 @@ strong,b{font-weight:600}
 .js .scrub .w.on{color:var(--fg)}
 .scrub .w.hl.on{color:var(--p)}
 .theme-light .scrub .w.hl.on,.theme-grey .scrub .w.hl.on{color:color-mix(in srgb,var(--p) 78%,#000)}
-/* Brand yellow as text on white is 1.7:1, and the darkening above still leaves
-   it under the 3:1 minimum for large text. A highlight that has to read yellow
-   on a light section uses this gold instead: 4.4:1 on white. */
-.theme-light .scrub--gold .w.hl.on,.theme-grey .scrub--gold .w.hl.on{color:#977306}
+/* The darkening above turns brand yellow into an olive that no longer reads as
+   Conify yellow. A scrub that has to show the real brand colour opts out of it
+   and keeps #fcc00a, at the cost of contrast (1.7:1 on white). */
+.theme-light .scrub--brand .w.hl.on,.theme-grey .scrub--brand .w.hl.on{color:var(--p)}
 
 .statement{font-family:var(--font-head);font-weight:600;font-size:clamp(2.4rem,6vw,5rem);line-height:1.05;letter-spacing:-.03em;text-align:center;text-wrap:balance}
 .statement span{display:block}
@@ -1139,10 +1141,28 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .newsletter .btn{min-height:52px}
 .newsletter .form-status{flex-basis:100%}
 
+/* A booked slot is worth more than a form submission, so the contact page
+   leads with the agenda. The band carries brand yellow at full strength: navy
+   on #fcc00a is 8.1:1, which white never manages. */
+.planband{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(16px,2.4vw,32px);
+  background:var(--yellow);color:var(--navy);
+  border-radius:var(--radius);padding:clamp(24px,3vw,36px) clamp(24px,3.4vw,44px);
+  --btn-bg:var(--navy);--btn-fg:#fff;--btn-bg-h:var(--navy-2);
+}
+.planband > .glyph{width:clamp(30px,3vw,40px);height:clamp(30px,3vw,40px);stroke-width:1.6}
+.planband h2{font-size:var(--fs-card);line-height:1.15;letter-spacing:-.015em}
+.planband p{margin-top:.35rem;color:color-mix(in srgb,var(--navy) 80%,transparent);font-size:1.0625rem;line-height:1.45}
+@media (max-width:734px){
+  .planband{grid-template-columns:1fr;row-gap:16px}
+  .planband .btn{justify-self:start;margin-top:4px}
+}
+
 /* Microsoft Bookings, embedded on the appointment page. The booking flow
    scrolls inside the frame and never reports its height to us, so the frame
    gets a fixed one instead of growing with its content. */
-.booking{position:relative;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line-c)}
+.booking{position:relative;border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 20px 60px -24px rgba(0,0,0,.45);color:var(--ink);--fg-2:var(--ink-2);--btn-bg:var(--navy);--btn-fg:#fff;--btn-bg-h:var(--navy-2)}
 .booking__standby{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:18px;padding:var(--gutter);text-align:center;color:var(--fg-2)}
 /* No background on the frame itself: the Bookings page brings its own white and
    covers the standby layer, while a blocked frame leaves it showing. */

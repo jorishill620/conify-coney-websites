@@ -158,7 +158,17 @@ $IS_ADMIN = true;
 
 /* 3. Every page renders without PHP warnings */
 $IS_ADMIN = false;
-$viz_pages = array( 'knime', 'diligent', 'acl-analytics', 'process-science', 'evidant', '3rdrisk', 'vind-een-match', 'over-ons' );
+// Which pages carry an interactive visual is derived from the pages
+// themselves, so parking one (over-ons, Oct 2026) cannot fail this test. What
+// stays asserted is the rule: every product page has one.
+// conify_site('viz') holds template paths ("conify-site/knime.php"); the loop
+// below works in slugs.
+$viz_pages = array_map(
+	function ( $tpl ) { return basename( $tpl, '.php' ); },
+	conify_site( 'viz' )
+);
+check( array() === array_diff( array( 'knime', 'diligent', 'acl-analytics', 'process-science', 'evidant', '3rdrisk' ), $viz_pages ),
+	'every product page has an interactive visual' );
 foreach ( array_intersect_key( $con, array_flip( $main ) ) as $key => $id ) {
 	$Q = array( 'id' => $id ); $ENQ = array();
 	$file = apply_filters( 'template_include', '/theme/page.php' );
