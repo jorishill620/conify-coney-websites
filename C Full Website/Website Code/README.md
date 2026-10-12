@@ -17,7 +17,7 @@ tightened; every editorial decision is listed under **Open items**.
 
 ```
 Website Code/
-├── index.html … 404.html ……… 16 built pages (do not hand-edit, see §2)
+├── index.html … 404.html ……… 17 built pages (do not hand-edit, see §2)
 ├── css/conify.css ……………… the whole design system
 ├── js/conify.js ………………… all behaviour (nav, galleries, tabs, modals)
 ├── js/viz.js ……………………… the interactive product visuals
@@ -36,9 +36,6 @@ Website Code/
 | KNIME | `knime.html` |
 | Diligent One | `diligent.html` |
 | ACL Analytics | `acl-analytics.html` |
-| Audit & Controls Management | `audit-controls-management.html` |
-| Compliance & Ethics | `compliance-ethics.html` |
-| Risk & Security Management | `risk-security-management.html` |
 | Process Science | `process-science.html` |
 | Evidant | `evidant.html` |
 | 3rdRisk | `3rdrisk.html` |
@@ -47,6 +44,8 @@ Website Code/
 | Use cases | `use-cases.html` |
 | Over Conify (incl. werkwijze, vacatures) | `over-ons.html` |
 | Contact (incl. nieuwsbrief) | `contact.html` |
+| Maak een afspraak (Microsoft Bookings) | `maak-een-afspraak.html` |
+| Tekstpagina (the WordPress-editable template) | `tekstpagina.html` |
 | Vind een match voor mij (keuzehulp; linked from the homepage) | `vind-een-match.html` |
 | 404 | `404.html` |
 
@@ -72,10 +71,11 @@ python3 _partials/build.py
   it empty to switch the slot off. The build drops that product's regular tile, so it
   never appears twice. Copy per product lives in `_partials/featured/<product>.html`;
   replace the "Uitgelicht" badge with a campaign line (e.g. "Webinar · 8 oktober") when there is one.
-- **"Implementatie inbegrepen" + training block on product pages** → `_partials/included.html`
-  (one text for all nine product pages; each page passes its product name, the anchor on
-  `training.html` and its own training line). The yellow label under each product hero is
-  `_partials/incl-pill.html`.
+- **The implementation + training block on product pages** → `_partials/included.html`
+  (one text for all six product pages; each page passes its product name, the anchor on
+  `training.html` and its own training line). Implementation is presented as an optional
+  service, not as something included in the licence; the old `incl-pill.html` label was
+  removed in October 2026.
 - **The desk film** (someone at a desk; scrolling moves the camera into the
   monitor, after which the screen settles into a card and plays on a loop) runs
   in two places, from the same machinery:
@@ -84,7 +84,9 @@ python3 _partials/build.py
     points from `_partials/featured/3rdrisk.html`. **Change the featured
     product and this scene has to be rewritten with it**; the captions name the
     product too. Styles: section 32 of `css/conify.css`.
-  - Over ons → `_partials/viz/desk-data.html`: raw data → workflow → dashboard,
+  - Over ons → `_partials/viz/desk-data.html`: **parked since October 2026** (the
+    caption overflowed its frame); the section was taken out of `_src/over-ons.html`
+    and the partial kept. Raw data → workflow → dashboard,
     with the cursor at work in act 1 (`WIDE` / `NARROW`, `STEP`, `TRAVEL` in
     the module; the file it lands on gets `.is-focus`). A temporary home for
     this film. Styles: section 31.
@@ -219,12 +221,15 @@ autoplay; interactive visuals show their end result). Add `&y=1800` to shift the
 
 1. **Form endpoint.** Contact and nieuwsbrief post to a placeholder
    (`REPLACE-WITH-REAL-FORM-ID`). Until replaced, the form shows a message with the mail address.
-2. **"Plan een meeting"** opens an e-mail. Replace with the scheduling link the
-   current site uses (Calendly, HubSpot or similar).
+2. ~~**"Plan een meeting"** opens an e-mail.~~ Done: `maak-een-afspraak.html`
+   embeds the Microsoft Bookings agenda, and every conversational CTA points at it.
+   The services offered in that agenda are still the old ones and need rebuilding.
 3. **Legal pages.** Privacyverklaring and Juridisch link to the current WordPress
    URLs. Carry those texts over before switching DNS, or those links break.
 4. **Self-host the fonts** (Google Fonts CDN sends visitor IPs to Google).
-5. **Analytics.** None installed. Plausible is cookie-free; GA4 needs a consent banner.
+5. **Analytics.** GA4 (`G-JRHR8V3TPN`) loads on the WordPress site without consent,
+   as do Google Fonts and reCAPTCHA. Either add a consent banner or drop the trackers —
+   the choice is written up in `Privacy_en_cookies_onderbouwing.md` at the repo root.
 6. **Redirects.** `_redirects` maps the old WordPress paths. Check against Search Console.
 7. **Exclude `_src/` and `_partials/`** from the deploy.
 8. **Proof strip.** Removed from the hero (23 Sep 2026) because it held nothing but
@@ -316,11 +321,9 @@ autoplay; interactive visuals show their end result). Add `&y=1800` to shift the
 
 **Implementation and training promises (added 21 September 2026)**
 
-- *"Implementatie inbegrepen"* now appears on the homepage (its own tile), under every
-  product hero, in a block on every product page and on the Implementatie page ("Inbegrepen
-  bij elke licentie via Conify"). Buyers will read this as "no extra cost". Confirm that is
-  the commercial offer, or soften it (e.g. "Implementatie door Conify") in
-  `_partials/included.html`, `_partials/incl-pill.html` and the homepage tile.
+- *"Implementatie inbegrepen"* — **settled.** Implementation is a separate, optional
+  service in the size the client chooses, worded that way on the homepage tile, in
+  `_partials/included.html` and across the Implementatie page.
 - *Key-user training is presented as part of implementation* (homepage steps and product
   blocks). Confirm it is part of the standard offer.
 - *3rdRisk.* Its own "Aan de slag" timeline says the vendor does most of the work in 10 days;

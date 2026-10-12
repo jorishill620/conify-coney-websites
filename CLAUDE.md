@@ -10,6 +10,12 @@ Context for Claude when working in this folder. Joris is improving/rebuilding tw
 - Working models: insourcing (own secured environment) + co-sourcing (on client location); "not a long-term detacheerder" — transfer knowledge so the client becomes self-sufficient.
 - Proof points: clients Shurgard, Centric, Rabobank; testimonial Benoit Bohy (Shurgard); founded 2005.
 
+## Making changes to the Conify site
+Use the **`conify-website` skill** (`.claude/skills/conify-website/`). It holds the
+folder map, the build and plugin pipeline, the standing rules (no WordPress login,
+no invented claims, redirects off until approved) and the traps that have already
+cost time. Invoke it with `/conify-website` or just start working on the site.
+
 ## Technical direction
 - The new coneysolutions.nl is being built **OFF WordPress** as a static site (Conify.nl stays on WordPress).
 - Why: cheaper hosting, and Joris briefs changes to Claude directly instead of paying a developer.

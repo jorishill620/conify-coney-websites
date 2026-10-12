@@ -55,3 +55,36 @@ Settled since:
 - **Training**, October 2026: a standard training for every product, plus
   training tailored to a client. The page says only that — no levels, durations
   or prices. Those can be added per product once the content exists.
+
+## Loose ends
+
+Small, concrete, nobody's decision — they just have not been done. Keep this
+list current; the `conify-website` skill points here rather than carrying its
+own copy.
+
+- **The Microsoft Bookings agenda offers the wrong services.** It still lists
+  "Gratis KYP.ai productivity mining advies" and "Gratis Data360 Analyze
+  consult". It needs rebuilding around KNIME, Diligent One Platform, ACL
+  Analytics, Process Science, Evidant and 3rdRisk. The booking mailbox also
+  sits on the coneysolutions.nl tenant
+  (`conifybookings@coneysolutions.nl`), which shows in the URL.
+- **The newsletter slot points at Gravity Form #49**, which is itself a full
+  contact form. The design shows one e-mail field, so it needs an email-only
+  form. Pick it under Conify Site → 2.
+- **The contact form has not been confirmed to deliver.** Check Gravity Forms
+  → Entries for form 1, the M365 quarantine and Junk, and WP Mail SMTP's Test
+  Email tool and log.
+- **Fonts load from the Google CDN**, which sends visitor IPs to Google.
+  Self-hosting them is the one technical item in the privacy write-up that is
+  ours to do.
+- **The legal pages** are written and paste-ready in
+  `C Full Website/Website Code/_proposals/legal/`, blocked on the two
+  `[BTW-nummer …]` placeholders and the cookie decision (consent banner, or
+  drop the trackers).
+- **`RELEASES.md` has no rows since 22 September 2026**, and releases since
+  then are untagged.
+- **The 190 old-address redirects** stay off until `_partials/redirects.csv`
+  is approved.
+- **The imperative CTA style** Joris wrote for the homepage tiles has not been
+  rolled out to the 8 homepage use-case pop-ups or the rest of the site. Open
+  question, not a decision anyone has refused.
