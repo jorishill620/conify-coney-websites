@@ -188,6 +188,15 @@ changed that he did not ask for, and what you deliberately left alone.
   product visuals (3rdRisk rendered an empty canvas). They are excluded through
   the `.viz-embed` wrapper. Anything new that drives its own motion needs that
   wrapper too.
+- **The delivered visuals are scaled to fit one screen** by `fitVisuals` in
+  `js/conify.js`. It measures the component, then shrinks it with `zoom` or,
+  when the height follows the width through an aspect ratio, with a narrower
+  box — it probes which. Two things that bit: a wrapper's first element child
+  can be the delivery's own `<style>` block, so it takes the tallest real
+  child; and it must not be wrapped in `raf()`, because the components draw
+  themselves over the first second and an animation frame is not guaranteed.
+  Phones are left alone on purpose: a stacked layout scaled to one screen is
+  illegible.
 - **The WordPress asset rewrite only knew `src=` and `href=`** until the KNIME
   sprite arrived on a `data-` attribute. It now takes any attribute, and the
   build stops if a path is left pointing at `assets/` — which would 404 live

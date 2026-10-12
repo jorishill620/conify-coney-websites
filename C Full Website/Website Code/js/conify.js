@@ -372,6 +372,120 @@
     frame = requestAnimationFrame(tick);
   });
 
+  /* 07b DELIVERED VISUALS: ONE SCREEN ----------------------------------- */
+  /* The five product demos are full product UIs and come out 710-910px tall,
+     taller than the usable height of a laptop screen, so you had to scroll to
+     see the end of your own animation. Each is shrunk just enough to sit
+     between the sticky nav and the bottom of the window.
+
+     Two different levers, because the components are built differently. Some
+     are a fixed or content-driven height (Evidant, Process Science): zoom
+     makes those smaller. Others derive their height from their width through
+     an aspect ratio (KNIME, ACL, 3rdRisk); zooming one of those only lets it
+     lay out wider, so the height comes straight back, and the lever that works
+     is a narrower box. Rather than hard-code which is which, this tries zoom,
+     measures, and falls back to width — so it still works when a component is
+     replaced by a new version that is built differently.
+
+     zoom, not transform: it scales layout, so text stays real text and clicks
+     land where they look.
+
+     Phones are left alone. There the components stack, and scaling a stacked
+     layout to one screen would shrink it well past readable. */
+  (function fitVisuals() {
+    var wraps = $$('.viz-embed');
+    if (!wraps.length) return;
+    var MIN_W = 735;      // below this the components are in their stacked layout
+    var MIN_Z = 0.62;     // never shrink past readable; scroll a little instead
+    var GAP = 40;         // breathing room under the visual
+
+    /* The sticky chrome covering the top of the page: the global nav, plus the
+       local nav while it is the horizontal bar. From 1100px the local nav is a
+       rail down the left, which is tall but covers nothing, so it must not
+       count towards the height we have to play with. */
+    function stickyTop() {
+      var gn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gn-h')) || 48;
+      var ln = $('.ln');
+      if (!ln) return gn;
+      var h = ln.getBoundingClientRect().height;
+      return gn + (h && h < 120 ? h : 0);
+    }
+
+    function height(el) { return el.getBoundingClientRect().height; }
+
+    /* The component, not the first node in the wrapper: a delivery can lead
+       with its own <style> block (Evidant does), and a sprite holder has no
+       size. Take the tallest real child. */
+    function rootOf(wrap) {
+      var best = null, bestH = 40;
+      Array.prototype.forEach.call(wrap.children, function (kid) {
+        if (/^(STYLE|SCRIPT|LINK|TEMPLATE)$/.test(kid.tagName)) return;
+        var h = height(kid);
+        if (h > bestH) { best = kid; bestH = h; }
+      });
+      return best;
+    }
+
+    /* Which lever works depends on how the component is built, so probe it
+       rather than keeping a list that goes stale. Narrow the box a little and
+       watch the height: if it drops, the height comes from the width (an
+       aspect ratio) and a narrower box is the fix. If it stays the same or
+       grows (text rewrapping), the height is its own, and zoom is the fix. */
+    function shrink(el, budget) {
+      el.style.zoom = '';
+      el.style.maxWidth = '';
+      el.style.marginInline = '';
+      var natural = height(el);
+      if (!natural || natural <= budget) return;
+
+      var wide = el.getBoundingClientRect().width;
+      el.style.maxWidth = Math.round(wide * 0.8) + 'px';
+      var probed = height(el);
+      el.style.maxWidth = '';
+
+      if (probed < natural - 4) {
+        // Height follows width. Narrow it, in a few passes: the parts that do
+        // not scale with width (a step bar, a caption) make each guess a
+        // little generous.
+        el.style.marginInline = 'auto';
+        for (var pass = 0; pass < 4; pass++) {
+          var h = height(el);
+          if (h <= budget + 2) break;
+          var w = el.getBoundingClientRect().width;
+          el.style.maxWidth = Math.max(560, Math.round(w * (budget / h))) + 'px';
+        }
+      } else {
+        el.style.zoom = Math.max(MIN_Z, budget / natural).toFixed(3);
+      }
+    }
+
+    /* Not wrapped in raf(): these components draw themselves over the first
+       second or two, and an animation frame is not guaranteed to arrive (a
+       background tab, an embedded preview). A handful of plain passes costs a
+       few layout reads and always happens. */
+    function fit() {
+      var budget = window.innerHeight - stickyTop() - GAP;
+      wraps.forEach(function (wrap) {
+        var el = rootOf(wrap);
+        if (!el) return;
+        if (window.innerWidth < MIN_W) {
+          el.style.zoom = el.style.maxWidth = el.style.marginInline = '';
+          return;
+        }
+        shrink(el, budget);
+      });
+    }
+
+    var timer;
+    function later() { clearTimeout(timer); timer = setTimeout(fit, 150); }
+
+    window.addEventListener('resize', later);
+    window.addEventListener('load', fit);
+    fit();
+    // The components settle over the first moments; re-fit as they do.
+    [300, 900, 2000].forEach(function (ms) { setTimeout(fit, ms); });
+  })();
+
   /* 08 CARD RAILS ------------------------------------------------------ */
   $$('[data-rail]').forEach(function (wrap) {
     var rail = $('.rail', wrap);
