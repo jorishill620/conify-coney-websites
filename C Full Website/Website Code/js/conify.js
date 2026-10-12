@@ -372,6 +372,20 @@
     frame = requestAnimationFrame(tick);
   });
 
+  /* 07a PRODUCT WINDOWS ------------------------------------------------- */
+  /* The product windows in _partials/renders/ are drawn at a fixed pixel size
+     and scaled to whatever box they land in. The developers ship this scaler
+     with each one; it lives here once because a page shows up to eight of
+     them. */
+  $$('[data-cf-root]').forEach(function (root) {
+    var w = +root.getAttribute('data-cf-w');
+    if (!w) return;
+    function scale() { root.style.setProperty('--cf-s', root.clientWidth / w); }
+    scale();
+    if (window.ResizeObserver) new ResizeObserver(scale).observe(root);
+    else window.addEventListener('resize', scale);
+  });
+
   /* 07b DELIVERED VISUALS: ONE SCREEN ----------------------------------- */
   /* The five product demos are full product UIs and come out 710-910px tall,
      taller than the usable height of a laptop screen, so you had to scroll to
@@ -543,8 +557,13 @@
   })();
 
   /* 10 SEGMENTED CONTROLS ---------------------------------------------- */
+  /* A delivered component may use data-tabs for its own tabs (the ACL demo
+     does), so this only takes the site's own: one with a .seg, and never one
+     inside a .viz-embed. Without the guard a single node without a .seg threw
+     and took everything below this with it. */
   $$('[data-tabs]').forEach(function (root) {
     var seg = $('.seg', root);
+    if (!seg || root.closest('.viz-embed')) return;
     var tabs = $$('[role="tab"]', seg);
     var thumb = document.createElement('span');
     thumb.className = 'seg__thumb';

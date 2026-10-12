@@ -193,6 +193,24 @@ def apply_version(text):
     return text
 
 
+STYLE_RE = re.compile(r"<style>.*?</style>", re.S)
+
+
+def dedupe_styles(html):
+    """Each product window and each delivered visual carries its own <style>.
+    A page shows up to eight windows, so the same block would be emitted eight
+    times. Keep the first of each; the rest are byte-identical."""
+    seen = set()
+
+    def once(m):
+        block = m.group(0)
+        if block in seen:
+            return ""
+        seen.add(block)
+        return block
+    return STYLE_RE.sub(once, html)
+
+
 TILE_RE = re.compile(r"<!--tile:([\w-]+)-->(.*?)<!--/tile:\1-->", re.S)
 FEATURED_KEYS = ("knime", "diligent", "acl", "process", "evidant", "3rdrisk")
 
@@ -246,7 +264,7 @@ def build():
             body_class=meta.get("body", "page"),
             header=mark_current(header, slug, meta.get("nav", "")),
             footer=page_footer,
-            main=expand(main),
+            main=dedupe_styles(expand(main)),
         )
         out = os.path.join(ROOT, slug + ".html")
         with open(out, "w", encoding="utf-8") as f:

@@ -50,6 +50,7 @@ Everything below is relative to `C Full Website/Website Code/`.
 | The implementation + training block on product pages | `_partials/included.html` (one text, each page passes `product`, `training`, `training_text`) |
 | Conify's role on the Diligent page | `_partials/diligent-role.html` |
 | A product visual (KNIME, ACL, Process Science, Evidant, 3rdRisk) | the whole self-contained component in `_partials/viz/`; see `_proposals/newviz/README.md` before changing one |
+| A product window (the app shot on the tiles, heroes and lineup cards) | `_partials/renders/<product>.html`; see `_proposals/newrenders/README.md` before changing one |
 | The Diligent risk matrix, the keuzehulp, the parked desk film | markup in `_partials/viz/`, behaviour in `js/viz.js`, styles in section 27 of `css/conify.css` |
 | How a delivered component meets the site (themes, `?qa`) | section 33 of `css/conify.css`, never the partial |
 | Colours, type scale, spacing | the token block at the top of `css/conify.css` |
@@ -201,6 +202,15 @@ changed that he did not ask for, and what you deliberately left alone.
   sprite arrived on a `data-` attribute. It now takes any attribute, and the
   build stops if a path is left pointing at `assets/` — which would 404 live
   while the local preview looked perfect.
+- **A delivered component can claim an attribute the site already uses.** The
+  ACL demo marks its own tabs `data-tabs`, which the site's segmented-control
+  code grabbed; it found no `.seg`, threw, and took every module below it with
+  it, silently, on that page only. Check the console on a page after dropping a
+  new component in, and keep site selectors narrow.
+- **A delivery's own weight has to come out before it ships.** The windows
+  embedded 452 KB of base64 fonts and 125 KB of inline world map, on pages that
+  show five to eight of them. Fonts to `assets/fonts/`, big static art to
+  `assets/renders/`, then check the page weight.
 - **`standalone.py` matched the asset tags as literal text**, so once build.py
   started stamping `?v=…` on them it silently inlined nothing and produced a
   file that still linked to `css/conify.css`. Opened anywhere but the project

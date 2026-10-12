@@ -179,7 +179,10 @@ def convert(path, label):
 
     # A path the rewrite missed would 404 in WordPress while the local preview
     # looks fine, so it stops the build instead.
-    stray = re.search(r'[\w-]+="(assets/[^"]+)"', body)
+    body = re.sub(r'url\((assets/[^)"\']+)\)',
+                  lambda m: "url(<?php echo esc_url( conify_site_asset( %s ) ); ?>)" % php_str(m.group(1)[len("assets/"):]), body)
+
+    stray = re.search(r'[\w-]+="(assets/[^"]+)"|url\((assets/[^)]+)\)', body)
     if stray:
         raise SystemExit("%s: %s was not rewritten to a plugin asset" % (path, stray.group(1)))
 
@@ -315,7 +318,7 @@ def main():
         shutil.copy(os.path.join(SITE, "css", css), os.path.join(OUT, "assets", "css", css))
     for js in ("conify.js", "viz.js"):
         shutil.copy(os.path.join(SITE, "js", js), os.path.join(OUT, "assets", "js", js))
-    for sub in ("logos", "icons", "viz"):
+    for sub in ("logos", "icons", "viz", "fonts", "renders"):
         shutil.copytree(os.path.join(SITE, "assets", sub), os.path.join(OUT, "assets", sub))
 
     zpath = os.path.join(OUT_ROOT, PLUGIN + ".zip")

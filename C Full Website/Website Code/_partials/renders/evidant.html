@@ -1,113 +1,153 @@
+<!-- Evidant Data Transform Refinery — the product window.
+     Built by the developers and delivered as Evidant.html. Everything is scoped to
+     .cf-ref and the illustration is drawn at 1200x606 and scaled to its
+     container by the shared [data-cf-root] script in js/conify.js.
+
+     Conify changes to this delivery:
+     - the fonts are files in assets/fonts/ instead of base64 in the markup.
+     Replace everything below this comment when a new version arrives, then
+     redo those. The frame around it lives in section 11 of css/conify.css. -->
+<style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
+@font-face{font-family:'CF Roboto';font-style:normal;font-weight:100 900;font-display:block;src:url(assets/fonts/cf-roboto.woff2) format('woff2')}
+
+
+/* Illustratie: ontworpen op 1200 x 606 px, schaalt mee met de breedte van de container */
+.cf-ref{position:relative;width:100%;aspect-ratio:1200/606;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cf-ref .stage{position:absolute;left:0;top:0;width:1200px;height:606px;transform-origin:0 0;transform:scale(var(--cf-s,1));font:400 12px/1.2 'CF Roboto',ui-sans-serif,system-ui,sans-serif;color:#fff;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.cf-ref .stage *{box-sizing:border-box;margin:0;padding:0;border:0}
+.cf-ref svg{display:block;max-width:none;overflow:visible}
+.cf-ref .t{position:absolute;top:calc(var(--y) - .6em);line-height:1.2;white-space:nowrap}
+.cf-ref .win{position:absolute;inset:0;border-radius:16px;background:#000;overflow:hidden}
+.cf-ref .win::after{content:"";position:absolute;inset:0;border:1px solid #1c1c1c;border-radius:16px;pointer-events:none}
+.cf-ref .si{position:absolute;left:18px;width:22px;height:22px;color:#fff}
+.cf-ref .ti{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px}
+.cf-ref .tb{font-size:12.5px;font-weight:500;letter-spacing:.075em;color:#2196f3}
+.cf-ref .h{font-size:14px;font-weight:700;color:#fff}
+.cf-ref .s{font-size:11px;letter-spacing:.015em;color:#d2d2d2}
+.cf-ref .f{font-size:10px}
+.cf-ref .g{color:#2ec866}.cf-ref .o{color:#f6a623}.cf-ref .bl{color:#2196f3}.cf-ref .in{color:#5866ff}.cf-ref .r{color:#f44336}
+.cf-ref .ok{font-size:12px;color:#2ec866;transform:translateX(-50%)}
+.cf-ref .att{font-size:12px;letter-spacing:.02em;color:#ffd60a}</style>
+
 <figure class="device" data-product="evidant">
-  <div class="device__screen" style="background:#0d1424">
-    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van de Evidant Data Transform Refinery: bronsystemen worden via extractie, transformatie en validatie een betrouwbare event log" class="r">
-      <rect width="1200" height="760" fill="#0d1424"/>
+  <div class="device__screen">
+    <div class="cf-ref" data-cf-root data-cf-w="1200" role="img" aria-label="Illustratie van een Evidant Refinery-pijplijn die gebeurtenissen uit claimsystemen en weblogs opschoont, samenvoegt, benoemt en geanonimiseerd publiceert">
+<div class="stage" aria-hidden="true">
+<div class="win">
 
-      <!-- title bar -->
-      <rect width="1200" height="44" fill="#141c30"/>
-      <circle cx="24" cy="22" r="6" fill="#2f3a55"/><circle cx="44" cy="22" r="6" fill="#2f3a55"/><circle cx="64" cy="22" r="6" fill="#2f3a55"/>
-      <text class="r-title" x="600" y="27" text-anchor="middle" style="fill:#8d94b3">Evidant Data Transform Refinery  —  Run 2419</text>
-      <rect y="43" width="1200" height="1" fill="#222b44"/>
+<div style="position:absolute;left:56px;top:0;width:1px;height:606px;background:#2a2a2a"></div>
+<svg class="i si" style="top:30.5px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 10.02h5V21h-5zM17 21h3c1.1 0 2-.9 2-2v-9h-5v11zm3-18H5c-1.1 0-2 .9-2 2v3h19V5c0-1.1-.9-2-2-2zM3 19c0 1.1.9 2 2 2h3V10H3v9z"/></svg>
+<svg class="i si" style="top:83px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+<svg class="i si" style="top:135px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m22 5.72-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39 6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a9 9 0 0 0 0-18zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+<svg class="i si" style="top:187px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15.01l1.41 1.41L11 14.84V19h2v-4.16l1.59 1.59L16 15.01 12.01 11z"/></svg>
+<svg class="i si" style="top:239px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+<svg class="i si" style="top:290.5px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
 
-      <text class="r-h2" x="40" y="96" style="fill:#fff">Order-to-Cash refinery</text>
-      <text class="r-s" x="40" y="120" style="fill:#7d86a6">Laatste run vandaag 06:00  ·  reproduceerbaar  ·  versie 3.2</text>
-      <rect x="1024" y="76" width="152" height="34" rx="17" fill="rgba(20,163,154,.16)"/>
-      <circle cx="1046" cy="93" r="5" fill="#2fd0c3" class="pulse"/>
-      <text x="1060" y="98" style="font-size:13px;font-weight:600;fill:#5fe0d5">Run geslaagd</text>
+<div class="t" style="left:79.5px;--y:36.5px;font-size:22px">Refinery:</div>
+<svg class="ti" style="left:268.5px;top:36.5px;width:32px;height:15px;margin:-7.5px 0 0 -16px" viewBox="0 0 32 15"><rect x=".8" y=".8" width="30.4" height="13.4" rx="2" fill="none" stroke="#2196f3" stroke-width="1.6"/><rect x="2" y="2" width="14" height="11" fill="#2196f3"/><path d="M9 4.2v6.6M5.7 7.5h6.6" stroke="#fff" stroke-width="1.8"/></svg>
+<div class="t tb" style="left:292.5px;--y:36.5px">ADD INGEST</div>
+<svg class="ti" style="left:412.5px;top:36.5px;width:21px;height:18px;margin:-9px 0 0 -10.5px" viewBox="0 0 24 20"><path d="M2 5a2 2 0 0 1 2-2h5l2 2.5h9a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#f6a623"/><path d="M16.5 5.5 21 1.5M21 1.5v3.4M21 1.5h-3.4" stroke="#2ec866" stroke-width="1.6" fill="none"/></svg>
+<div class="t tb" style="left:430.5px;--y:36.5px">OPEN...</div>
+<svg class="ti" style="left:522px;top:36.5px;width:23px;height:18px;margin:-9px 0 0 -11.5px" viewBox="0 0 26 20"><path d="M2 18V9l5 3V9l5 3V5h3v13z" fill="none" stroke="#a0a0a0" stroke-width="1.5" stroke-linejoin="round"/><path d="M20.5 9.5v8M16.5 13.5h8" stroke="#2196f3" stroke-width="2.2"/></svg>
+<div class="t tb" style="left:541.5px;--y:36.5px">NEW</div>
+<svg class="i ti bl" style="left:610px;top:36.5px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg><div class="t tb" style="left:627.5px;--y:36.5px">SAVE</div>
+<svg class="i ti bl" style="left:699.5px;top:36.5px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><div class="t tb" style="left:716.5px;--y:36.5px">RUN</div>
+<svg class="i ti bl" style="left:783px;top:36.5px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 0 1 6 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg><div class="t tb" style="left:800px;--y:36.5px">RESET</div>
+<svg class="i ti" style="left:881.5px;top:36.5px;color:#fff" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg><div class="t tb" style="left:898.5px;--y:36.5px">EXPORT</div>
+<svg class="i ti bl" style="left:991.5px;top:36.5px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg><div class="t tb" style="left:1009px;--y:36.5px">IMPORT</div>
+<svg class="i ti bl" style="left:1101.5px;top:36.5px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg><div class="t tb" style="left:1119px;--y:36.5px;color:#fff;letter-spacing:.02em">About...</div>
 
-      <!-- sources -->
-      <g>
-        <rect x="40" y="152" width="220" height="64" rx="12" fill="#151d33" stroke="#232d4a"/>
-        <rect x="40" y="228" width="220" height="64" rx="12" fill="#151d33" stroke="#232d4a"/>
-        <rect x="40" y="304" width="220" height="64" rx="12" fill="#151d33" stroke="#232d4a"/>
-        <rect x="40" y="380" width="220" height="64" rx="12" fill="#151d33" stroke="#232d4a"/>
-      </g>
-      <g fill="none" stroke="#6a7497" stroke-width="1.8">
-        <ellipse cx="72" cy="176" rx="12" ry="4.5"/><path d="M60 176v16c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5v-16"/>
-        <ellipse cx="72" cy="252" rx="12" ry="4.5"/><path d="M60 252v16c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5v-16"/>
-        <ellipse cx="72" cy="328" rx="12" ry="4.5"/><path d="M60 328v16c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5v-16"/>
-        <ellipse cx="72" cy="404" rx="12" ry="4.5"/><path d="M60 404v16c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5v-16"/>
-      </g>
-      <g style="font-size:14px;font-weight:600;fill:#e8ebf7"><text x="98" y="180">SAP ECC</text><text x="98" y="256">Oracle EBS</text><text x="98" y="332">Salesforce</text><text x="98" y="408">ServiceNow</text></g>
-      <g class="r-ms" style="fill:#6f7898"><text x="98" y="200">VBAK · VBAP · BKPF</text><text x="98" y="276">AR_INVOICES</text><text x="98" y="352">Opportunity · Order</text><text x="98" y="428">incident · task</text></g>
+<svg style="position:absolute;left:0;top:0;width:1200px;height:606px" viewBox="0 0 1200 606">
+<g fill="#1a1a1a" stroke-width="2.5" stroke-linejoin="miter">
+<polygon stroke="#2ec866" points="91.6,75.75 218.25,75.75 218.25,184.25 79.25,184.25 79.25,88.1"/>
+<polygon stroke="#2ec866" points="239.25,75.75 378.25,75.75 378.25,184.25 239.25,184.25"/>
+<polygon stroke="#2ec866" points="398.75,75.75 514.2,75.75 537.1,130 514.2,184.25 398.75,184.25"/>
+<polygon stroke="#2ec866" points="558.75,75.75 697.25,75.75 697.25,184.25 558.75,184.25"/>
+<polygon stroke="#f6a623" points="718.25,75.75 845.4,75.75 857.25,87.6 857.25,184.25 730.1,184.25 718.25,172.4"/>
+<polygon stroke="#2196f3" points="878.25,75.75 1017.25,75.75 1017.25,184.25 878.25,184.25"/>
+<polygon stroke="#2196f3" points="1037.25,75.75 1176.25,75.75 1176.25,184.25 1037.25,184.25"/>
+<polygon stroke="#2ec866" points="91.6,221.25 218.25,221.25 218.25,313.75 79.25,313.75 79.25,233.6"/>
+<polygon stroke="#2ec866" points="239.25,221.25 378.25,221.25 378.25,313.75 239.25,313.75"/>
+<polygon stroke="#3d4ef0" points="91.6,350.25 218.25,350.25 218.25,427.75 79.25,427.75 79.25,362.6"/>
+<polygon stroke="#3d4ef0" points="239.25,350.25 378.25,350.25 378.25,427.75 239.25,427.75"/>
+<polygon stroke="#f44336" points="91.6,465.25 218.25,465.25 218.25,557.25 79.25,557.25 79.25,477.6"/>
+<polygon stroke="#f44336" points="239.25,465.25 378.25,465.25 378.25,557.25 239.25,557.25"/>
+</g>
+<g stroke-width="2" fill="none">
+<path d="M221 130h8M221 267.5h8M221 389h8M221 511h8" stroke="#fff"/>
+<path d="M381 130h7M539.5 130h8M700 130h8M381 267.5H510V197" stroke="#2ec866"/>
+<path d="M860 130h8" stroke="#f6a623"/>
+<path d="M1020 130h7" stroke="#2196f3"/>
+<path d="M381 389H990V197M381 511H1009.5V197" stroke="#ffd60a" stroke-width="1.8" stroke-dasharray="6 4"/>
+</g>
+<g fill="#fff"><path d="M228 125l9.5 5-9.5 5zM228 262.5l9.5 5-9.5 5zM228 384l9.5 5-9.5 5zM228 506l9.5 5-9.5 5z"/></g>
+<g fill="#2ec866"><path d="M387 125l9.5 5-9.5 5zM546.5 125l9.5 5-9.5 5zM707 125l9.5 5-9.5 5zM505 197l5-10 5 10z"/></g>
+<path d="M867 125l9.5 5-9.5 5z" fill="#f6a623"/>
+<path d="M1026 125l9.5 5-9.5 5z" fill="#2196f3"/>
+<g fill="#ffd60a"><path d="M985 197.5l5-10.5 5 10.5zM1004.5 197.5l5-10.5 5 10.5z"/></g>
+</svg>
 
-      <!-- flow lines into stages -->
-      <g fill="none" stroke="#14a39a" stroke-width="2" opacity=".55">
-        <path class="flowline" d="M260 184 C 300 184, 300 298, 330 298"/>
-        <path class="flowline" d="M260 260 C 300 260, 300 298, 330 298"/>
-        <path class="flowline" d="M260 336 C 300 336, 300 298, 330 298"/>
-        <path class="flowline" d="M260 412 C 300 412, 300 298, 330 298"/>
-      </g>
+<div class="t h" style="left:92px;--y:95.5px">Core System</div><div class="t h" style="left:92px;--y:112.5px">Events</div>
+<div class="t s" style="left:92px;--y:132.5px">Claims System -</div><div class="t s" style="left:92px;--y:146.5px">Database</div>
+<div class="t f g" style="left:92px;--y:168.5px">1.1 Subtask: Ingest</div>
+<div class="t h" style="left:251px;--y:95.5px">Clean &amp; Prepare</div>
+<div class="t s" style="left:251px;--y:115.5px">Column Cleaner &gt;</div><div class="t s" style="left:251px;--y:129.5px">Row Extractor &gt;</div><div class="t s" style="left:251px;--y:143.5px">Row Filler</div>
+<div class="t f g" style="left:251px;--y:168.5px">1.2 Subtask: Processor</div>
+<div class="t h" style="left:410.5px;--y:95.5px">Merge Subtasks</div>
+<div class="t s" style="left:410.5px;--y:115.5px">Farm Joiner</div>
+<div class="t f g" style="left:410.5px;--y:168.5px">1.3 Subtask: Joiner</div>
+<div class="t h" style="left:570.5px;--y:95.5px">Group &amp; Name</div><div class="t h" style="left:570.5px;--y:112.5px">Events</div>
+<div class="t s" style="left:570.5px;--y:132.5px">Event Group Namer &gt;</div><div class="t s" style="left:570.5px;--y:146.5px">Group Attributor</div>
+<div class="t f g" style="left:570.5px;--y:168.5px">1.4 Subtask: Processor</div>
+<div class="t h" style="left:730px;--y:95.5px">Convert to Tasks</div>
+<div class="t s" style="left:730px;--y:115.5px">Subtask &gt; Task</div>
+<div class="t f o" style="left:730px;--y:168.5px">1.5 Task: Converter</div>
+<div class="t h" style="left:890px;--y:95.5px">Name Activities</div>
+<div class="t s" style="left:890px;--y:115.5px">Activity Namer &gt;</div><div class="t s" style="left:890px;--y:129.5px">Column Lookup</div>
+<div class="t f bl" style="left:890px;--y:168.5px">1.6 Activity: Processor</div>
+<div class="t h" style="left:1049.5px;--y:95.5px">Anonymize &amp;</div><div class="t h" style="left:1049.5px;--y:112.5px">Publish</div>
+<div class="t s" style="left:1049.5px;--y:132.5px">Anonymizer &gt;</div><div class="t s" style="left:1049.5px;--y:146.5px">Data Writer</div>
+<div class="t f bl" style="left:1049.5px;--y:168.5px">1.7 Activity: Processor</div>
 
-      <!-- stages -->
-      <g>
-        <rect x="330" y="230" width="176" height="136" rx="16" fill="#151d33" stroke="#232d4a"/>
-        <rect x="548" y="230" width="176" height="136" rx="16" fill="#151d33" stroke="#232d4a"/>
-        <rect x="766" y="230" width="176" height="136" rx="16" fill="#151d33" stroke="#14a39a" stroke-width="1.5"/>
-      </g>
-      <g fill="none" stroke="#14a39a" stroke-width="2.4" stroke-linecap="round">
-        <path class="flowline" d="M506 298 H 548"/>
-        <path class="flowline" d="M724 298 H 766"/>
-        <path class="flowline" d="M942 298 H 980"/>
-      </g>
-      <g class="r-ms" style="fill:#6f7898;letter-spacing:.08em"><text x="352" y="262">01</text><text x="570" y="262">02</text><text x="788" y="262">03</text></g>
-      <g style="font-family:Montserrat,sans-serif;font-size:19px;font-weight:600;fill:#fff"><text x="352" y="294">Extractie</text><text x="570" y="294">Transformatie</text><text x="788" y="294">Validatie</text></g>
-      <g class="r-s" style="fill:#8d94b3"><text x="352" y="322">1,2 mln rijen</text><text x="570" y="322">142 businessregels</text><text x="788" y="322">0 afwijkingen</text></g>
-      <g>
-        <rect x="352" y="340" width="132" height="6" rx="3" fill="#232d4a"/><rect x="352" y="340" width="132" height="6" rx="3" fill="#14a39a"/>
-        <rect x="570" y="340" width="132" height="6" rx="3" fill="#232d4a"/><rect x="570" y="340" width="132" height="6" rx="3" fill="#14a39a"/>
-        <rect x="788" y="340" width="132" height="6" rx="3" fill="#232d4a"/><rect x="788" y="340" width="132" height="6" rx="3" fill="#2fd0c3"/>
-      </g>
+<div class="t h" style="left:92px;--y:241.5px">Web Portal Logs</div>
+<div class="t s" style="left:92px;--y:261.5px">App Logs - REST API</div>
+<div class="t f g" style="left:92px;--y:297.5px">2.1 Subtask: Ingest</div>
+<div class="t h" style="left:251px;--y:241.5px">Parse &amp; Name</div>
+<div class="t s" style="left:251px;--y:261.5px">Row Extractor &gt;</div><div class="t s" style="left:251px;--y:275.5px">Event Namer</div>
+<div class="t f g" style="left:251px;--y:297.5px">2.2 Subtask: Processor</div>
 
-      <!-- output -->
-      <rect x="980" y="152" width="196" height="292" rx="16" fill="#e9fbf9"/>
-      <text x="1000" y="184" style="font-family:Montserrat,sans-serif;font-size:15px;font-weight:600;fill:#0d1424">Event log</text>
-      <text class="r-s" x="1000" y="204" style="fill:#3f8c86">analyseklaar</text>
-      <rect x="1000" y="218" width="156" height="1" fill="#bfe9e4"/>
-      <g class="r-ms" style="font-size:10.5px;fill:#2c5f5a">
-        <text x="1000" y="244">case</text><text x="1052" y="244">activity</text>
-        <text x="1000" y="272" style="fill:#0d1424">4510</text><text x="1052" y="272" style="fill:#0d1424">order_created</text>
-        <text x="1000" y="298" style="fill:#0d1424">4510</text><text x="1052" y="298" style="fill:#0d1424">order_released</text>
-        <text x="1000" y="324" style="fill:#0d1424">4510</text><text x="1052" y="324" style="fill:#0d1424">goods_issued</text>
-        <text x="1000" y="350" style="fill:#0d1424">4510</text><text x="1052" y="350" style="fill:#0d1424">invoice_posted</text>
-        <text x="1000" y="376" style="fill:#0d1424">4511</text><text x="1052" y="376" style="fill:#0d1424">order_created</text>
-      </g>
-      <rect x="1000" y="400" width="156" height="28" rx="14" fill="#14a39a"/>
-      <text x="1078" y="419" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#fff">Naar process mining</text>
+<div class="t h" style="left:92px;--y:370.5px">HR Directory</div>
+<div class="t s" style="left:92px;--y:390.5px">Employees - Excel</div>
+<div class="t f in" style="left:92px;--y:412.5px">3.1 User: Ingest</div>
+<div class="t h" style="left:251px;--y:370.5px">Prepare Users</div>
+<div class="t s" style="left:251px;--y:390.5px">Column Cleaner</div>
+<div class="t f in" style="left:251px;--y:412.5px">3.2 User: Processor</div>
 
-      <!-- lineage -->
-      <rect x="40" y="476" width="1136" height="264" rx="16" fill="#121a2e" stroke="#1f2842"/>
-      <text x="64" y="512" style="font-family:Montserrat,sans-serif;font-size:15px;font-weight:600;fill:#fff">Data lineage</text>
-      <text class="r-s" x="64" y="534" style="fill:#7d86a6">order_created · van bron tot event, stap voor stap herleidbaar</text>
+<div class="t h" style="left:92px;--y:485.5px">Case Master</div>
+<div class="t s" style="left:92px;--y:505.5px">Claims Cases - Feather</div>
+<div class="t f r" style="left:92px;--y:542.5px">4.1 Case: Ingest</div>
+<div class="t h" style="left:251px;--y:485.5px">Clean Cases</div>
+<div class="t s" style="left:251px;--y:505.5px">Column Cleaner &gt;</div><div class="t s" style="left:251px;--y:519.5px">Row Extractor</div>
+<div class="t f r" style="left:251px;--y:542.5px">4.2 Case: Processor</div>
 
-      <g>
-        <rect x="64" y="572" width="176" height="52" rx="10" fill="#1a2340"/>
-        <rect x="300" y="572" width="196" height="52" rx="10" fill="#1a2340"/>
-        <rect x="556" y="572" width="216" height="52" rx="10" fill="#1a2340"/>
-        <rect x="832" y="572" width="176" height="52" rx="10" fill="rgba(20,163,154,.18)" stroke="#14a39a"/>
-      </g>
-      <g class="r-ms" style="fill:#cdd3ea"><text x="84" y="603">SAP.VBAK.ERDAT</text><text x="320" y="603">join VBAK ↔ VBAP</text><text x="576" y="603">regel R-017: tijdzone</text><text x="852" y="603" style="fill:#5fe0d5">order_created</text></g>
-      <g fill="none" stroke="#3a4668" stroke-width="2"><path d="M240 598 H 300"/><path d="M496 598 H 556"/><path d="M772 598 H 832"/></g>
-      <g fill="#3a4668"><path d="M294 593l8 5-8 5z"/><path d="M550 593l8 5-8 5z"/><path d="M826 593l8 5-8 5z"/></g>
+<div class="t att" style="left:409px;--y:377.5px">Attribution: user attributes</div>
+<div class="t att" style="left:409px;--y:499.5px">Attribution: case attributes</div>
 
-      <g>
-        <rect x="64" y="660" width="140" height="30" rx="15" fill="#1a2340"/>
-        <rect x="214" y="660" width="170" height="30" rx="15" fill="#1a2340"/>
-        <rect x="394" y="660" width="150" height="30" rx="15" fill="#1a2340"/>
-      </g>
-      <g fill="#2fd0c3"><circle cx="82" cy="675" r="4"/><circle cx="232" cy="675" r="4"/><circle cx="412" cy="675" r="4"/></g>
-      <g class="r-s" style="fill:#cdd3ea"><text x="94" y="679">Herleidbaar</text><text x="244" y="679">Reproduceerbaar</text><text x="424" y="679">Versiebeheer</text></g>
+<div class="t ok" style="left:148.75px;--y:199px">Completed</div>
+<div class="t ok" style="left:308.75px;--y:199px">Completed</div>
+<div class="t ok" style="left:468px;--y:199px">Completed</div>
+<div class="t ok" style="left:627.5px;--y:199px">Completed</div>
+<div class="t ok" style="left:787px;--y:199px">Completed</div>
+<div class="t ok" style="left:947px;--y:199px">Completed</div>
+<div class="t ok" style="left:1106.5px;--y:199px">Completed</div>
+<div class="t ok" style="left:148.75px;--y:328px">Completed</div>
+<div class="t ok" style="left:308.75px;--y:328px">Completed</div>
+<div class="t ok" style="left:148.75px;--y:443px">Completed</div>
+<div class="t ok" style="left:308.75px;--y:443px">Completed</div>
+<div class="t ok" style="left:148.75px;--y:573px">Completed</div>
+<div class="t ok" style="left:308.75px;--y:573px">Completed</div>
 
-      <text class="r-s" x="1152" y="512" text-anchor="end" style="fill:#7d86a6">Runs laatste 14 dagen</text>
-      <g fill="#14a39a">
-        <rect x="880" y="664" width="14" height="36" rx="3"/><rect x="900" y="660" width="14" height="40" rx="3"/><rect x="920" y="668" width="14" height="32" rx="3"/>
-        <rect x="940" y="656" width="14" height="44" rx="3"/><rect x="960" y="662" width="14" height="38" rx="3"/><rect x="980" y="652" width="14" height="48" rx="3"/>
-        <rect x="1000" y="658" width="14" height="42" rx="3"/><rect x="1020" y="664" width="14" height="36" rx="3"/><rect x="1040" y="650" width="14" height="50" rx="3"/>
-        <rect x="1060" y="656" width="14" height="44" rx="3"/><rect x="1080" y="660" width="14" height="40" rx="3"/><rect x="1100" y="648" width="14" height="52" rx="3"/>
-        <rect x="1120" y="654" width="14" height="46" rx="3"/><rect x="1140" y="646" width="14" height="54" rx="3" fill="#2fd0c3"/>
-      </g>
-      <rect x="880" y="700" width="274" height="1" fill="#2a3452"/>
-    </svg>
+</div>
+</div>
   </div>
-  <figcaption class="device__note">Illustratie, geen schermafbeelding van het platform.</figcaption>
 </figure>

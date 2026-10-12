@@ -1,125 +1,259 @@
+<!-- 3rdRisk — the product window.
+     Built by the developers and delivered as 3rdRisk.html. Everything is scoped to
+     .cf-rr and the illustration is drawn at 1280x830 and scaled to its
+     container by the shared [data-cf-root] script in js/conify.js.
+
+     Conify changes to this delivery:
+     - the fonts are files in assets/fonts/ instead of base64 in the markup.
+     - the world map is assets/renders/3rdrisk-world.svg, not 125 KB of
+       inline path data on every page that shows this window.
+     Replace everything below this comment when a new version arrives, then
+     redo those. The frame around it lives in section 11 of css/conify.css. -->
+<style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
+@font-face{font-family:'CF Figtree';font-style:normal;font-weight:300 900;font-display:block;src:url(assets/fonts/cf-figtree.woff2) format('woff2')}
+
+
+/* Illustratie: ontworpen op 1280 x 830 px, schaalt mee met de breedte van de container */
+.cf-rr{position:relative;width:100%;aspect-ratio:1280/830;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cf-rr .stage{position:absolute;left:0;top:0;width:1280px;height:830px;transform-origin:0 0;transform:scale(var(--cf-s,1));font:400 12px/1.2 'CF Figtree',ui-sans-serif,system-ui,sans-serif;color:#1c1f26;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.cf-rr .stage *{box-sizing:border-box;margin:0;padding:0;border:0;font-style:normal}
+.cf-rr svg{display:block;max-width:none;overflow:visible}
+.cf-rr .t{position:absolute;top:calc(var(--y) - .6em);line-height:1.2;white-space:nowrap}
+
+/* Venster en titelbalk */
+.cf-rr .win{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:#fdfcf9}
+.cf-rr .win::after{content:"";position:absolute;inset:0;border:1px solid #d6d4d1;border-radius:12px;pointer-events:none;z-index:9}
+.cf-rr .tbar{position:absolute;left:0;top:0;width:1280px;height:38px;background:#f3f2f0;border-bottom:1px solid #dddbd8}
+.cf-rr .tl{position:absolute;top:13.5px;width:11px;height:11px;border-radius:50%;background:#dcdad7}
+.cf-rr .wt{left:0;width:1280px;text-align:center;font-size:12.5px;color:#8c8986}
+
+/* Zijbalk */
+.cf-rr .side{position:absolute;left:0;top:38px;width:224px;height:792px;background:#fff;border-right:1px solid #ebe9e6}
+.cf-rr .logo{position:absolute;left:18px;top:64px;width:38px;height:42px;border-radius:8px;background:#ef3434}
+.cf-rr .brand{left:67.5px;font-size:35.5px;font-weight:500;letter-spacing:-.012em;color:#151619}
+.cf-rr .act{position:absolute;left:0;top:134px;width:223px;height:41px;background:#ef3434}
+.cf-rr .nav{left:27px;font-size:12px;font-weight:600;color:#9ea3ac}
+.cf-rr .nav.on{color:#fff;font-weight:700}
+.cf-rr .sec{left:24px;font-size:10.3px;font-weight:700;letter-spacing:.012em;color:#272b34}
+.cf-rr .chev{position:absolute;left:187px;width:24px;height:24px;color:#25272d;stroke-width:1.8}
+
+/* Bovenbalk */
+.cf-rr .top{position:absolute;left:224px;top:38px;width:1056px;height:61px;background:#fff}
+.cf-rr .vs{position:absolute;top:38px;width:1px;height:61px;background:#e9e7e4}
+.cf-rr .btn{position:absolute;top:52px;height:34.5px;border:1.5px solid #262b36;border-radius:4px;background:#fff;color:#262b36;font-size:10.8px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.cf-rr .btn.dk{background:#262b36;color:#fff;justify-content:center}
+.cf-rr .btn.ic{justify-content:center}
+.cf-rr .cd{position:absolute;left:59px;top:4.75px;width:22px;height:22px;stroke-width:2.2}
+.cf-rr .bdg{position:absolute;width:18px;height:18px;border-radius:50%;color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cf-rr .gl{fill:currentColor}
+
+/* Kaart */
+.cf-rr .hero{position:absolute;left:224px;top:99px;width:1056px;height:317px;overflow:hidden;background:#fffefa}
+.cf-rr .map{position:absolute;left:0;top:0;width:1056px;height:317px}
+.cf-rr .land{fill:#dadada;fill-rule:evenodd}
+.cf-rr .lake{fill:#fffefa}
+.cf-rr .bord{fill:none;stroke:#fff;stroke-width:.6;stroke-linejoin:round;stroke-linecap:round}
+.cf-rr .mk{position:absolute;border-radius:50%;background:#3b2c32;transform:translate(-50%,-50%)}
+.cf-rr .clu{position:absolute;width:39px;height:39px;margin:-19.5px 0 0 -19.5px;border-radius:50%;background:rgba(70,58,62,.2);display:flex;align-items:center;justify-content:center}
+.cf-rr .clu b{width:19px;height:19px;border-radius:50%;background:#a12e30;box-shadow:0 0 0 5px rgba(70,58,62,.3);color:#fff;font-size:10.5px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.cf-rr .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(238,51,51) 0,rgba(238,51,51,0) 530px)}
+.cf-rr .h1{left:36px;font-size:17px;font-weight:700;color:#fff}
+.cf-rr .hs{left:36px;font-size:13px;font-weight:300;color:#fff}
+.cf-rr .hb{position:absolute;left:35px;top:127px;width:104px;height:35.5px;border-radius:3px;background:#fff;color:#1f222b;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cf-rr .mc{position:absolute;left:1000px;width:30.5px;height:30.5px;border-radius:2px;background:#ee3333;color:#fff;display:flex;align-items:center;justify-content:center}
+.cf-rr .mc.off{background:#d9d9d9}
+.cf-rr .mc svg{width:15px;height:15px;stroke-width:2.2}
+
+/* Panelen */
+.cf-rr .pn{position:absolute;top:380px;height:450px;background:#fff;box-shadow:0 0 0 1px #ebeae7}
+.cf-rr .ph{left:18px;font-size:11px;color:#1c1f26}
+.cf-rr .cnt{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border-radius:50%;background:#e7e9ee;color:#3b404c;font-size:9.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.cf-rr .cnt.w{background:#fff;color:#262b36;font-weight:700}
+.cf-rr .dark{position:absolute;left:0;top:47px;width:100%;height:141px;background:#262b36}
+.cf-rr .dk{left:18px;font-size:10.8px;font-weight:600;color:#fff}
+.cf-rr .row{position:absolute;left:0;width:100%;height:65.5px;border-bottom:1px solid #eef0f2}
+.cf-rr .av{position:absolute;top:15px;width:35px;height:35px;border-radius:50%}
+.cf-rr .av.f{box-shadow:0 0 0 2px #fff}
+.cf-rr .ttl{left:148.5px;font-size:11.5px;color:#e1322e}
+.cf-rr .tag{position:absolute;left:148px;top:33px;width:76px;height:17px;border-radius:3px;color:#fff;font-size:9.5px;font-weight:500;letter-spacing:.03em;display:flex;align-items:center;justify-content:center}
+.cf-rr .dsc{left:230.5px;font-size:11.5px;color:#1f2229}
+.cf-rr .due{left:432px;font-size:10.5px;color:#6a6f78}
+.cf-rr .bar{position:absolute;left:432px;top:36px;width:156px;height:8.5px;border-radius:5px;background:#eef0f3;overflow:hidden}
+.cf-rr .bar i{display:block;height:100%;border-radius:5px}
+.cf-rr .rc{position:absolute;left:619.5px;top:20px;width:24px;height:24px;color:#8d929b;stroke-width:2}
+.cf-rr .ago{position:absolute;left:0;width:100%;height:19px;background:#f1f2f4}
+.cf-rr .agot{left:13px;font-size:10.5px;color:#3a3e46}
+.cf-rr .sv{position:absolute;width:35px;height:35px;margin:-17.5px 0 0 -17.5px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cf-rr .sv.b{background:#e9eaed}
+.cf-rr .sv.f{background:#fff;box-shadow:inset 0 0 0 1px #dcdee2;color:#52565f}
+.cf-rr .sv svg{width:19px;height:19px;stroke-width:1.6}
+.cf-rr .st{left:110px;font-size:11.5px;color:#e1322e}
+.cf-rr .sc{position:absolute;left:160px;height:17px;display:flex;align-items:center;font-size:11.5px;white-space:nowrap}
+.cf-rr .sc .o{color:#a3a7af}
+.cf-rr .sc .ar{width:12px;height:12px;margin:0 6px 0 5px;color:#9a9ea6;stroke-width:1.8}
+.cf-rr .sc .n{width:33px;height:17px;border-radius:3px;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.cf-rr .sc .td{width:19px;height:19px;margin:0 3px 0 9px;color:#e1322e;stroke-width:2.4}
+.cf-rr .sc .d{color:#e1322e;font-weight:500}
+.cf-rr .ell{position:absolute;left:272.5px;width:23px;height:23px;border-radius:50%;background:#eef0f2;display:flex;align-items:center;justify-content:center;gap:2.5px}
+.cf-rr .ell i{width:3px;height:3px;border-radius:50%;background:#3c4049}
+.cf-rr .eu{position:absolute;left:111px;width:15px;height:15px;border-radius:50%;background:#198a42;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cf-rr .co{left:133.5px;font-size:11px;color:#2a2e36}
+.cf-rr .ai{position:absolute;left:1195px;top:655px;width:56px;height:56px;border-radius:50%;background:#ee3333;box-shadow:0 4px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;z-index:5}
+.cf-rr .ai span{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}</style>
+
 <figure class="device" data-product="3rdrisk">
   <div class="device__screen">
-    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een third-party risk-dashboard in 3rdRisk met leveranciers, AI-documentanalyse en ketenoverzicht" class="r">
-      <rect width="1200" height="760" fill="#f6f5fb"/>
+    <div class="cf-rr" data-cf-root data-cf-w="1280" role="img" aria-label="Illustratie van het 3rdRisk-dashboard van Diligent, met een wereldkaart van leveranciers, geplande activiteiten en meldingen over cybersecurityscores">
+<div class="stage" aria-hidden="true">
+<div class="win">
 
-      <!-- title bar -->
-      <rect width="1200" height="44" fill="#fff"/>
-      <circle cx="24" cy="22" r="6" fill="#d7dae3"/><circle cx="44" cy="22" r="6" fill="#d7dae3"/><circle cx="64" cy="22" r="6" fill="#d7dae3"/>
-      <text class="r-title" x="600" y="27" text-anchor="middle">3rdRisk  —  Third-party overzicht</text>
-      <rect y="43" width="1200" height="1" fill="#e3e1ee"/>
+<div class="tbar"></div>
+<div class="tl" style="left:15.5px"></div><div class="tl" style="left:34px"></div><div class="tl" style="left:52px"></div>
+<div class="t wt" style="--y:19px">3rdRisk · Dashboard</div>
 
-      <!-- sidebar -->
-      <rect y="44" width="214" height="716" fill="#fff"/>
-      <rect x="213" y="44" width="1" height="716" fill="#e8e6f2"/>
-      <rect x="22" y="66" width="34" height="34" rx="10" fill="#7a5af5"/>
-      <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="39" cy="83" r="4"/><circle cx="30" cy="74" r="2.4"/><circle cx="48" cy="74" r="2.4"/><circle cx="39" cy="94" r="2.4"/><path d="M32 76l4 4M46 76l-4 4M39 87v4.6"/></g>
-      <text class="r-h" x="66" y="89">3rdRisk</text>
-      <rect x="12" y="124" width="190" height="36" rx="9" fill="#efebfe"/>
-      <g class="r-t">
-        <text x="28" y="147" style="fill:#5b3fd6;font-weight:600">Dashboard</text>
-        <text x="28" y="191">Third parties</text>
-        <text x="28" y="231">Assessments</text>
-        <text x="28" y="271">Contracten</text>
-        <text x="28" y="311">Incidenten</text>
-        <text x="28" y="351">Risicoregister</text>
-        <text x="28" y="391">Actieplannen</text>
-        <text x="28" y="431">DORA-register</text>
-      </g>
-      <rect x="160" y="297" width="26" height="18" rx="9" fill="#e5473d"/><text x="173" y="310" text-anchor="middle" style="font-size:11px;font-weight:600;fill:#fff">3</text>
-      <rect x="12" y="690" width="190" height="46" rx="10" fill="#f6f5fb"/>
-      <circle cx="34" cy="713" r="5" fill="#2f9e5f"/>
-      <text class="r-s" x="46" y="717">40 integraties actief</text>
+<div class="side"></div>
+<div class="logo"></div>
+<div class="t brand" style="--y:85px">Diligent</div>
+<div class="act"></div>
+<div class="t nav on" style="--y:154.5px">Dashboard</div>
+<div class="t sec" style="--y:193px">CONTROL ENVIRONMENT</div>
+<div class="t nav" style="--y:231px">Risks</div>
+<div class="t nav" style="--y:272px">Compliance</div><svg class="i chev" style="top:260px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t nav" style="--y:313px">Third-parties</div><svg class="i chev" style="top:301px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t sec" style="--y:352px">DEVIATIONS</div>
+<div class="t nav" style="--y:390px">Issues</div>
+<div class="t sec" style="--y:428px">IMPROVEMENTS</div>
+<div class="t nav" style="--y:466px">Action plans</div>
+<div class="t sec" style="--y:505px">ASSESSMENTS</div>
+<div class="t nav" style="--y:543px">Internal control</div><svg class="i chev" style="top:531px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t nav" style="--y:584px">Ecosystem</div><svg class="i chev" style="top:572px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t sec" style="--y:622px">TOMORROW AND BEYOND</div>
+<div class="t nav" style="--y:660px">Calendar</div>
+<div class="t nav" style="--y:702px">Schedule</div>
 
-      <!-- header -->
-      <text class="r-h2" x="240" y="94">Third-party overzicht</text>
-      <text class="r-s" x="240" y="118">1.248 derde partijen  ·  DORA-register 98% compleet</text>
-      <rect x="1004" y="74" width="172" height="36" rx="18" fill="#7a5af5"/>
-      <text x="1090" y="97" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#fff">+ Nieuwe leverancier</text>
+<div class="top"></div>
+<div class="btn dk" style="left:754px;width:86px">Content Hub</div>
+<div class="vs" style="left:852px"></div>
+<div class="btn" style="left:864px;width:102.5px;padding-left:10px">Product updates</div>
+<div class="bdg" style="left:956px;top:43.5px;background:#e3262b">2</div>
+<div class="btn" style="left:974px;width:85.5px;padding-left:8.5px">Feedback<svg class="i cd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+<div class="vs" style="left:1072px"></div>
+<div class="btn ic" style="left:1086px;width:43.5px"><svg class="gl" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M8.5 1.75a1.25 1.25 0 0 1 2.5 0V6h2V1.75a1.25 1.25 0 0 1 2.5 0V6h1.25A1.25 1.25 0 0 1 18 7.25V10a6 6 0 0 1-4.75 5.87v5.63a1.25 1.25 0 0 1-2.5 0v-5.63A6 6 0 0 1 6 10V7.25A1.25 1.25 0 0 1 7.25 6H8.5z"/></svg></div>
+<div class="bdg" style="left:1118px;top:42.5px;background:#178a3f"></div>
+<div class="vs" style="left:1142px"></div>
+<div class="btn ic" style="left:1155px;width:43.5px"><svg class="gl" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M12 2.25a1.5 1.5 0 0 1 1.5 1.5v.66a6.25 6.25 0 0 1 4.75 6.09v4l1.6 2.4a1 1 0 0 1-.83 1.55H4.98a1 1 0 0 1-.83-1.55l1.6-2.4v-4a6.25 6.25 0 0 1 4.75-6.09v-.66A1.5 1.5 0 0 1 12 2.25zM9.75 19.75h4.5a2.25 2.25 0 0 1-4.5 0z"/></svg></div>
+<div class="bdg" style="left:1187px;top:44px;background:#262b36">10</div>
+<div class="btn ic" style="left:1218px;width:40.5px"><svg class="gl" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="7.2" r="4.7"/><path d="M3.6 21.2c.6-4.6 4-7.4 8.4-7.4s7.8 2.8 8.4 7.4z"/></svg></div>
 
-      <!-- KPIs -->
-      <g>
-        <rect x="240" y="138" width="222" height="96" rx="14" fill="#fff"/>
-        <rect x="478" y="138" width="222" height="96" rx="14" fill="#fff"/>
-        <rect x="716" y="138" width="222" height="96" rx="14" fill="#fff"/>
-        <rect x="954" y="138" width="222" height="96" rx="14" fill="#fff"/>
-      </g>
-      <g class="r-s"><text x="260" y="166">Kritieke leveranciers</text><text x="498" y="166">Hoog risico</text><text x="736" y="166">Assessments open</text><text x="974" y="166">Incidenten (30 dagen)</text></g>
-      <g class="r-n"><text x="260" y="212">64</text><text x="498" y="212">37</text><text x="736" y="212">112</text><text x="974" y="212">3</text></g>
-      <g style="font-size:12px;font-weight:600"><text x="548" y="212" fill="#e5473d">+4</text><text x="806" y="212" fill="#7a809c">18 verlopen</text><text x="1004" y="212" fill="#e5473d">1 kritiek</text></g>
+<div class="hero">
+<img class="map" src="assets/renders/3rdrisk-world.svg" alt="" aria-hidden="true">
+<i class="mk" style="left:155px;top:216px;width:17px;height:17px"></i>
+<i class="mk" style="left:141px;top:277.5px;width:6px;height:6px"></i>
+<i class="mk" style="left:460px;top:144.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:482px;top:144.5px;width:20px;height:20px"></i>
+<i class="mk" style="left:496.5px;top:180.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:543.5px;top:185.5px;width:9px;height:9px"></i>
+<i class="mk" style="left:601px;top:232.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:712.5px;top:238.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:861px;top:244.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:756.5px;top:281px;width:8px;height:8px"></i>
+<i class="mk" style="left:877px;top:281px;width:8px;height:8px"></i>
+<i class="mk" style="left:900px;top:277px;width:8px;height:8px"></i>
+<div class="clu" style="left:513.5px;top:167px"><b>6</b></div>
+<div class="clu" style="left:468px;top:213.5px"><b>2</b></div>
+<div class="shade"></div>
+<div class="t h1" style="--y:57.5px">Dashboard</div>
+<div class="t hs" style="--y:87.5px">Use the insights on your 3rdRisk dashboard to make smarter</div>
+<div class="t hs" style="--y:106.5px">business decisions.</div>
+<div class="hb">Docs: Dashboard</div>
+<div class="mc" style="top:170px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+<div class="mc" style="top:205px"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+<div class="mc off" style="top:239.5px"><svg viewBox="0 0 14 14"><path d="M1 7h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+</div>
 
-      <!-- supplier table -->
-      <rect x="240" y="252" width="560" height="488" rx="14" fill="#fff"/>
-      <text class="r-h" x="264" y="288">Leveranciers</text>
-      <text class="r-s" x="776" y="288" text-anchor="end">Gesorteerd op risico</text>
-      <g class="r-s" style="letter-spacing:.03em"><text x="264" y="326">NAAM</text><text x="480" y="326">CATEGORIE</text><text x="608" y="326">RISICO</text><text x="776" y="326" text-anchor="end">STATUS</text></g>
-      <rect x="264" y="338" width="512" height="1" fill="#eceaf4"/>
-      <g class="r-t">
-        <text x="264" y="374" class="r-b">Nimbus Cloud B.V.</text><text x="480" y="374">ICT · kritiek</text>
-        <text x="264" y="438" class="r-b">DataVault GmbH</text><text x="480" y="438">Subverwerker</text>
-        <text x="264" y="502" class="r-b">Paylane Payments</text><text x="480" y="502">Betalingen</text>
-        <text x="264" y="566" class="r-b">Logistiek Noord</text><text x="480" y="566">Logistiek</text>
-        <text x="264" y="630" class="r-b">Office Supply Co.</text><text x="480" y="630">Inkoop</text>
-        <text x="264" y="694" class="r-b">Printwerk Haarlem</text><text x="480" y="694">Facilitair</text>
-      </g>
-      <g>
-        <rect x="608" y="364" width="64" height="8" rx="4" fill="#eceaf4"/><rect x="608" y="364" width="53" height="8" rx="4" fill="#e5473d"/>
-        <rect x="608" y="428" width="64" height="8" rx="4" fill="#eceaf4"/><rect x="608" y="428" width="44" height="8" rx="4" fill="#f37837"/>
-        <rect x="608" y="492" width="64" height="8" rx="4" fill="#eceaf4"/><rect x="608" y="492" width="45" height="8" rx="4" fill="#f37837"/>
-        <rect x="608" y="556" width="64" height="8" rx="4" fill="#eceaf4"/><rect x="608" y="556" width="28" height="8" rx="4" fill="#f2b100"/>
-        <rect x="608" y="620" width="64" height="8" rx="4" fill="#eceaf4"/><rect x="608" y="620" width="16" height="8" rx="4" fill="#2f9e5f"/>
-        <rect x="608" y="684" width="64" height="8" rx="4" fill="#eceaf4"/><rect x="608" y="684" width="12" height="8" rx="4" fill="#2f9e5f"/>
-      </g>
-      <g class="r-s r-b"><text x="680" y="374">82</text><text x="680" y="438">68</text><text x="680" y="502">71</text><text x="680" y="566">44</text><text x="680" y="630">25</text><text x="680" y="694">18</text></g>
-      <g style="font-size:11.5px;font-weight:600" text-anchor="end">
-        <text x="776" y="374" fill="#5b3fd6">Assessment</text>
-        <text x="776" y="438" fill="#5b3fd6">SOC 2 ontvangen</text>
-        <text x="776" y="502" fill="#c2561d">Contractreview</text>
-        <text x="776" y="566" fill="#2f9e5f">Goedgekeurd</text>
-        <text x="776" y="630" fill="#7a809c">Onboarding</text>
-        <text x="776" y="694" fill="#2f9e5f">Goedgekeurd</text>
-      </g>
-      <g fill="#eceaf4"><rect x="264" y="398" width="512" height="1"/><rect x="264" y="462" width="512" height="1"/><rect x="264" y="526" width="512" height="1"/><rect x="264" y="590" width="512" height="1"/><rect x="264" y="654" width="512" height="1"/></g>
-      <rect x="252" y="414" width="536" height="40" rx="10" fill="#7a5af5" opacity=".07"/>
+<div class="pn" style="left:247px;width:668px">
+<div class="t ph" style="--y:23px">This week</div><div class="cnt" style="left:83.5px;top:23px">12</div>
+<div class="dark"></div>
+<div class="t dk" style="--y:70px">Next week</div><div class="cnt w" style="left:88.5px;top:70px">7</div>
+<div class="t dk" style="--y:117px">This month</div><div class="cnt w" style="left:88.5px;top:117px">31</div>
+<div class="t dk" style="--y:164px">All activities</div><div class="cnt w" style="left:97.5px;top:164px">98</div>
 
-      <!-- AI document analysis -->
-      <rect x="816" y="252" width="360" height="262" rx="14" fill="#fff"/>
-      <rect x="840" y="274" width="68" height="24" rx="12" fill="#efebfe"/>
-      <text x="874" y="291" text-anchor="middle" style="font-size:11.5px;font-weight:600;fill:#5b3fd6">✦ AI</text>
-      <text class="r-h" x="920" y="291">Documentanalyse</text>
-      <rect x="840" y="314" width="312" height="52" rx="10" fill="#f6f5fb"/>
-      <path d="M858 326h14l6 6v22h-20z" fill="#fff" stroke="#b9b2de" stroke-width="1.5"/>
-      <text class="r-t r-b" x="890" y="336">SOC 2 Type II-rapport</text>
-      <text class="r-s" x="890" y="355">DataVault GmbH · 84 pagina's</text>
-      <text class="r-s" x="840" y="394">3 aandachtspunten gevonden</text>
-      <g class="r-t">
-        <circle cx="846" cy="416" r="4.5" fill="#e5473d"/><text x="860" y="420">Uitzondering op toegangsbeheer</text>
-        <circle cx="846" cy="444" r="4.5" fill="#f37837"/><text x="860" y="448">Subverwerker niet genoemd</text>
-        <circle cx="846" cy="472" r="4.5" fill="#f2b100"/><text x="860" y="476">Rapportperiode loopt over 2 mnd af</text>
-      </g>
-      <text class="r-s" x="840" y="500" style="fill:#9a94bf">Samenvatting door AI · controleer en bevestig</text>
+<div class="row" style="top:188px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#d3d4d8"/><circle cx="17.5" cy="13.4" r="6.1" fill="#8e9096"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#8e9096"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#5e6067"/><circle cx="17.5" cy="13.4" r="6.1" fill="#c9cace"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#c9cace"/></svg>
+<div class="t ttl" style="--y:23.5px">Re-evaluate issue</div>
+<div class="tag" style="background:#f39c0c">ISMS-2213</div>
+<div class="t dsc" style="--y:41.5px">Access control exception</div>
+<div class="t due" style="--y:28.5px">3 days overdue</div>
+<div class="bar"><i style="width:100%;background:#9e1c20"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
 
-      <!-- supply chain -->
-      <rect x="816" y="530" width="360" height="210" rx="14" fill="#fff"/>
-      <text class="r-h" x="840" y="564">Keten</text>
-      <rect x="1040" y="547" width="112" height="24" rx="12" fill="#fdeceb"/>
-      <circle cx="1054" cy="559" r="4" fill="#e5473d" class="pulse"/>
-      <text x="1064" y="563" style="font-size:11px;font-weight:600;fill:#c0392b">Incident gemeld</text>
-      <g stroke="#cfc8ef" stroke-width="2" fill="none"><path d="M862 616 V 644 H 890"/><path d="M912 658 V 686 H 940"/><path d="M962 700 V 721 H 990"/></g>
-      <g>
-        <rect x="840" y="588" width="120" height="28" rx="14" fill="#1d1838"/>
-        <rect x="890" y="630" width="120" height="28" rx="14" fill="#efebfe"/>
-        <rect x="940" y="672" width="104" height="28" rx="14" fill="#fdeceb" stroke="#e5473d"/>
-        <rect x="990" y="708" width="96" height="26" rx="13" fill="#f6f5fb"/>
-      </g>
-      <g style="font-size:11.5px;font-weight:600" text-anchor="middle">
-        <text x="900" y="607" fill="#fff">Jouw organisatie</text>
-        <text x="950" y="649" fill="#5b3fd6">Nimbus Cloud</text>
-        <text x="992" y="691" fill="#c0392b">DataVault</text>
-        <text x="1038" y="725" fill="#7a809c">niveau 3</text>
-      </g>
-      <text class="r-s" x="1152" y="690" text-anchor="end">tot 99 niveaus</text>
-    </svg>
+<div class="row" style="top:253.5px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#8e8f94"/><circle cx="17.5" cy="13.4" r="6.1" fill="#55565c"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#55565c"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#8f9095"/><circle cx="17.5" cy="13.4" r="6.1" fill="#e2e2e5"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#e2e2e5"/></svg>
+<div class="t ttl" style="--y:23.5px">Re-evaluate risk</div>
+<div class="tag" style="background:#198a42">RIS-14</div>
+<div class="t dsc" style="--y:41.5px">Exit plan payment provider</div>
+<div class="t due" style="--y:28.5px">Due tomorrow</div>
+<div class="bar"><i style="width:89.7%;background:#f5a00b"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+
+<div class="row" style="top:319px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#55575d"/><circle cx="17.5" cy="13.4" r="6.1" fill="#c4c5c9"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#c4c5c9"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#d6d7da"/><circle cx="17.5" cy="13.4" r="6.1" fill="#8b8c91"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#8b8c91"/></svg>
+<div class="t ttl" style="--y:23.5px">Review assessment</div>
+<div class="tag" style="background:#e0282b">ASM-108</div>
+<div class="t dsc" style="--y:41.5px">SOC 2 Type II report, Nimbus Cloud</div>
+<div class="t due" style="--y:28.5px">Due in 4 days</div>
+<div class="bar"><i style="width:61.5%;background:#198a42"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+
+<div class="row" style="top:384.5px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#8f9095"/><circle cx="17.5" cy="13.4" r="6.1" fill="#4f5056"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#4f5056"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#e1e1e4"/><circle cx="17.5" cy="13.4" r="6.1" fill="#9c9da2"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#9c9da2"/></svg>
+<div class="t ttl" style="--y:23.5px">Follow up incident</div>
+<div class="tag" style="background:#f39c0c">INC-31</div>
+<div class="t dsc" style="--y:41.5px">Data breach at sub-processor</div>
+<div class="t due" style="--y:28.5px">Due in 9 days</div>
+<div class="bar"><i style="width:34%;background:#198a42"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+</div>
+
+<div class="pn" style="left:933px;width:326px">
+<div class="t ph" style="--y:23px">Senses</div><div class="cnt" style="left:69.5px;top:23px">6</div>
+<div class="dark"></div>
+<div class="t dk" style="--y:70px">Cybersecurity</div><div class="cnt w" style="left:104.5px;top:70px">4</div>
+<div class="t dk" style="--y:117px">Financial</div><div class="cnt w" style="left:79.5px;top:117px">1</div>
+<div class="t dk" style="--y:164px">Sustainability</div><div class="cnt w" style="left:102.5px;top:164px">1</div>
+
+<div class="ago" style="top:188px"></div><div class="t agot" style="--y:197.5px">5 hours ago</div>
+<div class="sv b" style="left:47.5px;top:249.5px"></div>
+<div class="sv f" style="left:66px;top:249.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
+<div class="t st" style="--y:239.5px">Cybersecurity</div>
+<div class="t st" style="--y:254.5px">score</div>
+<div class="t st" style="--y:269.5px">decrease</div>
+<div class="sc" style="top:254px"><span class="o">91</span><svg class="i ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg><span class="n" style="background:#198a42">84</span><svg class="i td" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6"/> <path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="d">7</span></div>
+<div class="ell" style="top:251.5px"><i></i><i></i><i></i></div>
+<div class="eu" style="top:280px">€</div><div class="t co" style="--y:287.5px">Nimbus Cloud B.V.</div>
+
+<div class="ago" style="top:320px"></div><div class="t agot" style="--y:329px">2 weeks ago</div>
+<div class="sv b" style="left:47.5px;top:380px"></div>
+<div class="sv f" style="left:66px;top:380px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/> <path d="M3 5V19A9 3 0 0 0 21 19V5"/> <path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
+<div class="t st" style="--y:369.5px">Cybersecurity</div>
+<div class="t st" style="--y:384.5px">score</div>
+<div class="t st" style="--y:399.5px">decrease</div>
+<div class="sc" style="top:385px"><span class="o">84</span><svg class="i ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg><span class="n" style="background:#f5a00b">76</span><svg class="i td" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6"/> <path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="d">8</span></div>
+<div class="ell" style="top:382px"><i></i><i></i><i></i></div>
+<div class="eu" style="top:411px">€</div><div class="t co" style="--y:418.5px">DataVault GmbH</div>
+</div>
+
+<div class="ai"><span><svg viewBox="0 0 38 38" style="width:38px;height:38px"><path fill="#ee3333" d="M17.5 10c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5z"/><path fill="#ee3333" d="M24.5 21.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5z"/></svg></span></div>
+
+</div>
+</div>
   </div>
-  <figcaption class="device__note">Illustratie, geen schermafbeelding van het platform.</figcaption>
 </figure>

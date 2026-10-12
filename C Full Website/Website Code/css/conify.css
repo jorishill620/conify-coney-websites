@@ -645,6 +645,12 @@ strong,b{font-weight:600}
 }
 .theme-dark .device__screen,.theme-navy .device__screen{box-shadow:0 3cqi 9cqi -2cqi rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
 .device__screen svg{width:100%;height:auto}
+/* The product windows (_partials/renders/) draw their own corners, and one of
+   them its own shadow. Inside the device frame that would be a frame around a
+   frame, and a shadow tuned for a light page disappears on a dark section, so
+   the frame above does both for all of them. */
+.device__screen > [data-cf-root]{display:block}
+.device__screen > [data-cf-root] .win{border-radius:0;box-shadow:none}
 
 /* "Illustration, not a screenshot" note under a render, an animation or a gallery. */
 .device__note,.repnote{margin-top:10px;font-size:.75rem;line-height:1.35;color:var(--fg-3);text-align:center}

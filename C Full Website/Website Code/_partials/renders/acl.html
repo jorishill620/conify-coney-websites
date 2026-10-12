@@ -1,91 +1,197 @@
+<!-- ACL Analytics — the product window.
+     Built by the developers and delivered as ACL.html. Everything is scoped to
+     .cf-acl and the illustration is drawn at 1385x868 and scaled to its
+     container by the shared [data-cf-root] script in js/conify.js.
+
+     Conify changes to this delivery:
+     - the fonts are files in assets/fonts/ instead of base64 in the markup.
+     - the built-in caption is removed and the box tightened to the window,
+       because the page carries the note itself (.repnote).
+     Replace everything below this comment when a new version arrives, then
+     redo those. The frame around it lives in section 11 of css/conify.css. -->
+<style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
+@font-face{font-family:'CF Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(assets/fonts/cf-inter.woff2) format('woff2')}
+@font-face{font-family:'CF Inter';font-style:italic;font-weight:100 900;font-display:block;src:url(assets/fonts/cf-inter-italic.woff2) format('woff2')}
+@font-face{font-family:'CF Roboto Mono';font-style:normal;font-weight:100 700;font-display:block;src:url(assets/fonts/cf-roboto-mono.woff2) format('woff2')}
+
+
+/* Illustratie: ontworpen op 1385 x 868 px, schaalt mee met de breedte van de container */
+.cf-acl{position:relative;width:100%;aspect-ratio:1385/821;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cf-acl .stage{position:absolute;left:0;top:0;width:1385px;height:868px;transform-origin:0 0;transform:scale(var(--cf-s,1));font:400 12.8px/1.2 'CF Inter',ui-sans-serif,system-ui,sans-serif;color:#2b2d33;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.cf-acl .stage *{box-sizing:border-box;margin:0;padding:0;border:0}
+.cf-acl svg{display:block;max-width:none;overflow:visible}
+.cf-acl .t{position:absolute;top:calc(var(--y) - .6em);line-height:1.2;white-space:nowrap}
+.cf-acl .b{position:absolute}
+.cf-acl .ic{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;color:#3d3f47;stroke-width:1.6}
+.cf-acl .z15{width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+.cf-acl .z14{width:14px;height:14px;margin:-7px 0 0 -7px}
+.cf-acl .z13{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;stroke-width:1.5}
+.cf-acl .z11{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+.cf-acl .or{color:#e19a17}.cf-acl .bl{color:#2d6bd6}.cf-acl .rd{color:#e2382f;stroke-width:2.4}
+.cf-acl .wh{color:#fff}.cf-acl .gn{color:#2f9a4f}.cf-acl .ind{color:#4b4580}.cf-acl .mu{color:#8a8c93}
+.cf-acl .fill{fill:currentColor}
+.cf-acl .win{position:absolute;left:0;top:0;width:1385px;height:821px;border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 10px 24px rgba(35,35,70,.14),0 1px 3px rgba(0,0,0,.06)}
+.cf-acl .win::after{content:"";position:absolute;inset:0;border:1px solid #dcdde2;border-radius:8px;pointer-events:none}
+.cf-acl .sep{position:absolute;width:1px;height:22px;top:74.3px;background:#dadbe0}
+.cf-acl .m{font-size:12.7px}
+.cf-acl .hd{font-size:10.5px;font-weight:700;letter-spacing:.07em;color:#fff}
+.cf-acl .ex{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border:1px solid #9a9ca3;border-radius:1.5px;background:#fff}
+.cf-acl .ex::after{content:"";position:absolute;left:1.5px;right:1.5px;top:3px;height:1px;background:#5f6168}
+.cf-acl .l1{left:52px}.cf-acl .l2{left:65.3px}
+.cf-acl .bo{font-weight:700}
+.cf-acl .code{position:absolute;left:255px;top:244.2px;width:1130px;font:450 12.4px/20.53px 'CF Roboto Mono',ui-monospace,Menlo,Consolas,monospace;color:#23252b}
+.cf-acl .ln{position:relative;height:20.53px;padding-left:53px;white-space:pre}
+.cf-acl .ln::before{content:attr(data-n);position:absolute;left:0;width:37px;text-align:right;color:#a3a5ac;font-size:11.5px}
+.cf-acl .c{color:#3d9a4e}.cf-acl .k{color:#2a45b8}.cf-acl .k2{color:#3c86d8}
+.cf-acl .cur{display:inline-block;width:1px;height:15px;background:#23252b;vertical-align:-3px}
+.cf-acl .sb{font-size:12px;color:#5d6068}
+.cf-acl .cap{left:0;font:italic 400 17px/1.2 'CF Inter',ui-sans-serif,system-ui,sans-serif;color:#676a75}</style>
+
 <figure class="device" data-product="acl">
-  <div class="device__screen" style="background:#0f1428">
-    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een ACL Analytics-script dat dubbele facturen en functiescheiding controleert" class="r">
-      <rect width="1200" height="760" fill="#0f1428"/>
+  <div class="device__screen">
+    <div class="cf-acl" data-cf-root data-cf-w="1385" role="img" aria-label="Illustratie van een ACL Analytics-project voor crediteuren, met een script dat dubbele betalingen opspoort. Illustratie, geen schermafbeelding van het platform.">
+<div class="stage" aria-hidden="true">
+<div class="win">
 
-      <!-- title bar -->
-      <rect width="1200" height="44" fill="#171d36"/>
-      <circle cx="24" cy="22" r="6" fill="#343b5c"/><circle cx="44" cy="22" r="6" fill="#343b5c"/><circle cx="64" cy="22" r="6" fill="#343b5c"/>
-      <text class="r-title" x="600" y="27" text-anchor="middle" style="fill:#8d94b3">Crediteuren_2026.acl  —  ACL Analytics</text>
-      <rect y="43" width="1200" height="1" fill="#252c4a"/>
+<div class="b" style="left:0;top:0;width:1385px;height:35.5px;background:#f4f6f8;border-bottom:1px solid #e3e3e8"></div>
+<svg class="b" style="left:15px;top:12px;width:15px;height:9.5px" viewBox="0 0 15 9.5"><path d="M0 9.5 4.6 2.2l2.9 4.2L9.8 3.4 15 9.5z" fill="#4b4580"/></svg>
+<div class="t" style="left:39.3px;--y:16.7px;font-size:12.5px">Crediteuren_2026.ACL - Analytics</div>
+<div class="b" style="left:1273.5px;top:17.5px;width:10.5px;height:1px;background:#3a3c42"></div>
+<div class="b" style="left:1315.5px;top:13.5px;width:9px;height:9px;border:1px solid #3a3c42;border-radius:1px"></div>
+<svg class="b" style="left:1357px;top:13px;width:10px;height:10px" viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9" stroke="#3a3c42"/></svg>
 
-      <!-- project tree -->
-      <rect y="44" width="240" height="716" fill="#12172e"/>
-      <rect x="239" y="44" width="1" height="716" fill="#252c4a"/>
-      <text class="r-ms" x="22" y="80" style="letter-spacing:.08em">PROJECT</text>
-      <g class="r-ms">
-        <text x="22" y="114" style="fill:#cdd3ea">Tabellen</text>
-        <text x="42" y="142">AP_Facturen</text>
-        <text x="42" y="168">Leveranciers</text>
-        <text x="42" y="194">Grootboek_2026</text>
-        <text x="42" y="220">Gebruikers</text>
-        <text x="22" y="258" style="fill:#cdd3ea">Scripts</text>
-        <text x="42" y="286">01_Import</text>
-        <text x="42" y="338">03_Functiescheiding</text>
-        <text x="42" y="364">04_Rapportage</text>
-      </g>
-      <rect x="10" y="298" width="220" height="30" rx="7" fill="rgba(243,120,55,.14)"/>
-      <text class="r-ms" x="42" y="318" style="fill:#f7a06f">02_Duplicaten</text>
-      <g fill="#4a5275"><rect x="24" y="133" width="10" height="10" rx="2"/><rect x="24" y="159" width="10" height="10" rx="2"/><rect x="24" y="185" width="10" height="10" rx="2"/><rect x="24" y="211" width="10" height="10" rx="2"/></g>
-      <g fill="none" stroke="#4a5275" stroke-width="1.6" stroke-linecap="round"><path d="M25 282l4 4-4 4 M25 308l4 4-4 4 M25 334l4 4-4 4 M25 360l4 4-4 4"/></g>
-      <rect x="22" y="690" width="196" height="46" rx="10" fill="#171d36"/>
-      <circle cx="42" cy="713" r="5" fill="#3cc47c"/>
-      <text class="r-ms" x="56" y="717">Verbonden met SAP</text>
+<div class="b" style="left:0;top:35.5px;width:1385px;height:31.5px;border-bottom:1px solid #ebecef"></div>
+<div class="t m" style="left:15.3px;--y:51.3px">File</div>
+<div class="t m" style="left:56px;--y:51.3px">Edit</div>
+<div class="t m" style="left:98px;--y:51.3px">Import</div>
+<div class="t m" style="left:157.3px;--y:51.3px">Data</div>
+<div class="t m" style="left:205.3px;--y:51.3px">Analyze</div>
+<div class="t m" style="left:275.3px;--y:51.3px">Machine Learning</div>
+<div class="t m" style="left:404px;--y:51.3px">Sampling</div>
+<div class="t m" style="left:478.7px;--y:51.3px">Applications</div>
+<div class="t m" style="left:574.7px;--y:51.3px">Tools</div>
+<div class="t m" style="left:624px;--y:51.3px">Server</div>
+<div class="t m" style="left:684px;--y:51.3px">Window</div>
+<div class="t m" style="left:752px;--y:51.3px">Help</div>
 
-      <!-- editor tabs -->
-      <rect x="240" y="44" width="960" height="40" fill="#12172e"/>
-      <rect x="240" y="44" width="186" height="40" fill="#0f1428"/>
-      <rect x="240" y="82" width="186" height="2" fill="#f37837"/>
-      <text class="r-ms" x="262" y="69" style="fill:#e8ebf7">02_Duplicaten</text>
-      <text class="r-ms" x="448" y="69">03_Functiescheiding</text>
-      <rect x="1062" y="52" width="118" height="24" rx="12" fill="#f37837"/>
-      <path d="M1080 58.5v11l9-5.5z" fill="#0f1428"/>
-      <text x="1098" y="69" style="font-size:12px;font-weight:600;fill:#0f1428">Uitvoeren</text>
+<svg class="i ic or" style="left:23.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg><svg class="i ic or" style="left:51.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v6"/> <path d="M9 13h6"/> <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><svg class="i ic or" style="left:78.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+<div class="sep" style="left:102px"></div>
+<svg class="i ic" style="left:121.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/> <path d="M8.12 8.12 12 12"/> <path d="M20 4 8.12 15.88"/> <circle cx="6" cy="18" r="3"/> <path d="M14.8 14.8 20 20"/></svg><svg class="i ic" style="left:150px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i ic" style="left:177.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/> <path d="M12 11h4"/> <path d="M12 16h4"/> <path d="M8 11h.01"/> <path d="M8 16h.01"/></svg><svg class="i ic bl" style="left:204.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg><svg class="i ic rd" style="left:232.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg>
+<div class="sep" style="left:254px"></div>
+<svg class="i ic" style="left:276px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><svg class="i ic" style="left:303.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></svg><svg class="i ic" style="left:331.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg><svg class="i ic" style="left:358.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="m19 9-5 5-4-4-3 3"/></svg>
+<div class="sep" style="left:381.3px"></div>
+<svg class="i ic" style="left:401.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></svg><svg class="i ic" style="left:428.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></svg><svg class="i ic" style="left:456.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/></svg>
+<div class="sep" style="left:478.7px"></div>
+<svg class="i ic" style="left:500px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/> <path d="M7 11v4a2 2 0 0 0 2 2h4"/> <rect width="8" height="8" x="13" y="13" rx="2"/></svg><svg class="i ic" style="left:528px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i ic" style="left:555.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/> <path d="M21 12H7"/> <path d="m15 18 6-6-6-6"/></svg>
+<div class="sep" style="left:577.3px"></div>
+<svg class="i ic" style="left:598.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4"/> <path d="M7 20V4"/> <path d="M11 4h10"/> <path d="M11 8h7"/> <path d="M11 12h4"/></svg><svg class="i ic" style="left:626px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M16 8.9V7H8l4 5-4 5h8v-1.9"/></svg><svg class="i ic" style="left:653.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M21 9H3"/> <path d="M21 15H3"/></svg><svg class="i ic" style="left:680.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V9"/> <path d="M3 15h18"/> <path d="M3 9h18"/> <rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+<div class="sep" style="left:702px"></div>
+<svg class="i ic" style="left:724px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></svg><div class="t" style="left:742px;--y:85.3px;font-size:15px;font-weight:700">Ff</div><svg class="i ic" style="left:775.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<div class="sep" style="left:796.7px"></div>
+<svg class="i ic" style="left:818px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/> <path d="M17 3h2a2 2 0 0 1 2 2v2"/> <path d="M21 17v2a2 2 0 0 1-2 2h-2"/> <path d="M7 21H5a2 2 0 0 1-2-2v-2"/> <circle cx="12" cy="12" r="3"/> <path d="m16 16-1.9-1.9"/></svg><svg class="i ic" style="left:846px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+<div class="sep" style="left:867.3px"></div>
+<svg class="i ic" style="left:889.3px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/> <path d="M10 4v4"/> <path d="M2 8h20"/> <path d="M6 4v4"/></svg><svg class="i ic bl" style="left:916.7px;top:85.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></svg>
 
-      <!-- code -->
-      <g class="r-ms" text-anchor="end" style="fill:#4a5275">
-        <text x="284" y="124">1</text><text x="284" y="152">2</text><text x="284" y="180">3</text><text x="284" y="208">4</text>
-        <text x="284" y="236">5</text><text x="284" y="264">6</text><text x="284" y="292">7</text><text x="284" y="320">8</text>
-        <text x="284" y="348">9</text><text x="284" y="376">10</text><text x="284" y="404">11</text>
-      </g>
-      <g class="r-m">
-        <text x="306" y="124" style="fill:#5f6890">COMMENT Dubbele betalingen crediteuren</text>
-        <text x="306" y="152"><tspan fill="#f37837">OPEN</tspan> AP_Facturen</text>
-        <text x="306" y="180"><tspan fill="#f37837">DUPLICATES ON</tspan> Leverancier_ID Factuur_Nr Bedrag <tspan fill="#f37837">PRESORT TO</tspan> <tspan fill="#fcc00a">"Dubbel"</tspan></text>
-        <text x="306" y="236" style="fill:#5f6890">COMMENT Functiescheiding: aanmaker is goedkeurder</text>
-        <text x="306" y="264"><tspan fill="#f37837">OPEN</tspan> AP_Facturen</text>
-        <text x="306" y="292"><tspan fill="#f37837">EXTRACT RECORD IF</tspan> Aangemaakt_door = Goedgekeurd_door <tspan fill="#f37837">TO</tspan> <tspan fill="#fcc00a">"FS_Uitzondering"</tspan></text>
-        <text x="306" y="348" style="fill:#5f6890">COMMENT Totaal per leverancier</text>
-        <text x="306" y="376"><tspan fill="#f37837">SUMMARIZE ON</tspan> Leverancier_ID <tspan fill="#f37837">SUBTOTAL</tspan> Bedrag <tspan fill="#f37837">TO</tspan> <tspan fill="#fcc00a">"Totalen"</tspan></text>
-        <text x="306" y="404"><tspan fill="#f37837">CLOSE</tspan></text>
-      </g>
-      <rect x="304" y="164" width="2" height="22" fill="#f37837" class="pulse"/>
+<div class="b" style="left:0;top:105.5px;width:254px;height:28px;background:#4b4580"></div>
+<div class="b" style="left:256px;top:105.5px;width:1129px;height:28px;background:#4b4580"></div>
+<div class="t hd" style="left:12px;--y:119.3px">NAVIGATOR</div>
+<svg class="i ic wh z14" style="left:215.3px;top:119.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg><svg class="i ic wh z13" style="left:236px;top:119.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/> <path d="M14 11v6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/> <path d="M3 6h18"/> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+<div class="t hd" style="left:266.7px;--y:119.3px">COMMAND LINE</div>
+<svg class="i ic wh z13" style="left:1365.3px;top:119.3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg>
 
-      <!-- results -->
-      <rect x="240" y="440" width="960" height="1" fill="#252c4a"/>
-      <rect x="240" y="441" width="960" height="319" fill="#12172e"/>
-      <text class="r-ms" x="262" y="474" style="fill:#e8ebf7">Dubbel</text>
-      <rect x="318" y="460" width="96" height="22" rx="11" fill="rgba(243,120,55,.16)"/>
-      <text class="r-ms" x="366" y="475" text-anchor="middle" style="fill:#f7a06f">58 records</text>
-      <text class="r-ms" x="438" y="474">FS_Uitzondering</text>
-      <text class="r-ms" x="572" y="474">Totalen</text>
+<div class="b" style="left:255px;top:133.5px;width:1130px;height:38.5px;background:#f0eff5"></div>
+<div class="b" style="left:266.7px;top:142.7px;width:1027.3px;height:22.7px;background:#fff;border:1px solid #d7d6df;border-radius:3px"></div>
+<svg class="i ic ind z15" style="left:1312px;top:154px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <path d="m16 9-5.5 5.5L8 12"/></svg><svg class="i ic ind z15" style="left:1338.7px;top:154px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <path d="m15 9-6 6"/> <path d="m9 9 6 6"/></svg><svg class="i ic ind z15" style="left:1364px;top:154px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></svg>
 
-      <g class="r-ms" style="letter-spacing:.04em">
-        <text x="262" y="518">LEVERANCIER_ID</text><text x="452" y="518">FACTUUR_NR</text><text x="628" y="518">BEDRAG</text><text x="778" y="518">DATUM</text><text x="928" y="518">GOEDGEKEURD</text>
-      </g>
-      <rect x="262" y="530" width="916" height="1" fill="#252c4a"/>
-      <rect x="252" y="540" width="936" height="34" rx="6" fill="rgba(243,120,55,.1)"/>
-      <rect x="252" y="578" width="936" height="34" rx="6" fill="rgba(243,120,55,.1)"/>
-      <g class="r-m">
-        <text x="262" y="562">V-20417</text><text x="452" y="562">F-2026-0381</text><text x="628" y="562">€ 12.480,00</text><text x="778" y="562">03-03-2026</text><text x="928" y="562">m.devries</text>
-        <text x="262" y="600">V-20417</text><text x="452" y="600">F-2026-0381</text><text x="628" y="600">€ 12.480,00</text><text x="778" y="600">17-03-2026</text><text x="928" y="600">m.devries</text>
-        <text x="262" y="638" style="fill:#8d94b3">V-31175</text><text x="452" y="638" style="fill:#8d94b3">F-2026-1152</text><text x="628" y="638" style="fill:#8d94b3">€ 3.215,50</text><text x="778" y="638" style="fill:#8d94b3">09-05-2026</text><text x="928" y="638" style="fill:#8d94b3">a.jansen</text>
-        <text x="262" y="676" style="fill:#8d94b3">V-31175</text><text x="452" y="676" style="fill:#8d94b3">F-2026-1152</text><text x="628" y="676" style="fill:#8d94b3">€ 3.215,50</text><text x="778" y="676" style="fill:#8d94b3">11-05-2026</text><text x="928" y="676" style="fill:#8d94b3">a.jansen</text>
-      </g>
-      <rect x="240" y="712" width="960" height="48" fill="#171d36"/>
-      <circle cx="264" cy="736" r="5" fill="#3cc47c"/>
-      <text class="r-ms" x="278" y="740">4.812.339 records gelezen  ·  100% van de populatie  ·  elke stap in het log</text>
-    </svg>
+<div class="b" style="left:255px;top:172px;width:1130px;height:33.5px;background:#4b4580"></div>
+<div class="b" style="left:263.3px;top:178.7px;width:170.7px;height:26.8px;background:#fff;border-radius:4px 4px 0 0"></div>
+<svg class="i ic z13" style="left:280.7px;top:192px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t" style="left:295.3px;--y:192px;font-size:13px">02_Duplicaten</div>
+<svg class="i ic mu z11" style="left:400px;top:192px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><svg class="i ic mu z11" style="left:418.7px;top:192px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg>
+<svg class="i ic wh z13" style="left:454.7px;top:192px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t" style="left:469.3px;--y:192px;font-size:13px;color:#fff">Dubbel</div>
+<svg class="i ic wh z11" style="left:528.7px;top:192px;opacity:.7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><svg class="i ic wh z11" style="left:548px;top:192px;opacity:.7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg>
+<svg class="i ic wh z11" style="left:1326.7px;top:189px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><svg class="i ic wh z11" style="left:1348.7px;top:189px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><svg class="i ic wh z11" style="left:1369.3px;top:189px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg>
+
+<div class="b" style="left:255px;top:205.5px;width:1130px;height:32px;border-bottom:1px solid #e4e5e9"></div>
+<svg class="i ic z15" style="left:274px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/> <circle cx="12" cy="12" r="10"/></svg><svg class="i ic z15" style="left:300.7px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/> <path d="M12 2v4"/> <path d="M16 2v4"/> <rect width="16" height="18" x="4" y="4" rx="2"/> <path d="M8 10h6"/> <path d="M8 14h8"/> <path d="M8 18h5"/></svg>
+<div class="sep" style="left:320.7px;top:211.7px;height:18px"></div>
+<svg class="b" style="left:331.7px;top:211.7px;width:18px;height:18px" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#3d3f47" stroke-width="1.3"/><text x="9" y="12.2" text-anchor="middle" font-size="8.5" font-style="italic" font-family="CF Inter,sans-serif" fill="#3d3f47">fx</text></svg>
+<div class="t" style="left:356px;--y:220.7px;font-size:12px;font-style:italic;color:#3d3f47">(x)</div>
+<svg class="i ic z15" style="left:390px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></svg>
+<div class="sep" style="left:410px;top:211.7px;height:18px"></div>
+<svg class="i ic z15" style="left:431.3px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><svg class="i ic z15" style="left:456px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/> <path d="M3 4v16"/></svg>
+<svg class="b" style="left:476px;top:214.7px;width:12px;height:12px" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#3d3f47"/></svg>
+<div class="sep" style="left:502.7px;top:211.7px;height:18px"></div>
+<svg class="i ic z15" style="left:524px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+<div class="sep" style="left:544px;top:211.7px;height:18px"></div>
+<svg class="i ic z15" style="left:564px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/> <path d="M20 7H4"/> <path d="m8 21-4-4 4-4"/> <path d="M4 17h16"/></svg><svg class="i ic z15" style="left:589.3px;top:220.7px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></svg>
+
+<div class="b" style="left:255px;top:237.5px;width:41.7px;height:556px;background:#fafafb;border-right:1px solid #ececf0"></div>
+<div class="code">
+<div class="ln" data-n="1"><span class="c">COMMENT Open de facturen van boekjaar 2026.</span></div>
+<div class="ln" data-n="2"><span class="k">OPEN</span> AP_Facturen</div>
+<div class="ln" data-n="3"></div>
+<div class="ln" data-n="4"><span class="c">COMMENT Wis een eventueel actief filter.</span></div>
+<div class="ln" data-n="5"><span class="k">SET</span> <span class="k2">FILTER</span></div>
+<div class="ln" data-n="6"></div>
+<div class="ln" data-n="7"><span class="c">COMMENT Tel de volledige populatie.</span></div>
+<div class="ln" data-n="8"><span class="k">COUNT</span></div>
+<div class="ln" data-n="9"><span class="k">ASSIGN</span> v_populatie = COUNT1</div>
+<div class="ln" data-n="10"></div>
+<div class="ln" data-n="11"><span class="c">COMMENT Zoek dubbele betalingen op leverancier, factuur en bedrag.</span></div>
+<div class="ln" data-n="12"><span class="k">DUPLICATES</span> <span class="k2">ON</span> Leverancier_ID Factuur_Nr Bedrag <span class="k2">PRESORT TO</span> "Dubbel" <span class="k2">OPEN</span></div>
+<div class="ln" data-n="13"></div>
+<div class="ln" data-n="14"><span class="c">COMMENT Tel de gevonden records en het bedrag dat ermee gemoeid is.</span></div>
+<div class="ln" data-n="15"><span class="k">COUNT</span></div>
+<div class="ln" data-n="16"><span class="k">ASSIGN</span> v_dubbel = COUNT1</div>
+<div class="ln" data-n="17"><span class="k">TOTAL</span> <span class="k2">FIELDS</span> Bedrag</div>
+<div class="ln" data-n="18"><span class="k">ASSIGN</span> v_bedrag = TOTAL1<i class="cur"></i></div>
+</div>
+<div class="b" style="left:308px;top:781.3px;width:585px;height:4px;border-radius:2px;background:#c9cad3"></div>
+
+<div class="b" style="left:0;top:133.5px;width:255px;height:660px;border-right:1px solid #dcdde2"></div>
+<div class="b" style="left:0;top:417.1px;width:254px;height:21.3px;background:#eaebef"></div>
+<svg class="i ic z13 fill" style="left:17px;top:150.5px;color:#1f2025" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t bo" style="left:31px;--y:150.5px">Crediteuren_2026.ACL</div>
+<div class="ex" style="left:18px;top:171.8px"></div><svg class="i ic z14" style="left:38px;top:171.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:171.8px">Aansluiting</div>
+<svg class="i ic z13" style="left:52px;top:193.2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2" style="--y:193.2px">05_Aansluiting</div>
+<svg class="i ic z13" style="left:52px;top:214.5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:214.5px">Verschillen</div>
+<div class="ex" style="left:18px;top:235.8px"></div><svg class="i ic z14" style="left:38px;top:235.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:235.8px">Brondata</div>
+<svg class="i ic z13" style="left:52px;top:257.2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2" style="--y:257.2px">01_Import</div>
+<svg class="i ic z13" style="left:52px;top:278.5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:278.5px">AP_Facturen</div>
+<svg class="i ic z13" style="left:52px;top:299.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:299.8px">Betalingen</div>
+<svg class="i ic z13" style="left:52px;top:321.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:321.1px">Gebruikers</div>
+<svg class="i ic z13" style="left:52px;top:342.5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:342.5px">Grootboek_2026</div>
+<svg class="i ic z13" style="left:52px;top:363.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:363.8px">Leveranciers</div>
+<div class="ex" style="left:18px;top:385.1px"></div><svg class="i ic z14" style="left:38px;top:385.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:385.1px">Duplicaten</div>
+<svg class="i ic z13" style="left:52px;top:406.5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2 bo" style="--y:406.5px">02_Duplicaten</div>
+<svg class="i ic z13 gn" style="left:52px;top:427.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2 bo" style="--y:427.8px">Dubbel</div>
+<div class="ex" style="left:18px;top:449.1px"></div><svg class="i ic z14" style="left:38px;top:449.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:449.1px">Fiatteringsgrens</div>
+<svg class="i ic z13" style="left:52px;top:470.5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2" style="--y:470.5px">04_Fiatteringsgrens</div>
+<svg class="i ic z13" style="left:52px;top:491.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:491.8px">Strata_Bedrag</div>
+<div class="ex" style="left:18px;top:513.1px"></div><svg class="i ic z14" style="left:38px;top:513.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:513.1px">Functiescheiding</div>
+<svg class="i ic z13" style="left:52px;top:534.4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2" style="--y:534.4px">03_Functiescheiding</div>
+<svg class="i ic z13" style="left:52px;top:555.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:555.8px">FS_Uitzondering</div>
+<svg class="i ic z13" style="left:52px;top:577.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:577.1px">Leveranciersmutaties</div>
+<div class="ex" style="left:18px;top:598.4px"></div><svg class="i ic z14" style="left:38px;top:598.4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:598.4px">Rapportage</div>
+<svg class="i ic z13" style="left:52px;top:619.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2" style="--y:619.8px">06_Rapportage</div>
+<svg class="i ic z13" style="left:52px;top:641.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:641.1px">Totalen</div>
+<div class="ex" style="left:18px;top:662.4px"></div><svg class="i ic z14" style="left:38px;top:662.4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:662.4px">zLogs</div>
+<svg class="i ic z13" style="left:52px;top:683.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/> <path d="M15 8h-5"/> <path d="M19 17V5a2 2 0 0 0-2-2H4"/> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><div class="t l2" style="--y:683.8px">Crediteuren_2026</div>
+<div class="b" style="left:0;top:753px;width:254px;height:1px;background:#e4e5e9"></div>
+<div class="b" style="left:9.3px;top:764px;width:75.4px;height:21.3px;border-radius:4px;background:#2f9a4f;color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center">Overview</div>
+<div class="t sb" style="left:96.7px;--y:774.7px;font-size:12.5px">Log</div>
+<div class="t sb" style="left:140px;--y:774.7px;font-size:12.5px">Variables</div>
+
+<div class="b" style="left:0;top:793.3px;width:1385px;height:28px;background:#f7f7f9;border-top:1px solid #e3e4e8"></div>
+<svg class="i ic z13 gn" style="left:20.7px;top:808px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t sb" style="left:31.3px;--y:808px;color:#2b2d33">Dubbel</div>
+<div class="b" style="left:86.7px;top:793.3px;width:1px;height:28px;background:#e1e2e6"></div>
+<div class="t sb" style="left:98.7px;--y:808px">Records: 62</div>
+<div class="b" style="left:181.3px;top:793.3px;width:1px;height:28px;background:#e1e2e6"></div>
+<div class="b" style="left:935.3px;top:793.3px;width:1px;height:28px;background:#e1e2e6"></div>
+<div class="t sb" style="right:14.3px;--y:808px">4.812.339 records gelezen · 100% van de populatie · elke stap in het log</div>
+</div>
+
+
+
+</div>
   </div>
-  <figcaption class="device__note">Illustratie, geen schermafbeelding van het platform.</figcaption>
 </figure>

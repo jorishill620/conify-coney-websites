@@ -1,106 +1,85 @@
+<!-- Diligent One Platform — the product window.
+     Built by the developers and delivered as DiligentOnePlatform.html. Everything is scoped to
+     .cf-d1 and the illustration is drawn at 1200x750 and scaled to its
+     container by the shared [data-cf-root] script in js/conify.js.
+
+     Conify changes to this delivery:
+     - the fonts are files in assets/fonts/ instead of base64 in the markup.
+     Replace everything below this comment when a new version arrives, then
+     redo those. The frame around it lives in section 11 of css/conify.css. -->
+<style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
+@font-face{font-family:'CF Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:block;src:url(assets/fonts/cf-plus-jakarta-sans.woff2) format('woff2')}
+
+
+/* Illustratie: ontworpen op 1200 x 750 px, schaalt mee met de breedte van de container */
+.cf-d1{position:relative;width:100%;aspect-ratio:1200/750;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cf-d1 .stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;transform:scale(var(--cf-s,1));font:400 14px/1.2 'CF Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;color:#2b2d33;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.cf-d1 .stage *{box-sizing:border-box;margin:0;padding:0;border:0}
+.cf-d1 svg{display:block;max-width:none;overflow:visible}
+.cf-d1 .t{position:absolute;top:calc(var(--y) - .6em);line-height:1.2;white-space:nowrap}
+.cf-d1 .win{position:absolute;inset:0;border-radius:12px;background:#fff;overflow:hidden}
+.cf-d1 .win::after{content:"";position:absolute;inset:0;border:1px solid #dcdde0;border-radius:12px;pointer-events:none}
+.cf-d1 .tbar{position:absolute;left:0;top:0;width:1200px;height:40.5px;background:#f2f2f3;border-bottom:1px solid #dcdde0}
+.cf-d1 .tl{position:absolute;top:14.5px;width:11px;height:11px;border-radius:50%;background:#d9d9db}
+.cf-d1 .wt{left:0;width:1200px;text-align:center;font-size:13px;color:#56585e}
+.cf-d1 .hdr{position:absolute;left:0;top:40.5px;width:1200px;height:64px;border-bottom:1px solid #dcdde0}
+.cf-d1 .logo{position:absolute;left:25px;top:56.5px;width:31.5px;height:31.5px;border-radius:7px;background:#d6262c;display:flex;align-items:center;justify-content:center}
+.cf-d1 .logo i{width:10px;height:10px;border:2px solid #fff;border-radius:50%}
+.cf-d1 .ic{position:absolute;color:#3a3d45}
+.cf-d1 .h{left:33.5px;font-size:27px;font-weight:500;letter-spacing:-.01em;color:#262a33}
+.cf-d1 .h span{color:#d6262c}
+.cf-d1 .tile{position:absolute;width:174px;height:122.5px;border:1px solid #e1e2e5;border-radius:12px;background:#fff}
+.cf-d1 .tile svg{position:absolute;left:73px;top:31px;width:26px;height:26px;color:#d6262c;stroke-width:1.9}
+.cf-d1 .tile b{position:absolute;left:0;right:0;top:calc(82px - .6em);text-align:center;font-weight:400;font-size:15px;line-height:1.2;color:#2f3238;white-space:nowrap}
+.cf-d1 .spk circle{display:none}</style>
+
 <figure class="device" data-product="diligent">
   <div class="device__screen">
-    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een assurance-dashboard in Diligent One Platform" class="r">
-      <rect width="1200" height="760" fill="#f5f6f9"/>
+    <div class="cf-d1" data-cf-root data-cf-w="1200" role="img" aria-label="Illustratie van het Diligent One Platform met de modules voor Audit en Analytics, Compliance en Ethics en Issues en Reporting">
+<div class="stage" aria-hidden="true">
+<div class="win">
 
-      <!-- title bar -->
-      <rect width="1200" height="44" fill="#fff"/>
-      <circle cx="24" cy="22" r="6" fill="#d7dae3"/><circle cx="44" cy="22" r="6" fill="#d7dae3"/><circle cx="64" cy="22" r="6" fill="#d7dae3"/>
-      <text class="r-title" x="600" y="27" text-anchor="middle">Diligent One Platform  —  Assurance overzicht</text>
-      <rect y="43" width="1200" height="1" fill="#e3e5ec"/>
+<div class="tbar"></div>
+<div class="tl" style="left:16.5px"></div><div class="tl" style="left:35.5px"></div><div class="tl" style="left:54.5px"></div>
+<div class="t wt" style="--y:20px">Diligent One Platform</div>
 
-      <!-- app rail -->
-      <rect y="44" width="72" height="716" fill="#1b2037"/>
-      <rect x="18" y="64" width="36" height="36" rx="10" fill="#e5473d"/>
-      <path d="M36 72l9 4v6c0 6-4 9-9 11-5-2-9-5-9-11v-6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-      <g fill="none" stroke="#8d93ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="26" y="132" width="20" height="20" rx="4"/>
-        <path d="M26 196h20 M26 204h14 M26 212h20"/>
-        <circle cx="36" cy="264" r="10"/><path d="M36 258v6l4 3"/>
-        <path d="M27 326l6-8 6 5 7-10"/>
-        <circle cx="36" cy="384" r="4"/><circle cx="36" cy="384" r="10"/>
-      </g>
-      <rect x="0" y="126" width="3" height="32" fill="#e5473d"/>
-      <circle cx="36" cy="720" r="14" fill="#2c3352"/><text x="36" y="725" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#fff">JH</text>
+<div class="hdr"></div>
+<div class="logo"><i></i></div>
+<div class="t" style="left:73.5px;--y:74px;font-size:17px">Jouw organisatie</div>
+<svg class="i ic" style="left:215.5px;top:65px;width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+<svg class="ic" style="left:262.5px;top:65px;width:17px;height:17px" viewBox="0 0 17 17"><g fill="#3a3d45"><circle cx="2" cy="2" r="1.15"/><circle cx="8.5" cy="2" r="1.15"/><circle cx="15" cy="2" r="1.15"/><circle cx="2" cy="8.5" r="1.15"/><circle cx="8.5" cy="8.5" r="1.15"/><circle cx="15" cy="8.5" r="1.15"/><circle cx="2" cy="15" r="1.15"/><circle cx="8.5" cy="15" r="1.15"/><circle cx="15" cy="15" r="1.15"/></g></svg>
+<svg class="i ic" style="left:1033px;top:62px;width:22px;height:22px;stroke-width:1.7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></svg>
+<svg class="i ic" style="left:1081px;top:62px;width:22px;height:22px;stroke-width:1.7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17H5"/> <path d="M19 7h-9"/> <circle cx="17" cy="17" r="3"/> <circle cx="7" cy="7" r="3"/></svg>
+<div class="ic" style="left:1126px;top:56.5px;width:1px;height:31.5px;background:#dcdde0"></div>
+<div class="ic" style="left:1143.5px;top:55.5px;width:34px;height:34px;border-radius:50%;background:#eeeff2;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#2b2d33">JH</div>
 
-      <!-- header -->
-      <text class="r-h2" x="100" y="96">Assurance overzicht</text>
-      <text class="r-s" x="100" y="120">Q3 2026  ·  Alle entiteiten  ·  Bijgewerkt 2 min geleden</text>
-      <rect x="944" y="76" width="104" height="34" rx="17" fill="#fff" stroke="#dfe2ea"/><text class="r-t" x="996" y="98" text-anchor="middle">Filter</text>
-      <rect x="1060" y="76" width="116" height="34" rx="17" fill="#1b2037"/><text class="r-t" x="1118" y="98" text-anchor="middle" style="fill:#fff">Rapport</text>
+<div class="t h" style="--y:146.5px">Audit &amp; <span>Analytics</span></div>
+<div class="tile" style="left:33.5px;top:177.5px"><svg class="i spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></svg><b>ACL AI Studio</b></div>
+<div class="tile" style="left:225px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg><b>Task Manager</b></div>
+<div class="tile" style="left:417px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/> <path d="m9 14 2 2 4-4"/></svg><b>Assurance Plans</b></div>
+<div class="tile" style="left:608.5px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><b>Projects</b></div>
+<div class="tile" style="left:800px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><b>Frameworks</b></div>
+<div class="tile" style="left:992px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M8 7v7"/> <path d="M12 7v4"/> <path d="M16 7v9"/></svg><b>Task Tracker</b></div>
+<div class="tile" style="left:33.5px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <path d="M12 6v6l4 2"/></svg><b>Timesheets</b></div>
+<div class="tile" style="left:225px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="M8 13h.01"/> <path d="M12 13h.01"/> <path d="M16 13h.01"/> <path d="M8 17h.01"/> <path d="M12 17h.01"/> <path d="M16 17h.01"/></svg><b>Scheduler</b></div>
+<div class="tile" style="left:417px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/> <rect width="16" height="12" x="4" y="8" rx="2"/> <path d="M2 14h2"/> <path d="M20 14h2"/> <path d="M15 13v2"/> <path d="M9 13v2"/></svg><b>Robots</b></div>
+<div class="tile" style="left:608.5px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/> <path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><b>Mission Control</b></div>
 
-      <!-- KPI cards -->
-      <g>
-        <rect x="100" y="142" width="256" height="112" rx="14" fill="#fff"/>
-        <rect x="372" y="142" width="256" height="112" rx="14" fill="#fff"/>
-        <rect x="644" y="142" width="256" height="112" rx="14" fill="#fff"/>
-        <rect x="916" y="142" width="260" height="112" rx="14" fill="#fff"/>
-      </g>
-      <g class="r-s"><text x="122" y="172">Controls effectief</text><text x="394" y="172">Open bevindingen</text><text x="666" y="172">Audits op schema</text><text x="938" y="172">Risico's boven tolerantie</text></g>
-      <g class="r-n"><text x="122" y="220">94%</text><text x="394" y="220">12</text><text x="666" y="220">8/9</text><text x="938" y="220">4</text></g>
-      <g style="font-size:12px;font-weight:600">
-        <text x="122" y="240" fill="#2f9e5f">+3 pt</text>
-        <text x="394" y="240" fill="#2f9e5f">−5 deze maand</text>
-        <text x="666" y="240" fill="#7a809c">1 loopt uit</text>
-        <text x="938" y="240" fill="#e5473d">+1 sinds Q2</text>
-      </g>
-      <path d="M270 222l14-6 12 4 14-12 16 2 12-10" fill="none" stroke="#2f9e5f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<div class="t h" style="--y:490px">Compliance &amp; <span>Ethics</span></div>
+<div class="tile" style="left:33.5px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg><b>Compliance Maps</b></div>
+<div class="tile" style="left:225px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><b>Policy Manager</b></div>
+<div class="tile" style="left:417px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10h.01"/> <path d="M12 14h.01"/> <path d="M12 6h.01"/> <path d="M16 10h.01"/> <path d="M16 14h.01"/> <path d="M16 6h.01"/> <path d="M8 10h.01"/> <path d="M8 14h.01"/> <path d="M8 6h.01"/> <path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/> <rect x="4" y="2" width="16" height="20" rx="2"/></svg><b>Third Party Manager</b></div>
+<div class="tile" style="left:608.5px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.7.7 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/> <path d="m9 11 2 2 4-4"/></svg><b>Resolution Hub</b></div>
 
-      <!-- risk matrix -->
-      <rect x="100" y="270" width="520" height="470" rx="14" fill="#fff"/>
-      <text class="r-h" x="124" y="306">Risicomatrix</text>
-      <text class="r-s" x="596" y="306" text-anchor="end">42 risico's</text>
-      <g transform="translate(170 330)">
-        <!-- rows top (impact 5) to bottom (1), cols kans 1..5 -->
-        <g>
-          <rect x="0"   y="0" width="80" height="66" rx="8" fill="#fbe3c0"/><rect x="86"  y="0" width="80" height="66" rx="8" fill="#f9c9a3"/><rect x="172" y="0" width="80" height="66" rx="8" fill="#f4a184"/><rect x="258" y="0" width="80" height="66" rx="8" fill="#ec7462"/><rect x="344" y="0" width="80" height="66" rx="8" fill="#e5473d"/>
-          <rect x="0"   y="72" width="80" height="66" rx="8" fill="#fdf0c9"/><rect x="86"  y="72" width="80" height="66" rx="8" fill="#fbe3c0"/><rect x="172" y="72" width="80" height="66" rx="8" fill="#f9c9a3"/><rect x="258" y="72" width="80" height="66" rx="8" fill="#f4a184"/><rect x="344" y="72" width="80" height="66" rx="8" fill="#ec7462"/>
-          <rect x="0"   y="144" width="80" height="66" rx="8" fill="#e5f3e7"/><rect x="86"  y="144" width="80" height="66" rx="8" fill="#fdf0c9"/><rect x="172" y="144" width="80" height="66" rx="8" fill="#fbe3c0"/><rect x="258" y="144" width="80" height="66" rx="8" fill="#f9c9a3"/><rect x="344" y="144" width="80" height="66" rx="8" fill="#f4a184"/>
-          <rect x="0"   y="216" width="80" height="66" rx="8" fill="#d6ecd9"/><rect x="86"  y="216" width="80" height="66" rx="8" fill="#e5f3e7"/><rect x="172" y="216" width="80" height="66" rx="8" fill="#fdf0c9"/><rect x="258" y="216" width="80" height="66" rx="8" fill="#fbe3c0"/><rect x="344" y="216" width="80" height="66" rx="8" fill="#f9c9a3"/>
-          <rect x="0"   y="288" width="80" height="66" rx="8" fill="#c7e5cb"/><rect x="86"  y="288" width="80" height="66" rx="8" fill="#d6ecd9"/><rect x="172" y="288" width="80" height="66" rx="8" fill="#e5f3e7"/><rect x="258" y="288" width="80" height="66" rx="8" fill="#fdf0c9"/><rect x="344" y="288" width="80" height="66" rx="8" fill="#fbe3c0"/>
-        </g>
-        <g fill="#fff" stroke="rgba(20,26,51,.08)">
-          <circle cx="298" cy="33" r="15"/><circle cx="384" cy="33" r="15"/><circle cx="212" cy="105" r="15"/><circle cx="298" cy="105" r="15"/>
-          <circle cx="126" cy="177" r="15"/><circle cx="212" cy="177" r="15"/><circle cx="384" cy="177" r="15"/><circle cx="40" cy="249" r="15"/>
-          <circle cx="212" cy="249" r="15"/><circle cx="126" cy="321" r="15"/><circle cx="40" cy="321" r="15"/>
-        </g>
-        <g style="font-size:12px;font-weight:600;fill:#141a33" text-anchor="middle">
-          <text x="298" y="37">2</text><text x="384" y="37">1</text><text x="212" y="109">3</text><text x="298" y="109">1</text>
-          <text x="126" y="181">5</text><text x="212" y="181">6</text><text x="384" y="181">2</text><text x="40" y="253">4</text>
-          <text x="212" y="253">7</text><text x="126" y="325">6</text><text x="40" y="325">5</text>
-        </g>
-      </g>
-      <text class="r-s" x="382" y="714" text-anchor="middle">Kans</text>
-      <text class="r-s" x="140" y="520" text-anchor="middle" transform="rotate(-90 140 520)">Impact</text>
+<div class="t h" style="--y:694px">Issues &amp; <span>Reporting</span></div>
+<div class="tile" style="left:33.5px;top:726px"></div>
+<div class="tile" style="left:225px;top:726px"></div>
+<div class="tile" style="left:417px;top:726px"></div>
+<div class="tile" style="left:608.5px;top:726px"></div>
+<div class="tile" style="left:800px;top:726px"></div>
+<div class="tile" style="left:992px;top:726px"></div>
 
-      <!-- audit plan -->
-      <rect x="636" y="270" width="540" height="232" rx="14" fill="#fff"/>
-      <text class="r-h" x="660" y="306">Auditplan 2026</text>
-      <text class="r-s" x="1152" y="306" text-anchor="end">Voortgang</text>
-      <g class="r-t">
-        <text x="660" y="346">Inkoop P2P</text>
-        <text x="660" y="384">IT general controls</text>
-        <text x="660" y="422">AVG / GDPR</text>
-        <text x="660" y="460">ESG-rapportage</text>
-      </g>
-      <g>
-        <rect x="830" y="336" width="270" height="10" rx="5" fill="#eef0f4"/><rect x="830" y="336" width="232" height="10" rx="5" fill="#1b2037"/>
-        <rect x="830" y="374" width="270" height="10" rx="5" fill="#eef0f4"/><rect x="830" y="374" width="176" height="10" rx="5" fill="#1b2037"/>
-        <rect x="830" y="412" width="270" height="10" rx="5" fill="#eef0f4"/><rect x="830" y="412" width="108" height="10" rx="5" fill="#e5473d"/>
-        <rect x="830" y="450" width="270" height="10" rx="5" fill="#eef0f4"/><rect x="830" y="450" width="54" height="10" rx="5" fill="#1b2037"/>
-      </g>
-      <g class="r-s r-b" text-anchor="end"><text x="1152" y="346">86%</text><text x="1152" y="384">65%</text><text x="1152" y="422">40%</text><text x="1152" y="460">20%</text></g>
-
-      <!-- actions chart -->
-      <rect x="636" y="518" width="540" height="222" rx="14" fill="#fff"/>
-      <text class="r-h" x="660" y="554">Opvolging acties</text>
-      <circle cx="998" cy="549" r="4.5" fill="#e5473d"/><text class="r-s" x="1008" y="553">Afgerond</text>
-      <circle cx="1080" cy="549" r="4.5" fill="#c9cdd9"/><text class="r-s" x="1090" y="553">Gepland</text>
-      <g stroke="#eef0f4" stroke-width="1"><path d="M660 600H1152 M660 640H1152 M660 680H1152 M660 720H1152"/></g>
-      <path d="M660 700 L720 690 L780 672 L840 676 L900 648 L960 640 L1020 618 L1080 606 L1152 592" fill="none" stroke="#c9cdd9" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/>
-      <path d="M660 712 L720 700 L780 690 L840 668 L900 660 L960 634 L1020 624 L1080 600 L1152 584" fill="none" stroke="#e5473d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="1152" cy="584" r="6" fill="#e5473d"/><circle cx="1152" cy="584" r="12" fill="#e5473d" opacity=".18" class="pulse"/>
-    </svg>
+</div>
+</div>
   </div>
-  <figcaption class="device__note">Illustratie, geen schermafbeelding van het platform.</figcaption>
 </figure>
