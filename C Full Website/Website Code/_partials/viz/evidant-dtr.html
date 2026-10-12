@@ -103,13 +103,13 @@
   .dtrfp .dtrfp-rules tbody td:first-child, .dtrfp .dtrfp-rules tbody td.r-no { transition: box-shadow .18s ease; }
   .dtrfp .dtrfp-rules .r-ctl { width: 78px; padding-right: 2px; }
   .dtrfp .dtrfp-rules .r-no { width: 46px; }
-  .dtrfp .dtrfp-rules th.r-s { color: var(--dtrfp-start-h); }
+  .dtrfp .dtrfp-rules th.dtr-r-s { color: var(--dtrfp-start-h); }
   .dtrfp .dtrfp-rules th.r-e { color: var(--dtrfp-end); }
   .dtrfp .dtrfp-rules .r-g1 { border-left: 1px solid rgba(230, 211, 30, .55); }
   .dtrfp .dtrfp-rules .r-g2 { border-left: 1px solid rgba(255, 164, 43, .55); }
   .dtrfp .dtrfp-rules tbody td.r-src { color: var(--dtrfp-src); }
   .dtrfp .dtrfp-rules tbody td.r-tgt { color: var(--dtrfp-tgt); }
-  .dtrfp .dtrfp-rules tbody td.r-s { color: var(--dtrfp-start); }
+  .dtrfp .dtrfp-rules tbody td.dtr-r-s { color: var(--dtrfp-start); }
   .dtrfp .dtrfp-rules tbody td.r-str { color: var(--dtrfp-start-s); }
   .dtrfp .dtrfp-rules tbody td.r-e { color: var(--dtrfp-end); }
   .dtrfp .dtrfp-ph { color: #8a8a8a; }
@@ -350,8 +350,8 @@
               <th class="r-name" scope="col">Rule Name</th>
               <th class="r-src" scope="col">Source Field</th>
               <th class="r-tgt" scope="col">Target Field</th>
-              <th class="r-s r-g1" scope="col">Start Rule</th>
-              <th class="r-s" scope="col">Start String<i class="dtrfp-req" aria-hidden="true">*</i></th>
+              <th class="dtr-r-s r-g1" scope="col">Start Rule</th>
+              <th class="dtr-r-s" scope="col">Start String<i class="dtrfp-req" aria-hidden="true">*</i></th>
               <th class="r-e r-g2" scope="col">End Rule</th>
               <th class="r-e" scope="col">End String</th>
             </tr>
@@ -363,8 +363,8 @@
               <td class="r-name"><span class="dtrfp-rname">File Attached</span><span class="dtrfp-hits" title="1 treffer in deze 10 rijen"><span class="dtrfp-hits__n">1</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
               <td class="r-src">subtaskDetail1</td>
               <td class="r-tgt">subtaskName</td>
-              <td class="r-s r-g1"><span class="dtrfp-sel">Beginning<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
-              <td class="r-s r-str"><span class="dtrfp-val">File</span></td>
+              <td class="dtr-r-s r-g1"><span class="dtrfp-sel">Beginning<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="dtr-r-s r-str"><span class="dtrfp-val">File</span></td>
               <td class="r-e r-g2"><span class="dtrfp-sel">Ends With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
               <td class="r-e"><span class="dtrfp-val">Attached</span></td>
             </tr>
@@ -374,8 +374,8 @@
               <td class="r-name"><span class="dtrfp-rname">Completed</span><span class="dtrfp-hits" title="4 treffers in deze 10 rijen"><span class="dtrfp-hits__n">4</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
               <td class="r-src">subtaskDetail1</td>
               <td class="r-tgt">subtaskName</td>
-              <td class="r-s r-g1"><span class="dtrfp-sel">Starts With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
-              <td class="r-s r-str"><span class="dtrfp-val">Completed</span></td>
+              <td class="dtr-r-s r-g1"><span class="dtrfp-sel">Starts With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="dtr-r-s r-str"><span class="dtrfp-val">Completed</span></td>
               <td class="r-e r-g2"><span class="dtrfp-sel">Find Phrases<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
               <td class="r-e"><span class="dtrfp-ph">Phrase Ends Before</span></td>
             </tr>
@@ -385,8 +385,8 @@
               <td class="r-name"><span class="dtrfp-rname">Routed</span><span class="dtrfp-hits" title="3 treffers in deze 10 rijen"><span class="dtrfp-hits__n">3</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
               <td class="r-src">subtaskDetail1</td>
               <td class="r-tgt">subtaskName</td>
-              <td class="r-s r-g1"><span class="dtrfp-sel">Starts With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
-              <td class="r-s r-str"><span class="dtrfp-val">Routed</span></td>
+              <td class="dtr-r-s r-g1"><span class="dtrfp-sel">Starts With<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="dtr-r-s r-str"><span class="dtrfp-val">Routed</span></td>
               <td class="r-e r-g2"><span class="dtrfp-sel">Find Phrases<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
               <td class="r-e"><span class="dtrfp-ph">Phrase Ends Before</span></td>
             </tr>
@@ -396,8 +396,8 @@
               <td class="r-name"><span class="dtrfp-rname">Catch All</span><span class="dtrfp-hits" title="2 treffers in deze 10 rijen"><span class="dtrfp-hits__n">2</span><span class="dtrfp-sr" lang="nl"> treffers</span></span></td>
               <td class="r-src">subtaskDetail1</td>
               <td class="r-tgt">subtaskName</td>
-              <td class="r-s r-g1"><span class="dtrfp-sel">Beginning<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
-              <td class="r-s r-str"></td>
+              <td class="dtr-r-s r-g1"><span class="dtrfp-sel">Beginning<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
+              <td class="dtr-r-s r-str"></td>
               <td class="r-e r-g2"><span class="dtrfp-sel">Find Phrases<svg class="dtrfp-caret" aria-hidden="true"><use href="#dtrfp-i-caret"/></svg></span></td>
               <td class="r-e"><span class="dtrfp-ph">Phrase Ends Before</span></td>
             </tr>

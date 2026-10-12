@@ -230,6 +230,37 @@ def apply_featured(main, key):
     return main.replace("<!--#featured-->", "<!--#include featured/%s.html-->" % key if key else "")
 
 
+def check_collisions():
+    """A delivered component that uses a class the site already styles gets the
+    site's rule applied to it. That is how the Diligent window's module cards
+    ended up 620px tall: the site's .tile reached inside. The converter renames
+    them, so this only has to shout when a new delivery slips one past.
+
+    The site's own partials legitimately use site classes, so they are listed."""
+    import sys
+    sys.path.insert(0, PARTIALS)
+    try:
+        from _collide import site_classes
+    except ImportError:
+        return
+    OURS = {"policy", "desk-3rdrisk", "desk-data", "desk-room", "diligent-riskmap"}
+    ALLOWED = {"device", "device__screen", "viz-embed"}
+    known = site_classes()
+    for folder in ("renders", "viz"):
+        for f in sorted(os.listdir(os.path.join(PARTIALS, folder))):
+            if not f.endswith(".html") or f[:-5] in OURS:
+                continue
+            body = read(os.path.join(PARTIALS, folder, f))
+            body = body[body.index("</style>"):] if "</style>" in body else body
+            used = set()
+            for attr in re.findall(r'class="([^"]+)"', body):
+                used.update(attr.split())
+            hits = sorted((used & known) - ALLOWED)
+            if hits:
+                print("WARNING %s/%s uses classes the site also styles: %s"
+                      % (folder, f, ", ".join(hits)))
+
+
 def build():
     header = expand(read(os.path.join(PARTIALS, "header.html")).strip())
     footer = expand(read(os.path.join(PARTIALS, "footer.html")).strip())
@@ -270,6 +301,8 @@ def build():
         with open(out, "w", encoding="utf-8") as f:
             f.write(html)
         print("built %-36s %7d bytes" % (slug + ".html", len(html)))
+
+    check_collisions()
 
     for name in held:
         print("held back for a later version:         %s" % name)

@@ -5,8 +5,11 @@
 
      Conify changes to this delivery:
      - the fonts are files in assets/fonts/ instead of base64 in the markup.
+     - classes the site already styles were renamed with the ref- prefix,
+       so site rules cannot reach inside: r.
      Replace everything below this comment when a new version arrives, then
-     redo those. The frame around it lives in section 11 of css/conify.css. -->
+     redo those. _proposals/newrenders/README.md has the whole routine; the
+     frame around it is section 11 of css/conify.css. -->
 <style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
 @font-face{font-family:'CF Roboto';font-style:normal;font-weight:100 900;font-display:block;src:url(assets/fonts/cf-roboto.woff2) format('woff2')}
 
@@ -25,7 +28,7 @@
 .cf-ref .h{font-size:14px;font-weight:700;color:#fff}
 .cf-ref .s{font-size:11px;letter-spacing:.015em;color:#d2d2d2}
 .cf-ref .f{font-size:10px}
-.cf-ref .g{color:#2ec866}.cf-ref .o{color:#f6a623}.cf-ref .bl{color:#2196f3}.cf-ref .in{color:#5866ff}.cf-ref .r{color:#f44336}
+.cf-ref .g{color:#2ec866}.cf-ref .o{color:#f6a623}.cf-ref .bl{color:#2196f3}.cf-ref .in{color:#5866ff}.cf-ref .ref-r{color:#f44336}
 .cf-ref .ok{font-size:12px;color:#2ec866;transform:translateX(-50%)}
 .cf-ref .att{font-size:12px;letter-spacing:.02em;color:#ffd60a}</style>
 
@@ -125,10 +128,10 @@
 
 <div class="t h" style="left:92px;--y:485.5px">Case Master</div>
 <div class="t s" style="left:92px;--y:505.5px">Claims Cases - Feather</div>
-<div class="t f r" style="left:92px;--y:542.5px">4.1 Case: Ingest</div>
+<div class="t f ref-r" style="left:92px;--y:542.5px">4.1 Case: Ingest</div>
 <div class="t h" style="left:251px;--y:485.5px">Clean Cases</div>
 <div class="t s" style="left:251px;--y:505.5px">Column Cleaner &gt;</div><div class="t s" style="left:251px;--y:519.5px">Row Extractor</div>
-<div class="t f r" style="left:251px;--y:542.5px">4.2 Case: Processor</div>
+<div class="t f ref-r" style="left:251px;--y:542.5px">4.2 Case: Processor</div>
 
 <div class="t att" style="left:409px;--y:377.5px">Attribution: user attributes</div>
 <div class="t att" style="left:409px;--y:499.5px">Attribution: case attributes</div>

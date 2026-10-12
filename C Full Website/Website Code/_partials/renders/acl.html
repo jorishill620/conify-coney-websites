@@ -1,14 +1,17 @@
 <!-- ACL Analytics — the product window.
      Built by the developers and delivered as ACL.html. Everything is scoped to
-     .cf-acl and the illustration is drawn at 1385x868 and scaled to its
+     .cf-acl and the illustration is drawn at 1385x821 and scaled to its
      container by the shared [data-cf-root] script in js/conify.js.
 
      Conify changes to this delivery:
      - the fonts are files in assets/fonts/ instead of base64 in the markup.
      - the built-in caption is removed and the box tightened to the window,
        because the page carries the note itself (.repnote).
+     - classes the site already styles were renamed with the acl- prefix,
+       so site rules cannot reach inside: gn, ln.
      Replace everything below this comment when a new version arrives, then
-     redo those. The frame around it lives in section 11 of css/conify.css. -->
+     redo those. _proposals/newrenders/README.md has the whole routine; the
+     frame around it is section 11 of css/conify.css. -->
 <style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
 @font-face{font-family:'CF Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(assets/fonts/cf-inter.woff2) format('woff2')}
 @font-face{font-family:'CF Inter';font-style:italic;font-weight:100 900;font-display:block;src:url(assets/fonts/cf-inter-italic.woff2) format('woff2')}
@@ -28,7 +31,7 @@
 .cf-acl .z13{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;stroke-width:1.5}
 .cf-acl .z11{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
 .cf-acl .or{color:#e19a17}.cf-acl .bl{color:#2d6bd6}.cf-acl .rd{color:#e2382f;stroke-width:2.4}
-.cf-acl .wh{color:#fff}.cf-acl .gn{color:#2f9a4f}.cf-acl .ind{color:#4b4580}.cf-acl .mu{color:#8a8c93}
+.cf-acl .wh{color:#fff}.cf-acl .acl-gn{color:#2f9a4f}.cf-acl .ind{color:#4b4580}.cf-acl .mu{color:#8a8c93}
 .cf-acl .fill{fill:currentColor}
 .cf-acl .win{position:absolute;left:0;top:0;width:1385px;height:821px;border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 10px 24px rgba(35,35,70,.14),0 1px 3px rgba(0,0,0,.06)}
 .cf-acl .win::after{content:"";position:absolute;inset:0;border:1px solid #dcdde2;border-radius:8px;pointer-events:none}
@@ -40,8 +43,8 @@
 .cf-acl .l1{left:52px}.cf-acl .l2{left:65.3px}
 .cf-acl .bo{font-weight:700}
 .cf-acl .code{position:absolute;left:255px;top:244.2px;width:1130px;font:450 12.4px/20.53px 'CF Roboto Mono',ui-monospace,Menlo,Consolas,monospace;color:#23252b}
-.cf-acl .ln{position:relative;height:20.53px;padding-left:53px;white-space:pre}
-.cf-acl .ln::before{content:attr(data-n);position:absolute;left:0;width:37px;text-align:right;color:#a3a5ac;font-size:11.5px}
+.cf-acl .acl-ln{position:relative;height:20.53px;padding-left:53px;white-space:pre}
+.cf-acl .acl-ln::before{content:attr(data-n);position:absolute;left:0;width:37px;text-align:right;color:#a3a5ac;font-size:11.5px}
 .cf-acl .c{color:#3d9a4e}.cf-acl .k{color:#2a45b8}.cf-acl .k2{color:#3c86d8}
 .cf-acl .cur{display:inline-block;width:1px;height:15px;background:#23252b;vertical-align:-3px}
 .cf-acl .sb{font-size:12px;color:#5d6068}
@@ -127,24 +130,24 @@
 
 <div class="b" style="left:255px;top:237.5px;width:41.7px;height:556px;background:#fafafb;border-right:1px solid #ececf0"></div>
 <div class="code">
-<div class="ln" data-n="1"><span class="c">COMMENT Open de facturen van boekjaar 2026.</span></div>
-<div class="ln" data-n="2"><span class="k">OPEN</span> AP_Facturen</div>
-<div class="ln" data-n="3"></div>
-<div class="ln" data-n="4"><span class="c">COMMENT Wis een eventueel actief filter.</span></div>
-<div class="ln" data-n="5"><span class="k">SET</span> <span class="k2">FILTER</span></div>
-<div class="ln" data-n="6"></div>
-<div class="ln" data-n="7"><span class="c">COMMENT Tel de volledige populatie.</span></div>
-<div class="ln" data-n="8"><span class="k">COUNT</span></div>
-<div class="ln" data-n="9"><span class="k">ASSIGN</span> v_populatie = COUNT1</div>
-<div class="ln" data-n="10"></div>
-<div class="ln" data-n="11"><span class="c">COMMENT Zoek dubbele betalingen op leverancier, factuur en bedrag.</span></div>
-<div class="ln" data-n="12"><span class="k">DUPLICATES</span> <span class="k2">ON</span> Leverancier_ID Factuur_Nr Bedrag <span class="k2">PRESORT TO</span> "Dubbel" <span class="k2">OPEN</span></div>
-<div class="ln" data-n="13"></div>
-<div class="ln" data-n="14"><span class="c">COMMENT Tel de gevonden records en het bedrag dat ermee gemoeid is.</span></div>
-<div class="ln" data-n="15"><span class="k">COUNT</span></div>
-<div class="ln" data-n="16"><span class="k">ASSIGN</span> v_dubbel = COUNT1</div>
-<div class="ln" data-n="17"><span class="k">TOTAL</span> <span class="k2">FIELDS</span> Bedrag</div>
-<div class="ln" data-n="18"><span class="k">ASSIGN</span> v_bedrag = TOTAL1<i class="cur"></i></div>
+<div class="acl-ln" data-n="1"><span class="c">COMMENT Open de facturen van boekjaar 2026.</span></div>
+<div class="acl-ln" data-n="2"><span class="k">OPEN</span> AP_Facturen</div>
+<div class="acl-ln" data-n="3"></div>
+<div class="acl-ln" data-n="4"><span class="c">COMMENT Wis een eventueel actief filter.</span></div>
+<div class="acl-ln" data-n="5"><span class="k">SET</span> <span class="k2">FILTER</span></div>
+<div class="acl-ln" data-n="6"></div>
+<div class="acl-ln" data-n="7"><span class="c">COMMENT Tel de volledige populatie.</span></div>
+<div class="acl-ln" data-n="8"><span class="k">COUNT</span></div>
+<div class="acl-ln" data-n="9"><span class="k">ASSIGN</span> v_populatie = COUNT1</div>
+<div class="acl-ln" data-n="10"></div>
+<div class="acl-ln" data-n="11"><span class="c">COMMENT Zoek dubbele betalingen op leverancier, factuur en bedrag.</span></div>
+<div class="acl-ln" data-n="12"><span class="k">DUPLICATES</span> <span class="k2">ON</span> Leverancier_ID Factuur_Nr Bedrag <span class="k2">PRESORT TO</span> "Dubbel" <span class="k2">OPEN</span></div>
+<div class="acl-ln" data-n="13"></div>
+<div class="acl-ln" data-n="14"><span class="c">COMMENT Tel de gevonden records en het bedrag dat ermee gemoeid is.</span></div>
+<div class="acl-ln" data-n="15"><span class="k">COUNT</span></div>
+<div class="acl-ln" data-n="16"><span class="k">ASSIGN</span> v_dubbel = COUNT1</div>
+<div class="acl-ln" data-n="17"><span class="k">TOTAL</span> <span class="k2">FIELDS</span> Bedrag</div>
+<div class="acl-ln" data-n="18"><span class="k">ASSIGN</span> v_bedrag = TOTAL1<i class="cur"></i></div>
 </div>
 <div class="b" style="left:308px;top:781.3px;width:585px;height:4px;border-radius:2px;background:#c9cad3"></div>
 
@@ -163,7 +166,7 @@
 <svg class="i ic z13" style="left:52px;top:363.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:363.8px">Leveranciers</div>
 <div class="ex" style="left:18px;top:385.1px"></div><svg class="i ic z14" style="left:38px;top:385.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:385.1px">Duplicaten</div>
 <svg class="i ic z13" style="left:52px;top:406.5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2 bo" style="--y:406.5px">02_Duplicaten</div>
-<svg class="i ic z13 gn" style="left:52px;top:427.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2 bo" style="--y:427.8px">Dubbel</div>
+<svg class="i ic z13 acl-gn" style="left:52px;top:427.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2 bo" style="--y:427.8px">Dubbel</div>
 <div class="ex" style="left:18px;top:449.1px"></div><svg class="i ic z14" style="left:38px;top:449.1px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><div class="t l1" style="--y:449.1px">Fiatteringsgrens</div>
 <svg class="i ic z13" style="left:52px;top:470.5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><div class="t l2" style="--y:470.5px">04_Fiatteringsgrens</div>
 <svg class="i ic z13" style="left:52px;top:491.8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t l2" style="--y:491.8px">Strata_Bedrag</div>
@@ -182,7 +185,7 @@
 <div class="t sb" style="left:140px;--y:774.7px;font-size:12.5px">Variables</div>
 
 <div class="b" style="left:0;top:793.3px;width:1385px;height:28px;background:#f7f7f9;border-top:1px solid #e3e4e8"></div>
-<svg class="i ic z13 gn" style="left:20.7px;top:808px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t sb" style="left:31.3px;--y:808px;color:#2b2d33">Dubbel</div>
+<svg class="i ic z13 acl-gn" style="left:20.7px;top:808px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></svg><div class="t sb" style="left:31.3px;--y:808px;color:#2b2d33">Dubbel</div>
 <div class="b" style="left:86.7px;top:793.3px;width:1px;height:28px;background:#e1e2e6"></div>
 <div class="t sb" style="left:98.7px;--y:808px">Records: 62</div>
 <div class="b" style="left:181.3px;top:793.3px;width:1px;height:28px;background:#e1e2e6"></div>
