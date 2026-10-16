@@ -43,7 +43,7 @@ Website Code/
 | Adviespartner | `adviespartner.html` | Way of working + visual *losse projecten vs vaste partner* |
 | Analyticspartner | `analyticspartner.html` | Way of working + visual *inzet die meebeweegt* |
 | Hoe wij werken | `aanpak.html` | "Geen detacheerder": visual *kennisoverdracht over 26 weken*, insourcing/co-sourcing, data handling |
-| Cases | `cases.html` | Shurgard story + six recurring assignments as sheets (deep links: `cases.html#migration-analytics`) |
+| Cases | `cases.html` | Hero with the drifting case marquee, Shurgard story + six recurring assignments as sheets (deep links: `cases.html#migration-analytics`) |
 | Over ons | `over-ons.html` | DNA, timeline 2005–now, team, sister company |
 | Werken bij | `werken-bij.html` | Culture + two vacancies as sheets + open application |
 | Contact | `contact.html` | Form (with topic), plan-a-call, scan, Conify route, newsletter |
@@ -83,7 +83,12 @@ A broken link stops the build with a list of what is wrong.
 - **The featured tile under the homepage hero** → `featured:` in the meta block of
   `_src/index.html`: `scan`, `workshop`, `analytics`, `process`, `grc`, or empty to switch it
   off. The matching regular tile disappears so nothing shows twice. Copy lives in
-  `_partials/featured/<name>.html`; put a date in the badge when there is an open workshop.
+  `_partials/featured/<name>.html`. The line above the title (`feat__badge`) is a kicker with
+  a short accent rule, not a chip: it takes a campaign line ("Webinar · 8 oktober") as easily
+  as "Nieuw · twee minuten".
+- **The case names drifting past the Cases hero** → `_partials/cases-marquee.html`. Decorative
+  (`aria-hidden`), so every name on it must also appear as real text elsewhere on the site.
+  Each row holds its items twice; keep both copies identical.
 - **An interactive visual** → markup in `_partials/viz/<name>.html`, data and behaviour in
   `js/viz.js` (one module each; the data sits at the top of each module). Styles: section 29
   of `css/coney.css`.
@@ -104,6 +109,8 @@ python3 _partials/standalone.py index | pbcopy
 ```
 
 **Local preview:** the `coney-site` entry in `.claude/launch.json` serves this folder on port 4322.
+The build stamps `?v=<timestamp>` on the stylesheet and the scripts, so the preview never serves
+a stale one. WordPress ignores it and enqueues its own versioned URLs.
 
 **WordPress** (staging: stage1.coneysolutions.nl, same approach as Conify):
 
@@ -139,6 +146,15 @@ The Conify component set carries over one to one: translucent global nav with fl
 and a blurred page, local nav that becomes a rail on the left from 1100px, full-bleed
 homepage tiles, product-hero with a scaling render, highlights galleries with play/pause,
 scrub text, feature cards that open sheets, segmented controls, lineups, footer directory.
+
+**October 2026:** the refinements made on conify.nl since September came over, in Coney
+colours: tiles are shorter and run to the edges of the screen with the render sitting inside
+them instead of bleeding off the bottom, the featured tile is centred with a kicker instead of
+a pulsing chip, lineup items are cards with their spec lines left-aligned, highlight cards are
+narrower, a segmented control that does not fit now scrolls from its first tab, and a checklist
+survives a link in its text. Not taken over: the hero film, the delivered product visuals and
+the agenda band, which are Conify's own.
+
 What changed for Coney:
 
 | | Conify | Coney Solutions |
