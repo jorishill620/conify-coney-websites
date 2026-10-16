@@ -69,7 +69,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/coney.css">
+<link rel="stylesheet" href="css/coney.css?v={assets}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="{body_class}">
@@ -83,11 +83,20 @@ PAGE = """<!doctype html>
 <!-- FOOTER: generated from _partials/footer.html — do not edit here -->
 {footer}
 
-<script src="js/coney.js"></script>
-<script src="js/viz.js"></script>
+<script src="js/coney.js?v={assets}"></script>
+<script src="js/viz.js?v={assets}"></script>
 </body>
 </html>
 """
+
+def asset_version():
+    """Newest timestamp of the css/js, so a local preview never serves a stale
+    file. WordPress ignores it: the plugin enqueues its own versioned URLs."""
+    files = [os.path.join(ROOT, "css", "coney.css"),
+             os.path.join(ROOT, "js", "coney.js"),
+             os.path.join(ROOT, "js", "viz.js")]
+    return str(int(max(os.path.getmtime(f) for f in files if os.path.exists(f))))
+
 
 META_RE = re.compile(r"^<!--meta\s*(.*?)-->\s*", re.S)
 # <!--#include path-->, optionally with values: <!--#include samenwerken.html service="data-analyse"-->
@@ -223,6 +232,7 @@ def build():
         page_footer = footer.replace("{notes}", notes).replace("{crumbs}", crumbs_html(meta.get("crumbs", "")))
         body = strip_comments(expand(main))
         html = PAGE.format(
+            assets=asset_version(),
             title=meta["title"],
             desc=meta["desc"],
             canonical=canonical,

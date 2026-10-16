@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>processmining.nu hero</title>
+<!--
+  Hero embed for the 3D logo intro.
+  - Plays once, muted, inline (required for autoplay on iOS/Chrome), then holds on the last frame.
+  - The poster IS the last frame, so the hand-off is seamless and there is no flash before load.
+  - prefers-reduced-motion: the video is not loaded at all, only the poster is shown.
+  Copy the <section class="pm-hero"> block + the CSS + the script into the site.
+-->
+<style>
+  :root { --pm-black: #0b0b0f; --pm-purple: #8b3dff; }
+  body { margin: 0; background: var(--pm-black); color: #fff; font-family: Montserrat, system-ui, sans-serif; }
+
+  .pm-hero { position: relative; background: #000; overflow: hidden; }
+  .pm-hero__media {
+    display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 88vh;
+    object-fit: cover; background: #000 url("out/poster.jpg") center / cover no-repeat;
+  }
+  .pm-hero__content {
+    position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; padding: 0 16px;
+    opacity: 0; transform: translateY(12px); transition: opacity .8s ease, transform .8s ease;
+  }
+  .pm-hero.is-done .pm-hero__content { opacity: 1; transform: none; }
+  .pm-hero__content p { margin: 0 0 20px; font-size: clamp(15px, 1.6vw, 20px); color: #c9c4d6; }
+  .pm-hero__cta {
+    display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--pm-purple);
+    color: #fff; font-weight: 700; text-decoration: none;
+  }
+  @media (max-width: 700px) {
+    /* the lockup spans x 187–1732 of 1920 px: 16:10 is the tallest crop that keeps the full wordmark in view */
+    .pm-hero__media { aspect-ratio: 16 / 10; }
+    .pm-hero__content { position: static; opacity: 1; transform: none; padding: 24px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="pm-hero" aria-label="processmining.nu">
+  <video class="pm-hero__media" muted playsinline preload="auto" poster="out/poster.jpg" aria-hidden="true">
+    <source src="out/pm-nu-hero-intro.webm" type="video/webm">
+    <source src="out/pm-nu-hero-intro.mp4" type="video/mp4">
+  </video>
+  <div class="pm-hero__content">
+    <p>Inzicht in hoe uw processen écht lopen.</p>
+    <a class="pm-hero__cta" href="#contact">Plan een kennismaking</a>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var hero = document.querySelector('.pm-hero');
+    var v = hero.querySelector('video');
+    var done = function () { hero.classList.add('is-done'); };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('preload'); v.querySelectorAll('source').forEach(function (s) { s.remove(); });
+      done(); return;
+    }
+    // autoplay blocked: a loaded video shows its first (black) frame, not the poster, so jump to the end
+    var showEnd = function () {
+      var seek = function () { v.currentTime = Math.max(0, v.duration - 0.05); };
+      if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+      done();
+    };
+    v.addEventListener('ended', showEnd);   // park on the last frame; some browsers blank a video after it ends
+    var p = v.play();
+    if (p && p.catch) p.catch(showEnd);
+    setTimeout(done, 9000);         // safety net on slow connections
+  })();
+</script>
+</body>
+</html>

@@ -1258,72 +1258,13 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 @media print{.gn,.ln,.gn-mobile,.gn-scrim{display:none}}
 
 /* 27 INTERACTIVE VISUALS ------------------------------------------ */
-/* Shared shell for the product showcases driven by js/viz.js.
-   Every visual renders its finished state under reduced motion or ?qa. */
-.viz{position:relative;border-radius:var(--radius);background:var(--card);overflow:hidden;box-shadow:0 0 0 1px var(--line-c);color:var(--fg)}
-.viz__bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line-c)}
-.viz__title{display:flex;align-items:center;gap:10px;margin-right:auto;font-family:var(--font-mono);font-size:.8125rem;color:var(--fg-2)}
-.viz__title i{width:9px;height:9px;border-radius:50%;background:var(--p)}
-.vbtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:34px;background:var(--seg);color:var(--fg);font-size:.875rem;font-weight:500;white-space:nowrap;transition:background-color .2s,color .2s,opacity .2s,box-shadow .2s}
-.vbtn:hover{background:var(--seg-thumb)}
-.vbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.vbtn--primary{background:var(--fg);color:var(--bg)}
-.vbtn--primary:hover{background:var(--fg);box-shadow:0 0 0 4px color-mix(in srgb,var(--fg) 18%,transparent)}
-.vbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.vbtn:disabled{opacity:.4;pointer-events:none}
-.viz__body{display:grid;grid-template-columns:minmax(0,1fr) 340px}
-.viz__stage{position:relative;min-width:0}
-.viz__side{display:flex;flex-direction:column;gap:10px;padding:22px;border-left:1px solid var(--line-c);min-width:0}
-.viz__side h3{font-size:1.2rem;letter-spacing:-.01em}
-.viz__hint{font-size:.8125rem;color:var(--fg-3);line-height:1.45}
-.viz__note{margin-top:14px;font-size:.75rem;color:var(--fg-3);text-align:center}
-.js-only{display:none}
-.js .js-only{display:revert}
-@media (max-width:900px){.viz__body{grid-template-columns:1fr}.viz__side{border-left:0;border-top:1px solid var(--line-c)}}
-.viz__swipe{display:none}
-@media (max-width:734px){
-  .viz__scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-  .viz__scroll::-webkit-scrollbar{display:none}
-  .viz__scroll > svg{min-width:var(--min,700px)}
-  .viz__swipe{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;font-size:.75rem;color:var(--fg-3)}
-  .viz__swipe::before,.viz__swipe::after{content:"";width:18px;height:1px;background:currentColor;opacity:.5}
-  .kviz__stage{min-height:0}
-  .er__src,.er__out{overflow-x:auto}
-  .er .vtable{min-width:440px}
-}
-
-.vtable{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:.75rem}
-.vtable th{padding:6px 8px 7px 0;border-bottom:1px solid var(--line-c);text-align:left;font-weight:500;color:var(--fg-3);white-space:nowrap}
-.vtable td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line-c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
-.vtable td.num{text-align:right}
-.vtable tr.in{animation:vrow .45s var(--ease-out) both}
-.vtable tr.hit td{color:var(--orange)}
-@keyframes vrow{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.vstat{display:flex;align-items:baseline;gap:8px}
-.vstat b{font-family:var(--font-head);font-size:2rem;font-weight:600;letter-spacing:-.03em;line-height:1}
-.vstat span{font-size:.8125rem;color:var(--fg-2)}
-
-/* Diligent risk matrix ----------------------------------------------- */
-.rm{position:relative;padding:26px 26px 44px 58px}
-.rm__grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:6px;aspect-ratio:1.28}
-.rm__cell{border-radius:10px;transition:background-color .6s}
-.rm__dots{position:absolute;inset:26px 26px 44px 58px}
-.rm__dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);font:600 .75rem var(--font-body);box-shadow:0 2px 8px -2px rgba(11,15,34,.35),inset 0 0 0 2px var(--c,#b9bdcc);transition:left .9s var(--ease-out),top .9s var(--ease-out),transform .2s var(--ease),box-shadow .2s}
-.rm__dot:hover,.rm__dot.is-selected{transform:scale(1.18);z-index:2}
-.rm__dot.is-selected{box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 35%,transparent),inset 0 0 0 2px var(--c)}
-.rm__axis{position:absolute;font-size:.75rem;color:var(--fg-3)}
-.rm__axis--x{left:58px;right:26px;bottom:14px;text-align:center}
-.rm__axis--y{left:14px;top:26px;bottom:44px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
-.rm__list{display:grid;gap:8px;margin-top:4px}
-.rm__list button{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card-2);text-align:left;font-size:.85rem}
-.rm__list button:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
-.rm__list em{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--c);font-size:.7rem;font-weight:600;color:var(--ink)}
-.rm__list small{font-family:var(--font-mono);color:var(--fg-3)}
-.rm__score{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--fg-2)}
-.rm__score i{font-style:normal;padding:3px 9px;border-radius:20px;background:var(--card-2);font-family:var(--font-mono);color:var(--fg)}
-.rm__controls{display:grid;gap:6px;font-size:.85rem}
-.rm__controls li{display:flex;gap:8px;align-items:center}
-.rm__controls li::before{content:"";width:6px;height:6px;border-radius:50%;background:#2f9e5f}
+/* What is left here: the "Vind een match voor mij" keuzehulp (js/viz.js
+   modules.match), the document-scan motif and the "Inbegrepen" panel. The six
+   product showcases used to share a .viz shell driven by js/viz.js; they are
+   self-contained components now (section 33), and the shell went with them —
+   .viz, .vbtn, .vtable, .vstat and Diligent's .rm risk matrix were removed on
+   16 October 2026, when Storyboards replaced the matrix. Every visual renders
+   its finished state under reduced motion or ?qa. */
 
 /* Document scan (AI) ---------------------------------------------------- */
 .docscan{position:relative;width:min(240px,100%);aspect-ratio:.78;margin-inline:auto;padding:22px 20px;border-radius:14px;background:#fff;box-shadow:0 18px 40px -18px rgba(11,15,34,.35);overflow:hidden}
@@ -1793,12 +1734,12 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 }
 
 /* 33 DELIVERED PRODUCT VISUALS ------------------------------------
-   The five product demos were built by the developers and are kept whole in
-   _partials/viz/ (knime-kai, acl-run, evidant-dtr, process-map,
-   3rdrisk-ecosystem), each scoped to its own class: .kai-demo, .acl-run,
-   .dtrfp, .psf, .cfe. Nothing here styles them. This is only where they meet
-   the site, so a new delivery can be pasted over the partial without losing
-   it. Each sits in a .viz-embed wrapper. */
+   All six product demos were built by the developers and are kept whole in
+   _partials/viz/ (knime-kai, diligent-storyboards, acl-run, evidant-dtr,
+   process-map, 3rdrisk-ecosystem), each scoped to its own class: .kai-demo,
+   .cfy-sb, .acl-run, .dtrfp, .psf, .cfe. Nothing here styles them. This is
+   only where they meet the site, so a new delivery can be pasted over the
+   partial without losing it. Each sits in a .viz-embed wrapper. */
 
 /* KNIME: the step bar, the replay button and the caption sit outside the white
    canvas, on the dark section's own ground, so they take its ink. The two
@@ -1810,3 +1751,9 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 /* ACL: its caption is a fixed grey built for a light page. On the dark section
    it measures 3.7:1, so it takes the site's own muted ink (7.8:1). */
 .theme-dark .acl-run__caption,.theme-navy .acl-run__caption{color:var(--fg-2)}
+
+/* Diligent Storyboards: the window is Diligent's own chrome and keeps its
+   colours. Only the tour below it belongs to the page, so its accent — the
+   play button and the active step pill — takes the site's navy instead of the
+   delivery's own #1f3b73. */
+.cfy-sb{--sb-accent:var(--navy)}

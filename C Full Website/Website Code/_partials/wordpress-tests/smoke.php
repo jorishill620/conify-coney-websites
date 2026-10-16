@@ -167,13 +167,13 @@ $viz_pages = array_map(
 	function ( $tpl ) { return basename( $tpl, '.php' ); },
 	conify_site( 'viz' )
 );
-// Since October 2026 five of the six product visuals are self-contained
-// components delivered by the developers, so they no longer go through
-// js/viz.js. What still has to hold is that every product page carries its
-// visual: each one is checked by its own root class further down.
+// Since October 2026 all six product visuals are self-contained components
+// delivered by the developers, so none of them goes through js/viz.js. What
+// still has to hold is that every product page carries its visual: each one is
+// checked by its own root class.
 $product_viz = array(
 	'knime'           => 'kai-demo',
-	'diligent'        => 'data-viz="riskmap"',
+	'diligent'        => 'cfy-sb',
 	'acl-analytics'   => 'acl-run',
 	'process-science' => 'psf-frame',
 	'evidant'         => 'dtrfp-app',

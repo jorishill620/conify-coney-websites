@@ -4,14 +4,14 @@
    Under prefers-reduced-motion or ?qa every visual jumps to its
    finished state, so nothing important is hidden behind motion.
 
-   riskmap   Diligent risk matrix: inherent vs residual risk, click a risk for detail
    match     "Vind een match voor mij": six questions → the best-fitting product
    desk      homepage hero: camera moves into the monitor, three acts on screen
 
-   KNIME, ACL Analytics, Process Science, Evidant and 3rdRisk had modules here
-   until October 2026. Their visuals are now self-contained components built by
-   the developers, kept whole in _partials/viz/ and documented in section 33 of
-   css/conify.css. The old modules are in the git history.
+   All six product visuals had modules here until October 2026. They are now
+   self-contained components built by the developers, kept whole in
+   _partials/viz/ and documented in section 33 of css/conify.css. Diligent's
+   risk matrix (modules.riskmap) was the last to go, on 16 October 2026, when
+   Storyboards replaced it. The old modules are in the git history.
    ============================================================= */
 (function () {
   'use strict';
@@ -79,103 +79,7 @@
   var modules = {};
 
   /* ---------------------------------------------------------------
-     KNIME: K-AI Build mode. Two readers sit on the canvas; the visitor
-     picks an instruction, K-AI asks permission to read the schema of the
-     output ports, and then puts the nodes down and runs them.
-     --------------------------------------------------------------- */
-  modules.riskmap = function (root) {
-    var RISKS = [
-      { n: 1, name: 'Cyberaanval op ERP', cat: 'IT', owner: 'CISO', inh: [4, 5], res: [2, 4], controls: ['MFA op alle accounts', '24/7 SOC-monitoring'] },
-      { n: 2, name: 'Uitval kritieke leverancier', cat: 'Keten', owner: 'Inkoop', inh: [3, 5], res: [2, 3], controls: ['Exitplan', 'Tweede leverancier'] },
-      { n: 3, name: 'Datalek persoonsgegevens', cat: 'Privacy', owner: 'FG', inh: [4, 4], res: [2, 3], controls: ['DLP-tooling', 'Awareness-training'] },
-      { n: 4, name: 'Fraude in crediteuren', cat: 'Finance', owner: 'CFO', inh: [3, 4], res: [1, 3], controls: ['Functiescheiding', 'ACL-test dubbele betalingen'] },
-      { n: 5, name: 'Niet tijdig CSRD-proof', cat: 'ESG', owner: 'Sustainability', inh: [4, 3], res: [3, 2], controls: ['ESG-datamodel', 'Kwartaalreview'] },
-      { n: 6, name: 'Sleutelpersoon vertrekt', cat: 'HR', owner: 'HR-directeur', inh: [3, 3], res: [2, 2], controls: ['Opvolgingsplan'] },
-      { n: 7, name: 'Fout in jaarrekening', cat: 'Finance', owner: 'Controller', inh: [2, 5], res: [1, 4], controls: ['Afsluitchecklist', 'Reconciliaties'] },
-      { n: 8, name: 'Ransomware op werkplekken', cat: 'IT', owner: 'CISO', inh: [4, 4], res: [3, 3], controls: ['EDR', 'Offline back-ups'] },
-      { n: 9, name: 'Boete toezichthouder', cat: 'Compliance', owner: 'Compliance officer', inh: [2, 4], res: [2, 2], controls: ['Compliance-monitoring'] },
-      { n: 10, name: 'Stijgende energiekosten', cat: 'Operationeel', owner: 'COO', inh: [5, 2], res: [4, 2], controls: ['Vaste contracten'] }
-    ];
-    var TOL = 12;
-    var grid = $('.rm__grid', root), dotsBox = $('.rm__dots', root), side = $('.rm__side', root);
-    var modeBtns = $$('[data-mode]', root);
-    var mode = 'inh', selected = null;
-
-    function color(s) { return s >= 15 ? '#e5473d' : s >= 10 ? '#f37837' : s >= 5 ? '#f2b100' : '#2f9e5f'; }
-    function cellColor(s) { return s >= 15 ? '#f4a184' : s >= 10 ? '#f9c9a3' : s >= 5 ? '#fdf0c9' : '#d6ecd9'; }
-    for (var imp = 5; imp >= 1; imp--) for (var k = 1; k <= 5; k++) {
-      var c = html('div', 'rm__cell'); c.style.background = cellColor(k * imp); grid.appendChild(c);
-    }
-    RISKS.forEach(function (r) {
-      var b = html('button', 'rm__dot', r.n);
-      b.type = 'button';
-      b.setAttribute('aria-label', r.name);
-      b.addEventListener('click', function () { selected = r.n; paintSide(); paintSel(); });
-      dotsBox.appendChild(b);
-      r.el = b;
-    });
-    function score(r) { var p = r[mode]; return p[0] * p[1]; }
-    function place() {
-      var cells = {};
-      RISKS.forEach(function (r) { var key = r[mode].join(); (cells[key] = cells[key] || []).push(r); });
-      Object.keys(cells).forEach(function (key) {
-        var list = cells[key];
-        list.forEach(function (r, i) {
-          var p = r[mode];
-          var dx = list.length === 1 ? 0 : (i - (list.length - 1) / 2) * 30;
-          r.el.style.left = 'calc(' + ((p[0] - 0.5) * 20) + '% + ' + dx + 'px)';
-          r.el.style.top = ((5 - p[1] + 0.5) * 20) + '%';
-          r.el.style.setProperty('--c', color(p[0] * p[1]));
-        });
-      });
-    }
-    function paintSel() { RISKS.forEach(function (r) { r.el.classList.toggle('is-selected', r.n === selected); }); }
-    function paintSide() {
-      side.innerHTML = '';
-      if (selected) {
-        var r = RISKS[selected - 1];
-        side.appendChild(html('p', 't-label', r.cat + ' · eigenaar: ' + r.owner));
-        side.appendChild(html('h3', '', r.name));
-        side.appendChild(html('div', 'rm__score', 'Inherent <i>' + (r.inh[0] * r.inh[1]) + '</i> → rest <i>' + (r.res[0] * r.res[1]) + '</i>'));
-        side.appendChild(html('p', 'viz__hint', 'Beheersmaatregelen'));
-        var ul = html('ul', 'rm__controls');
-        r.controls.forEach(function (c) { ul.appendChild(html('li', '', c)); });
-        side.appendChild(ul);
-        var back = html('button', 'vbtn', 'Terug naar overzicht');
-        back.type = 'button';
-        back.style.marginTop = '8px'; back.style.justifySelf = 'start'; back.style.alignSelf = 'flex-start';
-        back.addEventListener('click', function () { selected = null; paintSide(); paintSel(); });
-        side.appendChild(back);
-        return;
-      }
-      var above = RISKS.filter(function (r) { return score(r) >= TOL; }).length;
-      side.appendChild(html('p', 't-label', mode === 'inh' ? 'Inherent risico · zonder maatregelen' : 'Restrisico · na beheersmaatregelen'));
-      var wasAbove = RISKS.filter(function (r) { return r.inh[0] * r.inh[1] >= TOL; }).length;
-      var st = html('div', 'vstat', '<b>0</b><span>van 10 risico\'s boven de risicotolerantie' + (mode === 'res' ? ' (zonder maatregelen: ' + wasAbove + ')' : '') + '</span>');
-      side.appendChild(st);
-      countTo($('b', st), above, 700);
-      side.appendChild(html('p', 'viz__hint', 'Hoogste scores. Klik op een risico voor de maatregelen.'));
-      var list = html('div', 'rm__list');
-      RISKS.slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, 4).forEach(function (r) {
-        var b = html('button', '', '<em style="--c:' + color(score(r)) + '">' + r.n + '</em><span>' + r.name + '</span><small>' + score(r) + '</small>');
-        b.type = 'button';
-        b.addEventListener('click', function () { selected = r.n; paintSide(); paintSel(); });
-        list.appendChild(b);
-      });
-      side.appendChild(list);
-    }
-    function setMode(m) {
-      mode = m;
-      modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
-      place(); paintSide(); paintSel();
-    }
-    modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
-    setMode(REDUCED ? 'res' : 'inh');
-    if (!REDUCED) onView(root, function () { setTimeout(function () { if (mode === 'inh' && !selected) setMode('res'); }, 1600); }, 0.5);
-  };
-
-  /* ---------------------------------------------------------------
-     ACL ANALYTICS: test runner
+     "Vind een match voor mij": six questions, then the best-fitting product
      --------------------------------------------------------------- */
   modules.match = function (root) {
     var data = JSON.parse($('#match-data').textContent);

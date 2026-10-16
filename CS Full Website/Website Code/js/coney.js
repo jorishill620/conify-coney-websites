@@ -430,8 +430,12 @@
   })();
 
   /* 10 SEGMENTED CONTROLS ---------------------------------------------- */
+  /* Only the site's own segmented controls: a pasted-in component may claim
+     data-tabs for its own tabs, and a node without a .seg threw here and took
+     everything below it with it. */
   $$('[data-tabs]').forEach(function (root) {
     var seg = $('.seg', root);
+    if (!seg) return;
     var tabs = $$('[role="tab"]', seg);
     var thumb = document.createElement('span');
     thumb.className = 'seg__thumb';

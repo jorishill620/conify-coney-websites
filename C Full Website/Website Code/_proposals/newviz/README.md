@@ -1,19 +1,21 @@
 # Product visuals as the developers delivered them
 
-The five files here are the original deliveries, unchanged. They are kept as
+The six files here are the original deliveries, unchanged. They are kept as
 provenance: when a new version arrives, diff it against the file here to see
 what actually changed before pasting it over the partial.
 
 | Delivered file | Lives on the site as | Scoped to | Page and section |
 |---|---|---|---|
 | `kai-animatie-voorbeeld.html` | `_partials/viz/knime-kai.html` | `.kai-demo` | KNIME, "Beschrijf het. Bouw het. Voer het uit." |
+| `storyboards-animatie-voorbeeld.html` | `_partials/viz/diligent-storyboards.html` | `.cfy-sb` | Diligent One Platform, "Zie wat je maatregelen doen." |
 | `acl-analytics-demo.html` | `_partials/viz/acl-run.html` | `.acl-run` | ACL Analytics, "Draai een test. Op alles." |
 | `evidant-find-phrases-animatie.html` | `_partials/viz/evidant-dtr.html` | `.dtrfp` | Evidant, "Ruwe systeemdata erin." |
 | `process-science-animatie.html` | `_partials/viz/process-map.html` | `.psf` | Process Science, "Kijk hoe je proces stroomt." |
 | `3rdrisk-ecosysteem.html` | `_partials/viz/3rdrisk-ecosystem.html` | `.cfe` | 3rdRisk, "Zie je hele keten." |
 
-Diligent keeps its own risk matrix, which still runs from `js/viz.js`
-(`modules.riskmap`).
+Every product visual is now a delivered component. `js/viz.js` keeps only the
+keuzehulp and the hero films; Diligent's old risk matrix (`modules.riskmap`,
+`.rm*`, and the shared `.viz` shell) was removed on 16 October 2026.
 
 ## What was changed on the way in
 
@@ -35,6 +37,14 @@ Each partial's header comment lists its own changes. In short:
   3rdRisk red, so the visual matches the rest of the page (Joris's call,
   12 October 2026). The risk scale stays green, amber and red: that is a scale,
   not a brand colour.
+- **Diligent** — `CONFIG.orgName` / `orgInitials` name an invented company
+  (Norexa Nederland B.V., which already appears in the Process Science visual)
+  instead of "Coney Solutions B.V. - ComplianceBond": the other five visuals
+  all use invented companies, and naming the real sister company here would
+  read as an unverified customer reference. `--sb-accent` is bridged to the
+  site's navy in section 33. The section's intro is the delivery's own lead
+  paragraph minus its closing "Probeer het hieronder zelf.", because the
+  component carries that invitation itself.
 
 ## How to put a new version in
 

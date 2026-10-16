@@ -142,8 +142,10 @@ def convert(path, label):
     cls = re.search(r'class="([^"]*)"', m.group(1))
     body_class, body = (cls.group(1) if cls else ""), m.group(2)
 
-    uses_viz = 'src="js/viz.js"' in body and "data-viz=" in body
-    body = re.sub(r'\s*<script src="js/[\w.-]+"></script>', "", body)
+    # build.py stamps a cache-buster on the script tags (js/viz.js?v=...), so
+    # both of these match by pattern. WordPress enqueues its own versioned URLs.
+    uses_viz = bool(re.search(r'src="js/viz\.js(\?[^"]*)?"', body)) and "data-viz=" in body
+    body = re.sub(r'\s*<script src="js/[\w.-]+(\?[^"]*)?"></script>', "", body)
     if "<?" in body:
         raise SystemExit("%s contains '<?', which PHP would read as code" % path)
 
