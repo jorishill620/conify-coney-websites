@@ -12,10 +12,12 @@ partial.
 | `ProcessScience.html` | `_partials/renders/process.html` | `.cf-ps` | 1390 × 845 |
 | `Evidant.html` | `_partials/renders/evidant.html` | `.cf-ref` | 1200 × 606 |
 | `3rdRisk.html` | `_partials/renders/3rdrisk.html` | `.cf-rr` | 1280 × 830 |
+| `PolicyManager.html` | `_partials/renders/policy.html` | inline SVG, no script | 1280 × 830 |
 
-Policy Manager still has the hand-drawn SVG in the old house style
-(`_partials/renders/policy.html`). Ask for a seventh in this style when that
-page is approved.
+`PolicyManager.html` (October 2026) is the seventh, and the only one that is a
+plain inline SVG rather than a scaled `.cf-*` component. It needs no scaler and
+no script; `css/conify.css` section 11 scopes its `svg` rule to the direct child
+so the window's nested icon `<svg>`s keep their sizes.
 
 Each window is drawn at a fixed pixel size and scaled to its container by
 `--cf-s`. The scaler ships with every delivery; on the site it lives once, in

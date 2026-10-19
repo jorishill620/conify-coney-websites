@@ -1,139 +1,173 @@
+<!-- Policy Manager: the product window.
+     Delivered as Policy_Manager_Window.html (October 2026): an inline SVG
+     drawn at 1280x830 that scales like an image, so it needs no script. The
+     UI labels are English because the product's are.
+
+     Conify changes to this delivery:
+     - the three base64 Figtree subsets are one file, assets/fonts/cf-figtree.woff2,
+       the same file the 3rdRisk window uses.
+     - font-family points at 'CF Figtree' for that reason.
+     Replace the <svg> when a new version arrives, then redo those. The frame is
+     section 11 of css/conify.css; note that its svg rule is scoped to the direct
+     child so the delivery's own nested icon <svg>s keep their sizes. -->
+<style>@font-face{font-family:'CF Figtree';font-style:normal;font-weight:300 900;font-display:block;src:url(assets/fonts/cf-figtree.woff2) format('woff2')}</style>
 <figure class="device" data-product="policy">
   <div class="device__screen">
-    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een beleidsoverzicht in Diligent Policy Manager met documenten in hun reviewfase, attestatiegraad en openstaande taken" class="r">
-      <rect width="1200" height="760" fill="#f7f5f6"/>
-
-      <!-- title bar -->
-      <rect width="1200" height="44" fill="#fff"/>
-      <circle cx="24" cy="22" r="6" fill="#d7dae3"/><circle cx="44" cy="22" r="6" fill="#d7dae3"/><circle cx="64" cy="22" r="6" fill="#d7dae3"/>
-      <text class="r-title" x="600" y="27" text-anchor="middle">Policy Manager  ·  Beleidsoverzicht</text>
-      <rect y="43" width="1200" height="1" fill="#e5e2e4"/>
-
-      <!-- sidebar -->
-      <rect y="44" width="214" height="716" fill="#fff"/>
-      <rect x="213" y="44" width="1" height="716" fill="#e9e6e8"/>
-      <rect x="22" y="66" width="34" height="34" rx="10" fill="#9b1c2e"/>
-      <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M44 74h-9a1.6 1.6 0 0 0-1.6 1.6v12.8A1.6 1.6 0 0 0 35 90h4"/>
-        <path d="M44 74v3.2a1.6 1.6 0 0 0 1.6 1.6H48"/>
-        <path d="M36.5 79.5h2M36.5 83h4"/>
-      </g>
-      <text class="r-h" x="66" y="89">Policy Manager</text>
-      <rect x="12" y="124" width="190" height="36" rx="9" fill="#f8e8ea"/>
-      <g class="r-t">
-        <text x="28" y="147" style="fill:#8a1828;font-weight:600">Dashboard</text>
-        <text x="28" y="191">Documenten</text>
-        <text x="28" y="231">Mijn taken</text>
-        <text x="28" y="271">Review queues</text>
-        <text x="28" y="311">Review flows</text>
-        <text x="28" y="351">Sjablonen</text>
-        <text x="28" y="391">Policy Portal</text>
-        <text x="28" y="431">Attestaties</text>
-        <text x="28" y="471">Regelgeving</text>
-        <text x="28" y="511">Rapportages</text>
-      </g>
-      <rect x="158" y="217" width="28" height="18" rx="9" fill="#e5473d"/><text x="172" y="230" text-anchor="middle" style="font-size:11px;font-weight:600;fill:#fff">7</text>
-      <rect x="12" y="690" width="190" height="46" rx="10" fill="#f7f5f6"/>
-      <circle cx="34" cy="713" r="5" fill="#9b1c2e"/>
-      <text class="r-s" x="46" y="717">Compliance Maps gekoppeld</text>
-
-      <!-- header -->
-      <text class="r-h2" x="240" y="94">Beleidsoverzicht</text>
-      <text class="r-s" x="240" y="118">412 documenten  ·  18 in review  ·  volgende cyclus start automatisch</text>
-      <rect x="1018" y="74" width="158" height="36" rx="18" fill="#9b1c2e"/>
-      <text x="1097" y="97" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#fff">+ Nieuw document</text>
-
-      <!-- KPIs -->
-      <g>
-        <rect x="240" y="138" width="222" height="96" rx="14" fill="#fff"/>
-        <rect x="478" y="138" width="222" height="96" rx="14" fill="#fff"/>
-        <rect x="716" y="138" width="222" height="96" rx="14" fill="#fff"/>
-        <rect x="954" y="138" width="222" height="96" rx="14" fill="#fff"/>
-        <text class="r-s" x="264" y="166">Gepubliceerd</text>
-        <text class="r-kpi" x="264" y="206">394</text>
-        <text class="r-s" x="502" y="166">In review</text>
-        <text class="r-kpi" x="502" y="206">18</text>
-        <text class="r-s" x="740" y="166">Attestatiegraad</text>
-        <text class="r-kpi" x="740" y="206" style="fill:#9b1c2e">92%</text>
-        <text class="r-s" x="978" y="166">Review te laat</text>
-        <text class="r-kpi" x="978" y="206" style="fill:#e5473d">7</text>
-        <text class="r-s" x="330" y="206" style="font-size:12px">documenten</text>
-        <text class="r-s" x="556" y="206" style="font-size:12px">cyclus loopt</text>
-        <text class="r-s" x="812" y="206" style="font-size:12px">van 2.140 medewerkers</text>
-        <text class="r-s" x="1020" y="206" style="font-size:12px">actie nodig</text>
-      </g>
-
-      <!-- document table -->
-      <rect x="240" y="258" width="600" height="478" rx="14" fill="#fff"/>
-      <text class="r-h3" x="264" y="292">Documenten in de reviewcyclus</text>
-      <rect x="264" y="308" width="552" height="1" fill="#f0eeef"/>
-      <g class="r-s" style="font-size:11px;letter-spacing:.04em">
-        <text x="264" y="330">DOCUMENT</text>
-        <text x="596" y="330">FASE</text>
-        <text x="756" y="330">EIGENAAR</text>
-      </g>
-
-      <!-- rows: the five phases Policy Manager actually names -->
-      <g class="r-t">
-        <text x="264" y="368">Gedragscode</text>
-        <text x="264" y="408">Informatiebeveiligingsbeleid</text>
-        <text x="264" y="448">Inkoop- en aanbestedingsbeleid</text>
-        <text x="264" y="488">Privacyverklaring medewerkers</text>
-        <text x="264" y="528">Klokkenluidersregeling</text>
-        <text x="264" y="568">Uitbestedingsbeleid</text>
-        <text x="264" y="608">Fraudebeleid</text>
-      </g>
-      <g class="r-s" style="font-size:12px">
-        <text x="756" y="368">Compliance</text>
-        <text x="756" y="408">CISO</text>
-        <text x="756" y="448">Inkoop</text>
-        <text x="756" y="488">HR</text>
-        <text x="756" y="528">Legal</text>
-        <text x="756" y="568">Risk</text>
-        <text x="756" y="608">Internal audit</text>
-      </g>
-      <g style="font-size:10.5px;font-weight:600;letter-spacing:.05em">
-        <rect x="596" y="354" width="86" height="20" rx="10" fill="#f0eeef"/><text x="639" y="368" text-anchor="middle" fill="#6a5f63">DRAFTING</text>
-        <rect x="596" y="394" width="86" height="20" rx="10" fill="#e8f0fb"/><text x="639" y="408" text-anchor="middle" fill="#2d62a8">REVISING</text>
-        <rect x="596" y="434" width="92" height="20" rx="10" fill="#fdf2e0"/><text x="642" y="448" text-anchor="middle" fill="#9a6a13">APPROVING</text>
-        <rect x="596" y="474" width="92" height="20" rx="10" fill="#fdf2e0"/><text x="642" y="488" text-anchor="middle" fill="#9a6a13">APPROVING</text>
-        <rect x="596" y="514" width="92" height="20" rx="10" fill="#f8e8ea"/><text x="642" y="528" text-anchor="middle" fill="#8a1828">PUBLISHING</text>
-        <rect x="596" y="554" width="78" height="20" rx="10" fill="#f8e8ea"/><text x="635" y="568" text-anchor="middle" fill="#8a1828">CLOSURE</text>
-        <rect x="596" y="594" width="86" height="20" rx="10" fill="#e8f0fb"/><text x="639" y="608" text-anchor="middle" fill="#2d62a8">REVISING</text>
-      </g>
-      <g fill="#f0eeef">
-        <rect x="264" y="382" width="552" height="1"/><rect x="264" y="422" width="552" height="1"/>
-        <rect x="264" y="462" width="552" height="1"/><rect x="264" y="502" width="552" height="1"/>
-        <rect x="264" y="542" width="552" height="1"/><rect x="264" y="582" width="552" height="1"/>
-      </g>
-      <text class="r-s" x="264" y="648" style="font-size:12px">Elke fase heeft een eigen review queue. Eén lid neemt de taak op zich.</text>
-      <rect x="264" y="668" width="248" height="34" rx="17" fill="#f7f5f6"/>
-      <text x="388" y="690" text-anchor="middle" class="r-s" style="font-size:12px">Volgende reviewronde: 1 april 2027</text>
-
-      <!-- attestation card -->
-      <rect x="862" y="258" width="314" height="228" rx="14" fill="#fff"/>
-      <text class="r-h3" x="886" y="292">Attestatie</text>
-      <text class="r-s" x="886" y="316" style="font-size:12px">Gedragscode 2026  ·  uitrol loopt</text>
-      <rect x="886" y="334" width="266" height="10" rx="5" fill="#f0eeef"/>
-      <rect x="886" y="334" width="245" height="10" rx="5" fill="#9b1c2e"/>
-      <text class="r-kpi" x="886" y="382" style="font-size:30px">1.968</text>
-      <text class="r-s" x="886" y="404" style="font-size:12px">van 2.140 medewerkers bevestigd</text>
-      <g class="r-s" style="font-size:12px">
-        <circle cx="892" cy="432" r="4" fill="#e5473d"/><text x="906" y="436">172 openstaand  ·  herinnering verstuurd</text>
-      </g>
-
-      <!-- regulation mapping card -->
-      <rect x="862" y="506" width="314" height="230" rx="14" fill="#fff"/>
-      <text class="r-h3" x="886" y="540">Gekoppelde regelgeving</text>
-      <g class="r-s" style="font-size:12px">
-        <rect x="886" y="556" width="266" height="36" rx="9" fill="#f7f5f6"/>
-        <text x="900" y="579">AVG art. 32  →  Informatiebeveiligingsbeleid</text>
-        <rect x="886" y="600" width="266" height="36" rx="9" fill="#f7f5f6"/>
-        <text x="900" y="623">DORA art. 28  →  Uitbestedingsbeleid</text>
-        <rect x="886" y="644" width="266" height="36" rx="9" fill="#f7f5f6"/>
-        <text x="900" y="667">NIS2 art. 21  →  Gedragscode ICT</text>
-      </g>
-      <text class="r-s" x="886" y="706" style="font-size:12px">3 van 14 koppelingen getoond</text>
-    </svg>
+    <svg class="pmh" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 830" text-rendering="geometricPrecision" width="1280" height="830" style="display:block;width:100%;height:auto" role="img" aria-label="Illustratie van Diligent Policy Manager: de reviewcyclus van een beleidsdocument" font-family="'CF Figtree', Figtree, system-ui, sans-serif"><defs><clipPath id="pmh-clip"><rect width="1280" height="830" rx="14"/></clipPath></defs><g clip-path="url(#pmh-clip)"><rect width="1280" height="830" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="38" fill="#F4F3F1"/>
+<rect x="0" y="37" width="1280" height="1" fill="#E4E2DE"/>
+<rect x="16" y="13.5" width="11" height="11" rx="5.5" fill="#DDDAD5"/>
+<rect x="34" y="13.5" width="11" height="11" rx="5.5" fill="#DDDAD5"/>
+<rect x="52" y="13.5" width="11" height="11" rx="5.5" fill="#DDDAD5"/>
+<text x="555.25" y="22.5" font-size="12" font-weight="500" fill="#8B8986">Policy Manager · Review cycle</text>
+<rect x="0" y="38" width="1280" height="792" fill="#FFFFFF"/>
+<rect x="0" y="38" width="276" height="792" fill="#2A2E37"/>
+<svg x="19" y="56.5" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"></path></svg>
+<rect x="58" y="53" width="24" height="27" rx="6" fill="#EE312E"/>
+<text x="89" y="74" font-size="21" font-weight="600" fill="#FFFFFF">Diligent</text>
+<svg x="24" y="123" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg>
+<text x="66.5" y="137.5" font-size="16" font-weight="400" fill="#FFFFFF">Policy manager</text>
+<rect x="10.5" y="220" width="255" height="43.69" rx="10" fill="#E82430"/>
+<svg x="22" y="175" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="13" height="14" rx="2"></rect><path d="M7.5 2.5h5v2.5h-5z"></path><path d="m7 11.2 2.2 2.2 4-4.4"></path></svg>
+<text x="66.5" y="191.5" font-size="16" font-weight="400" fill="#FFFFFF">Tasks</text>
+<svg x="22" y="231" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.8h6.4l3.8 3.8v10.6H5z"></path><path d="M11.2 2.8v4h4M7.6 10.6h5M7.6 13.6h5"></path></svg>
+<text x="66.5" y="247.5" font-size="16" font-weight="400" fill="#FFFFFF">Documents</text>
+<svg x="22" y="286.59" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h14M5 14V9.5M8.3 14V6M11.6 14V8M14.9 14V4.5"></path></svg>
+<text x="66.5" y="303.09" font-size="16" font-weight="400" fill="#FFFFFF">Reports</text>
+<svg x="233" y="287.59" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5H3.5v13h13V11"></path><path d="M8.5 11.5 16 4M11 4h5v5"></path></svg>
+<svg x="22" y="342" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="14.4" height="12" rx="1"></rect><path d="M2.8 7.2h14.4"></path></svg>
+<text x="66.5" y="358.5" font-size="16" font-weight="400" fill="#FFFFFF">Policy Portal</text>
+<svg x="233" y="343" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5H3.5v13h13V11"></path><path d="M8.5 11.5 16 4M11 4h5v5"></path></svg>
+<svg x="23" y="411" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6.5" r="3"></circle><path d="M2.8 16.5c.4-3.2 2.6-5 5.2-5 1 0 1.9.2 2.7.7"></path><circle cx="14.5" cy="14" r="1.8"></circle><path d="M14.5 10.6v1.6M14.5 15.8v1.6M11.1 14h1.6M16.3 14h1.6"></path></svg>
+<text x="66.5" y="426.5" font-size="16" font-weight="400" fill="#FFFFFF">Administration</text>
+<svg x="235" y="413" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="22.5" y="465.89" width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.09 8.37 L18.32 8.83 L18.32 11.17 L16.09 11.63 L15.46 13.15 L16.71 15.06 L15.06 16.71 L13.15 15.46 L11.63 16.09 L11.17 18.32 L8.83 18.32 L8.37 16.09 L6.85 15.46 L4.94 16.71 L3.29 15.06 L4.54 13.15 L3.91 11.63 L1.68 11.17 L1.68 8.83 L3.91 8.37 L4.54 6.85 L3.29 4.94 L4.94 3.29 L6.85 4.54 L8.37 3.91 L8.83 1.68 L11.17 1.68 L11.63 3.91 L13.15 4.54 L15.06 3.29 L16.71 4.94 L15.46 6.85Z"></path><circle cx="10" cy="10" r="2.7"></circle></svg>
+<text x="66.5" y="481.89" font-size="16" font-weight="400" fill="#FFFFFF">Preferences</text>
+<rect x="0" y="386" width="276" height="1" fill="#D7DCE2" fill-opacity="0.55"/>
+<rect x="0" y="94.5" width="276" height="1" fill="#D7DCE2" fill-opacity="0.6"/>
+<rect x="276" y="94.5" width="1004" height="1" fill="#DBDBDB"/>
+<rect x="303" y="51" width="33" height="31" rx="8" fill="#FFECEE"/>
+<svg x="310.5" y="57.5" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#2A2E37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V3.5h8V17M12 7.5h4V17M2.5 17h15"></path><path d="M6.4 6h1.2M8.4 6h1.2M6.4 9h1.2M8.4 9h1.2M6.4 12h1.2M8.4 12h1.2M13.6 10h.8M13.6 13h.8"></path></svg>
+<text x="344" y="72" font-size="16" font-weight="500" fill="#23262D">Demo organization</text>
+<svg x="494" y="58.5" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="1185" y="55.5" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.6"></circle><path d="M7.9 7.7a2.2 2.2 0 1 1 3 2c-.6.3-.9.8-.9 1.4v.4"></path><circle cx="10" cy="14.2" r=".4" fill="#23262D"></circle></svg>
+<svg x="1229" y="55.5" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.6"></circle><circle cx="10" cy="8.2" r="2.5"></circle><path d="M5.3 15.4c1-1.7 2.7-2.6 4.7-2.6s3.7.9 4.7 2.6"></path></svg>
+<text x="306.8" y="138" font-size="14.3" font-weight="500" fill="#6E7278">Policy manager</text>
+<svg x="422.8" y="126" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#6E7278" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg>
+<text x="456.8" y="138" font-size="14.3" font-weight="500" fill="#23262D">Documents</text>
+<svg x="550.8" y="126" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#6E7278" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg>
+<text x="584.8" y="138" font-size="14.3" font-weight="500" fill="#23262D">HR</text>
+<svg x="624.8" y="126" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#6E7278" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg>
+<text x="658.8" y="138" font-size="14.3" font-weight="500" fill="#23262D">Anti-bribery policy</text>
+<svg x="314" y="159.39" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4.5M9 5 4 10l5 5"></path></svg>
+<text x="353.5" y="178" font-size="29.5" font-weight="600" fill="#23262D">Anti-bribery policy</text>
+<rect x="1215.3" y="151.89" width="35.39" height="35.39" rx="8.5" fill="none" stroke="#23262D" stroke-width="1"/>
+<svg x="1223.98" y="160.58" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v9M6.3 9 10 12.7 13.7 9M4 13.5v3h12v-3"></path></svg>
+<rect x="309.89" y="206.8" width="137.59" height="29.69" rx="7" fill="#F5F6F8"/>
+<text x="325.19" y="226.14" font-size="14" font-weight="600" fill="#23262D">Document detail</text>
+<rect x="458.78" y="206.8" width="116.59" height="29.69" rx="7" fill="#D7232C"/>
+<text x="474.08" y="226.14" font-size="14" font-weight="600" fill="#FFFFFF">Review cycle</text>
+<rect x="586.67" y="206.8" width="140.59" height="29.69" rx="7" fill="#F5F6F8"/>
+<text x="601.97" y="226.14" font-size="14" font-weight="600" fill="#23262D">Cross references</text>
+<rect x="306.39" y="262.69" width="372.3" height="517.89" rx="12" fill="#FFFFFF"/>
+<rect x="306.89" y="263.19" width="371.3" height="516.89" rx="11.5" fill="none" stroke="#DCDCDC" stroke-width="1"/>
+<text x="329.39" y="300.19" font-size="21" font-weight="600" fill="#23262D">Review Cycle</text>
+<text x="329.39" y="325.19" font-size="13.8" font-weight="400" fill="#6E7278">Review Flow: HR Policies</text>
+<svg x="588.48" y="286.48" width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.6"></circle><path d="M10 9.2v4.6"></path><circle cx="10" cy="6.4" r=".5" fill="#23262D"></circle></svg>
+<svg x="632.39" y="286.48" width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10a6.4 6.4 0 1 0 1.9-4.5L3.4 7.6"></path><path d="M3.4 3.8v3.8h3.8M10 6.6V10l2.4 1.6"></path></svg>
+<rect x="307.39" y="343.19" width="372.3" height="1" fill="#DCDCDC"/>
+<rect x="329.28" y="365.28" width="327.3" height="35.39" rx="6.5" fill="none" stroke="#767676" stroke-width="1"/>
+<svg x="341.78" y="373.47" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="#5B6068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="5.2"></circle><path d="m12.6 12.6 4 4"></path></svg>
+<text x="368.78" y="388.47" font-size="15.8" font-weight="400" fill="#5B6068">Search</text>
+<rect x="328.78" y="424.78" width="328.3" height="66.89" fill="#F4F9FF"/>
+<rect x="328.78" y="490.67" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="424.78" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="457.72" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="449.72" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="447.72" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle><path d="m6.6 10.2 2.3 2.3 4.6-4.8"></path></svg>
+<text x="439.28" y="462.72" font-size="13.9" font-weight="400" fill="#23262D">Drafting</text>
+<svg x="628.78" y="449.72" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="557.58" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="491.69" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="524.62" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="516.62" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="514.62" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="529.62" font-size="13.9" font-weight="400" fill="#23262D">Revising</text>
+<svg x="628.78" y="516.62" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="624.47" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="558.58" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="591.52" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="583.52" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="581.52" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="596.52" font-size="13.9" font-weight="400" fill="#23262D">Approving</text>
+<svg x="628.78" y="583.52" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="691.38" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="625.48" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="658.42" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="650.42" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="648.42" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="663.42" font-size="13.9" font-weight="400" fill="#23262D">Publishing</text>
+<svg x="628.78" y="650.42" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="758.27" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="692.38" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="725.31" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="717.31" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="715.31" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="730.31" font-size="13.9" font-weight="400" fill="#23262D">Closure</text>
+<svg x="628.78" y="717.31" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="702.3" y="262.69" width="550.39" height="536.3" rx="12" fill="#FFFFFF"/>
+<rect x="702.8" y="263.19" width="549.39" height="535.3" rx="11.5" fill="none" stroke="#DCDCDC" stroke-width="1"/>
+<text x="724.39" y="317.19" font-size="21" font-weight="600" fill="#23262D">Drafting</text>
+<text x="723.89" y="362.88" font-size="12" font-weight="600" fill="#23262D">Due by</text>
+<text x="901.8" y="362.88" font-size="12" font-weight="600" fill="#23262D">Task ID</text>
+<text x="1078.59" y="362.88" font-size="12" font-weight="600" fill="#23262D">Route to</text>
+<rect x="723.8" y="374.48" width="153.89" height="36.39" rx="7" fill="#F5F6F8"/>
+<rect x="724.3" y="374.98" width="152.89" height="35.39" rx="6.5" fill="none" stroke="#747474" stroke-width="1"/>
+<text x="736.3" y="398.17" font-size="16" font-weight="400" fill="#23262D">11/20/2026</text>
+<rect x="901.8" y="374.48" width="153.69" height="36.39" rx="7" fill="#F5F6F8"/>
+<rect x="902.3" y="374.98" width="152.69" height="35.39" rx="6.5" fill="none" stroke="#747474" stroke-width="1"/>
+<text x="914.3" y="398.17" font-size="16" font-weight="400" fill="#23262D">1048217</text>
+<rect x="1078.59" y="374.48" width="153.5" height="36.39" rx="7" fill="#F5F6F8"/>
+<rect x="1079.09" y="374.98" width="152.5" height="35.39" rx="6.5" fill="none" stroke="#747474" stroke-width="1"/>
+<text x="1091.09" y="398.17" font-size="16" font-weight="400" fill="#23262D">Compliance</text>
+<text x="723.8" y="458.19" font-size="21" font-weight="600" fill="#23262D">To do</text>
+<path d="M732.8 477.28H1224.09A8 8 0 0 1 1232.09 485.28V512.88H724.8V485.28A8 8 0 0 1 732.8 477.28Z" fill="#F5F6F8"/>
+<text x="739.19" y="499.58" font-size="12.2" font-weight="600" fill="#23262D">Description</text>
+<text x="967.48" y="499.58" font-size="12.2" font-weight="600" fill="#23262D">Due By</text>
+<text x="1071.89" y="499.58" font-size="12.2" font-weight="600" fill="#23262D">Status</text>
+<rect x="724.8" y="552.47" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="537.17" font-size="14" font-weight="400" fill="#23262D">Take ownership of the Drafting…</text>
+<text x="967.48" y="537.17" font-size="14" font-weight="400" fill="#23262D">10/23/2026</text>
+<rect x="1070.39" y="521.77" width="59" height="21.8" rx="10.9" fill="#4CC8E2"/>
+<text x="1080.89" y="537.16" font-size="12.2" font-weight="600" fill="#1F2329">Active</text>
+<svg x="1183.39" y="524.67" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="593.08" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="577.78" font-size="14" font-weight="400" fill="#23262D">Open the Document Editor an…</text>
+<text x="967.48" y="577.78" font-size="14" font-weight="400" fill="#23262D">10/30/2026</text>
+<rect x="1070.39" y="562.38" width="66" height="21.8" rx="10.9" fill="#E7E8EC"/>
+<text x="1080.89" y="577.77" font-size="12.2" font-weight="600" fill="#1F2329">Pending</text>
+<svg x="1183.39" y="565.28" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="633.67" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="618.38" font-size="14" font-weight="400" fill="#23262D">Update key metadata in Gener…</text>
+<text x="967.48" y="618.38" font-size="14" font-weight="400" fill="#23262D">10/16/2026</text>
+<rect x="1070.39" y="602.98" width="77" height="21.8" rx="10.9" fill="#95C744"/>
+<text x="1080.89" y="618.37" font-size="12.2" font-weight="600" fill="#1F2329">Complete</text>
+<svg x="1183.39" y="605.88" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="674.28" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="658.98" font-size="14" font-weight="400" fill="#23262D">Save your changes and Mark C…</text>
+<text x="967.48" y="658.98" font-size="14" font-weight="400" fill="#23262D">11/06/2026</text>
+<rect x="1070.39" y="643.59" width="66" height="21.8" rx="10.9" fill="#E7E8EC"/>
+<text x="1080.89" y="658.98" font-size="12.2" font-weight="600" fill="#1F2329">Pending</text>
+<svg x="1183.39" y="646.48" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="714.88" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="699.58" font-size="14" font-weight="400" fill="#23262D">Add a summary of your changes</text>
+<text x="967.48" y="699.58" font-size="14" font-weight="400" fill="#23262D">11/13/2026</text>
+<rect x="1070.39" y="684.18" width="66" height="21.8" rx="10.9" fill="#E7E8EC"/>
+<text x="1080.89" y="699.57" font-size="12.2" font-weight="600" fill="#1F2329">Pending</text>
+<svg x="1183.39" y="687.08" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="776.08" width="507.3" height="1" fill="#DCDCDC"/>
+<text x="731.8" y="758.08" font-size="15.4" font-weight="600" fill="#23262D">Notes (2)</text>
+<svg x="1202.09" y="744.58" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+</g><rect x=".5" y=".5" width="1279" height="829" rx="13.5" fill="none" stroke="#111827" stroke-opacity=".12"/></svg>
   </div>
 </figure>

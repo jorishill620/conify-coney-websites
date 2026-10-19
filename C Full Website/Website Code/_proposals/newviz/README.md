@@ -12,6 +12,7 @@ what actually changed before pasting it over the partial.
 | `evidant-find-phrases-animatie.html` | `_partials/viz/evidant-dtr.html` | `.dtrfp` | Evidant, "Ruwe systeemdata erin." |
 | `process-science-animatie.html` | `_partials/viz/process-map.html` | `.psf` | Process Science, "Kijk hoe je proces stroomt." |
 | `3rdrisk-ecosysteem.html` | `_partials/viz/3rdrisk-ecosystem.html` | `.cfe` | 3rdRisk, "Zie je hele keten." |
+| `policy-portal-demo.html` | `_partials/viz/policy-portal.html` | `.cpp` | Policy Manager, "Vraag het aan het portaal." |
 
 Every product visual is now a delivered component. `js/viz.js` keeps only the
 keuzehulp and the hero films; Diligent's old risk matrix (`modules.riskmap`,

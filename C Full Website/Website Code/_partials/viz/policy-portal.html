@@ -1,0 +1,891 @@
+<!-- Policy Portal: the employee search demo (AI search in plain language).
+     Delivered as Policy_Manager_Animation.html (October 2026). Self-contained:
+     its own CSS, markup and script, all scoped to .cpp, no libraries. Types a
+     question when it scrolls into view, then lets the visitor ask their own.
+     The documents are invented ("Demo organization"); the question hints and
+     answers are Dutch and English, as delivered.
+
+     Conify changes to this delivery:
+     - the three base64 Figtree subsets are one file, assets/fonts/cf-figtree.woff2.
+     Replace everything below this comment when a new version arrives, then
+     redo that. Wrap it in .viz-embed (see _src/policy-manager.html) so ?qa does
+     not freeze it and fitVisuals scales it to one screen. -->
+<!-- ===== BEGIN Policy Portal demo (interactive, self-contained; Figtree font embedded under the SIL Open Font License 1.1) ===== -->
+<div class="cpp" data-cpp>
+  <div class="cpp-win">
+    <div class="cpp-chrome" aria-hidden="true"><span class="cpp-dots"><i></i><i></i><i></i></span>Policy Portal</div>
+    <div class="cpp-app">
+      <div class="cpp-top">
+        <span class="cpp-org"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V3.5h8V17M12 7.5h4V17M2.5 17h15M6.4 6h1.2M8.4 6h1.2M6.4 9h1.2M8.4 9h1.2M6.4 12h1.2M8.4 12h1.2M13.6 10h.8M13.6 13h.8"/></svg>Demo organization</span>
+        <svg class="cpp-user" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="8.2" r="2.5"/><path d="M5.3 15.4c1-1.7 2.7-2.6 4.7-2.6s3.7.9 4.7 2.6"/></svg>
+      </div>
+      <div class="cpp-scroll">
+        <div class="cpp-page">
+          <p class="cpp-h1">Policy Portal</p>
+          <div class="cpp-tabs">
+            <button type="button" class="cpp-tab is-on" data-view="list" aria-current="page">All Policies <span class="cpp-badge">19</span></button>
+            <button type="button" class="cpp-tab" data-view="index">Index</button>
+          </div>
+          <form class="cpp-form" role="search" autocomplete="off">
+            <label class="cpp-label">Search</label>
+            <div class="cpp-line">
+              <div class="cpp-search">
+                <svg class="cpp-ai" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="cpp-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8318A"/><stop offset="1" stop-color="#7B2CBF"/></linearGradient></defs><circle cx="10" cy="11.5" r="6.2" stroke="url(#cpp-grad)" stroke-width="2"/><path d="m14.6 16.1 4.4 4.4" stroke="url(#cpp-grad)" stroke-width="2.2" stroke-linecap="round"/><path d="M17.6 2.4c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3z" fill="url(#cpp-grad)"/></svg>
+                <input class="cpp-input" type="search" enterkeyhint="search" placeholder="Search all policies..." spellcheck="false">
+                <span class="cpp-typed" aria-hidden="true" hidden></span>
+                <button type="submit" class="cpp-go" aria-label="Zoeken"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11.5M11 5.5 15.5 10 11 14.5"/></svg></button>
+              </div>
+              <div class="cpp-tools">
+                <button type="button" class="cpp-tool" data-tool="grid" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx=".6"/><rect x="11.5" y="3" width="5.5" height="5.5" rx=".6"/><rect x="3" y="11.5" width="5.5" height="5.5" rx=".6"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx=".6"/></svg><span>Grid view</span></button>
+                <div class="cpp-mwrap"><button type="button" class="cpp-tool" data-tool="sort" aria-haspopup="true" aria-expanded="false"><span>Sort by</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14l-5.5 6.5V16l-3 1.5v-7z"/></svg></button><div class="cpp-menu" data-menu="sort" role="menu" hidden></div></div>
+                <div class="cpp-mwrap"><button type="button" class="cpp-tool" data-tool="lang" aria-haspopup="true" aria-expanded="false"><span>Language</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14l-5.5 6.5V16l-3 1.5v-7z"/></svg></button><div class="cpp-menu" data-menu="lang" role="menu" hidden></div></div>
+              </div>
+            </div>
+          </form>
+          <div class="cpp-sugg"><span class="cpp-sugg-l">Probeer:</span></div>
+          <div class="cpp-view cpp-v-list"></div>
+          <div class="cpp-view cpp-v-index" hidden></div>
+          <div class="cpp-view cpp-v-res" hidden></div>
+        </div>
+      </div>
+      <div class="cpp-modal" hidden>
+        <div class="cpp-doc" role="dialog" aria-modal="true">
+          <div class="cpp-doc-h">
+            <span class="cpp-doc-ic" aria-hidden="true"></span>
+            <div class="cpp-doc-hd"><p class="cpp-doc-t"></p><p class="cpp-doc-m"></p></div>
+            <button type="button" class="cpp-x" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+          </div>
+          <div class="cpp-doc-b"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cpp-sr" aria-live="polite"></p>
+</div>
+<style>
+@font-face{font-family:'CPP Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/cf-figtree.woff2) format('woff2')}
+.cpp{--cpp-ink:#23262D;--cpp-text:#374151;--cpp-muted:#6E7278;--cpp-line:#E5E7EB;--cpp-soft:#F5F6F8;--cpp-red:#D7232C;--cpp-brand:#EE312E;--cpp-assist:#E7868A;
+  font-family:'CPP Figtree',Figtree,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--cpp-ink);line-height:1.4;text-align:left;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;text-size-adjust:100%}.cpp *,.cpp *::before,.cpp *::after{box-sizing:border-box}.cpp [hidden]{display:none!important}.cpp p{margin:0}.cpp ol{margin:0;padding:0}.cpp button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;letter-spacing:normal;text-transform:none;box-shadow:none;
+  min-width:0;min-height:0;line-height:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.cpp input{font:inherit;color:inherit;letter-spacing:normal;margin:0}.cpp button:focus-visible,.cpp input:focus-visible{outline:2px solid #7B2CBF;outline-offset:2px}.cpp .cpp-win{position:relative;display:flex;flex-direction:column;height:clamp(600px,56vw,720px);border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px rgba(17,24,39,.12),0 18px 40px -18px rgba(40,45,55,.24)}.cpp .cpp-chrome{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:38px;background:#F4F3F1;border-bottom:1px solid #E4E2DE;font-size:12px;font-weight:500;color:#8B8986}.cpp .cpp-dots{position:absolute;left:16px;top:13.5px;display:flex;gap:7px}.cpp .cpp-dots i{display:block;width:11px;height:11px;border-radius:50%;background:#DDDAD5}.cpp .cpp-app{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}.cpp .cpp-top{flex:none;display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 24px;border-bottom:1px solid var(--cpp-line)}.cpp .cpp-org{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:500}.cpp .cpp-scroll{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.cpp .cpp-page{padding:26px 32px 40px}.cpp .cpp-h1{font-size:30px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px!important}.cpp .cpp-tabs{display:flex;gap:4px;border-bottom:1px solid var(--cpp-line);margin-bottom:22px}.cpp .cpp-tab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;margin-bottom:-1px;border-bottom:3px solid transparent;font-size:14.5px;font-weight:500;transition:background-color .15s ease}.cpp .cpp-tab:hover{background:var(--cpp-soft)}.cpp .cpp-tab.is-on{border-bottom-color:var(--cpp-red)}.cpp .cpp-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--cpp-red);color:#fff;font-size:12px;font-weight:600}.cpp .cpp-label{display:block;margin-bottom:8px;font-size:13.5px}.cpp .cpp-line{display:flex;align-items:center;gap:28px}.cpp .cpp-search{position:relative;flex:1;min-width:0;display:flex;align-items:center;height:46px;border:2px solid transparent;border-radius:7px;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#9F2471,#3D44C8) border-box;transition:box-shadow .2s ease}.cpp .cpp-search:focus-within{box-shadow:0 0 0 4px rgba(123,44,191,.13)}.cpp .cpp-search.is-press{box-shadow:0 0 0 5px rgba(232,36,48,.18)}.cpp .cpp-search.is-shake{animation:cpp-shake .3s ease}.cpp .cpp-ai{position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none}.cpp .cpp-search .cpp-input{flex:1;min-width:0;height:100%;padding:0 50px 0 48px;border:0;outline:0;background:transparent;font-size:15px;border-radius:5px;-webkit-appearance:none;appearance:none}.cpp .cpp-input:focus-visible{outline:0}.cpp .cpp-input::placeholder{color:var(--cpp-muted);opacity:1}.cpp .cpp-input::-webkit-search-cancel-button,.cpp .cpp-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}.cpp .cpp-search.is-typing .cpp-input::placeholder{color:transparent}.cpp .cpp-typed{position:absolute;left:48px;right:50px;top:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;font-size:15px;pointer-events:none}.cpp .cpp-typed::after{content:"";display:inline-block;width:1.5px;height:1.15em;margin-left:1px;vertical-align:-.2em;background:var(--cpp-ink);animation:cpp-blink 1s steps(1) infinite}.cpp .cpp-go{position:absolute;right:5px;top:50%;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;transform:translateY(-50%);color:#fff;
+  background:linear-gradient(135deg,#9F2471,#3D44C8);opacity:0;pointer-events:none;transition:opacity .2s ease}.cpp .cpp-search.has-text .cpp-go{opacity:1;pointer-events:auto}.cpp .cpp-tools{flex:none;display:flex;align-items:center;gap:26px}.cpp .cpp-tool{display:inline-flex;align-items:center;gap:9px;height:40px;font-size:15px;border-radius:6px}.cpp .cpp-tool:hover span{text-decoration:underline;text-underline-offset:3px}.cpp .cpp-tool[aria-pressed="true"]{color:#7B2CBF}.cpp .cpp-mwrap{position:relative}.cpp .cpp-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:6;min-width:200px;padding:6px;border:1px solid var(--cpp-line);border-radius:8px;background:#fff;box-shadow:0 14px 30px -10px rgba(17,24,39,.25)}.cpp .cpp-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 10px;border-radius:6px;font-size:14px;text-align:left}.cpp .cpp-menu button:hover{background:var(--cpp-soft)}.cpp .cpp-menu svg{visibility:hidden;color:var(--cpp-red)}.cpp .cpp-menu [aria-checked="true"] svg{visibility:visible}.cpp .cpp-sugg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.cpp .cpp-sugg-l{flex:none;margin-right:2px;font-size:13px;color:var(--cpp-muted)}.cpp .cpp-chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--cpp-line);border-radius:16px;background:var(--cpp-soft);font-size:13.5px;white-space:nowrap;transition:border-color .15s ease,background-color .15s ease}.cpp .cpp-chip:hover{border-color:#C9B6E4;background:#F7F2FC}.cpp .cpp-chip svg{flex:none}.cpp .cpp-view{margin-top:24px;animation:cpp-in .28s ease both}.cpp .cpp-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.cpp .cpp-pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border-radius:15px;background:#F7F2FC;color:#5B2192;font-size:13px;font-weight:500}.cpp .cpp-pill button{display:grid;place-items:center;width:22px;height:22px;border-radius:50%}.cpp .cpp-pill button:hover{background:#EADDF7}.cpp .cpp-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}.cpp .cpp-table th{height:40px;padding:0 20px;background:var(--cpp-soft);font-size:12.5px;font-weight:600;text-align:left}.cpp .cpp-table th:first-child{border-radius:8px 0 0 0;width:52%}.cpp .cpp-table th:last-child{border-radius:0 8px 0 0}.cpp .cpp-table td{height:46px;padding:0 20px;border-bottom:1px solid var(--cpp-line);font-size:14.5px;vertical-align:middle}.cpp .cpp-dl{color:var(--cpp-ink);font-size:14.5px;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.cpp .cpp-dl:hover{color:var(--cpp-red)}.cpp .cpp-gridv{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.cpp .cpp-gcard{display:grid;gap:10px;padding:16px 16px 14px;border:1px solid var(--cpp-line);border-radius:10px}.cpp .cpp-gcard .cpp-dl{font-size:15px;font-weight:500}.cpp .cpp-gmeta{font-size:12.5px;color:var(--cpp-muted)}.cpp .cpp-gic{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--cpp-soft);color:var(--cpp-ink)}.cpp .cpp-foot{display:flex;align-items:center;gap:18px;margin-top:22px;padding-top:16px;border-top:1px solid var(--cpp-line);font-size:14px}.cpp .cpp-muted{color:var(--cpp-muted)}.cpp .cpp-rows{display:inline-flex;align-items:center;gap:10px}.cpp .cpp-vsep{width:1px;height:24px;background:var(--cpp-line)}.cpp .cpp-pager{margin-left:auto;display:flex;gap:6px}.cpp .cpp-pager button{display:grid;place-items:center;width:34px;height:34px;border-radius:6px}.cpp .cpp-pager button:hover:not(:disabled){background:var(--cpp-soft)}.cpp .cpp-pager button:disabled{opacity:.35;cursor:default}.cpp .cpp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.cpp .cpp-card{display:grid;gap:18px;padding:22px 20px 20px;border:1px solid var(--cpp-line);border-radius:12px;text-align:left;transition:border-color .15s ease,box-shadow .15s ease}.cpp .cpp-card:hover{border-color:#D3D6DB;box-shadow:0 8px 20px -12px rgba(17,24,39,.25)}.cpp .cpp-card-t{display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:500}.cpp .cpp-card-t span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.cpp .cpp-card-m{display:flex;align-items:center;gap:12px;font-size:12.5px;line-height:1.5}.cpp .cpp-card-m b{font-weight:600}.cpp .cpp-card-n{font-size:12.5px;color:var(--cpp-muted)}.cpp .cpp-rhead{display:flex;align-items:center;gap:10px;margin-bottom:18px}.cpp .cpp-back{display:grid;place-items:center;width:36px;height:36px;margin-left:-8px;border-radius:50%}.cpp .cpp-back:hover{background:var(--cpp-soft)}.cpp .cpp-rtitle{font-size:27px;font-weight:600;letter-spacing:-.01em}.cpp .cpp-rgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:start}.cpp .cpp-assist{padding:20px 24px 22px;border:3px solid var(--cpp-assist);border-radius:14px}.cpp .cpp-ah{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:600}.cpp .cpp-mark{width:18px;height:20px;border-radius:5px;background:var(--cpp-brand)}.cpp .cpp-ans{margin-top:10px;font-size:14.5px;line-height:1.65;color:var(--cpp-ink)}.cpp .cpp-ans-i{font-weight:500}.cpp .cpp-ans-l{display:grid;gap:10px;margin-top:12px!important;list-style:none;counter-reset:cpp}.cpp .cpp-ans-l li{position:relative;padding-left:24px;animation:cpp-in .25s ease both}.cpp .cpp-ans-l li::before{counter-increment:cpp;content:counter(cpp) ".";position:absolute;left:0;top:0;font-weight:600}.cpp .cpp-cite{display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-left:4px;padding:2px 8px;border-radius:6px;background:#FDECEE;color:#B3121D;font-size:12px;font-weight:600;line-height:1.5;vertical-align:1px;animation:cpp-in .3s ease both}.cpp .cpp-cite:hover{background:#FAD6DA}.cpp .cpp-cite span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpp .cpp-think{display:flex;align-items:center;gap:10px;color:var(--cpp-muted);font-size:14px}.cpp .cpp-think i{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:#B9A3D8;animation:cpp-dot 1s ease-in-out infinite}.cpp .cpp-think i:nth-child(2){animation-delay:.15s}.cpp .cpp-think i:nth-child(3){animation-delay:.3s}.cpp .cpp-rel{margin:28px 0 4px!important;font-size:14px;font-weight:600}.cpp .cpp-hit{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 14px;padding:16px 0 14px;border-bottom:1px solid var(--cpp-line);animation:cpp-in .35s ease both;animation-delay:calc(var(--i,0) * 110ms)}.cpp .cpp-hit-ic{padding-top:3px;color:var(--cpp-muted)}.cpp .cpp-hit-t{font-size:16px;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.cpp .cpp-hit-t:hover{color:var(--cpp-red)}.cpp .cpp-hit-m{margin-top:4px!important;font-size:12.5px;color:var(--cpp-muted)}.cpp .cpp-hit-p{margin-top:12px!important;font-size:12.5px;color:var(--cpp-muted)}.cpp .cpp-hit-s{margin-top:4px!important;max-width:70ch;font-size:14px;line-height:1.6;color:var(--cpp-text)}.cpp .cpp-sn{font-weight:600;color:var(--cpp-ink);margin-right:4px}.cpp .cpp-mk{background:#FFF1C2;color:inherit;padding:0 2px;border-radius:2px}.cpp .cpp-more{display:grid;gap:8px;margin-top:8px}.cpp .cpp-smore{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;font-size:13.5px;font-weight:500}.cpp .cpp-smore::after{content:"";flex:1;height:1px;background:var(--cpp-line)}.cpp .cpp-smore svg{transition:transform .2s ease}.cpp .cpp-smore[aria-expanded="true"] svg{transform:rotate(180deg)}.cpp .cpp-aside{position:sticky;top:0;font-size:14px}.cpp .cpp-fh{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--cpp-line);font-size:17px}.cpp .cpp-clear{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:36px;margin:16px 0 4px;border:1px solid var(--cpp-ink);border-radius:6px;font-size:14px;font-weight:500}.cpp .cpp-clear:hover{background:var(--cpp-soft)}.cpp .cpp-acc{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 0;border-bottom:1px solid var(--cpp-line);font-size:15.5px;font-weight:500;text-align:left}.cpp .cpp-acc svg{transition:transform .2s ease}.cpp .cpp-acc[aria-expanded="true"] svg{transform:rotate(180deg)}.cpp .cpp-opts{display:grid;gap:8px;padding:12px 0 14px;border-bottom:1px solid var(--cpp-line)}.cpp .cpp-opt{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}.cpp .cpp-opt input{width:16px;height:16px;accent-color:#7B2CBF}.cpp .cpp-opt em{margin-left:auto;font-style:normal;color:var(--cpp-muted);font-size:12.5px}.cpp .cpp-since{display:block;margin-top:18px;font-size:12.5px;font-weight:500}.cpp .cpp-aside .cpp-date{display:block;width:100%;height:42px;margin-top:8px;padding:0 12px;border:1px solid #9AA0A8;border-radius:6px;background:#fff;font-size:14px}.cpp .cpp-none{padding:18px 0;color:var(--cpp-muted);font-size:14px}.cpp .cpp-modal{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(23,26,33,.4);animation:cpp-fade .2s ease both}.cpp .cpp-doc{display:flex;flex-direction:column;width:min(680px,100%);max-height:100%;border-radius:12px;background:#fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);animation:cpp-in .25s ease both}.cpp .cpp-doc-h{display:flex;align-items:flex-start;gap:14px;padding:20px 20px 16px 24px;border-bottom:1px solid var(--cpp-line)}.cpp .cpp-doc-ic{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:8px;background:var(--cpp-soft)}.cpp .cpp-doc-hd{flex:1;min-width:0}.cpp .cpp-doc-t{font-size:18px;font-weight:600}.cpp .cpp-doc-m{margin-top:3px!important;font-size:12.5px;color:var(--cpp-muted)}.cpp .cpp-x{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%}.cpp .cpp-x:hover{background:var(--cpp-soft)}.cpp .cpp-doc-b{position:relative;overflow-y:auto;padding:8px 24px 24px}.cpp .cpp-sec{position:relative;padding:14px 16px;margin:6px -16px 0;border-radius:8px}.cpp .cpp-sec.is-cited{background:#FFF8E3;box-shadow:inset 3px 0 0 var(--cpp-red)}.cpp .cpp-sec-h{font-size:14.5px;font-weight:600}.cpp .cpp-sec-t{margin-top:4px!important;font-size:14px;line-height:1.6;color:var(--cpp-text)}.cpp .cpp-sec-p{margin-top:6px!important;font-size:12px;color:var(--cpp-muted)}.cpp .cpp-sec-c{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:5px;background:#FDECEE;color:#B3121D;font-size:11.5px;font-weight:600}.cpp .cpp-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+@keyframes cpp-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cpp-fade{from{opacity:0}to{opacity:1}}
+@keyframes cpp-blink{50%{opacity:0}}
+@keyframes cpp-dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes cpp-shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (max-width:900px){.cpp .cpp-rgrid{grid-template-columns:minmax(0,1fr)}.cpp .cpp-aside{display:none}.cpp .cpp-line{flex-wrap:wrap;gap:6px 22px}.cpp .cpp-search{flex-basis:100%}
+}
+@media (max-width:640px){.cpp .cpp-win{height:680px}.cpp .cpp-top{padding:0 16px}.cpp .cpp-page{padding:18px 16px 32px}.cpp .cpp-h1{font-size:24px}.cpp .cpp-tab{padding:0 12px}.cpp .cpp-tool[data-tool="grid"]{display:none}.cpp .cpp-tools{gap:20px}.cpp .cpp-sugg{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.cpp .cpp-sugg::-webkit-scrollbar{display:none}.cpp .cpp-table th,.cpp .cpp-table td{padding:0 10px}.cpp .cpp-table th:first-child{width:62%}.cpp .cpp-table td{font-size:13.5px;height:auto;padding-top:11px;padding-bottom:11px}.cpp .cpp-dl{font-size:13.5px}.cpp .cpp-rtitle{font-size:22px}.cpp .cpp-assist{padding:16px 16px 18px}.cpp .cpp-ans{font-size:14px}.cpp .cpp-modal{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){.cpp *,.cpp *::before,.cpp *::after{animation:none!important;transition:none!important}
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  var ORG = 'Demo organization';
+
+  /* Fictieve beleidsdocumenten: [id, titel, type, categorie, taal, uploaddatum, secties[nummer, kop, pagina, tekst, te markeren woorden]] */
+  var DOCS = [
+    ['abp', 'Anti-Bribery Policy', 'Policies', 'Corporate', 'English', '04/30/2024', [
+      ['1', 'Purpose', 1, ORG + ' does not tolerate bribery in any form. This policy applies to all employees, contractors and third parties acting on our behalf.'],
+      ['3.1', 'Prohibited conduct', 3, 'You may not offer, promise, give, request or accept anything of value to improperly influence a business decision, or to obtain or retain business.', 'anything of value'],
+      ['4.1', 'Promotional items', 6, 'Low-value promotional items, such as branded pens or notebooks worth less than €50, may be given to business partners if they are recorded in the gift register.', 'worth less than €50'],
+      ['4.3', 'Hospitality', 6, 'Reasonable business hospitality is allowed when it is proportionate, infrequent and transparent. No hospitality may be offered or accepted during an active tender.', 'during an active tender'],
+      ['6.2', 'Third parties', 9, 'The use of a business partner or other third party to make, promise or offer a gift or anything of value on our behalf is prohibited.', 'third party']]],
+    ['ghg', 'Gift & Hospitality Guidelines', 'Guidelines', 'Corporate', 'English', '05/03/2024', [
+      ['2.3', 'Receiving gifts', 3, 'You may accept unsolicited gifts worth up to €50, no more than once a year from the same business relation. Gifts above €50 must be politely declined or handed over to Compliance.', 'worth up to €50'],
+      ['2.4', 'Invitations and events', 3, 'Invitations to meals, events or conferences need prior approval from your manager when their value exceeds €50 or when travel or an overnight stay is included.', 'prior approval from your manager'],
+      ['3.2.6', 'Gifts to decision makers', 5, 'Gifts shall not be given or promised to persons involved in, or having approval authority over, vendor selection, purchasing decisions or contract negotiations without prior written approval.', 'prior written approval'],
+      ['3.2.7', 'Cash and cash equivalents', 5, 'Gifts in the form of cash or a cash equivalent, such as gift cards, vouchers or prepaid cards, are prohibited regardless of the amount.', 'gift cards'],
+      ['4.1', 'Gift register', 7, 'Record every gift or hospitality worth more than €25, given or received, in the gift register within five working days.', 'gift register']]],
+    ['scc', 'Supplier Code of Conduct', 'Codes', 'Procurement', 'English', '05/06/2024', [
+      ['2.1', 'Scope', 2, 'This code applies to all suppliers, subcontractors and their employees who deliver goods or services to ' + ORG + '.'],
+      ['5.2', 'Gifts and hospitality', 4, 'Suppliers must not offer gifts, hospitality or other benefits to our employees that could influence, or appear to influence, business decisions.', 'gifts, hospitality or other benefits']]],
+    ['coi', 'Conflict of Interest Policy', 'Policies', 'Corporate', 'English', '09/02/2025', [
+      ['2.1', 'Reporting side activities', 2, 'Report paid or unpaid side activities to your manager and Compliance before you start them. Approval is recorded in the HR portal.', 'before you start them'],
+      ['2.3', 'Restrictions', 3, 'Side activities for suppliers, clients or competitors of ' + ORG + ' are not allowed without written approval from Compliance.', 'written approval from Compliance'],
+      ['3.1', 'Personal relationships', 4, 'Report gifts or favours from people you have a personal relationship with if they are a current or potential business relation.', 'gifts or favours']]],
+    ['coc', 'Code of Conduct', 'Codes', 'Corporate', 'English', '01/15/2025', [
+      ['2.4', 'Speak up', 6, 'If you suspect a breach of the law or of our policies, speak up. You can raise concerns with your manager, the confidential advisor or through the Speak Up channel.', 'Speak Up channel'],
+      ['3.2', 'Outside interests', 9, 'Your outside interests must never conflict with your duties to ' + ORG + '. When in doubt, ask Compliance before you act.', 'ask Compliance']]],
+    ['sup', 'Speak Up Procedure', 'Procedures', 'Corporate', 'English', '11/18/2025', [
+      ['3.1', 'How to report', 2, 'Report a suspected wrongdoing through the online Speak Up channel, by phone, or in person with the confidential advisor. Online reports can be made anonymously.', 'anonymously'],
+      ['4.2', 'Protection against retaliation', 4, 'Anyone who reports a concern in good faith is protected against retaliation. Retaliation is treated as a disciplinary offence.', 'protected against retaliation'],
+      ['5.1', 'Follow-up', 5, 'You receive an acknowledgement within seven days and feedback on the follow-up within three months.', 'within seven days']]],
+    ['rwp', 'Remote Work Policy', 'Policies', 'HR', 'English', '02/10/2026', [
+      ['2.1', 'Eligibility', 2, 'Employees may work remotely up to three days a week, in agreement with their manager and depending on the needs of their team.', 'up to three days a week'],
+      ['2.3', 'Working abroad', 3, 'You may work from another country for up to 20 working days per calendar year, with prior approval from your manager and HR.', 'up to 20 working days'],
+      ['2.5', 'Longer stays', 3, 'Requests to work abroad for more than 20 working days are first assessed by HR for tax, social security and immigration implications.', 'assessed by HR'],
+      ['3.1', 'Your workplace', 4, 'Your remote workplace must let you work safely and confidentially. Do not discuss confidential matters in public spaces.', 'safely and confidentially']]],
+    ['rws', 'Remote Work Policy - Spanish', 'Policies', 'HR', 'Spanish', '02/10/2026', [
+      ['2.3', 'Trabajo en el extranjero', 3, 'Puede trabajar desde otro país hasta 20 días laborables por año natural, con la aprobación previa de su responsable y de RR. HH.'],
+      ['2.5', 'Estancias más largas', 3, 'Las solicitudes de más de 20 días laborables las evalúa primero RR. HH. por sus implicaciones fiscales, de seguridad social y de inmigración.']]],
+    ['isp', 'Information Security Policy', 'Policies', 'IT', 'English', '02/12/2026', [
+      ['5.4', 'Mobile devices', 6, 'Store company data on mobile devices only in the managed work profile. Devices must use a screen lock and the latest available updates.', 'managed work profile'],
+      ['6.2', 'Networks', 7, 'When working outside the office, always connect through the company VPN. Never use public Wi-Fi without it.', 'company VPN'],
+      ['8.1', 'Reporting incidents', 9, 'Report lost or stolen devices and suspected security incidents to the IT Service Desk immediately, 24/7. IT can lock the device and wipe company data remotely.', 'IT Service Desk immediately']]],
+    ['dpp', 'Data Protection Policy', 'Policies', 'Legal', 'English', '03/03/2026', [
+      ['4.1', 'Lawful processing', 4, 'Personal data may only be processed for a specified purpose and on a valid legal basis.', 'specified purpose'],
+      ['7.2', 'Personal data breaches', 8, 'The privacy officer assesses every incident involving personal data within 24 hours. If required, the breach is reported to the Dutch Data Protection Authority within 72 hours.', 'within 72 hours']]],
+    ['aus', 'Acceptable Use Standard', 'Standards', 'IT', 'English', '06/20/2025', [
+      ['3.1', 'Personal devices', 3, 'You may use a personal phone for work email and chat after enrolling it in the company device management app. IT can only see and wipe the work profile, never your personal data.', 'personal phone'],
+      ['4.3', 'Lost devices', 5, 'Report a lost or stolen device with company data within one hour of discovery.', 'within one hour']]],
+    ['pto', 'Leave & PTO Policy', 'Policies', 'HR', 'English', '05/03/2024', [
+      ['2.4', 'Requesting leave', 3, 'Request leave of more than five consecutive days at least four weeks in advance through the HR portal.', 'four weeks in advance'],
+      ['3.1', 'Carrying over statutory leave', 4, 'Unused statutory leave carries over to the next calendar year automatically, but expires on July 1 of that year.', 'expires on July 1'],
+      ['3.2', 'Extra-statutory leave', 4, 'Unused extra-statutory leave remains valid for five years after the end of the year in which it was accrued.', 'five years']]],
+    ['etp', 'Expense & Travel Policy', 'Policies', 'Finance', 'English', '01/08/2026', [
+      ['4.2', 'Taxis', 4, 'Taxi costs are reimbursed when you travel after 22:00, carry heavy equipment, or when public transport is not reasonably available.', 'after 22:00'],
+      ['5.1', 'Meals', 5, 'During business travel, meals are reimbursed up to €15 for lunch and €35 for dinner, drinks included.', '€35 for dinner'],
+      ['6.1', 'Submitting expenses', 6, 'Submit expenses with a receipt through the expense tool within 30 days. Claims older than 90 days are not reimbursed.', 'within 30 days']]],
+    ['sms', 'Corporate Social Media Standards', 'Standards', 'Communications', 'English', '05/06/2024', [
+      ['2.1', 'Sharing company news', 2, 'You may share company news once it has been published on our official channels. Make clear you are speaking on your own behalf.', 'published on our official channels'],
+      ['2.3', 'Clients and projects', 3, 'Do not mention client names, prices, project details or other confidential information without approval from Communications.', 'client names'],
+      ['2.5', 'Photos', 3, 'Do not post photos that show screens, documents, whiteboards or access badges.', 'photos']]],
+    ['cim', 'Confidential Information Management', 'Standards', 'Legal', 'English', '03/18/2026', [
+      ['3.2', 'Confidential information', 4, 'Information classified as Confidential may only be shared with people who need it for their work, and never on social media or other public platforms.', 'need it for their work'],
+      ['4.1', 'Clean desk', 5, 'Lock your screen when you leave your workplace and never leave confidential documents unattended.', 'Lock your screen']]],
+    ['nhc', 'Complete New Hire Checklist', 'Procedures', 'HR', 'English', '05/06/2024', [
+      ['1', 'First week', 1, 'Collect your laptop and access badge, complete the security awareness training and read the Code of Conduct.', 'first week'],
+      ['2', 'First month', 2, 'Complete the privacy and anti-bribery e-learnings and plan an onboarding review with your manager.', 'onboarding review']]],
+    ['erp', 'Emergency Response Procedure', 'Procedures', 'Facilities', 'English', '05/05/2025', [
+      ['2.1', 'Evacuation', 2, 'When the evacuation alarm sounds, leave the building by the nearest emergency exit and go to the assembly point. Do not use the lifts.', 'nearest emergency exit'],
+      ['2.3', 'Emergency response officers', 3, 'Always follow the instructions of the emergency response officers (BHV).', 'emergency response officers']]],
+    ['rrs', 'Records Retention Standard', 'Standards', 'Legal', 'English', '07/01/2025', [
+      ['3.1', 'Retention periods', 3, 'Financial records are kept for seven years. HR records are deleted two years after employment ends, unless a longer legal term applies.', 'seven years']]],
+    ['hsg', 'Workplace Health & Safety Guidelines', 'Guidelines', 'Facilities', 'English', '08/26/2025', [
+      ['2.2', 'Home workplace', 2, 'Set up your home workplace ergonomically. You can order a desk chair and monitor through the HR portal.', 'desk chair and monitor'],
+      ['3.1', 'Reporting accidents', 4, 'Report accidents and near misses to Facilities within 24 hours.', 'within 24 hours']]]
+  ];
+
+  /* Vragen die de demo begrijpt. core: minstens één nodig; need: idem indien aanwezig; boost en strong verhogen de score, neg verlaagt hem.
+     Een woord met $ moet exact overeenkomen, een woord met spatie is een woordgroep, anders telt het begin van een woord. */
+  var INTENTS = [
+    { id: 'gift_cash',
+      core: ['cadeaubon', 'cadeaukaart', 'giftcard', 'gift card', 'gift voucher', 'voucher', 'waardebon', 'tegoedbon', 'vvv$', 'cash$', 'contant', 'geld$', 'prepaid'],
+      boost: ['geven', 'geef', 'aanbied', 'schenk', 'sturen', 'give', 'giving', 'send', 'offer', 'leverancier', 'vendor', 'supplier', 'klant', 'client', 'relatie', 'euro$', 'dollar', '100$'],
+      neg: ['aannem', 'accepteer', 'accepter', 'accept', 'ontvang', 'receiv', 'krijg', 'kreeg', 'gekregen', 'betaal', 'betalen', 'pay$', 'paying', 'payment', 'factuur', 'invoice', 'declar', 'expense', 'salaris', 'salary'],
+      rel: [['scc', '5.2']],
+      nl: { i: 'Nee. Contant geld en cadeaubonnen zijn als geschenk aan leveranciers niet toegestaan, ongeacht het bedrag.', p: [
+        ['Cadeaubonnen, vouchers en prepaidkaarten gelden als equivalent van contant geld, en geschenken in contanten of een equivalent daarvan zijn altijd verboden.', 'ghg', '3.2.7'],
+        ['Voor geschenken aan iemand die betrokken is bij leveranciersselectie, inkoopbeslissingen of contractonderhandelingen is vooraf schriftelijke goedkeuring nodig.', 'ghg', '3.2.6'],
+        ['Wat wel mag: kleine relatiegeschenken onder de €50, mits je ze registreert in het geschenkenregister.', 'abp', '4.1']] },
+      en: { i: 'No. Cash and gift cards are not allowed as gifts to vendors, whatever the amount.', p: [
+        ['Gift cards, vouchers and prepaid cards count as cash equivalents, and gifts in cash or a cash equivalent are always prohibited.', 'ghg', '3.2.7'],
+        ['Gifts to anyone involved in vendor selection, purchasing decisions or contract negotiations need prior written approval.', 'ghg', '3.2.6'],
+        ['What is allowed: small promotional items worth less than €50, as long as you record them in the gift register.', 'abp', '4.1']] } },
+    { id: 'gift_give',
+      core: ['cadeau', 'kado', 'geschenk', 'relatiegeschenk', 'gift$', 'gifts$', 'present', 'kerstpakket', 'fles wijn', 'wijn$', 'bloemen', 'attentie', 'bedankje', 'souvenir', 'goodie'],
+      boost: ['geven', 'geef', 'give', 'giving', 'sturen', 'stuur', 'send', 'schenk', 'aanbied', 'offer', 'leverancier', 'vendor', 'supplier', 'klant', 'client', 'relatie', 'kerst', 'christmas', 'bedank', 'thank'],
+      neg: ['aannem', 'accept', 'ontvang', 'receiv', 'krijg', 'kreeg', 'gekregen', 'cadeaubon', 'cadeaukaart', 'giftcard', 'gift card', 'voucher', 'waardebon', 'tegoedbon', 'cash$', 'contant'],
+      rel: [['scc', '5.2']],
+      nl: { i: 'Ja, maar alleen kleine geschenken, geen geld of cadeaubonnen, en nooit zonder goedkeuring aan iemand die over een inkoop beslist.', p: [
+        ['Relatiegeschenken onder de €50 mogen, mits je ze registreert in het geschenkenregister.', 'abp', '4.1'],
+        ['Voor geschenken aan mensen die betrokken zijn bij leveranciersselectie, inkoopbeslissingen of contractonderhandelingen is vooraf schriftelijke goedkeuring nodig.', 'ghg', '3.2.6'],
+        ['Contant geld en equivalenten zoals cadeaubonnen zijn nooit toegestaan, ongeacht het bedrag.', 'ghg', '3.2.7']] },
+      en: { i: 'Yes, but only small gifts, no cash or gift cards, and never to people who decide on a purchase without approval.', p: [
+        ['Promotional items worth less than €50 are allowed, as long as you record them in the gift register.', 'abp', '4.1'],
+        ['Gifts to people involved in vendor selection, purchasing decisions or contract negotiations need prior written approval.', 'ghg', '3.2.6'],
+        ['Cash and cash equivalents, such as gift cards, are never allowed, whatever the amount.', 'ghg', '3.2.7']] } },
+    { id: 'gift_receive',
+      core: ['cadeau', 'kado', 'geschenk', 'gift', 'cadeaubon', 'voucher', 'kerstpakket', 'fles wijn', 'wijn$', 'uitnodig', 'uitgenodigd', 'nodigt', 'invit', 'ticket', 'kaartje', 'concert', 'wedstrijd', 'voetbal', 'diner$', 'dinner', 'etentje', 'lunch', 'event', 'evenement', 'congres', 'conference', 'hospitality', 'gastvrijheid'],
+      strong: ['aannem', 'accepteer', 'accepter', 'accept', 'ontvang', 'receiv', 'krijg', 'kreeg', 'gekregen', 'aangeboden', 'offered', 'uitgenodigd', 'nodigt', 'invited', 'houden', 'keep'],
+      boost: ['leverancier', 'vendor', 'supplier', 'klant', 'client', 'relatie', 'zakelijk', 'business'],
+      neg: ['geven', 'geef', 'give', 'giving', 'schenk', 'sturen', 'send', 'declar', 'expense', 'reimburs', 'vergoed'],
+      rel: [['coi', '3.1']],
+      nl: { i: 'Ja, je mag bescheiden geschenken en uitnodigingen aannemen, binnen duidelijke grenzen.', p: [
+        ['Ongevraagde geschenken tot €50 mogen, maximaal één keer per jaar van dezelfde zakelijke relatie. Alles boven de €50 sla je beleefd af.', 'ghg', '2.3'],
+        ['Voor een uitnodiging voor een diner of evenement van meer dan €50, of met reis of overnachting, heb je eerst goedkeuring van je manager nodig.', 'ghg', '2.4'],
+        ['Tijdens een lopende aanbesteding neem je geen enkele vorm van gastvrijheid aan.', 'abp', '4.3'],
+        ['Registreer alles boven de €25 binnen vijf werkdagen in het geschenkenregister.', 'ghg', '4.1']] },
+      en: { i: 'Yes, you may accept modest gifts and invitations, within clear limits.', p: [
+        ['Unsolicited gifts worth up to €50 are fine, no more than once a year from the same business relation. Politely decline anything above €50.', 'ghg', '2.3'],
+        ['An invitation to a meal or event worth more than €50, or one that includes travel or an overnight stay, needs your manager’s approval first.', 'ghg', '2.4'],
+        ['During an active tender, you don’t accept any hospitality at all.', 'abp', '4.3'],
+        ['Record anything worth more than €25 in the gift register within five working days.', 'ghg', '4.1']] } },
+    { id: 'bribery',
+      core: ['omkoping', 'omkopen', 'smeergeld', 'steekpenning', 'bribe', 'bribery', 'kickback', 'corrupt'],
+      boost: ['beleid', 'policy', 'regels', 'rules', 'wat', 'what'],
+      neg: ['meld', 'report', 'vermoed', 'suspect'],
+      rel: [['scc', '5.2']],
+      nl: { i: 'Omkoping is in elke vorm verboden, ook als het via een derde partij loopt.', p: [
+        ['Je mag niets van waarde aanbieden, beloven, geven, vragen of aannemen om een zakelijke beslissing oneigenlijk te beïnvloeden.', 'abp', '3.1'],
+        ['Dat geldt ook als een zakenpartner of andere derde partij namens jou iets aanbiedt.', 'abp', '6.2'],
+        ['Twijfel je over een situatie? Meld het via het Speak Up-kanaal.', 'coc', '2.4']] },
+      en: { i: 'Bribery is prohibited in any form, including through a third party.', p: [
+        ['You may not offer, promise, give, request or accept anything of value to improperly influence a business decision.', 'abp', '3.1'],
+        ['This also applies when a business partner or other third party offers something on your behalf.', 'abp', '6.2'],
+        ['In doubt about a situation? Raise it through the Speak Up channel.', 'coc', '2.4']] } },
+    { id: 'remote_abroad',
+      core: ['buitenland', 'abroad', 'spanje', 'spain', 'portugal', 'itali', 'frankrijk', 'france', 'duitsland', 'germany', 'belgie', 'belgium', 'engeland', 'england', 'griekenland', 'greece', 'thailand', 'bali$', 'amerika', 'america', 'ander land', 'another country', 'other country', 'overseas', 'workation', 'digital nomad', 'vakantieadres'],
+      need: ['werk', 'work', 'remote', 'thuiswerk', 'workation', 'nomad', 'kantoor', 'office', 'laptop', 'baan', 'job'],
+      boost: ['maand', 'month', 'week', 'dagen', 'days'],
+      rel: [['rws', '2.3']],
+      nl: { i: 'Ja, maximaal 20 werkdagen per kalenderjaar, met goedkeuring.', p: [
+        ['Je mag maximaal 20 werkdagen per kalenderjaar vanuit een ander land werken, na goedkeuring van je manager en HR.', 'rwp', '2.3'],
+        ['Een langer verblijf, zoals een volledige maand, laat HR eerst toetsen op belasting, sociale zekerheid en immigratie.', 'rwp', '2.5'],
+        ['Werk in het buitenland altijd via de bedrijfs-VPN, en nooit via openbare wifi zonder VPN.', 'isp', '6.2']] },
+      en: { i: 'Yes, for up to 20 working days per calendar year, with approval.', p: [
+        ['You can work from another country for up to 20 working days per calendar year, after approval from your manager and HR.', 'rwp', '2.3'],
+        ['Longer stays, such as a full month, are first assessed by HR for tax, social security and immigration implications.', 'rwp', '2.5'],
+        ['Abroad, always connect through the company VPN, and never use public Wi-Fi without it.', 'isp', '6.2']] } },
+    { id: 'remote_home',
+      core: ['thuiswerk', 'thuis werken', 'thuis te werken', 'vanuit huis', 'van huis uit', 'work from home', 'working from home', 'wfh$', 'remote', 'hybride', 'hybrid', 'op afstand', 'home office', 'thuiskantoor'],
+      boost: ['dagen', 'days', 'week', 'stoel', 'chair', 'monitor', 'scherm'],
+      rel: [['isp', '6.2']],
+      nl: { i: 'Ja, je kunt tot drie dagen per week op afstand werken, in overleg met je manager.', p: [
+        ['Thuiswerken kan tot drie dagen per week, afhankelijk van wat je team nodig heeft.', 'rwp', '2.1'],
+        ['Je thuiswerkplek moet veilig en vertrouwelijk werken mogelijk maken, dus bespreek geen vertrouwelijke zaken in openbare ruimtes.', 'rwp', '3.1'],
+        ['Een bureaustoel en monitor voor thuis bestel je via het HR-portaal.', 'hsg', '2.2']] },
+      en: { i: 'Yes, you can work remotely up to three days a week, in agreement with your manager.', p: [
+        ['Remote work is possible up to three days a week, depending on what your team needs.', 'rwp', '2.1'],
+        ['Your remote workplace must let you work safely and confidentially, so don’t discuss confidential matters in public spaces.', 'rwp', '3.1'],
+        ['You can order a desk chair and monitor for your home workplace through the HR portal.', 'hsg', '2.2']] } },
+    { id: 'leave',
+      core: ['vakantie', 'verlof', 'vrije dag', 'vrij nemen', 'vrij vragen', 'snipperdag', 'pto$', 'vacation', 'holiday', 'leave$', 'days off', 'day off', 'time off', 'annual leave'],
+      boost: ['dagen', 'days', 'aanvragen', 'aanvraag', 'request', 'opnemen', 'take'],
+      alt: { kw: ['meenemen', 'overzet', 'doorschuiv', 'overhevel', 'verval', 'verlop', 'volgend jaar', 'volgende jaar', 'next year', 'carry', 'expire', 'roll over', 'rollover'],
+        nl: { i: 'Niet-opgenomen wettelijke vakantiedagen neem je automatisch mee, maar ze vervallen op 1 juli van het jaar erna.', p: [
+          ['Wettelijke vakantiedagen die je niet hebt opgenomen, schuiven door naar het volgende kalenderjaar en vervallen op 1 juli van dat jaar.', 'pto', '3.1'],
+          ['Bovenwettelijke vakantiedagen blijven vijf jaar geldig na het jaar waarin je ze hebt opgebouwd.', 'pto', '3.2'],
+          ['Plan je een langere vakantie? Vraag verlof van meer dan vijf dagen minstens vier weken vooraf aan via het HR-portaal.', 'pto', '2.4']] },
+        en: { i: 'Unused statutory leave carries over automatically, but it expires on July 1 of the following year.', p: [
+          ['Statutory leave you didn’t take moves to the next calendar year and expires on July 1 of that year.', 'pto', '3.1'],
+          ['Extra-statutory leave stays valid for five years after the year in which you accrued it.', 'pto', '3.2'],
+          ['Planning a longer break? Request leave of more than five days at least four weeks in advance in the HR portal.', 'pto', '2.4']] } },
+      nl: { i: 'Vraag verlof aan via het HR-portaal. Dit zijn de belangrijkste regels.', p: [
+        ['Verlof van meer dan vijf aaneengesloten dagen vraag je minstens vier weken vooraf aan via het HR-portaal.', 'pto', '2.4'],
+        ['Niet-opgenomen wettelijke vakantiedagen schuiven door naar het volgende jaar en vervallen op 1 juli van dat jaar.', 'pto', '3.1'],
+        ['Bovenwettelijke vakantiedagen blijven vijf jaar geldig.', 'pto', '3.2']] },
+      en: { i: 'Request leave through the HR portal. These are the main rules.', p: [
+        ['Request leave of more than five consecutive days at least four weeks in advance through the HR portal.', 'pto', '2.4'],
+        ['Unused statutory leave moves to the next year and expires on July 1 of that year.', 'pto', '3.1'],
+        ['Extra-statutory leave stays valid for five years.', 'pto', '3.2']] } },
+    { id: 'speak_up',
+      core: ['fraude', 'fraud', 'misstand', 'wrongdoing', 'misconduct', 'integriteit', 'integrity', 'klokkenluid', 'whistleblow', 'speak up', 'corruptie', 'corruption', 'intimidatie', 'harassment', 'ongewenst gedrag', 'schending', 'overtreding', 'violation'],
+      boost: ['meld', 'report', 'vermoed', 'suspect', 'anoniem', 'anonym', 'collega', 'colleague', 'omkoping', 'bribery'],
+      rel: [['coc', '2.4']],
+      nl: { i: 'Meld het via het Speak Up-kanaal. Dat kan anoniem, en je bent beschermd tegen represailles.', p: [
+        ['Gebruik het online Speak Up-kanaal, bel, of spreek de vertrouwenspersoon persoonlijk. Online melden kan anoniem.', 'sup', '3.1'],
+        ['Meld je te goeder trouw, dan ben je beschermd tegen represailles. Represailles gelden als disciplinaire overtreding.', 'sup', '4.2'],
+        ['Je krijgt binnen zeven dagen een ontvangstbevestiging en binnen drie maanden terugkoppeling over de opvolging.', 'sup', '5.1']] },
+      en: { i: 'Report it through the Speak Up channel. You can do so anonymously, and you’re protected against retaliation.', p: [
+        ['Use the online Speak Up channel, call, or talk to the confidential advisor in person. Online reports can be anonymous.', 'sup', '3.1'],
+        ['If you report in good faith, you’re protected against retaliation, and retaliation is treated as a disciplinary offence.', 'sup', '4.2'],
+        ['You get an acknowledgement within seven days and feedback on the follow-up within three months.', 'sup', '5.1']] } },
+    { id: 'social_media',
+      core: ['linkedin', 'instagram', 'facebook', 'twitter', 'tiktok', 'social media', 'sociale media', 'socials', 'youtube', 'blog'],
+      boost: ['post', 'delen', 'deel', 'share', 'project', 'klant', 'client', 'foto', 'photo', 'nieuws', 'news', 'bericht'],
+      rel: [['cim', '3.2']],
+      nl: { i: 'Ja, je mag bedrijfsnieuws delen zodra het openbaar is, maar laat vertrouwelijke details weg.', p: [
+        ['Deel nieuws pas nadat het op de officiële kanalen is gepubliceerd, en maak duidelijk dat je op persoonlijke titel spreekt.', 'sms', '2.1'],
+        ['Noem geen klantnamen, prijzen of projectdetails zonder akkoord van Communicatie.', 'sms', '2.3'],
+        ['Post geen foto’s waarop schermen, documenten, whiteboards of toegangspassen te zien zijn.', 'sms', '2.5']] },
+      en: { i: 'Yes, you can share company news once it’s public, but leave out confidential details.', p: [
+        ['Share news only after it has been published on official company channels, and make clear you’re speaking for yourself.', 'sms', '2.1'],
+        ['Don’t mention client names, prices or project details without approval from Communications.', 'sms', '2.3'],
+        ['Don’t post photos that show screens, documents, whiteboards or access badges.', 'sms', '2.5']] } },
+    { id: 'lost_device',
+      core: ['kwijt', 'verloren', 'verlies', 'gestolen', 'diefstal', 'lost$', 'stolen', 'missing', 'datalek', 'data breach', 'gehackt', 'hacked', 'phishing', 'malware', 'ransomware', 'beveiligingsincident', 'security incident'],
+      boost: ['laptop', 'telefoon', 'phone', 'mobiel', 'tablet', 'ipad', 'usb', 'pas$', 'badge', 'apparaat', 'device', 'meld', 'report'],
+      alt: { kw: ['phishing', 'gehackt', 'hacked', 'malware', 'ransomware', 'datalek', 'data breach', 'beveiligingsincident', 'security incident', 'verdacht', 'suspicious'],
+        nl: { i: 'Meld een vermoedelijk beveiligingsincident direct bij de IT Service Desk, ook buiten kantoortijden.', p: [
+          ['Vermoedelijke beveiligingsincidenten meld je meteen bij de IT Service Desk, die 24/7 bereikbaar is.', 'isp', '8.1'],
+          ['Zijn er mogelijk persoonsgegevens bij betrokken? Dan beoordeelt de privacy officer het incident binnen 24 uur en meldt het zo nodig binnen 72 uur bij de Autoriteit Persoonsgegevens.', 'dpp', '7.2']] },
+        en: { i: 'Report a suspected security incident to the IT Service Desk right away, also outside office hours.', p: [
+          ['Report suspected security incidents to the IT Service Desk immediately. It’s available 24/7.', 'isp', '8.1'],
+          ['If personal data may be involved, the privacy officer assesses the incident within 24 hours and reports it to the Dutch Data Protection Authority within 72 hours if required.', 'dpp', '7.2']] } },
+      nl: { i: 'Meld het meteen bij de IT Service Desk. IT kan het apparaat op afstand vergrendelen en bedrijfsgegevens wissen.', p: [
+        ['Meld verlies of diefstal direct bij de IT Service Desk, die 24/7 bereikbaar is, zodat IT het apparaat kan vergrendelen en bedrijfsgegevens kan wissen.', 'isp', '8.1'],
+        ['Doe dat binnen een uur nadat je het verlies hebt ontdekt.', 'aus', '4.3'],
+        ['Kunnen er persoonsgegevens bij betrokken zijn? Dan beoordeelt de privacy officer het incident binnen 24 uur en meldt het zo nodig binnen 72 uur bij de Autoriteit Persoonsgegevens.', 'dpp', '7.2']] },
+      en: { i: 'Report it to the IT Service Desk right away. IT can lock the device and wipe company data remotely.', p: [
+        ['Report a lost or stolen device to the IT Service Desk immediately, 24/7, so IT can lock it and wipe company data.', 'isp', '8.1'],
+        ['Do this within one hour of discovering the loss.', 'aus', '4.3'],
+        ['If personal data may be involved, the privacy officer assesses the incident within 24 hours and reports it to the Dutch Data Protection Authority within 72 hours if required.', 'dpp', '7.2']] } },
+    { id: 'expenses',
+      core: ['declar', 'onkosten', 'vergoed', 'expense', 'reimburs', 'taxi', 'uber$', 'bonnetje', 'receipt', 'reiskosten', 'kilometervergoeding', 'mileage', 'parkeerkosten', 'parking', 'hotel', 'zakenreis', 'business trip', 'maaltijd', 'meal', 'diner$', 'dinner'],
+      boost: ['kosten', 'cost', 'claim', 'terug', 'betaal', 'pay', 'lunch', 'trein', 'train', 'reis', 'travel'],
+      nl: { i: 'Ja, taxi’s en maaltijden tijdens zakenreizen worden vergoed, binnen deze grenzen.', p: [
+        ['Een taxi wordt vergoed als je na 22.00 uur reist, zware apparatuur meeneemt of als het openbaar vervoer redelijkerwijs geen optie is.', 'etp', '4.2'],
+        ['Maaltijden tijdens zakenreizen worden vergoed tot €15 voor de lunch en €35 voor het diner, inclusief drankjes.', 'etp', '5.1'],
+        ['Dien je declaratie met bonnetje binnen 30 dagen in via de declaratietool. Declaraties ouder dan 90 dagen worden niet vergoed.', 'etp', '6.1']] },
+      en: { i: 'Yes, taxis and meals during business travel are reimbursed, within these limits.', p: [
+        ['A taxi is reimbursed when you travel after 22:00, carry heavy equipment, or when public transport isn’t reasonably available.', 'etp', '4.2'],
+        ['Meals during business travel are covered up to €15 for lunch and €35 for dinner, drinks included.', 'etp', '5.1'],
+        ['Submit your claim with the receipt through the expense tool within 30 days. Claims older than 90 days aren’t reimbursed.', 'etp', '6.1']] } },
+    { id: 'side_job',
+      core: ['bijbaan', 'bijbanen', 'nevenwerk', 'nevenfunctie', 'nevenactiviteit', 'freelanc', 'zzp', 'eigen bedrijf', 'side job', 'side activit', 'second job', 'moonlight', 'own business', 'belangenverstrengeling', 'conflict of interest', 'belangenconflict', 'aandelen', 'shares$', 'bestuursfunctie', 'board member', 'bijverdien'],
+      boost: ['ondernem', 'starten', 'start', 'werk', 'work', 'mag', 'can', 'allowed'],
+      nl: { i: 'Ja, zolang je het vooraf meldt en het niet botst met je werk.', p: [
+        ['Meld betaalde of onbetaalde nevenwerkzaamheden bij je manager en Compliance voordat je begint.', 'coi', '2.1'],
+        ['Nevenwerkzaamheden voor leveranciers, klanten of concurrenten vereisen schriftelijke goedkeuring van Compliance.', 'coi', '2.3'],
+        ['Je andere belangen mogen nooit botsen met je werk. Twijfel je, vraag het dan eerst aan Compliance.', 'coc', '3.2']] },
+      en: { i: 'Yes, as long as you report it first and it doesn’t conflict with your work.', p: [
+        ['Report paid or unpaid side activities to your manager and Compliance before you start.', 'coi', '2.1'],
+        ['Side activities for suppliers, clients or competitors need written approval from Compliance.', 'coi', '2.3'],
+        ['Your outside interests must never conflict with your duties. When in doubt, ask Compliance first.', 'coc', '3.2']] } },
+    { id: 'byod',
+      core: ['eigen telefoon', 'prive telefoon', 'privetelefoon', 'personal phone', 'own phone', 'my phone', 'mijn telefoon', 'eigen laptop', 'own laptop', 'personal laptop', 'prive laptop', 'byod$', 'eigen mobiel', 'eigen ipad', 'eigen tablet', 'mijn mobiel'],
+      boost: ['werkmail', 'mail', 'email', 'teams', 'outlook', 'chat', 'app', 'werk', 'work'],
+      neg: ['kwijt', 'verloren', 'gestolen', 'lost$', 'stolen'],
+      nl: { i: 'Ja, nadat je je telefoon hebt aangemeld in de app voor apparaatbeheer van het bedrijf.', p: [
+        ['Je mag je privételefoon gebruiken voor werkmail en chat zodra die is aangemeld in de app voor apparaatbeheer. IT ziet en wist alleen het werkprofiel, nooit je persoonlijke gegevens.', 'aus', '3.1'],
+        ['Bedrijfsgegevens blijven in het beheerde werkprofiel, en je telefoon heeft een schermvergrendeling en de nieuwste updates nodig.', 'isp', '5.4']] },
+      en: { i: 'Yes, after you enroll your phone in the company device management app.', p: [
+        ['You can use a personal phone for work email and chat once it’s enrolled in the device management app. IT can only see and wipe the work profile, never your personal data.', 'aus', '3.1'],
+        ['Company data stays in the managed work profile, and your phone needs a screen lock and the latest updates.', 'isp', '5.4']] } },
+    { id: 'onboarding',
+      core: ['onboarding', 'eerste werkdag', 'eerste week', 'eerste dag', 'first day', 'first week', 'nieuwe medewerker', 'nieuwe collega', 'nieuw in dienst', 'new hire', 'new employee', 'inwerk', 'net begonnen', 'just started'],
+      boost: ['laptop', 'pas$', 'badge', 'training', 'doen', 'do$'],
+      rel: [['coc', '2.4']],
+      nl: { i: 'In de New Hire Checklist staat wat je in je eerste weken regelt.', p: [
+        ['In je eerste week haal je je laptop en toegangspas op, volg je de security awareness-training en lees je de Code of Conduct.', 'nhc', '1'],
+        ['In je eerste maand rond je de e-learnings over privacy en anti-omkoping af en plan je een onboardinggesprek met je manager.', 'nhc', '2']] },
+      en: { i: 'Your New Hire Checklist sets out what to arrange in your first weeks.', p: [
+        ['In your first week, collect your laptop and access badge, complete the security awareness training and read the Code of Conduct.', 'nhc', '1'],
+        ['In your first month, complete the privacy and anti-bribery e-learnings and plan an onboarding review with your manager.', 'nhc', '2']] } },
+    { id: 'emergency',
+      core: ['brand$', 'brandalarm', 'ontruim', 'evacua', 'fire$', 'nooduitgang', 'noodgeval', 'emergency', 'bhv$', 'aardbeving', 'earthquake', 'verzamelplaats', 'assembly point', 'alarm$'],
+      boost: ['gebouw', 'building', 'lift', 'doen', 'do$'],
+      rel: [['hsg', '3.1']],
+      nl: { i: 'Gaat het ontruimingsalarm, verlaat het gebouw dan via de dichtstbijzijnde nooduitgang en ga naar de verzamelplaats.', p: [
+        ['Verlaat het gebouw via de dichtstbijzijnde nooduitgang, ga naar de verzamelplaats en gebruik de liften niet.', 'erp', '2.1'],
+        ['Volg altijd de aanwijzingen van de BHV’ers op.', 'erp', '2.3']] },
+      en: { i: 'When the alarm sounds, leave the building by the nearest emergency exit and go to the assembly point.', p: [
+        ['Leave by the nearest emergency exit, go to the assembly point and don’t use the lifts.', 'erp', '2.1'],
+        ['Always follow the instructions of the emergency response officers (BHV).', 'erp', '2.3']] } },
+    { id: 'data_sharing',
+      core: ['persoonsgegevens', 'klantgegevens', 'klantdata', 'avg$', 'gdpr', 'privacy', 'vertrouwelijk', 'confidential', 'wetransfer', 'dropbox', 'gmail', 'hotmail', 'prive mail', 'privemail', 'personal email', 'private email', 'chatgpt', 'ai tool'],
+      boost: ['delen', 'deel', 'share', 'sturen', 'stuur', 'send', 'mail', 'usb', 'data', 'gegevens', 'document', 'bestand', 'file', 'upload', 'plakken', 'paste'],
+      nl: { i: 'Wees voorzichtig: vertrouwelijke en persoonsgegevens blijven binnen de systemen van het bedrijf, en je deelt ze alleen met wie ze nodig heeft voor het werk.', p: [
+        ['Vertrouwelijke informatie deel je alleen met mensen die haar nodig hebben voor hun werk, en nooit op sociale media of andere openbare platforms.', 'cim', '3.2'],
+        ['Persoonsgegevens mogen alleen worden verwerkt voor een vastgesteld doel en op een geldige rechtsgrond.', 'dpp', '4.1'],
+        ['Vergrendel je scherm als je je werkplek verlaat en laat vertrouwelijke documenten nooit onbeheerd achter.', 'cim', '4.1']] },
+      en: { i: 'Be careful: confidential and personal data stay in company systems, and you only share them with people who need them for their work.', p: [
+        ['Share confidential information only with people who need it for their work, and never on social media or other public platforms.', 'cim', '3.2'],
+        ['Personal data may only be processed for a specified purpose and on a valid legal basis.', 'dpp', '4.1'],
+        ['Lock your screen when you leave your workplace and never leave confidential documents unattended.', 'cim', '4.1']] } },
+    { id: 'retention',
+      core: ['bewaartermijn', 'bewaren', 'bewaard', 'retention', 'retain', 'archiver', 'archief', 'vernietig', 'records$', 'dossier'],
+      boost: ['hoe lang', 'how long', 'facturen', 'invoices', 'administratie', 'personeel', 'hr$', 'jaar', 'years'],
+      nl: { i: 'Financiële administratie bewaar je zeven jaar, HR-dossiers verwijder je twee jaar na het einde van het dienstverband.', p: [
+        ['Financiële stukken worden zeven jaar bewaard. HR-dossiers worden twee jaar na het einde van het dienstverband verwijderd, tenzij een langere wettelijke termijn geldt.', 'rrs', '3.1'],
+        ['Persoonsgegevens mogen alleen worden verwerkt voor een vastgesteld doel en op een geldige rechtsgrond.', 'dpp', '4.1']] },
+      en: { i: 'Financial records are kept for seven years, and HR records are deleted two years after employment ends.', p: [
+        ['Financial records are kept for seven years. HR records are deleted two years after employment ends, unless a longer legal term applies.', 'rrs', '3.1'],
+        ['Personal data may only be processed for a specified purpose and on a valid legal basis.', 'dpp', '4.1']] } }
+  ];
+
+  var DEMO_Q = 'Mag ik een leverancier een cadeaubon van €100 geven?';
+  var CHIPS = [
+    'Cadeaubon van €100 voor een leverancier?',
+    'Mag ik een maand vanuit Spanje werken?',
+    'Laptop kwijt, wat nu?',
+    'Hoe meld ik anoniem fraude?'
+  ];
+  var NLW = list('ik mag een het de van voor wat hoe kan mijn je jij wij er naar met op aan als dat niet wel zijn moet mogen welke wanneer waar hoeveel bij ook nog geen maar dan om uit door die deze dit heb hebben krijg word wordt worden zo zelf mee bent ben doen moeten kun kunnen onze ons jullie waarom graag hoelang mijzelf');
+  var ENW = list('i can the to for what how my may do does should with on an are be have if when where which much many get it our you your am any there this that a me about need want allowed');
+  var STOP = list('policy policies beleid regels rules company bedrijf organisatie organization what wat how hoe can kan mag may with with have heeft hebben about over voor this deze that dat there');
+  var TYPES = ['Codes', 'Guidelines', 'Policies', 'Procedures', 'Standards'];
+
+  var DOC = {};
+  DOCS = DOCS.map(function (r) {
+    var d = { id: r[0], title: r[1], type: r[2], cat: r[3], lang: r[4], date: r[5], secs: r[6].map(function (s) { return { n: s[0], h: s[1], p: s[2], t: s[3], hl: s[4] }; }) };
+    DOC[d.id] = d;
+    return d;
+  });
+
+  var ICON = {
+    doc: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.8h6.4l3.8 3.8v10.6H5z"/><path d="M11.2 2.8v4h4M7.6 10.6h5M7.6 13.6h5"/></svg>',
+    folder: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 5.2a1 1 0 0 1 1-1h4l1.8 2h6.6a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1H3.8a1 1 0 0 1-1-1z"/></svg>',
+    hist: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10a6.4 6.4 0 1 0 1.9-4.5L3.4 7.6"/><path d="M3.4 3.8v3.8h3.8M10 6.6V10l2.4 1.6"/></svg>',
+    down: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>',
+    left: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>',
+    right: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>',
+    back: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4.5M9 5 4 10l5 5"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>',
+    x: '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg>',
+    xc: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m7.3 7.3 5.4 5.4M12.7 7.3l-5.4 5.4"/></svg>',
+    funnel: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14l-5.5 6.5V16l-3 1.5v-7z"/></svg>',
+    spark: '<svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8c.6 4.3 2.8 6.5 7.2 7.2-4.4.7-6.6 2.9-7.2 7.2-.6-4.3-2.8-6.5-7.2-7.2 4.4-.7 6.6-2.9 7.2-7.2z" fill="#9F2471"/></svg>'
+  };
+
+  function list(s) { var o = {}; s.split(' ').forEach(function (w) { o[w] = 1; }); return o; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function norm(s) {
+    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/€/g, ' euro ').replace(/\$/g, ' dollar ')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function dnum(s) { var p = s.split('/'); return Date.UTC(+p[2], +p[0] - 1, +p[1]); }
+  function daysAgo(s) { return Math.max(0, Math.round((Date.now() - dnum(s)) / 86400000)); }
+  function sec(d, n) { for (var i = 0; i < d.secs.length; i++) if (d.secs[i].n === n) return d.secs[i]; return d.secs[0]; }
+  function nw(n, L) {
+    var nl = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
+    var en = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    return (L === 'nl' ? nl : en)[n] || String(n);
+  }
+
+  /* ---------- vraag begrijpen ---------- */
+  function analyze(q) { var n = norm(q); return { n: n, toks: n ? n.split(' ') : [] }; }
+  function hit(a, kw) {
+    if (kw.indexOf(' ') >= 0) return (' ' + a.n + ' ').indexOf(' ' + kw) >= 0;
+    if (kw.charAt(kw.length - 1) === '$') return a.toks.indexOf(kw.slice(0, -1)) >= 0;
+    for (var i = 0; i < a.toks.length; i++) if (a.toks[i].indexOf(kw) === 0) return true;
+    return false;
+  }
+  function count(a, arr) { var c = 0; (arr || []).forEach(function (k) { if (hit(a, k)) c++; }); return c; }
+  function match(a) {
+    var best = null, bs = 0;
+    INTENTS.forEach(function (it) {
+      var core = count(a, it.core);
+      if (!core || (it.need && !count(a, it.need))) return;
+      var s = 3 * Math.min(core, 2) + count(a, it.boost) + 3 * count(a, it.strong) - 3 * count(a, it.neg);
+      if (s > bs) { bs = s; best = it; }
+    });
+    return bs >= 3 ? best : null;
+  }
+  function language(a) {
+    var nl = 0, en = 0;
+    a.toks.forEach(function (t) { if (NLW[t]) nl++; if (ENW[t]) en++; });
+    return en > nl ? 'en' : 'nl';
+  }
+  function answerFor(it, a, L) { return (it.alt && count(a, it.alt.kw) ? it.alt : it)[L]; }
+  function hitsFor(it, data) {
+    var order = [], first = {}, cited = {};
+    data.p.forEach(function (p) {
+      if (!first[p[1]]) { first[p[1]] = p[2]; order.push(p[1]); }
+      (cited[p[1]] = cited[p[1]] || []).push(p[2]);
+    });
+    (it.rel || []).forEach(function (r) { if (!first[r[0]]) { first[r[0]] = r[1]; order.push(r[0]); } });
+    return order.map(function (id) { return { doc: id, sec: first[id], cited: cited[id] || [] }; });
+  }
+  function looseHits(a) {
+    var words = a.toks.filter(function (t) { return t.length > 3 && !STOP[t]; });
+    if (!words.length) return [];
+    return DOCS.map(function (d) {
+      var best = null, score = 0, title = norm(d.title);
+      words.forEach(function (w) { if (title.indexOf(w) >= 0) score += 2; });
+      d.secs.forEach(function (s) {
+        var t = norm(s.h + ' ' + s.t), sc = 0;
+        words.forEach(function (w) { if (t.indexOf(w) >= 0) sc++; });
+        if (sc && (!best || sc > best.sc)) best = { s: s, sc: sc };
+      });
+      return { d: d, score: score + (best ? best.sc : 0), sec: best ? best.s.n : d.secs[0].n };
+    }).filter(function (x) { return x.score > 0; }).sort(function (x, y) { return y.score - x.score; }).slice(0, 3)
+      .map(function (x) { return { doc: x.d.id, sec: x.sec, cited: [] }; });
+  }
+  function fallback(L, found) {
+    var nl = 'Ik vind in de beleidsdocumenten van ' + ORG + ' geen duidelijk antwoord op deze vraag.' +
+      (found ? ' Deze documenten kunnen wel relevant zijn.' : ' Stel bijvoorbeeld een vraag over geschenken, thuiswerken, verlof, declaraties of het melden van een incident.');
+    var en = 'I couldn’t find a clear answer to this question in the policies of ' + ORG + '.' +
+      (found ? ' These documents may still be relevant.' : ' Try asking about gifts, remote work, leave, expenses or reporting an incident.');
+    return { i: L === 'nl' ? nl : en, p: [] };
+  }
+
+  var count_ = 0;
+  function init(root) {
+    if (root.getAttribute('data-cpp-ready')) return;
+    root.setAttribute('data-cpp-ready', '1');
+    var uid = 'cpp' + (++count_);
+    var $ = function (s) { return root.querySelector(s); };
+    var scroller = $('.cpp-scroll'), form = $('.cpp-form'), box = $('.cpp-search'), input = $('.cpp-input'), typed = $('.cpp-typed'),
+        tools = $('.cpp-tools'), sugg = $('.cpp-sugg'), vList = $('.cpp-v-list'), vIndex = $('.cpp-v-index'), vRes = $('.cpp-v-res'),
+        modal = $('.cpp-modal'), sr = $('.cpp-sr'), win = $('.cpp-win');
+    var tabs = [].slice.call(root.querySelectorAll('.cpp-tab'));
+    input.id = uid + '-q';
+    $('.cpp-label').setAttribute('for', input.id);
+    $('.cpp-doc').setAttribute('aria-labelledby', uid + '-dt');
+    $('.cpp-doc-t').id = uid + '-dt';
+    $('.cpp-doc-ic').innerHTML = ICON.doc;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var st = { view: 'list', page: 0, sort: 'name', lang: 'all', type: null, grid: false };
+    var run = 0, demo = { played: false, off: false, active: false, timer: 0 }, current = null, lastFocus = null, filt = null;
+
+    CHIPS.forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cpp-chip'; b.setAttribute('data-q', q);
+      b.innerHTML = ICON.spark + '<span>' + esc(q) + '</span>';
+      sugg.appendChild(b);
+    });
+
+    /* ---------- lijst, raster en index ---------- */
+    function docs() {
+      var arr = DOCS.filter(function (d) { return (!st.type || d.type === st.type) && (st.lang === 'all' || d.lang === st.lang); });
+      arr.sort(function (a, b) {
+        if (st.sort === 'new') return dnum(b.date) - dnum(a.date) || a.title.localeCompare(b.title);
+        if (st.sort === 'old') return dnum(a.date) - dnum(b.date) || a.title.localeCompare(b.title);
+        return a.title.localeCompare(b.title);
+      });
+      return arr;
+    }
+    function renderList() {
+      var all = docs(), per = 10, pages = Math.max(1, Math.ceil(all.length / per));
+      if (st.page > pages - 1) st.page = pages - 1;
+      var rows = all.slice(st.page * per, st.page * per + per), h = '';
+      if (st.type || st.lang !== 'all') {
+        h += '<div class="cpp-pills">';
+        if (st.type) h += '<span class="cpp-pill">Type: ' + esc(st.type) + '<button type="button" data-clear="type" aria-label="Filter op type verwijderen">' + ICON.x + '</button></span>';
+        if (st.lang !== 'all') h += '<span class="cpp-pill">Language: ' + esc(st.lang) + '<button type="button" data-clear="lang" aria-label="Filter op taal verwijderen">' + ICON.x + '</button></span>';
+        h += '</div>';
+      }
+      if (st.grid) {
+        h += '<div class="cpp-gridv">' + rows.map(function (d) {
+          return '<div class="cpp-gcard"><span class="cpp-gic">' + ICON.doc + '</span><button type="button" class="cpp-dl" data-doc="' + d.id + '">' + esc(d.title) +
+            '</button><span class="cpp-gmeta">' + d.type + ' · ' + d.date + '</span></div>';
+        }).join('') + '</div>';
+      } else {
+        h += '<table class="cpp-table"><thead><tr><th scope="col">Policy Name</th><th scope="col">Upload Date</th></tr></thead><tbody>' +
+          rows.map(function (d) {
+            return '<tr><td><button type="button" class="cpp-dl" data-doc="' + d.id + '">' + esc(d.title) + '</button></td><td>' + d.date + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+      var from = all.length ? st.page * per + 1 : 0, to = Math.min(all.length, st.page * per + per);
+      h += '<div class="cpp-foot"><span class="cpp-muted">Rows</span><span class="cpp-rows">10 ' + ICON.down + '</span><span class="cpp-vsep"></span><span>' +
+        from + '-' + to + ' of ' + all.length + '</span><span class="cpp-pager"><button type="button" data-page="-1" aria-label="Vorige pagina"' +
+        (st.page === 0 ? ' disabled' : '') + '>' + ICON.left + '</button><button type="button" data-page="1" aria-label="Volgende pagina"' +
+        (st.page >= pages - 1 ? ' disabled' : '') + '>' + ICON.right + '</button></span></div>';
+      vList.innerHTML = h;
+    }
+    function renderIndex() {
+      vIndex.innerHTML = '<div class="cpp-cards">' + TYPES.map(function (t) {
+        var ds = DOCS.filter(function (d) { return d.type === t; });
+        var last = ds.reduce(function (m, d) { return dnum(d.date) > dnum(m) ? d.date : m; }, ds[0].date);
+        return '<button type="button" class="cpp-card" data-type="' + t + '"><span class="cpp-card-t"><span class="cpp-gic">' + ICON.folder + '</span><span>' + t +
+          '</span></span><span class="cpp-card-m">' + ICON.hist + '<span><b>Last update</b><br>' + last + '</span></span><span class="cpp-card-n">' + ds.length +
+          (ds.length === 1 ? ' document' : ' documents') + '</span></button>';
+      }).join('') + '</div>';
+    }
+    function setView(v) {
+      if (v !== 'res') run++;
+      st.view = v;
+      vList.hidden = v !== 'list'; vIndex.hidden = v !== 'index'; vRes.hidden = v !== 'res';
+      tools.hidden = v !== 'list';
+      closeMenus();
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-view') === 'index' ? v === 'index' : v !== 'index';
+        t.classList.toggle('is-on', on);
+        if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      });
+      if (v === 'list') renderList();
+      if (v === 'index') renderIndex();
+      [vList, vIndex, vRes].forEach(function (el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    }
+
+    /* ---------- menu's ---------- */
+    var MENUS = {
+      sort: [['name', 'Name (A to Z)'], ['new', 'Newest first'], ['old', 'Oldest first']],
+      lang: [['all', 'All languages'], ['English', 'English'], ['Spanish', 'Spanish']]
+    };
+    function openMenu(key, btn) {
+      var m = root.querySelector('.cpp-menu[data-menu="' + key + '"]'), wasOpen = !m.hidden;
+      closeMenus();
+      if (wasOpen) return;
+      var cur = key === 'sort' ? st.sort : st.lang;
+      m.innerHTML = MENUS[key].map(function (o) {
+        return '<button type="button" role="menuitemradio" aria-checked="' + (o[0] === cur) + '" data-set="' + key + '" data-val="' + o[0] + '"><span>' + o[1] + '</span>' + ICON.check + '</button>';
+      }).join('');
+      m.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      var first = m.querySelector('[aria-checked="true"]') || m.querySelector('button');
+      if (first) first.focus();
+    }
+    function closeMenus() {
+      [].forEach.call(root.querySelectorAll('.cpp-menu'), function (m) { m.hidden = true; });
+      [].forEach.call(root.querySelectorAll('[aria-haspopup]'), function (b) { b.setAttribute('aria-expanded', 'false'); });
+    }
+
+    /* ---------- typen ---------- */
+    function syncGo() { box.classList.toggle('has-text', !!input.value.trim()); }
+    function stopTyping(clear) {
+      clearTimeout(demo.timer);
+      if (!demo.active) return;
+      demo.active = false;
+      typed.hidden = true; typed.textContent = '';
+      box.classList.remove('is-typing');
+      if (clear) input.value = '';
+      syncGo();
+    }
+    function typeQuestion(text, speed, done) {
+      stopTyping(false);
+      if (reduce) { input.value = text; syncGo(); done(); return; }
+      demo.active = true;
+      input.value = ''; syncGo();
+      box.classList.add('is-typing');
+      typed.hidden = false;
+      var i = 0;
+      (function step() {
+        if (!demo.active) return;
+        i++;
+        typed.textContent = text.slice(0, i);
+        if (i < text.length) demo.timer = setTimeout(step, speed * (0.6 + Math.random() * 0.9));
+        else demo.timer = setTimeout(function () {
+          demo.active = false;
+          typed.hidden = true; box.classList.remove('is-typing');
+          input.value = text; syncGo(); done();
+        }, 300);
+      })();
+    }
+
+    /* ---------- zoeken en antwoorden ---------- */
+    function submit(q) {
+      q = (q || '').trim();
+      if (!q) {
+        box.classList.remove('is-shake'); void box.offsetWidth; box.classList.add('is-shake');
+        input.focus();
+        return;
+      }
+      closeMenus();
+      var token = ++run, a = analyze(q), L = language(a), it = match(a);
+      setView('res');
+      run = token;
+      current = { cited: {} };
+      vRes.innerHTML = '<div class="cpp-rhead"><button type="button" class="cpp-back" aria-label="Terug naar alle beleidsdocumenten">' + ICON.back +
+        '</button><p class="cpp-rtitle">Search results</p></div><div class="cpp-rgrid"><div class="cpp-rmain"><section class="cpp-assist" aria-label="Assistant">' +
+        '<div class="cpp-ah"><span class="cpp-mark" aria-hidden="true"></span>Assistant</div><div class="cpp-ans" aria-busy="true"><div class="cpp-think">' +
+        '<span aria-hidden="true"><i></i><i></i><i></i></span>Searching ' + DOCS.length + ' policies</div></div></section><div class="cpp-hits"></div></div>' +
+        '<aside class="cpp-aside" aria-label="Filter"></aside></div>';
+      box.classList.add('is-press');
+      setTimeout(function () { box.classList.remove('is-press'); }, 400);
+      vRes.style.minHeight = scroller.clientHeight + 'px';
+      scroller.scrollTo({ top: Math.max(0, form.offsetTop - 14), behavior: reduce ? 'auto' : 'smooth' });
+      setTimeout(function () {
+        if (token !== run) return;
+        var data, hits;
+        if (it) { data = answerFor(it, a, L); hits = hitsFor(it, data); }
+        else { hits = looseHits(a); data = fallback(L, hits.length); }
+        data.p.forEach(function (p) { (current.cited[p[1]] = current.cited[p[1]] || []).push(p[2]); });
+        renderHits(hits, L);
+        stream(vRes.querySelector('.cpp-ans'), data, token, function () {
+          vRes.querySelector('.cpp-ans').removeAttribute('aria-busy');
+          sr.textContent = L === 'nl'
+            ? 'Antwoord van de assistent geladen' + (hits.length ? ', met ' + nw(hits.length, 'nl') + ' gerelateerde beleidsdocumenten.' : '.')
+            : 'Assistant answer ready' + (hits.length ? ', with ' + nw(hits.length, 'en') + ' related policies.' : '.');
+        });
+      }, reduce ? 120 : 1050);
+    }
+    function stream(el, data, token, done) {
+      el.innerHTML = '';
+      var intro = document.createElement('p');
+      intro.className = 'cpp-ans-i';
+      el.appendChild(intro);
+      var ol = null;
+      if (data.p.length) { ol = document.createElement('ol'); ol.className = 'cpp-ans-l'; el.appendChild(ol); }
+      var segs = [{ el: intro, t: data.i }];
+      data.p.forEach(function (p) { segs.push({ t: p[0], cite: p }); });
+      var k = 0;
+      (function next() {
+        if (token !== run) return;
+        if (k >= segs.length) { done(); return; }
+        var s = segs[k++];
+        if (s.cite) {
+          var li = document.createElement('li'), span = document.createElement('span');
+          li.appendChild(span); ol.appendChild(li); s.el = span; s.li = li;
+        }
+        write(s.el, s.t, token, function () {
+          if (s.cite) {
+            var d = DOC[s.cite[1]], b = document.createElement('button');
+            b.type = 'button'; b.className = 'cpp-cite';
+            b.setAttribute('data-doc', d.id); b.setAttribute('data-sec', s.cite[2]);
+            b.setAttribute('aria-label', 'Bron openen: ' + d.title + ', artikel ' + s.cite[2]);
+            b.innerHTML = ICON.doc.replace('width="18" height="18"', 'width="13" height="13"') + '<span>' + esc(d.title) + ' · ' + s.cite[2] + '</span>';
+            s.li.appendChild(document.createTextNode(' '));
+            s.li.appendChild(b);
+          }
+          setTimeout(next, reduce ? 0 : 140);
+        });
+      })();
+    }
+    function write(el, text, token, done) {
+      if (reduce) { el.textContent = text; done(); return; }
+      var parts = text.split(/(\s+)/), i = 0;
+      (function tick() {
+        if (token !== run) return;
+        for (var n = 0; n < 2 && i < parts.length; n++) el.textContent += parts[i++];
+        if (i < parts.length) setTimeout(tick, 24 + Math.random() * 30);
+        else done();
+      })();
+    }
+    function snippet(s) {
+      var t = esc(s.t);
+      if (s.hl) { var h = esc(s.hl), at = t.indexOf(h); if (at >= 0) t = t.slice(0, at) + '<mark class="cpp-mk">' + h + '</mark>' + t.slice(at + h.length); }
+      return '<span class="cpp-sn">' + s.n + '</span>' + t;
+    }
+    function renderHits(hits, L) {
+      var wrap = vRes.querySelector('.cpp-hits'), aside = vRes.querySelector('.cpp-aside');
+      if (!hits.length) { wrap.innerHTML = ''; aside.innerHTML = ''; return; }
+      wrap.innerHTML = '<p class="cpp-rel">Related policies (<span class="cpp-n">' + hits.length + '</span>)</p>' + hits.map(function (h, i) {
+        var d = DOC[h.doc], s = sec(d, h.sec);
+        var more = d.secs.filter(function (x) { return x.n !== s.n; }).sort(function (x, y) { return (h.cited.indexOf(y.n) >= 0) - (h.cited.indexOf(x.n) >= 0); }).slice(0, 2);
+        return '<article class="cpp-hit" style="--i:' + i + '" data-lang="' + d.lang + '" data-type="' + d.type + '" data-cat="' + d.cat + '" data-date="' + dnum(d.date) + '">' +
+          '<span class="cpp-hit-ic">' + ICON.doc + '</span><div><button type="button" class="cpp-hit-t" data-doc="' + d.id + '" data-sec="' + s.n + '">' + esc(d.title) + '.pdf</button>' +
+          '<p class="cpp-hit-m">Updated ' + daysAgo(d.date) + ' days ago <span aria-hidden="true">•</span> ' + esc(d.cat) + '</p>' +
+          '<p class="cpp-hit-p">Page: ' + s.p + '</p><p class="cpp-hit-s">' + snippet(s) + '</p>' +
+          (more.length ? '<div class="cpp-more" hidden>' + more.map(function (x) { return '<p class="cpp-hit-s">' + snippet(x) + '</p>'; }).join('') +
+            '</div><button type="button" class="cpp-smore" aria-expanded="false">' + ICON.down + '<span>Show more</span></button>' : '') +
+          '</div></article>';
+      }).join('');
+      filt = { lang: {}, type: {}, cat: {}, since: null };
+      var groups = [['lang', 'Language'], ['type', 'Document Type'], ['cat', 'Document Category']];
+      aside.innerHTML = '<div class="cpp-fh">Filter ' + ICON.funnel + '</div><button type="button" class="cpp-clear">Clear all ' + ICON.xc + '</button>' +
+        groups.map(function (g, gi) {
+          var counts = {};
+          hits.forEach(function (h) { var v = DOC[h.doc][g[0]]; counts[v] = (counts[v] || 0) + 1; });
+          return '<button type="button" class="cpp-acc" aria-expanded="false" aria-controls="' + uid + '-f' + gi + '">' + g[1] + ICON.down + '</button>' +
+            '<div class="cpp-opts" id="' + uid + '-f' + gi + '" hidden>' + Object.keys(counts).sort().map(function (v) {
+              return '<label class="cpp-opt"><input type="checkbox" data-f="' + g[0] + '" value="' + esc(v) + '">' + esc(v) + '<em>' + counts[v] + '</em></label>';
+            }).join('') + '</div>';
+        }).join('') +
+        '<label class="cpp-since">Published since<input class="cpp-date" type="date" data-f="since"></label>';
+    }
+    function applyFilters() {
+      var arts = [].slice.call(vRes.querySelectorAll('.cpp-hit')), n = 0;
+      arts.forEach(function (a) {
+        var ok = ['lang', 'type', 'cat'].every(function (k) {
+          var sel = Object.keys(filt[k]).filter(function (v) { return filt[k][v]; });
+          return !sel.length || sel.indexOf(a.getAttribute('data-' + k)) >= 0;
+        }) && (!filt.since || +a.getAttribute('data-date') >= filt.since);
+        a.hidden = !ok;
+        if (ok) n++;
+      });
+      var c = vRes.querySelector('.cpp-n'); if (c) c.textContent = n;
+    }
+
+    /* ---------- document bekijken ---------- */
+    function openDoc(id, focusSec, trigger) {
+      var d = DOC[id], cited = (st.view === 'res' && current && current.cited[id]) ? current.cited[id].slice() : [];
+      if (focusSec && cited.indexOf(focusSec) < 0) cited = cited.concat([focusSec]);
+      $('.cpp-doc-t').textContent = d.title;
+      $('.cpp-doc-m').textContent = d.type + ' · ' + d.cat + ' · ' + d.lang + ' · Uploaded ' + d.date;
+      var body = $('.cpp-doc-b');
+      body.innerHTML = d.secs.map(function (s) {
+        var on = cited.indexOf(s.n) >= 0;
+        return '<div class="cpp-sec' + (on ? ' is-cited' : '') + '" data-n="' + s.n + '"><p class="cpp-sec-h">' + s.n + ' ' + esc(s.h) +
+          (on ? '<span class="cpp-sec-c">' + (st.view === 'res' ? 'Cited by the assistant' : 'Selected') + '</span>' : '') +
+          '</p><p class="cpp-sec-t">' + esc(s.t) + '</p><p class="cpp-sec-p">Page ' + s.p + '</p></div>';
+      }).join('');
+      lastFocus = trigger || document.activeElement;
+      modal.hidden = false;
+      body.scrollTop = 0;
+      var target = body.querySelector('.is-cited');
+      if (target) body.scrollTop = Math.max(0, target.offsetTop - 12);
+      $('.cpp-x').focus();
+    }
+    function closeDoc() {
+      modal.hidden = true;
+      if (lastFocus && lastFocus.focus && root.contains(lastFocus)) lastFocus.focus();
+    }
+
+    /* ---------- bediening ---------- */
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      demo.off = true;
+      if (demo.active) { var t = typed.textContent; stopTyping(false); input.value = t; }
+      submit(input.value);
+    });
+    input.addEventListener('input', syncGo);
+    document.addEventListener('click', function (e) { if (!root.contains(e.target)) closeMenus(); });
+    function takeOver() {
+      demo.off = true;
+      if (demo.active) stopTyping(true);
+    }
+    input.addEventListener('pointerdown', takeOver);
+    input.addEventListener('focus', takeOver);
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('button, input, label') : null;
+      if (!e.target.closest('.cpp-mwrap')) closeMenus();
+      if (!t || !root.contains(t)) { if (e.target === modal) closeDoc(); return; }
+      var q;
+      if (t.classList.contains('cpp-chip')) {
+        demo.off = true;
+        q = t.getAttribute('data-q');
+        typeQuestion(q, 16, function () { submit(q); });
+      } else if (t.classList.contains('cpp-tab')) {
+        takeOver();
+        setView(t.getAttribute('data-view'));
+        scroller.scrollTo({ top: 0 });
+      } else if (t.classList.contains('cpp-back')) {
+        setView('list');
+        scroller.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      } else if (t.hasAttribute('data-doc')) {
+        openDoc(t.getAttribute('data-doc'), t.getAttribute('data-sec'), t);
+      } else if (t.classList.contains('cpp-card')) {
+        st.type = t.getAttribute('data-type'); st.page = 0;
+        setView('list');
+        scroller.scrollTo({ top: 0 });
+      } else if (t.hasAttribute('data-clear')) {
+        if (t.getAttribute('data-clear') === 'type') st.type = null; else st.lang = 'all';
+        st.page = 0; renderList();
+      } else if (t.hasAttribute('data-page')) {
+        st.page += +t.getAttribute('data-page'); renderList();
+      } else if (t.getAttribute('data-tool') === 'grid') {
+        st.grid = !st.grid; t.setAttribute('aria-pressed', String(st.grid)); renderList();
+      } else if (t.getAttribute('data-tool') === 'sort' || t.getAttribute('data-tool') === 'lang') {
+        openMenu(t.getAttribute('data-tool'), t);
+      } else if (t.hasAttribute('data-set')) {
+        if (t.getAttribute('data-set') === 'sort') st.sort = t.getAttribute('data-val'); else st.lang = t.getAttribute('data-val');
+        st.page = 0; closeMenus(); renderList();
+        var tb = root.querySelector('[data-tool="' + t.getAttribute('data-set') + '"]'); if (tb) tb.focus();
+      } else if (t.classList.contains('cpp-smore')) {
+        var open = t.getAttribute('aria-expanded') !== 'true', more = t.previousElementSibling;
+        t.setAttribute('aria-expanded', String(open)); more.hidden = !open;
+        t.querySelector('span').textContent = open ? 'Show less' : 'Show more';
+      } else if (t.classList.contains('cpp-acc')) {
+        var ex = t.getAttribute('aria-expanded') !== 'true';
+        t.setAttribute('aria-expanded', String(ex)); t.nextElementSibling.hidden = !ex;
+      } else if (t.classList.contains('cpp-clear')) {
+        [].forEach.call(vRes.querySelectorAll('.cpp-aside input'), function (i) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
+        filt = { lang: {}, type: {}, cat: {}, since: null }; applyFilters();
+      } else if (t.classList.contains('cpp-x')) {
+        closeDoc();
+      }
+    });
+    root.addEventListener('change', function (e) {
+      var i = e.target, k = i.getAttribute && i.getAttribute('data-f');
+      if (!k || !filt) return;
+      if (k === 'since') { var v = i.value ? i.value.split('-') : null; filt.since = v ? Date.UTC(+v[0], +v[1] - 1, +v[2]) : null; }
+      else filt[k][i.value] = i.checked;
+      applyFilters();
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!modal.hidden) { e.preventDefault(); closeDoc(); return; }
+        var open = root.querySelector('.cpp-menu:not([hidden])');
+        if (open) { e.preventDefault(); closeMenus(); var b = open.previousElementSibling; if (b) b.focus(); }
+      }
+      if (e.key === 'Tab' && !modal.hidden) {
+        var f = [].slice.call(modal.querySelectorAll('button, [tabindex="0"]')), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.closest && e.target.closest('.cpp-menu')) {
+        e.preventDefault();
+        var items = [].slice.call(e.target.closest('.cpp-menu').querySelectorAll('button')), at = items.indexOf(e.target);
+        items[(at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+      }
+    });
+
+    /* ---------- start ---------- */
+    setView('list');
+    function startDemo() {
+      if (demo.played || demo.off) return;
+      demo.played = true;
+      typeQuestion(DEMO_Q, 46, function () { submit(DEMO_Q); });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { io.disconnect(); demo.timer = setTimeout(startDemo, 700); } });
+      }, { threshold: 0.45 });
+      io.observe(win);
+    } else demo.timer = setTimeout(startDemo, 700);
+  }
+
+  function boot() { [].forEach.call(document.querySelectorAll('[data-cpp]'), init); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!-- ===== END Policy Portal demo ===== -->
