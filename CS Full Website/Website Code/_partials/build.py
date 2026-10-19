@@ -14,13 +14,12 @@ No dependencies. The output is ordinary static HTML.
 A page source in _src/ starts with a metadata block:
 
     <!--meta
-    title:  Data-analyse · Coney Solutions
+    title:  Services · Coney Solutions
     desc:   One sentence for search results and link previews.
-    slug:   data-analyse
-    nav:    diensten        # which top-level nav item is "current"
-    body:   page has-ln s-analytics
-    crumbs: Diensten=diensten.html > Data-analyse
-    featured: scan          # homepage only
+    slug:   services
+    nav:    services        # which top-level nav item is "current"
+    body:   page has-ln
+    crumbs: Services=services.html > Audit Management
     noindex: yes            # keep out of sitemap.xml (404, thank-you pages)
     base:   /               # adds <base href="/">: for pages served at any path (404)
     -->
@@ -29,7 +28,7 @@ A page source in _src/ starts with a metadata block:
 Inside a page (or inside a partial) you can include another partial:
 
     <!--#include renders/analytics.html-->
-    <!--#include samenwerken.html service="data-analyse" training="data-analyse"-->
+    <!--#include conify.html heading="…" text="…" url="https://www.conify.nl/knime/"-->
 
 Each key="value" fills {{key}} inside the partial. Includes are resolved
 recursively, relative to _partials/. HTML comments are stripped from the
@@ -168,25 +167,6 @@ def mark_current(header, slug, nav):
     return header
 
 
-TILE_RE = re.compile(r"<!--tile:([\w-]+)-->(.*?)<!--/tile:\1-->", re.S)
-FEATURED_KEYS = ("scan", "workshop", "analytics", "process", "grc")
-
-
-def apply_featured(main, key):
-    """Homepage "Uitgelicht" slot.
-
-    meta  featured: scan   (or workshop, analytics, process, grc; empty = off)
-
-    <!--#featured--> becomes _partials/featured/<key>.html, and the regular
-    tile for the same subject (wrapped in <!--tile:key--> … <!--/tile:key-->)
-    is left out, so nothing appears twice on the page."""
-    key = key.strip().lower()
-    if key and key not in FEATURED_KEYS:
-        raise SystemExit("unknown featured item: %s (use one of %s)" % (key, ", ".join(FEATURED_KEYS)))
-    main = TILE_RE.sub(lambda m: "" if m.group(1) == key else m.group(2), main)
-    return main.replace("<!--#featured-->", "<!--#include featured/%s.html-->" % key if key else "")
-
-
 def strip_comments(html):
     """Drop HTML comments from the output, but never inside <script> blocks."""
     parts = re.split(r"(<script\b.*?</script>)", html, flags=re.S)
@@ -228,7 +208,6 @@ def build():
             notes = '<div class="gf__notes">%s</div>' % m.group(1).strip()
             main = main[:m.start()] + main[m.end():]
 
-        main = apply_featured(main, meta.get("featured", ""))
         page_footer = footer.replace("{notes}", notes).replace("{crumbs}", crumbs_html(meta.get("crumbs", "")))
         body = strip_comments(expand(main))
         html = PAGE.format(

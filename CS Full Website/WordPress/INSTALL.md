@@ -8,7 +8,6 @@ can be undone with one button, and deactivating the plugin removes it entirely.
 > check; the upload in wp-admin is a human step. See `RELEASES.md` in the main
 > folder for the routine and the log of uploaded versions.
 
-
 Never edit the plugin files by hand; they are generated from the static site:
 
 ```bash
@@ -16,53 +15,59 @@ cd "CS Full Website/Website Code" && python3 _partials/wordpress.py
 ```
 
 The build checks every internal link, syntax-checks the PHP and runs a smoke test
-against a small stand-in for WordPress (125 checks). A failing check stops the build.
+against a small stand-in for WordPress (170 checks). A failing check stops the build.
 
-## Status on staging (22 September 2026)
+## What this version is (19 October 2026)
 
-- Plugin installed and active (version 1.0.20260922.0058).
-- **1. Pages:** all 15 connected. Reused: homepage, /academy/, /over-ons/, /contact/.
-  Created: /diensten/, /data-analyse/, /process-mining/, /data-driven-grc/, /consultancy/,
-  /adviespartner/, /analyticspartner/, /aanpak/, /cases/, /werken-bij/, /scan/.
-  14 text pages (privacy, algemene voorwaarden, the thank-you pages) show their own text
-  in the new design.
-- **2. Forms:** contact = "Contact" (#1), newsletter = "Coney Solutions Nieuwsbrief" (#55).
-- **3. Redirects:** on. /services/ → Diensten, /hoe-wij-werken/ → Hoe wij werken,
-  /vacatures/ → Werken bij, /maak-een-afspraak/ → Contact, /nieuwsbrief/ → Contact.
-- **4. Titles and descriptions:** the new texts are in Yoast ("Restore the old ones" undoes it).
-- **5. Old addresses:** **off**, waiting for approval of `Website Code/_partials/redirects.csv`
-  (153 rows: old software pages → conify.nl, use cases → Cases, trainings → Academy or
-  Conify, demo requests → Conify contact, blog posts → the most relevant page).
+The **content that is live today**, in the new design. Same 29 pages, same URLs,
+same words. Everything else on the site — the 53 blog and news posts, the ~45
+thank-you, download and aanvraag pages, `/events/`, the two old vacancy pages —
+is left exactly as it is, on the current theme.
+
+The September version, with newly written content and a new page structure, is
+parked in `Website Code (nieuwe content)/`. Uploading this zip replaces it on
+staging; the parked version can be rebuilt and uploaded whenever you want it back.
 
 ## Install or update
 
 **Plugins → Plugin toevoegen → Plugin uploaden** → `coney-site.zip` → Nu installeren.
 If it is already installed, WordPress asks to **replace the current version** → confirm.
 
+Because this version has a different page list from the one on staging now, open
+**Coney Site → 1. Pagina's** and press **Verbind alle pagina's opnieuw** after the
+upload. Without it the new pages stay on the old design.
+
 ## Setup screen (admin menu → Coney Site)
 
-1. **Pages** — *Connect all pages*. Existing pages keep their URL, Yoast settings and old
-   content (hidden, restored by Undo). Missing pages are created. LiteSpeed is purged.
-2. **Forms** — choose the Gravity Form per slot. Until then a mail link shows.
-3. **Redirects** — old pages that were merged into a new one.
-4. **Titles and descriptions** — writes the new SEO texts into Yoast; the old ones are kept.
-5. **Old addresses** — tick to redirect every old page, post and archive in `redirects.csv`.
-   The old pages stay in WordPress, untouched; untick to undo.
+1. **Pages** — *Connect all pages*. All 29 already exist in WordPress, so each one
+   keeps its URL, its Yoast settings and its old content (hidden, restored by Undo).
+   Nothing is created. LiteSpeed is purged.
+2. **Forms** — choose the Gravity Form per slot: contact (#1), nieuwsbrief (#55),
+   open sollicitatie (#47). Until then a mail link shows.
+3. **Redirects** — nothing to do in this version: no page moved.
+4. **Titles and descriptions** — writes the new SEO texts into Yoast; the old ones
+   are kept ("Restore the old ones" undoes it). Most live pages had no description.
+5. **Old addresses** — nothing to do in this version either.
 
 ## Check
 
-- [ ] Every page in the table shows "new design".
-- [ ] Menus, the product rail on wide screens, the interactive visuals, the scan, the case sheets.
-- [ ] Contact: send a test message (Gravity Forms has spam protection, so a person has to do
-      this) and check Formulieren → Inzendingen and the notification mailbox.
-- [ ] Newsletter sign-up (form #55 posts to ActiveCampaign via the add-on).
+- [ ] Every page in the table shows "new design", including the four pages under
+      `/software/diligent-one-platform/`.
+- [ ] Menus and flyouts, the Services and Software overviews, the two interactive
+      visuals (Control Monitoring, Control & Risk Monitoring).
+- [ ] `/maak-een-afspraak/`: the Bookings agenda loads inside the page.
+- [ ] Contact: send a test message (Gravity Forms has spam protection, so a person
+      has to do this) and check Formulieren → Inzendingen.
+- [ ] `/open-sollicitatie/`: the form shows its upload field (that comes from
+      Gravity Forms, not from the template).
+- [ ] A blog post and a bedankt-page still look the way they do now.
 - [ ] A non-existing URL shows the new 404 page.
 - [ ] In a private window (logged out = what visitors get from the cache), and on a phone.
 
 ## Undo
 
-**Coney Site → Undo**: every page goes back to its previous template, created pages go back
-to draft, redirects switch off, the old Yoast texts come back.
+**Coney Site → Undo**: every page goes back to its previous template and the old
+Yoast texts come back. No page is unpublished, because none was created.
 
 ## If something looks wrong
 

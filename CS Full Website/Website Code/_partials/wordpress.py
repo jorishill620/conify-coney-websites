@@ -34,42 +34,47 @@ LANGUAGES = {"nl": ""}          # language → folder of built pages inside Webs
 #   template name in WordPress, the slug it lives at, the title if it has to be
 #   created, existing pages to reuse (old slugs), and extra slugs links may fall
 #   back to before the setup screen has connected the pages.
-# Pages whose purpose did not change keep their existing WordPress page and URL
-# (homepage, academy, over-ons, contact). The new structure gets new pages with the
-# same slugs as the static site; the old pages they replace redirect to them.
+# This version carries the content that is live today, so every page below
+# already exists in WordPress and keeps its own URL — nothing is created and
+# nothing is merged. A slug with slashes is a child page (software/knime).
 PAGES = {
-    "index": ("Coney – Homepage", "home", "Home", [], []),          # reuses the current front page
-    "diensten": ("Coney – Diensten", "diensten", "Diensten", [], ["services"]),
-    "data-analyse": ("Coney – Data-analyse", "data-analyse", "Data-analyse", [], []),
-    "process-mining": ("Coney – Process mining", "process-mining", "Process mining", [], []),
-    "data-driven-grc": ("Coney – Data-driven GRC", "data-driven-grc", "Data-driven GRC", [], []),
+    "index": ("Coney – Homepage", "home", "Home", [], []),
+    "services": ("Coney – Services", "services", "Services", [], []),
+    "audit-management": ("Coney – Audit Management", "audit-management", "Audit management", [], []),
+    "control-monitoring-met-process-mining": ("Coney – Control Monitoring met Process Mining", "control-monitoring-met-process-mining", "Control monitoring met process mining", [], []),
+    "control-risk-monitoring": ("Coney – Control & Risk Monitoring", "control-risk-monitoring", "Control & Risk Monitoring", [], []),
+    "migration-analytics": ("Coney – Migration Analytics", "migration-analytics", "Migration Analytics", [], []),
+    "procesverbetering": ("Coney – Procesverbetering", "procesverbetering", "Procesverbetering met process mining", [], []),
+    "transfer-pricing-analytics": ("Coney – Transfer Pricing Analytics", "transfer-pricing-analytics", "Transfer Pricing Analytics", [], []),
+    "implementatie-ondersteuning": ("Coney – Implementatie ondersteuning", "implementatie-ondersteuning", "Implementatie ondersteuning", [], []),
+    "software": ("Coney – Software", "software", "Software", [], []),
+    "knime": ("Coney – KNIME", "software/knime", "KNIME", [], ["knime"]),
+    "diligent-one-platform": ("Coney – Diligent One Platform", "software/diligent-one-platform", "Diligent One Platform", [], ["diligent-one-platform"]),
+    "acl-analytics": ("Coney – ACL Analytics", "software/diligent-one-platform/acl-analytics", "ACL Analytics", [], ["acl-analytics"]),
+    "audit-controls-management": ("Coney – Audit & Controls Management", "software/diligent-one-platform/audit-controls-management", "Audit & Controls Management", [], ["audit-controls-management"]),
+    "compliance-ethics": ("Coney – Compliance & Ethics", "software/diligent-one-platform/compliance-ethics", "Compliance & Ethics", [], ["compliance-ethics"]),
+    "risk-security-management": ("Coney – Risk & Security Management", "software/diligent-one-platform/risk-security-management", "Risk & Security Management", [], ["risk-security-management"]),
+    "evidant": ("Coney – Evidant", "software/evidant", "Evidant", [], ["evidant"]),
+    "process-science": ("Coney – Process Science", "software/process-science", "Process Science", [], ["process-science"]),
     "academy": ("Coney – Academy", "academy", "Academy", [], []),
-    "consultancy": ("Coney – Consultancy", "consultancy", "Consultancy", [], ["services"]),
-    "adviespartner": ("Coney – Adviespartner", "adviespartner", "Adviespartner", [], []),
-    "analyticspartner": ("Coney – Analyticspartner", "analyticspartner", "Analyticspartner", [], []),
-    "aanpak": ("Coney – Hoe wij werken", "aanpak", "Hoe wij werken", [], ["hoe-wij-werken"]),
-    "cases": ("Coney – Cases", "cases", "Cases", [], []),
     "over-ons": ("Coney – Over ons", "over-ons", "Over ons", [], []),
-    "werken-bij": ("Coney – Werken bij", "werken-bij", "Werken bij", [], ["vacatures"]),
+    "hoe-wij-werken": ("Coney – Hoe wij werken", "hoe-wij-werken", "Hoe wij werken", [], []),
+    "vacatures": ("Coney – Vacatures", "vacatures", "Vacatures", [], []),
+    "open-sollicitatie": ("Coney – Open sollicitatie", "open-sollicitatie", "Open sollicitatie", [], []),
     "contact": ("Coney – Contact", "contact", "Contact", [], []),
-    "scan": ("Coney – Datavolwassenheidsscan", "scan", "Datavolwassenheidsscan", [], []),
+    "maak-een-afspraak": ("Coney – Maak een afspraak", "maak-een-afspraak", "Maak een afspraak", [], []),
+    "nieuwsbrief": ("Coney – Nieuwsbrief", "nieuwsbrief", "Nieuwsbrief", [], []),
+    "resources": ("Coney – Resources", "resources", "Resources", [], []),
+    "privacy-policy": ("Coney – Privacyverklaring", "privacy-policy", "Privacy Policy", [], ["privacyverklaring", "privacy"]),
+    "algemene-voorwaarden": ("Coney – Algemene voorwaarden", "algemene-voorwaarden", "Algemene voorwaarden", [], []),
 }
 
-# Old pages the new design merged into another page: old slug → (page, #anchor).
-# Switched on with the "Redirects" checkbox on the setup screen.
-REDIRECTS = {
-    "services": ("diensten", ""),
-    "hoe-wij-werken": ("aanpak", ""),
-    "vacatures": ("werken-bij", "#vacatures"),
-    "maak-een-afspraak": ("contact", ""),
-    "nieuwsbrief": ("contact", "#nieuwsbrief"),
-}
+# Old pages that were merged into another page: old slug → (page, #anchor).
+# Empty in this version: the page structure is the live one, so nothing moved.
+REDIRECTS = {}
 
-# Links in the static site to pages that WordPress keeps as a text page (their own
-# text, shown with the Tekstpagina template): key → existing slugs to link to.
-ALIASES = {
-    "privacy": ["privacy-policy", "privacyverklaring", "privacy"],
-}
+# Links to a page WordPress keeps under another slug: key → slugs to try.
+ALIASES = {}
 
 # Templates that are not tied to one page. The text page shows the title and text of
 # whatever WordPress page uses it (privacy, legal, thank-you pages).
@@ -86,7 +91,8 @@ REDIRECT_LIST = os.path.join(HERE, "redirects.csv")
 # Form slots (<!--wp:form name--> … <!--/wp:form--> in the static pages).
 FORMS = {
     "contact": "Contact form (Contact page)",
-    "newsletter": "Newsletter sign-up (Contact page)",
+    "newsletter": "Newsletter sign-up (Nieuwsbrief page)",
+    "sollicitatie": "Open application, with CV upload (Open sollicitatie page)",
 }
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700"

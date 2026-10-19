@@ -1,0 +1,47 @@
+<!--meta
+title:  Open sollicitatie - Coney Solutions
+desc:   Staat jouw droomvacature op dit moment niet bij ons open? Stuur gerust jouw motivatiebrief en CV via het formulier.
+slug:   open-sollicitatie
+nav:    vacatures
+body:   page
+crumbs: Vacatures=vacatures.html > Open sollicitatie
+-->
+
+<main id="main">
+
+  <section class="section theme-light" aria-labelledby="hero-h" style="padding-bottom:clamp(32px,4vw,52px)">
+    <div class="wrap">
+      <p class="t-eyebrow" data-reveal>Werken bij Coney Solutions</p>
+      <h1 id="hero-h" class="t-hero" data-reveal data-delay="1">Open sollicitatie<span class="brand-dot">.</span></h1>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-label="Solliciteren" style="padding-top:0">
+    <div class="wrap-text">
+      <h2 class="t-sub" data-reveal>Open sollicitatie</h2>
+      <p class="mt-2" data-reveal>Staat jouw droomvacature op dit moment niet bij ons open, maar denk jij dat je een goede bijdrage zou kunnen leveren aan ons team? Stuur dan gerust jouw motivatiebrief en CV middels onderstaand formulier.</p>
+      <div class="card mt-4" style="background:var(--grey)" data-reveal data-delay="1">
+        <!--wp:form sollicitatie-->
+        <form class="form" data-form action="https://formspree.io/f/REPLACE-WITH-REAL-FORM-ID" method="POST">
+          <div class="field"><input id="s-first" name="voornaam" type="text" placeholder=" " autocomplete="given-name" required><label for="s-first">Voornaam</label></div>
+          <div class="field"><input id="s-last" name="achternaam" type="text" placeholder=" " autocomplete="family-name" required><label for="s-last">Achternaam</label></div>
+          <div class="field"><input id="s-mail" name="email" type="email" placeholder=" " autocomplete="email" required><label for="s-mail">E-mailadres</label></div>
+          <div class="field"><input id="s-tel" name="telefoon" type="tel" placeholder=" " autocomplete="tel" required><label for="s-tel">Telefoonnummer</label></div>
+          <div class="field full"><textarea id="s-msg" name="bericht" placeholder=" "></textarea><label for="s-msg">Bericht (optioneel)</label></div>
+          <p class="form-note full">Motivatiebrief en CV uploaden gaat via het formulier op de site zelf. Toegestane bestandstypen: gif, jpg, jpeg, png, txt, pdf, doc, docx. Max. 4 MB per bestand, maximaal 3 bestanden.</p>
+          <fieldset class="radio-row full">
+            <legend>Inschrijven voor de Coney Solutions nieuwsbrief?</legend>
+            <label><input type="radio" name="nieuwsbrief" value="ja"> Ja</label>
+            <label><input type="radio" name="nieuwsbrief" value="nee" checked> Nee</label>
+          </fieldset>
+          <button class="btn full" type="submit" style="justify-self:start">Versturen</button>
+          <p class="form-note form-status full" role="status"></p>
+        </form>
+        <!--/wp:form-->
+      </div>
+    </div>
+  </section>
+
+  <!--#include cta.html-->
+
+</main>

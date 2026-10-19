@@ -54,12 +54,24 @@ function coney_site_setup_apply() {
 	foreach ( coney_site( 'pages' ) as $key => $spec ) {
 		$id = coney_site_setup_target( $key, $spec );
 		if ( ! $id ) {
+			// A slug with slashes is a child page (software/knime): create it under
+			// its parent, or WordPress would flatten the path into the slug.
+			$path   = explode( '/', trim( $spec['slug'], '/' ) );
+			$name   = array_pop( $path );
+			$parent = 0;
+			if ( $path ) {
+				$up = get_page_by_path( implode( '/', $path ), OBJECT, 'page' );
+				if ( $up ) {
+					$parent = (int) $up->ID;
+				}
+			}
 			$id = wp_insert_post(
 				array(
 					'post_type'    => 'page',
 					'post_status'  => 'publish',
 					'post_title'   => $spec['title'],
-					'post_name'    => $spec['slug'],
+					'post_name'    => $name,
+					'post_parent'  => $parent,
 					'post_content' => '',
 				),
 				true

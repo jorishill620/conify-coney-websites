@@ -1,6 +1,6 @@
 <!--meta
-title:  Contact · Coney Solutions
-desc:   Plan een kennismaking met Coney Solutions. Vrijblijvend meedenken over je data-, proces-, GRC- of trainingsvraagstuk. Coney Solutions B.V., Koepelplein 1E (cel 318), 2031 WL Haarlem.
+title:  Contact - Coney Solutions
+desc:   Coney Solutions B.V., Koepelplein 1E (cel 318), 2031 WL Haarlem. Bel +31 (0)20 851 97 00 of stuur ons een bericht.
 slug:   contact
 nav:    contact
 body:   page
@@ -9,60 +9,47 @@ crumbs: Contact
 
 <main id="main">
 
-  <section class="section theme-light" aria-labelledby="hero-h" style="padding-bottom:clamp(48px,6vw,80px)">
+  <section class="section theme-light" aria-labelledby="hero-h" style="padding-bottom:clamp(40px,5vw,64px)">
     <div class="wrap">
-      <h1 id="hero-h" class="t-hero" data-reveal>Zullen we kennismaken<span class="brand-dot">?</span></h1>
-      <p class="t-intro mt-2" style="max-width:34em" data-reveal data-delay="1">Tijdens een vrijblijvend gesprek denken we graag met je mee over jouw data, analytics, gewenste technologie of trainingsvraagstuk. Daarbij is jouw proces altijd het uitgangspunt.</p>
+      <p class="t-eyebrow" data-reveal>Coney Solutions</p>
+      <h1 id="hero-h" class="t-hero" data-reveal data-delay="1">Contact<span class="brand-dot">.</span></h1>
     </div>
   </section>
 
-  <section class="section theme-light" aria-label="Contactformulier en gegevens" style="padding-top:0">
+  <section class="section theme-light" aria-label="Contactformulier en contactgegevens" style="padding-top:0">
     <div class="wrap">
       <div class="contact-grid">
         <div class="card" style="background:var(--grey)" data-reveal>
-          <h2 class="t-card">Vertel ons over je vraagstuk</h2>
-          <p class="t-muted" style="margin-top:.4rem">We reageren binnen één werkdag.</p>
-          <!-- Form endpoint: replace REPLACE-WITH-REAL-FORM-ID (Formspree) before launch.
-               Until then, submitting shows the e-mail address instead (js/coney.js).
-               In WordPress the part between the wp:form markers becomes the Gravity Form
-               chosen under Coney Site (see _partials/wordpress.py). -->
+          <h2 class="t-card">Stuur ons een bericht</h2>
+          <!-- In WordPress the part between the wp:form markers becomes the Gravity Form
+               chosen under Coney Site (see _partials/wordpress.py). The fields below
+               mirror form #1 on the live site. -->
           <!--wp:form contact-->
           <form class="form mt-3" data-form action="https://formspree.io/f/REPLACE-WITH-REAL-FORM-ID" method="POST">
-            <div class="field full"><input id="f-company" name="organisatie" type="text" placeholder=" " autocomplete="organization"><label for="f-company">Organisatie</label></div>
+            <div class="field full"><input id="f-company" name="bedrijfsnaam" type="text" placeholder=" " autocomplete="organization"><label for="f-company">Bedrijfsnaam</label></div>
             <div class="field"><input id="f-first" name="voornaam" type="text" placeholder=" " autocomplete="given-name" required><label for="f-first">Voornaam</label></div>
             <div class="field"><input id="f-last" name="achternaam" type="text" placeholder=" " autocomplete="family-name" required><label for="f-last">Achternaam</label></div>
             <div class="field"><input id="f-mail" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-mail">E-mailadres</label></div>
             <div class="field"><input id="f-tel" name="telefoon" type="tel" placeholder=" " autocomplete="tel"><label for="f-tel">Telefoonnummer</label></div>
-            <div class="field full field--select">
-              <select id="f-topic" name="onderwerp">
-                <option value="">Kies een onderwerp (optioneel)</option>
-                <option>Data-analyse</option>
-                <option>Process mining</option>
-                <option>Data-driven GRC</option>
-                <option>Academy: training of workshop</option>
-                <option>Adviespartner of analyticspartner</option>
-                <option>Uitslag van de datascan</option>
-                <option>Iets anders</option>
-              </select>
-              <label for="f-topic">Onderwerp</label>
-            </div>
-            <div class="field full"><textarea id="f-msg" name="bericht" placeholder=" "></textarea><label for="f-msg">Waar kunnen we je mee helpen?</label></div>
+            <div class="field full"><textarea id="f-msg" name="bericht" placeholder=" "></textarea><label for="f-msg">Bericht</label></div>
             <fieldset class="radio-row full">
-              <legend>Inschrijven voor de Coney Solutions-nieuwsbrief?</legend>
+              <legend>Inschrijven voor de Coney Solutions nieuwsbrief?</legend>
               <label><input type="radio" name="nieuwsbrief" value="ja"> Ja</label>
               <label><input type="radio" name="nieuwsbrief" value="nee" checked> Nee</label>
             </fieldset>
             <button class="btn full" type="submit" style="justify-self:start">Versturen</button>
             <p class="form-note form-status full" role="status"></p>
-            <p class="form-note full">We gebruiken je gegevens alleen om op je vraag te reageren. Lees de <a href="privacy.html" style="text-decoration:underline">privacyverklaring</a>.</p>
+            <p class="form-note full">We gebruiken je gegevens alleen om op je vraag te reageren. Lees de <a href="privacy-policy.html" style="text-decoration:underline">privacyverklaring</a>.</p>
           </form>
           <!--/wp:form-->
         </div>
 
         <aside class="contact-side" data-reveal data-delay="1">
+          <div class="device" style="margin-bottom:26px"><div class="device__screen" style="border-radius:50%"><img src="assets/img/kantoor-haarlem.jpg" alt="Coney Solutions in Haarlem" width="560" height="560" loading="lazy"></div></div>
+          <h2 class="t-card">Contactgegevens</h2>
           <div class="contact-item">
-            <svg class="glyph"><use href="#g-calendar"/></svg>
-            <div><h3>Liever direct plannen?</h3><p>Plan een online kennismaking van een half uur met een van onze consultants.</p><a class="more" href="mailto:info@coneysolutions.nl?subject=Kennismaking%20plannen">Plan een gesprek</a></div>
+            <svg class="glyph"><use href="#g-pin"/></svg>
+            <div><h3>Haarlem</h3><p>Coney Solutions B.V.<br>Koepelplein 1E (cel 318)<br>2031 WL Haarlem</p></div>
           </div>
           <div class="contact-item">
             <svg class="glyph"><use href="#g-mail"/></svg>
@@ -73,41 +60,14 @@ crumbs: Contact
             <div><h3>Telefoon</h3><p><a href="tel:+31208519700">+31 (0)20 851 97 00</a></p></div>
           </div>
           <div class="contact-item">
-            <svg class="glyph"><use href="#g-pin"/></svg>
-            <div><h3>Haarlem</h3><p>Coney Solutions B.V.<br>Koepelplein 1E (cel 318)<br>2031 WL Haarlem</p></div>
-          </div>
-          <div class="contact-item">
-            <svg class="glyph"><use href="#g-gauge"/></svg>
-            <div><h3>Eerst zelf kijken waar je staat?</h3><p>Doe de datavolwassenheidsscan: zeven vragen, direct een uitslag.</p><a class="more" href="scan.html">Doe de scan</a></div>
-          </div>
-          <div class="contact-item" style="padding:18px;border-radius:18px;background:var(--grey)">
-            <svg class="glyph" style="color:#b98a00"><use href="#g-code"/></svg>
-            <div><h3>Vraag over software of licenties?</h3><p>Die beantwoordt zusterbedrijf Conify.</p><a class="more more--ext" href="https://www.conify.nl/contact/" target="_blank" rel="noopener">Contact met Conify</a></div>
+            <svg class="glyph"><use href="#g-calendar"/></svg>
+            <div><h3>Liever direct plannen?</h3><p>Kies zelf een moment in onze agenda.</p><a class="more" href="maak-een-afspraak.html">Maak een afspraak</a></div>
           </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <section class="section theme-navy glowband" id="nieuwsbrief" aria-labelledby="nb-h">
-    <div class="wrap">
-      <div class="split">
-        <div data-reveal>
-          <p class="t-eyebrow">Nieuwsbrief</p>
-          <h2 id="nb-h" class="t-headline">Blijf op de hoogte.</h2>
-          <p class="t-intro mt-2">Praktische inzichten over data-analyse, process mining en data-driven GRC, nieuwe workshops van de Academy en af en toe een case. Geen spam, altijd af te melden.</p>
-        </div>
-        <!--wp:form newsletter-->
-        <form class="newsletter" data-form action="https://formspree.io/f/REPLACE-WITH-REAL-FORM-ID" method="POST" data-reveal data-delay="1">
-          <input type="hidden" name="type" value="nieuwsbrief">
-          <label class="visually-hidden" for="nb-mail">E-mailadres</label>
-          <input id="nb-mail" name="email" type="email" placeholder="Je e-mailadres" autocomplete="email" required>
-          <button class="btn" type="submit">Aanmelden</button>
-          <p class="form-note form-status" role="status" style="color:var(--fg-2)"></p>
-        </form>
-        <!--/wp:form-->
-      </div>
-    </div>
-  </section>
+  <!--#include cta.html-->
 
 </main>
