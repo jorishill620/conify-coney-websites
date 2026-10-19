@@ -1,5 +1,10 @@
 <!--#include icons.html-->
 
+<!-- NAVIGATION. Three items with two dropdowns, exactly as the live menu:
+     Diensten (Services, Software, Academy), Over ons (Over Coney Solutions,
+     Hoe wij werken, Vacatures) and Contact, plus the appointment button.
+     The flyouts add the pages that sit under Services and Software; those are
+     the same pages those two overview pages link to. -->
 <header class="gn" id="gn">
   <nav class="gn__bar" aria-label="Hoofdnavigatie">
     <a class="gn__logo" href="index.html" aria-label="Coney Solutions, naar de homepage">
@@ -7,12 +12,8 @@
     </a>
 
     <ul class="gn__list">
-      <li class="gn__item" data-nav="services" data-flyout="fly-services"><a class="gn__link" href="services.html">Services</a></li>
-      <li class="gn__item" data-nav="software" data-flyout="fly-software"><a class="gn__link" href="software.html">Software</a></li>
-      <li class="gn__item" data-nav="academy"><a class="gn__link" href="academy.html">Academy</a></li>
-      <li class="gn__item" data-nav="over-ons" data-flyout="fly-over"><a class="gn__link" href="over-ons.html">Over Coney Solutions</a></li>
-      <li class="gn__item" data-nav="hoe-wij-werken"><a class="gn__link" href="hoe-wij-werken.html">Hoe wij werken</a></li>
-      <li class="gn__item" data-nav="vacatures"><a class="gn__link" href="vacatures.html">Vacatures</a></li>
+      <li class="gn__item" data-nav="diensten" data-flyout="fly-diensten"><a class="gn__link" href="services.html">Diensten</a></li>
+      <li class="gn__item" data-nav="over-ons" data-flyout="fly-over"><a class="gn__link" href="over-ons.html">Over ons</a></li>
       <li class="gn__item" data-nav="contact"><a class="gn__link" href="contact.html">Contact</a></li>
     </ul>
 
@@ -21,14 +22,15 @@
     <button class="gn__burger" type="button" aria-expanded="false" aria-controls="gn-mobile" aria-label="Menu openen"><span></span><span></span></button>
   </nav>
 
-  <div class="gn__flyout" id="fly-services" aria-label="Services">
+  <div class="gn__flyout" id="fly-diensten" aria-label="Diensten">
     <div class="gn__flyout-inner">
       <div class="gn__col gn__col--big">
-        <h2 class="gn__col-title">Onze diensten</h2>
+        <h2 class="gn__col-title">Diensten</h2>
         <ul>
-          <li><a href="services.html">Advanced Analytics</a></li>
-          <li><a href="implementatie-ondersteuning.html">Implementatie ondersteuning</a></li>
-          <li><a href="hoe-wij-werken.html">Hoe wij werken</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="academy.html">Academy</a></li>
+          <li><a href="implementatie-ondersteuning.html"><small>Implementatie ondersteuning</small></a></li>
         </ul>
       </div>
       <div class="gn__col">
@@ -37,76 +39,46 @@
           <li><a href="audit-management.html">Audit Management</a></li>
           <li><a href="control-monitoring-met-process-mining.html">Control Monitoring met Process Mining</a></li>
           <li><a href="control-risk-monitoring.html">Control &amp; Risk Monitoring</a></li>
-        </ul>
-      </div>
-      <div class="gn__col">
-        <h2 class="gn__col-title">&nbsp;</h2>
-        <ul>
           <li><a href="migration-analytics.html">Migration Analytics</a></li>
           <li><a href="procesverbetering.html">Procesverbetering met Process Mining</a></li>
           <li><a href="transfer-pricing-analytics.html">Transfer Pricing Analytics</a></li>
         </ul>
       </div>
-    </div>
-  </div>
-
-  <div class="gn__flyout" id="fly-software" aria-label="Software">
-    <div class="gn__flyout-inner">
-      <div class="gn__col gn__col--big">
-        <h2 class="gn__col-title">Onze software-oplossingen</h2>
+      <div class="gn__col">
+        <h2 class="gn__col-title">Software</h2>
         <ul>
           <li><a href="knime.html">KNIME</a></li>
           <li><a href="diligent-one-platform.html">Diligent One Platform</a></li>
+          <li><a href="acl-analytics.html">ACL Analytics</a></li>
           <li><a href="evidant.html">Evidant</a></li>
           <li><a href="process-science.html">Process Science</a></li>
-          <li><a href="software.html"><small>Alle software bekijken</small></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="gn__flyout" id="fly-over" aria-label="Over ons">
+    <div class="gn__flyout-inner">
+      <div class="gn__col gn__col--big">
+        <h2 class="gn__col-title">Over ons</h2>
+        <ul>
+          <li><a href="over-ons.html">Over Coney Solutions</a></li>
+          <li><a href="hoe-wij-werken.html">Hoe wij werken</a></li>
+          <li><a href="vacatures.html">Vacatures</a></li>
         </ul>
       </div>
       <div class="gn__col">
-        <h2 class="gn__col-title">Diligent One Platform</h2>
+        <h2 class="gn__col-title">Meer</h2>
         <ul>
-          <li><a href="audit-controls-management.html">Audit &amp; Controls Management</a></li>
-          <li><a href="compliance-ethics.html">Compliance &amp; Ethics</a></li>
-          <li><a href="risk-security-management.html">Risk &amp; Security Management</a></li>
-          <li><a href="acl-analytics.html">ACL Analytics</a></li>
+          <li><a href="over-ons.html#geschiedenis">Onze geschiedenis</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="nieuwsbrief.html">Nieuwsbrief</a></li>
         </ul>
       </div>
       <div class="gn__col">
         <h2 class="gn__col-title">Zusterbedrijf</h2>
         <ul>
           <li><a href="https://www.conify.nl" target="_blank" rel="noopener">Software wordt verkocht door Conify</a></li>
-          <li><a href="academy.html">Training bij de Academy</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="gn__flyout" id="fly-over" aria-label="Over Coney Solutions">
-    <div class="gn__flyout-inner">
-      <div class="gn__col gn__col--big">
-        <h2 class="gn__col-title">Over Coney Solutions</h2>
-        <ul>
-          <li><a href="over-ons.html">Over ons</a></li>
-          <li><a href="over-ons.html#geschiedenis">Onze geschiedenis</a></li>
-          <li><a href="hoe-wij-werken.html">Hoe wij werken</a></li>
-          <li><a href="vacatures.html">Vacatures</a></li>
-        </ul>
-      </div>
-      <div class="gn__col">
-        <h2 class="gn__col-title">Contact</h2>
-        <ul>
-          <li><a href="maak-een-afspraak.html">Maak een afspraak</a></li>
-          <li><a href="contact.html">Contactgegevens</a></li>
-          <li><a href="nieuwsbrief.html">Nieuwsbrief</a></li>
-          <li><a href="mailto:info@coneysolutions.nl">info@coneysolutions.nl</a></li>
-          <li><a href="tel:+31208519700">+31 (0)20 851 97 00</a></li>
-        </ul>
-      </div>
-      <div class="gn__col">
-        <h2 class="gn__col-title">Meer</h2>
-        <ul>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="https://www.conify.nl" target="_blank" rel="noopener">Conify, ons zusterbedrijf</a></li>
         </ul>
       </div>
     </div>
@@ -118,12 +90,8 @@
 <div class="gn-mobile" id="gn-mobile" aria-label="Menu">
   <div class="gn-mobile__panel gn-mobile__panel--main">
     <ul class="gn-mobile__big">
-      <li><button type="button" data-sub="m-services">Services <svg class="glyph"><use href="#g-chevron-right"/></svg></button></li>
-      <li><button type="button" data-sub="m-software">Software <svg class="glyph"><use href="#g-chevron-right"/></svg></button></li>
-      <li><a href="academy.html">Academy</a></li>
-      <li><button type="button" data-sub="m-over">Over Coney Solutions <svg class="glyph"><use href="#g-chevron-right"/></svg></button></li>
-      <li><a href="hoe-wij-werken.html">Hoe wij werken</a></li>
-      <li><a href="vacatures.html">Vacatures</a></li>
+      <li><button type="button" data-sub="m-diensten">Diensten <svg class="glyph"><use href="#g-chevron-right"/></svg></button></li>
+      <li><button type="button" data-sub="m-over">Over ons <svg class="glyph"><use href="#g-chevron-right"/></svg></button></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
     <a class="btn" href="maak-een-afspraak.html">Maak een afspraak</a>
@@ -133,14 +101,16 @@
     </div>
   </div>
 
-  <div class="gn-mobile__panel gn-mobile__panel--sub" id="m-services">
+  <div class="gn-mobile__panel gn-mobile__panel--sub" id="m-diensten">
     <button class="gn-mobile__back" type="button" data-back><svg class="glyph"><use href="#g-chevron-left"/></svg> Terug</button>
-    <p class="gn-mobile__label">Onze diensten</p>
+    <p class="gn-mobile__label">Diensten</p>
     <ul class="gn-mobile__big">
-      <li><a href="services.html">Advanced Analytics</a></li>
-      <li><a href="implementatie-ondersteuning.html">Implementatie ondersteuning</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="software.html">Software</a></li>
+      <li><a href="academy.html">Academy</a></li>
     </ul>
     <div class="gn-mobile__small">
+      <a href="implementatie-ondersteuning.html">Implementatie ondersteuning</a>
       <p class="gn-mobile__label">Use cases</p>
       <a href="audit-management.html">Audit Management</a>
       <a href="control-monitoring-met-process-mining.html">Control Monitoring met Process Mining</a>
@@ -148,41 +118,27 @@
       <a href="migration-analytics.html">Migration Analytics</a>
       <a href="procesverbetering.html">Procesverbetering met Process Mining</a>
       <a href="transfer-pricing-analytics.html">Transfer Pricing Analytics</a>
-    </div>
-  </div>
-
-  <div class="gn-mobile__panel gn-mobile__panel--sub" id="m-software">
-    <button class="gn-mobile__back" type="button" data-back><svg class="glyph"><use href="#g-chevron-left"/></svg> Terug</button>
-    <p class="gn-mobile__label">Onze software-oplossingen</p>
-    <ul class="gn-mobile__big">
-      <li><a href="knime.html">KNIME</a></li>
-      <li><a href="diligent-one-platform.html">Diligent One Platform</a></li>
-      <li><a href="evidant.html">Evidant</a></li>
-      <li><a href="process-science.html">Process Science</a></li>
-    </ul>
-    <div class="gn-mobile__small">
-      <a href="software.html">Alle software bekijken</a>
-      <p class="gn-mobile__label">Diligent One Platform</p>
-      <a href="audit-controls-management.html">Audit &amp; Controls Management</a>
-      <a href="compliance-ethics.html">Compliance &amp; Ethics</a>
-      <a href="risk-security-management.html">Risk &amp; Security Management</a>
+      <p class="gn-mobile__label">Software</p>
+      <a href="knime.html">KNIME</a>
+      <a href="diligent-one-platform.html">Diligent One Platform</a>
       <a href="acl-analytics.html">ACL Analytics</a>
+      <a href="evidant.html">Evidant</a>
+      <a href="process-science.html">Process Science</a>
     </div>
   </div>
 
   <div class="gn-mobile__panel gn-mobile__panel--sub" id="m-over">
     <button class="gn-mobile__back" type="button" data-back><svg class="glyph"><use href="#g-chevron-left"/></svg> Terug</button>
-    <p class="gn-mobile__label">Over Coney Solutions</p>
+    <p class="gn-mobile__label">Over ons</p>
     <ul class="gn-mobile__big">
-      <li><a href="over-ons.html">Over ons</a></li>
-      <li><a href="over-ons.html#geschiedenis">Onze geschiedenis</a></li>
+      <li><a href="over-ons.html">Over Coney Solutions</a></li>
       <li><a href="hoe-wij-werken.html">Hoe wij werken</a></li>
       <li><a href="vacatures.html">Vacatures</a></li>
     </ul>
     <div class="gn-mobile__small">
+      <a href="over-ons.html#geschiedenis">Onze geschiedenis</a>
       <a href="resources.html">Resources</a>
       <a href="nieuwsbrief.html">Nieuwsbrief</a>
-      <a href="contact.html">Contactgegevens</a>
     </div>
   </div>
 </div>

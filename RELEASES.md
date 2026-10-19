@@ -38,7 +38,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 
 | Version | Date | Site | What changed | Uploaded to |
 |---|---|---|---|---|
-| 1.0.20261019.1216 | 19 Oct 2026 | Coney | The content that is live on www.coneysolutions.nl today, in the new design: the same 29 pages at the same addresses, including the Software section. The newly written version is parked in "Website Code (nieuwe content)". Needs "Verbind alle pagina's opnieuw" after uploading | not yet uploaded |
+| 1.0.20261019.1326 | 19 Oct 2026 | Coney | The content that is live on www.coneysolutions.nl today, in the new design: the same 29 pages at the same addresses, including the Software section. The newly written version is parked in "Website Code (nieuwe content)". Menu is the live one: Diensten, Over ons, Contact. Needs "Verbind alle pagina's opnieuw" after uploading | not yet uploaded |
 | 1.0.20261016.1657 | 16 Oct 2026 | Coney | The style changes made on conify.nl since September, in Coney colours: shorter full-bleed tiles with room under the render, centred featured tile with a kicker, lineup cards, narrower highlight cards, a segmented control that scrolls from its first tab, checklists that survive a link, marquee on the Cases hero | not yet uploaded |
 | 1.3.20260922.1745 | 22 Sep 2026 | Conify | "Ons team" removed from Over ons and from the navigation; /ons-team/ now goes to the top of Over ons | staging |
 | 1.0.20260922.0914 | 22 Sep 2026 | Coney | First version of the new Coney site | staging |

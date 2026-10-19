@@ -156,6 +156,12 @@ cards, checklists, a timeline, the closing block, the footer directory. Navy and
 white, red `#b8131a` as the main accent, orange `#f37837` as the backup, the
 red-to-orange gradient as the signature, Montserrat and IBM Plex Sans.
 
+The menu is the live one: **Diensten**, **Over ons** and **Contact**, plus the
+appointment button. The two dropdowns hold what the live dropdowns hold
+(Services / Software / Academy and Over Coney Solutions / Hoe wij werken /
+Vacatures); the flyout's other columns list the pages that sit under Services
+and Software, which those two overview pages link to anyway.
+
 Accent text is theme-aware: `--p` resolves to a text-safe variant on light
 grounds (`--p-lt`) and on dark ones (`--p-dk`), so red never sits as text on navy
 and orange never as text on white.
