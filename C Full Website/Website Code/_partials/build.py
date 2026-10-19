@@ -212,7 +212,7 @@ def dedupe_styles(html):
 
 
 TILE_RE = re.compile(r"<!--tile:([\w-]+)-->(.*?)<!--/tile:\1-->", re.S)
-FEATURED_KEYS = ("knime", "diligent", "acl", "process", "evidant", "3rdrisk")
+FEATURED_KEYS = ("knime", "diligent", "acl", "process", "evidant", "3rdrisk", "policy")
 
 
 def apply_featured(main, key):
