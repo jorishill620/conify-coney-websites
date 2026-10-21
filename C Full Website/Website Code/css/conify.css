@@ -1049,6 +1049,8 @@ strong,b{font-weight:600}
 .lineup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 28px}
 .lineup--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .lineup--3{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,1.8vw,24px);row-gap:clamp(16px,1.8vw,24px)}
+/* An odd last card sits in the middle column rather than alone on the left. */
+@media (min-width:901px){.lineup--3 .lineup__item:last-child:nth-child(3n+1){grid-column:2}}
 .lineup__item{
   display:flex;flex-direction:column;align-items:center;text-align:center;
   background:var(--card);border-radius:var(--radius);
