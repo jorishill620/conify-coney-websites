@@ -23,7 +23,7 @@ Website Code/
 ├── css/coney.css ………………… the whole design system
 ├── js/coney.js ………………… all behaviour (nav, rail, galleries, tabs, sheets, forms)
 ├── js/viz.js ……………………… the two interactive visuals
-├── assets/ ………………………… logos, client logos, the live site's images, icons
+├── assets/ ………………………… logos, client logos, icons
 ├── _src/ ………………………………… page sources: THIS is what you edit
 ├── _partials/ ……………………… header, footer, icons, renders, visuals, build scripts
 ├── _redirects, _headers, robots.txt, sitemap.xml (generated)
@@ -105,7 +105,7 @@ Where things live:
   `heading`, `text` and `url`, which are the live site's own sentences.
 - **A render** (the schematic app windows) → `_partials/renders/<name>.html`.
 - **An interactive visual** → markup in `_partials/viz/`, behaviour in `js/viz.js`.
-- **Images from the live site** → `assets/img/`, logos in `assets/logos/`.
+- **Logos** → `assets/logos/` (vendors) and `assets/clients/`.
 - **Colours, sizes, spacing** → the token block at the top of `css/coney.css`.
 - **Anything else visual** → `css/coney.css`, numbered sections.
 
@@ -186,9 +186,18 @@ Their data is fictional and labelled as such in the page footnotes.
 - The three sub-brand logos on the homepage (Csol Services, PM ondersteuning,
   Academy) make way for the design's own renders.
 - The timeline on Over ons was a tall image; it is now the design's timeline
-  component with the same six paragraphs. The image is still in
+  component with the same six paragraphs. The image is kept in
   `assets/img/tijdlijn.png` if you want it back.
-- The use-case and resource tiles became photo cards, with the live photos.
+- The contact page leads with the agenda, in a red band, the way conify.nl's
+  contact page does. The form is the alternative below it.
+- **The live site's photos are not used.** They are stock images (Unsplash,
+  Pexels) and a few vendor screenshots; in the plugin they would be dead weight,
+  and on the pages they said nothing the text did not. Every place that had one
+  now shows one of the site's own renders (the schematic app windows in
+  `_partials/renders/`), or, on the Resources cards, an icon on a tinted ground.
+  The photos are in the git history if you want one back.
+- The Academy and Hoe wij werken heroes have no visual at all: the renders there
+  illustrated nothing on those pages.
 - Three typos in the live copy were fixed: "Integratie mat krachtige analyses"
   → "met", "Evident" → "Evidant" and "ACL Anlaytics" → "ACL Analytics" on the
   Academy page, and "team**s** core competency" → "team's" in the Shurgard quote.

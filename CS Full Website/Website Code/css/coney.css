@@ -1239,6 +1239,24 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .qa .marquee__track{animation:none}
 @media (prefers-reduced-motion:reduce){.marquee__track{animation:none}.marquee{-webkit-mask-image:none;mask-image:none}.marquee ul:nth-child(2){display:none}.marquee__track{width:auto;justify-content:center;flex-wrap:wrap}}
 
+/* A booked slot is worth more than a form submission, so the contact page leads
+   with the agenda. The band carries the brand red at full strength; white on
+   #b8131a is 6.7:1, and the button turns white so it still reads on top of it. */
+.planband{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(16px,2.4vw,32px);
+  background:var(--red);color:#fff;
+  border-radius:var(--radius);padding:clamp(24px,3vw,36px) clamp(24px,3.4vw,44px);
+  --btn-bg:#fff;--btn-fg:var(--red);--btn-bg-h:#ffe9e7;
+}
+.planband > .glyph{width:clamp(30px,3vw,40px);height:clamp(30px,3vw,40px);stroke-width:1.6}
+.planband h2{font-size:var(--fs-card);line-height:1.15;letter-spacing:-.015em}
+.planband p{margin-top:.35rem;color:rgba(255,255,255,.82);font-size:1.0625rem;line-height:1.45}
+@media (max-width:734px){
+  .planband{grid-template-columns:1fr;row-gap:16px}
+  .planband .btn{justify-self:start;margin-top:4px}
+}
+
 /* Microsoft Bookings, embedded on the appointment page. The booking flow
    scrolls inside the frame and never reports its height, so the frame gets a
    fixed one instead of growing with its content. Framing is refused over
@@ -1276,6 +1294,12 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .photocard:hover .photocard__art img{transform:scale(1.04)}
 /* A thin brand bar ties the photo to the page it belongs to. */
 .photocard__art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad)}
+/* Without a photo the card keeps its identity from a brand rule along the top. */
+.photocard--text{position:relative;padding-top:4px;background-image:var(--grad);background-repeat:no-repeat;background-size:100% 4px}
+/* Icon art instead of a photo: the house illustration for a download or a link. */
+.photocard__art--icon{display:grid;place-items:center;aspect-ratio:16/7;background:var(--card-2)}
+.photocard__art--icon::before{content:"";position:absolute;inset:auto -10% -70% -10%;height:140%;background:radial-gradient(closest-side,color-mix(in srgb,var(--orange) 24%,transparent),transparent);pointer-events:none}
+.photocard__art--icon .glyph{position:relative;width:clamp(44px,5vw,60px);height:clamp(44px,5vw,60px);color:var(--p);stroke-width:1.3}
 .photocard__body{display:flex;flex-direction:column;gap:6px;padding:clamp(18px,2vw,24px) clamp(18px,2vw,24px) clamp(20px,2.2vw,26px)}
 .photocard__eyebrow{font-family:var(--font-head);font-size:var(--fs-micro);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
 .photocard h3{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}

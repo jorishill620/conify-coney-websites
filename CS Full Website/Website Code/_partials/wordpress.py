@@ -312,8 +312,22 @@ def main():
         shutil.copy(os.path.join(SITE, "css", css), os.path.join(OUT, "assets", "css", css))
     for js in ("coney.js", "viz.js"):
         shutil.copy(os.path.join(SITE, "js", js), os.path.join(OUT, "assets", "js", js))
-    for sub in ("logos", "icons", "clients"):
-        shutil.copytree(os.path.join(SITE, "assets", sub), os.path.join(OUT, "assets", sub))
+    # Every assets folder, not a list that goes stale: assets/img/ was added for
+    # this version and silently never shipped, so every photo 404'd on WordPress.
+    for sub in sorted(os.listdir(os.path.join(SITE, "assets"))):
+        src = os.path.join(SITE, "assets", sub)
+        if os.path.isdir(src) and not sub.startswith("."):
+            shutil.copytree(src, os.path.join(OUT, "assets", sub))
+
+    # And say so if a page asks for a file that is not there.
+    missing = set()
+    for root, _, files in os.walk(os.path.join(OUT, "templates")):
+        for name in files:
+            for ref in re.findall(r"coney_site_asset\( '([^']+)'", read(os.path.join(root, name))):
+                if not os.path.exists(os.path.join(OUT, "assets", ref)):
+                    missing.add(ref)
+    if missing:
+        raise SystemExit("assets missing from the plugin: %s" % ", ".join(sorted(missing)))
 
     zpath = os.path.join(OUT_ROOT, PLUGIN + ".zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
