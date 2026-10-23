@@ -33,7 +33,7 @@ Website Code/
 
 | Page | URL | Comes from |
 |---|---|---|
-| Home | `/` | the live homepage |
+| Home | `/` | the live homepage; hero in the Conify shape (tagline, headline, one paragraph, one button) |
 | Services | `/services/` | Advanced Analytics, onze diensten, implementatie, consultancy, use cases |
 | Audit Management | `/audit-management/` | use case |
 | Control Monitoring met Process Mining | `/control-monitoring-met-process-mining/` | use case + the *ontworpen vs werkelijk* visual |
@@ -155,6 +155,12 @@ nav with flyouts and a blurred page, full-bleed homepage tiles, product heroes,
 cards, checklists, a timeline, the closing block, the footer directory. Navy and
 white, red `#b8131a` as the main accent, orange `#f37837` as the backup, the
 red-to-orange gradient as the signature, Montserrat and IBM Plex Sans.
+
+The homepage hero has the same shape and proportions as the one on conify.nl:
+a tagline, the headline, one paragraph and one button, centred in a tile of
+`clamp(460px,44vw,600px)`. Nothing sits under it — no figures strip and no
+product windows. The tagline is "Transformeren, Analyseren, Overdragen"; on
+navy it takes the orange accent (4.8:1), because red would not carry there.
 
 The menu is the live one: **Diensten**, **Over ons** and **Contact**, plus the
 appointment button. The two dropdowns hold what the live dropdowns hold
