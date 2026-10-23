@@ -38,6 +38,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 
 | Version | Date | Site | What changed | Uploaded to |
 |---|---|---|---|---|
+| 1.0.20261023.1450 | 23 Oct 2026 | Coney | Homepage: the "Waar wij mee kunnen helpen" heading dropped; the three panels stand on their own | not yet uploaded |
 | 1.0.20261023.1412 | 23 Oct 2026 | Coney | Homepage hero in the Conify shape: tagline "Transformeren, Analyseren, Overdragen", headline, one paragraph, one button; the figures strip and the product windows under it are gone | not yet uploaded |
 | 1.0.20261019.1326 | 19 Oct 2026 | Coney | The content that is live on www.coneysolutions.nl today, in the new design: the same 29 pages at the same addresses, including the Software section. The newly written version is parked in "Website Code (nieuwe content)". Menu is the live one: Diensten, Over ons, Contact. Needs "Verbind alle pagina's opnieuw" after uploading | not yet uploaded |
 | 1.0.20261016.1657 | 16 Oct 2026 | Coney | The style changes made on conify.nl since September, in Coney colours: shorter full-bleed tiles with room under the render, centred featured tile with a kicker, lineup cards, narrower highlight cards, a segmented control that scrolls from its first tab, checklists that survive a link, marquee on the Cases hero | not yet uploaded |
