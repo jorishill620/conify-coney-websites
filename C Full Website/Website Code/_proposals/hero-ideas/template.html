@@ -207,6 +207,29 @@ body{background:#e9ebf1}
 .skI .list em{grid-column:2;font-style:normal;color:rgba(255,255,255,.62);font-size:.68rem}
 @media (max-width:860px){.skI{grid-template-columns:1fr}}
 .qa .d{animation:none!important;stroke-dashoffset:0!important}
+
+.skG .meta .co{margin:0;font-size:.95rem;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--navy)}
+.skG .meta .t.hl{color:var(--navy);font-weight:600}
+.skG .hot{cursor:pointer;outline:none}
+.skG .hot:focus-visible .sq{stroke-width:3}
+.skG .hot .sq{transition:transform .2s var(--ease);transform-box:fill-box;transform-origin:center}
+.skG .hot:hover .sq,.skG .hot.on .sq{transform:scale(1.35)}
+.skG .flow{opacity:0;transition:opacity .6s var(--ease) .4s}
+.skG.done .flow{opacity:1}
+.skG .needle{transform:rotate(-70deg);transition:transform 2s cubic-bezier(.3,1.4,.5,1) .35s}
+.skG.done .needle{transform:rotate(var(--r))}
+.skG .lt{transition:fill .3s}
+.skG.done .lt{animation:lt-on .3s forwards;animation-delay:calc(1.1s + var(--k) * .22s)}
+@keyframes lt-on{to{fill:var(--yellow)}}
+.skG .flag{fill:rgba(252,192,10,.3);opacity:0;transition:opacity .4s var(--ease)}
+.skG .flag.on{opacity:1}
+.skG .mh{opacity:0;transition:opacity .4s var(--ease)}
+.skG .mh.on{opacity:1}
+.skG .lens{opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.skG.done .lens{opacity:1}
+.skG .lens .ln1{fill:rgba(246,247,250,.35);stroke:#212c56;stroke-width:2.4}
+.skG .lens .ln2{fill:none;stroke:rgba(33,44,86,.35);stroke-width:1}
+.skG .lens .ln3{stroke:#212c56;stroke-width:7;stroke-linecap:round}
 </style>
 </head>
 <body>
@@ -214,7 +237,7 @@ body{background:#e9ebf1}
 <header class="rv-intro">
   <h1>Homepage hero: zes ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
   <p>Zes uitwerkingen van de animatie voor de hero. A, E en F zijn vervallen; B, C en D zijn ongewijzigd. G, H en I zijn nieuw en volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. Nog niets staat op de website. Hover, klik en gebruik "Opnieuw afspelen" waar dat staat.</p>
-  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#h">H · Werkwijze op de lijn</a><a href="#i">I · Klik op de bevinding</a></div>
+  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#h">H · Werkwijze op de lijn</a><a href="#i">I · Klik op de bevinding</a><a href="#j">J · Kantoor</a><a href="#k">K · Dataraffinaderij</a><a href="#l">L · Bedieningspaneel</a><a href="#m">M · Grootboek</a></div>
 </header>
 
 <!-- B ============================================================ -->
@@ -379,6 +402,206 @@ body{background:#e9ebf1}
 </section></div>
 <div class="rv-note"><div><b>Wat je ziet</b>De tekening bouwt zich op, daarna lopen de vier punten vanzelf af. Zodra je klikt, stopt de automatiek en blijft jouw keuze staan.</div><div><b>Waarom het past</b>Het koppelt vier producten aan een concrete uitkomst, in plaats van aan een lijst met functies. De donkere variant sluit aan op de huidige navy hero.</div><div><b>Let op</b>De vier bevindingen zijn verzonnen voorbeelden en staan als "Voorbeeld" gemarkeerd. Met "Gevonden met" claimt de tekst wel een koppeling tussen product en bevinding; dat moet jij of een productspecialist goedkeuren.</div></div>
 
+
+<!-- J ============================================================ -->
+<div class="rv-bar" id="j"><b>J · Doorsnede van een kantoor</b><span>Een kantoorgebouw in doorsnede. Elke verdieping is een afdeling met een gele hotspot. Hover of klik, en rechtsonder verschijnt welk product daar hoort.</span><button type="button" id="replayJ">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="sk skG" id="heroJ" aria-label="Hero J">
+  <i class="pl a"></i><i class="pl b"></i><i class="pl c"></i><i class="pl d"></i>
+  <div class="sk__top"><div><img src="../../assets/logos/conify-logo.png" alt="Conify"></div><div>Menu &nbsp;&#8801;</div><div class="cta"><span>Maak een afspraak</span><span>&rarr;</span></div></div>
+  <div class="scan"><b>0%</b></div>
+  <div class="stage">
+    <svg viewBox="-30 0 820 450" role="img" aria-label="Doorsnede van een kantoor">
+      
+      <g class="dr">
+        <rect class="d" x="200" y="40" width="360" height="20"/>
+        <path class="d" d="M200 60 V380 M560 60 V380"/>
+        <path class="d" d="M180 380 H580"/><path class="d thin" d="M170 392 H590"/>
+        <path class="d" d="M200 140 H560"/>
+        <path class="d" d="M200 220 H560"/>
+        <path class="d" d="M200 300 H560"/>
+        <path class="d" d="M230 116 H330 M236 116 V140 M324 116 V140"/>
+        <rect class="d thin" x="256" y="100" width="26" height="16"/>
+        <circle class="d thin" cx="302" cy="88" r="5"/><path class="d thin" d="M302 93 V110 M296 110 H308"/>
+        <rect class="d thin" x="440" y="84" width="90" height="34"/><path class="d thin" d="M440 101 H530 M470 84 V118 M500 84 V118"/>
+        <path class="d" d="M230 196 H330 M236 196 V220 M324 196 V220"/>
+        <rect class="d thin" x="256" y="180" width="26" height="16"/>
+        <circle class="d thin" cx="302" cy="168" r="5"/><path class="d thin" d="M302 173 V190 M296 190 H308"/>
+        <rect class="d thin" x="440" y="164" width="90" height="34"/><path class="d thin" d="M440 181 H530 M470 164 V198 M500 164 V198"/>
+        <path class="d" d="M230 276 H330 M236 276 V300 M324 276 V300"/>
+        <rect class="d thin" x="256" y="260" width="26" height="16"/>
+        <circle class="d thin" cx="302" cy="248" r="5"/><path class="d thin" d="M302 253 V270 M296 270 H308"/>
+        <rect class="d thin" x="440" y="244" width="90" height="34"/><path class="d thin" d="M440 261 H530 M470 244 V278 M500 244 V278"/>
+        <path class="d" d="M230 356 H330 M236 356 V380 M324 356 V380"/>
+        <rect class="d thin" x="256" y="340" width="26" height="16"/>
+        <circle class="d thin" cx="302" cy="328" r="5"/><path class="d thin" d="M302 333 V350 M296 350 H308"/>
+        <rect class="d thin" x="440" y="324" width="90" height="34"/><path class="d thin" d="M440 341 H530 M470 324 V358 M500 324 V358"/>
+        <path class="d" d="M392 380 V340 H436 V380"/><path class="d thin" d="M392 340 L436 358"/>
+        <path class="d thin" d="M150 40 V380 M144 40 H156 M144 380 H156"/>
+        <path class="d thin" d="M110 380 V330 M110 340 L88 316 M110 332 L132 308 M110 322 L96 296 M110 316 L126 292"/>
+        <path class="d thin" d="M650 380 V330 M650 340 L628 316 M650 332 L672 308 M650 322 L636 296 M650 316 L666 292"/>
+        <path class="d thin" d="M560 100 H600"/><path class="d thin" d="M560 180 H600"/><path class="d thin" d="M560 260 H600"/><path class="d thin" d="M560 340 H600"/>
+      </g>
+      <g class="tx"><text x="606" y="104">[01] COMPLIANCE</text><text x="606" y="184">[02] AUDIT</text><text x="606" y="264">[03] INKOOP</text><text x="606" y="344">[04] FINANCE</text></g>
+      <g class="hsx"><g class="hot" tabindex="0" role="button" data-t="[01] COMPLIANCE · POLICY MANAGER" data-d="Beleid opstellen, laten goedkeuren, publiceren en laten bevestigen, in één beheerste en controleerbare omgeving." transform="translate(515 104)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[02] AUDIT · ACL ANALYTICS" data-d="Data-analyse voor audit, risk en compliance. Volledige populaties in plaats van steekproeven." transform="translate(515 184)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[03] INKOOP · 3RDRISK" data-d="Third-party risk management, van onboarding en due diligence tot monitoring van je leveranciers." transform="translate(515 264)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[04] FINANCE · KNIME" data-d="Data verzamelen, combineren, analyseren en automatiseren. Zonder programmeerkennis." transform="translate(515 344)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g></g>
+    </svg>
+  </div>
+  <div class="copy"><span class="lab">[ Welkom bij Conify ]</span><h2 class="sk__h">Aantoonbaar in control. Met je eigen data<span class="yd">.</span></h2></div>
+  <dl class="meta"><div class="t">Conify in het kort</div>
+    <div><dt>Type</dt><dd>:</dd><dd>Software, implementatie, training</dd></div>
+    <div><dt>Focus</dt><dd>:</dd><dd>Audit, risk, compliance en data-analyse</dd></div>
+    <div><dt>Platformen</dt><dd>:</dd><dd>Zes, onafhankelijk advies</dd></div>
+  </dl>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een gebouw met vier verdiepingen (Compliance, Audit, Inkoop, Finance), twee kale bomen en een maatlijn. De hotspots tonen het bijbehorende product in het kader rechtsonder.</div><div><b>Waarom het past</b>Leest het snelst en lijkt het meest op de referentie. De omschrijvingen komen uit de productkaarten, zonder nieuwe beloftes.</div><div><b>Let op</b>Het koppelt een afdeling aan een product. Dat is een voorbeeld, geen regel. Het heeft ook de meeste lijnen, dus de opbouw duurt het langst.</div></div>
+
+<!-- K ============================================================ -->
+<div class="rv-bar" id="k"><b>K · Dataraffinaderij</b><span>Een pijpleidingtekening: ruwe data gaat links binnen, wordt gekoppeld en gefilterd en komt rechts als schone tabellen uit. Gele stippen stromen door de leiding.</span><button type="button" id="replayK">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="sk skG" id="heroK" aria-label="Hero K">
+  <i class="pl a"></i><i class="pl b"></i><i class="pl c"></i><i class="pl d"></i>
+  <div class="sk__top"><div><img src="../../assets/logos/conify-logo.png" alt="Conify"></div><div>Menu &nbsp;&#8801;</div><div class="cta"><span>Maak een afspraak</span><span>&rarr;</span></div></div>
+  <div class="scan"><b>0%</b></div>
+  <div class="stage">
+    <svg viewBox="-30 0 820 450" role="img" aria-label="Dataraffinaderij">
+      <path id="kp" d="M150 232 H660" fill="none"/><circle class="flow" r="5" fill="#fcc00a" stroke="#212c56" stroke-width="1.4"><animateMotion dur="4.5s" repeatCount="indefinite" begin="-0s"><mpath href="#kp"/></animateMotion></circle><circle class="flow" r="5" fill="#fcc00a" stroke="#212c56" stroke-width="1.4"><animateMotion dur="4.5s" repeatCount="indefinite" begin="-1.5s"><mpath href="#kp"/></animateMotion></circle><circle class="flow" r="5" fill="#fcc00a" stroke="#212c56" stroke-width="1.4"><animateMotion dur="4.5s" repeatCount="indefinite" begin="-3s"><mpath href="#kp"/></animateMotion></circle>
+      <g class="dr">
+        <ellipse class="d" cx="70" cy="130" rx="26" ry="8"/><path class="d" d="M44 130 V164 M96 130 V164 M44 164 A26 8 0 0 0 96 164"/>
+        <ellipse class="d" cx="70" cy="200" rx="26" ry="8"/><path class="d" d="M44 200 V234 M96 200 V234 M44 234 A26 8 0 0 0 96 234"/>
+        <ellipse class="d" cx="70" cy="270" rx="26" ry="8"/><path class="d" d="M44 270 V304 M96 270 V304 M44 304 A26 8 0 0 0 96 304"/>
+        <path class="d" d="M96 147 H140 V287 M96 217 H140 M96 287 H140"/>
+        <path class="d" d="M140 226 H250 M140 238 H250"/>
+        <ellipse class="d" cx="290" cy="170" rx="40" ry="10"/><path class="d" d="M250 170 V294 M330 170 V294 M250 294 A40 10 0 0 0 330 294"/><path class="d thin" d="M250 214 Q270 206 290 214 T330 214"/>
+        <path class="d" d="M330 226 H386 M330 238 H386"/>
+        <circle class="d" cx="400" cy="232" r="14"/><path class="d" d="M386 232 H414 M400 218 V196 M388 196 H412"/>
+        <path class="d" d="M414 226 H470 M414 238 H470"/>
+        <rect class="d" x="470" y="196" width="70" height="72"/><path class="d thin" d="M470 268 L484 196"/><path class="d thin" d="M484 268 L498 196"/><path class="d thin" d="M498 268 L512 196"/><path class="d thin" d="M512 268 L526 196"/>
+        <path class="d" d="M540 226 H610 M540 238 H610"/>
+        <circle class="d" cx="575" cy="150" r="26"/><circle class="d thin" cx="575" cy="150" r="19"/><path class="d" d="M575 176 V226 M575 150 L590 138"/>
+        <path class="d" d="M610 226 H660 M610 238 H660"/>
+        <rect class="d" x="660" y="150" width="80" height="44"/><path class="d thin" d="M660 164 H740 M686 150 V194 M712 150 V194"/>
+        <rect class="d" x="660" y="205" width="80" height="44"/><path class="d thin" d="M660 219 H740 M686 205 V249 M712 205 V249"/>
+        <rect class="d" x="660" y="260" width="80" height="44"/><path class="d thin" d="M660 274 H740 M686 260 V304 M712 260 V304"/>
+        <path class="d thin" d="M40 330 H740 M40 324 V336 M740 324 V336"/>
+      </g>
+      <g class="tx"><text x="40" y="112">[01] RUWE DATA</text><text x="300" y="150">[02] KOPPELEN</text><text x="468" y="184">[03] OPSCHONEN</text><text x="620" y="132">[04] ANALYSEKLAAR</text><text x="390" y="352" text-anchor="middle">RUW &gt; GEKOPPELD &gt; SCHOON &gt; ANALYSEKLAAR</text></g>
+      <g class="hsx"><g class="hot" tabindex="0" role="button" data-t="[01] RUWE DATA · EVIDANT" data-d="Ruwe systeemdata uit je bronsystemen komt binnen." transform="translate(70 217)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[02] KOPPELEN · EVIDANT" data-d="Gegevens uit verschillende systemen worden aan elkaar gekoppeld." transform="translate(400 196)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[03] OPSCHONEN · EVIDANT" data-d="De data wordt schoongemaakt, zodat je met betrouwbare gegevens werkt." transform="translate(505 232)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[04] ANALYSEKLAAR · EVIDANT" data-d="Het resultaat: schone, gekoppelde en analyseklare procesdata." transform="translate(700 205)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g></g>
+    </svg>
+  </div>
+  <div class="copy"><span class="lab">[ Welkom bij Conify ]</span><h2 class="sk__h">Aantoonbaar in control. Met je eigen data<span class="yd">.</span></h2></div>
+  <dl class="meta"><div class="t">Conify in het kort</div>
+    <div><dt>Type</dt><dd>:</dd><dd>Software, implementatie, training</dd></div>
+    <div><dt>Focus</dt><dd>:</dd><dd>Audit, risk, compliance en data-analyse</dd></div>
+    <div><dt>Platformen</dt><dd>:</dd><dd>Zes, onafhankelijk advies</dd></div>
+  </dl>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Drie databronnen, een verzamelleiding, een tank, een kraan, een filter, een meter en drie tabellen. Daarna stromen gele stippen door de leiding.</div><div><b>Waarom het past</b>Het is Evidant in beeld en pijpwerk leent zich bij uitstek voor de tekenstijl. Alle teksten komen uit de Evidant-omschrijving.</div><div><b>Let op</b>Dit is een product, niet de hele Conify. Op de homepage zou het eerder een sectie worden dan de hero.</div></div>
+
+<!-- L ============================================================ -->
+<div class="rv-bar" id="l"><b>L · Bedieningspaneel</b><span>Een paneel met drie meters: operate, comply en innovate. De wijzers zwaaien naar de zone, de lampjes gaan een voor een geel branden.</span><button type="button" id="replayL">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="sk skG" id="heroL" aria-label="Hero L">
+  <i class="pl a"></i><i class="pl b"></i><i class="pl c"></i><i class="pl d"></i>
+  <div class="sk__top"><div><img src="../../assets/logos/conify-logo.png" alt="Conify"></div><div>Menu &nbsp;&#8801;</div><div class="cta"><span>Maak een afspraak</span><span>&rarr;</span></div></div>
+  <div class="scan"><b>0%</b></div>
+  <div class="stage">
+    <svg viewBox="-30 0 820 450" role="img" aria-label="Bedieningspaneel">
+      
+      <g class="dr">
+        <rect class="d" x="130" y="30" width="560" height="340" rx="18"/><rect class="d thin" x="146" y="46" width="528" height="308" rx="10"/>
+        <circle class="d thin" cx="150" cy="50" r="4"/>
+        <circle class="d thin" cx="670" cy="50" r="4"/>
+        <circle class="d thin" cx="150" cy="350" r="4"/>
+        <circle class="d thin" cx="670" cy="350" r="4"/>
+        <circle class="d" cx="260" cy="170" r="62"/><circle class="d thin" cx="260" cy="170" r="52"/>
+        <path class="d thin" d="M221.9 192.0 L215.0 196.0 M216.2 174.6 L208.3 175.4 M218.2 156.4 L210.5 153.9 M227.3 140.6 L221.4 135.2 M242.1 129.8 L238.8 122.5 M260.0 126.0 L260.0 118.0 M277.9 129.8 L281.2 122.5 M292.7 140.6 L298.6 135.2 M301.8 156.4 L309.5 153.9 M303.8 174.6 L311.7 175.4 M298.1 192.0 L305.0 196.0"/>
+        <circle class="d" cx="260" cy="170" r="5"/>
+        <g transform="translate(260 170)"><path class="d needle" style="--r:24deg" d="M0 0 L0 -42"/></g>
+        <circle class="d" cx="410" cy="170" r="62"/><circle class="d thin" cx="410" cy="170" r="52"/>
+        <path class="d thin" d="M371.9 192.0 L365.0 196.0 M366.2 174.6 L358.3 175.4 M368.2 156.4 L360.5 153.9 M377.3 140.6 L371.4 135.2 M392.1 129.8 L388.8 122.5 M410.0 126.0 L410.0 118.0 M427.9 129.8 L431.2 122.5 M442.7 140.6 L448.6 135.2 M451.8 156.4 L459.5 153.9 M453.8 174.6 L461.7 175.4 M448.1 192.0 L455.0 196.0"/>
+        <circle class="d" cx="410" cy="170" r="5"/>
+        <g transform="translate(410 170)"><path class="d needle" style="--r:40deg" d="M0 0 L0 -42"/></g>
+        <circle class="d" cx="560" cy="170" r="62"/><circle class="d thin" cx="560" cy="170" r="52"/>
+        <path class="d thin" d="M521.9 192.0 L515.0 196.0 M516.2 174.6 L508.3 175.4 M518.2 156.4 L510.5 153.9 M527.3 140.6 L521.4 135.2 M542.1 129.8 L538.8 122.5 M560.0 126.0 L560.0 118.0 M577.9 129.8 L581.2 122.5 M592.7 140.6 L598.6 135.2 M601.8 156.4 L609.5 153.9 M603.8 174.6 L611.7 175.4 M598.1 192.0 L605.0 196.0"/>
+        <circle class="d" cx="560" cy="170" r="5"/>
+        <g transform="translate(560 170)"><path class="d needle" style="--r:62deg" d="M0 0 L0 -42"/></g>
+        <rect class="d" x="180" y="262" width="24" height="40" rx="12"/><circle class="d thin" cx="192" cy="290" r="8"/>
+        <rect class="d" x="220" y="262" width="24" height="40" rx="12"/><circle class="d thin" cx="232" cy="274" r="8"/>
+        <rect class="d" x="260" y="262" width="24" height="40" rx="12"/><circle class="d thin" cx="272" cy="290" r="8"/>
+        <rect class="d" x="300" y="262" width="24" height="40" rx="12"/><circle class="d thin" cx="312" cy="274" r="8"/>
+        <circle class="d lt" style="--k:0" cx="380" cy="282" r="7"/>
+        <circle class="d lt" style="--k:1" cx="402" cy="282" r="7"/>
+        <circle class="d lt" style="--k:2" cx="424" cy="282" r="7"/>
+        <circle class="d lt" style="--k:3" cx="446" cy="282" r="7"/>
+        <circle class="d lt" style="--k:4" cx="468" cy="282" r="7"/>
+        <circle class="d lt" style="--k:5" cx="490" cy="282" r="7"/>
+        <circle class="d lt" style="--k:6" cx="512" cy="282" r="7"/>
+        <rect class="d" x="540" y="260" width="130" height="64" rx="6"/><path class="d thin" d="M550 296 L570 296 L580 276 L596 312 L610 282 L624 296 L660 296"/>
+        <path class="d thin" d="M130 392 H690 M130 386 V398 M690 386 V398"/>
+      </g>
+      <g class="tx"><text x="260" y="252" text-anchor="middle">[01] OPERATE</text><text x="410" y="252" text-anchor="middle">[02] COMPLY</text><text x="560" y="252" text-anchor="middle">[03] INNOVATE</text></g>
+      <g class="hsx"><g class="hot" tabindex="0" role="button" data-t="[01] OPERATE" data-d="Efficiënt opereren, met inzicht in hoe je processen werkelijk lopen." transform="translate(306 124)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[02] COMPLY" data-d="Aantoonbaar voldoen aan wet- en regelgeving, met controls die doorlopend worden bewaakt." transform="translate(456 124)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g><g class="hot" tabindex="0" role="button" data-t="[03] INNOVATE" data-d="Ruimte voor vernieuwing, doordat control- en compliancetaken minder tijd kosten." transform="translate(606 124)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g></g>
+    </svg>
+  </div>
+  <div class="copy"><span class="lab">[ Welkom bij Conify ]</span><h2 class="sk__h">Aantoonbaar in control. Met je eigen data<span class="yd">.</span></h2></div>
+  <dl class="meta"><div class="t">Conify in het kort</div>
+    <div><dt>Type</dt><dd>:</dd><dd>Software, implementatie, training</dd></div>
+    <div><dt>Focus</dt><dd>:</dd><dd>Audit, risk, compliance en data-analyse</dd></div>
+    <div><dt>Platformen</dt><dd>:</dd><dd>Zes, onafhankelijk advies</dd></div>
+  </dl>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Drie meters, vier schakelaars, zeven lampjes en een scherm met een golflijn. Na het tekenen draaien de wijzers en lichten de lampjes op.</div><div><b>Waarom het past</b>Het maakt de slogan letterlijk en gebruikt de teksten van de Technologie-pagina.</div><div><b>Let op</b>Past bij een speelse toon. Te realistisch getekend ogen paneeltjes ouderwets, dus de wijzers blijven simpel.</div></div>
+
+<!-- M ============================================================ -->
+<div class="rv-bar" id="m"><b>M · Grootboek met vergrootglas</b><span>Een lang overzicht met regels en een vergrootglas dat er overheen glijdt. Wat afwijkt krijgt een gele markering. Onderaan: alle regels getest, geen steekproef.</span><button type="button" id="replayM">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="sk skG" id="heroM" aria-label="Hero M">
+  <i class="pl a"></i><i class="pl b"></i><i class="pl c"></i><i class="pl d"></i>
+  <div class="sk__top"><div><img src="../../assets/logos/conify-logo.png" alt="Conify"></div><div>Menu &nbsp;&#8801;</div><div class="cta"><span>Maak een afspraak</span><span>&rarr;</span></div></div>
+  <div class="scan"><b>0%</b></div>
+  <div class="stage">
+    <svg viewBox="-30 0 820 450" role="img" aria-label="Grootboek met vergrootglas">
+      <rect class="flag" id="mf0" x="171" y="152" width="478" height="20"/><rect class="flag" id="mf1" x="171" y="240" width="478" height="20"/><rect class="flag" id="mf2" x="171" y="306" width="478" height="20"/>
+      <g class="dr">
+        <rect class="d" x="170" y="34" width="480" height="372" rx="6"/>
+        <path class="d" d="M190 62 H260 M300 62 H350 M440 62 H490 M560 62 H610"/><path class="d thin" d="M170 74 H650"/>
+        <path class="d thin" d="M284 74 V396 M424 74 V396 M544 74 V396"/>
+        <path class="d thin" d="M170 106 H650"/>
+        <path class="d" d="M190 96 H230 M300 96 H360 M440 96 H480 M560 96 H584"/>
+        <path class="d thin" d="M170 128 H650"/>
+        <path class="d" d="M190 118 H231 M300 118 H363 M440 118 H509 M560 118 H601"/>
+        <path class="d thin" d="M170 150 H650"/>
+        <path class="d" d="M190 140 H232 M300 140 H366 M440 140 H538 M560 140 H592"/>
+        <path class="d thin" d="M170 172 H650"/>
+        <path class="d" d="M190 162 H233 M300 162 H369 M440 162 H507 M560 162 H609"/>
+        <path class="d thin" d="M170 194 H650"/>
+        <path class="d" d="M190 184 H234 M300 184 H372 M440 184 H536 M560 184 H600"/>
+        <path class="d thin" d="M170 216 H650"/>
+        <path class="d" d="M190 206 H235 M300 206 H375 M440 206 H505 M560 206 H591"/>
+        <path class="d thin" d="M170 238 H650"/>
+        <path class="d" d="M190 228 H236 M300 228 H378 M440 228 H534 M560 228 H608"/>
+        <path class="d thin" d="M170 260 H650"/>
+        <path class="d" d="M190 250 H237 M300 250 H381 M440 250 H503 M560 250 H599"/>
+        <path class="d thin" d="M170 282 H650"/>
+        <path class="d" d="M190 272 H238 M300 272 H384 M440 272 H532 M560 272 H590"/>
+        <path class="d thin" d="M170 304 H650"/>
+        <path class="d" d="M190 294 H239 M300 294 H387 M440 294 H501 M560 294 H607"/>
+        <path class="d thin" d="M170 326 H650"/>
+        <path class="d" d="M190 316 H240 M300 316 H390 M440 316 H530 M560 316 H598"/>
+        <path class="d thin" d="M170 348 H650"/>
+        <path class="d" d="M190 338 H241 M300 338 H393 M440 338 H499 M560 338 H589"/>
+        <path class="d thin" d="M170 370 H650"/>
+        <path class="d" d="M190 360 H242 M300 360 H396 M440 360 H528 M560 360 H606"/>
+      </g>
+      <g class="tx"><text x="410" y="428" text-anchor="middle">ALLE REGELS GETEST, GEEN STEEKPROEF</text></g>
+      <g class="hsx"><g class="mh" id="mh0"><g class="hot" tabindex="0" role="button" data-t="[01] AFWIJKING · VOORBEELD" data-d="Dubbele factuur: dezelfde betaling twee keer geboekt. Elke regel wordt getest, niet alleen een steekproef (ACL Analytics)." transform="translate(630 162)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g></g><g class="mh" id="mh1"><g class="hot" tabindex="0" role="button" data-t="[02] AFWIJKING · VOORBEELD" data-d="Betaling buiten de procedure om. Elke regel wordt getest, niet alleen een steekproef (ACL Analytics)." transform="translate(630 250)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g></g><g class="mh" id="mh2"><g class="hot" tabindex="0" role="button" data-t="[03] AFWIJKING · VOORBEELD" data-d="Goedkeuring ontbreekt bij een boeking. Elke regel wordt getest, niet alleen een steekproef (ACL Analytics)." transform="translate(630 316)"><rect class="pls" x="-6" y="-6" width="12" height="12"/><rect class="sq" x="-6" y="-6" width="12" height="12"/></g></g><g class="lens" id="mlens" transform="translate(260 120)"><circle class="ln1" r="44"/><circle class="ln2" r="36"/><path class="ln3" d="M31 31 L72 72"/></g></g>
+    </svg>
+  </div>
+  <div class="copy"><span class="lab">[ Welkom bij Conify ]</span><h2 class="sk__h">Aantoonbaar in control. Met je eigen data<span class="yd">.</span></h2></div>
+  <dl class="meta"><div class="t">Conify in het kort</div>
+    <div><dt>Type</dt><dd>:</dd><dd>Software, implementatie, training</dd></div>
+    <div><dt>Focus</dt><dd>:</dd><dd>Audit, risk, compliance en data-analyse</dd></div>
+    <div><dt>Platformen</dt><dd>:</dd><dd>Zes, onafhankelijk advies</dd></div>
+  </dl>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een tabel met dertien regels. Het glas loopt van boven naar beneden en markeert drie afwijkingen, die je kunt aanklikken.</div><div><b>Waarom het past</b>De eenvoudigste tekening en de snelste. "Alle regels getest, geen steekproef" volgt de omschrijving van ACL Analytics.</div><div><b>Let op</b>De drie afwijkingen zijn verzonnen voorbeelden en staan als voorbeeld in de tekst. Het is vooral een beeld voor ACL en het audit-publiek.</div></div>
+
 <p class="rv-foot">Alle zes respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon stapelen B, D, G, H en I onder elkaar, en C toont alleen het voorste venster.</p>
 
 <script src="../../js/conify.js"></script>
@@ -470,6 +693,53 @@ body{background:#e9ebf1}
     document.getElementById('replayG').addEventListener('click',play);
     if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(s);else play();
   })();
+
+  /* ---------- blueprint openings (J, K, L, M) ---------- */
+  function bp(letter,after){
+    var s=document.getElementById('hero'+letter), svg=s.querySelector('.stage svg'), pct=s.querySelector('.scan b'), meta=s.querySelector('.meta'), DEF=meta.innerHTML, T=3400, timers=[], started=false, pinned=null;
+    prep(svg);
+    svg.querySelectorAll('.dr .d').forEach(function(e){var b=e.getBBox();e.style.setProperty('--dl',((b.y+b.height*.25)/450*(T/1000-1.1)).toFixed(2)+'s')});
+    function later(f,ms){timers.push(setTimeout(f,ms))}
+    function final(){s.classList.remove('run');s.classList.add('go','done');pct.textContent='100%';if(after)after(s,true)}
+    function play(){
+      timers.forEach(clearTimeout);timers=[];
+      s.classList.remove('go','run','done');void s.offsetWidth;
+      if(still){final();return}
+      s.style.setProperty('--T',T+'ms');s.classList.add('go','run');
+      var t0=performance.now();(function tick(){var p=Math.min(1,(performance.now()-t0)/T);pct.textContent=Math.round(p*100)+'%';if(p<1&&s.classList.contains('run'))requestAnimationFrame(tick)})();
+      later(function(){s.classList.remove('run');s.classList.add('done');if(after)after(s,false)},T+150);
+    }
+    function show(h){meta.innerHTML='<div class="t hl">'+h.getAttribute('data-t')+'</div><p class="co">'+h.getAttribute('data-d')+'</p>'}
+    function reset(){meta.innerHTML=DEF;s.querySelectorAll('.hot.on').forEach(function(x){x.classList.remove('on')});pinned=null}
+    s.querySelectorAll('.hot').forEach(function(h){
+      h.addEventListener('mouseenter',function(){if(!pinned)show(h)});
+      h.addEventListener('mouseleave',function(){if(!pinned)meta.innerHTML=DEF});
+      h.addEventListener('focus',function(){if(!pinned)show(h)});
+      h.addEventListener('click',function(e){e.stopPropagation();s.querySelectorAll('.hot.on').forEach(function(x){x.classList.remove('on')});if(pinned===h){reset();return}pinned=h;h.classList.add('on');show(h)});
+      h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.dispatchEvent(new Event('click'))}});
+    });
+    s.addEventListener('click',function(e){if(pinned&&!e.target.closest('.hot'))reset()});
+    document.getElementById('replay'+letter).addEventListener('click',function(){reset();play()});
+    if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(s);else play();
+  }
+  bp('J');bp('K');bp('L');
+  bp('M',function(s,instant){
+    var ROWS=[96, 118, 140, 162, 184, 206, 228, 250, 272, 294, 316, 338, 360], FL=[3, 7, 10], lens=document.getElementById('mlens'), run=false, t0=0;
+    var flags=FL.map(function(r,k){return {y:ROWS[r],f:document.getElementById('mf'+k),h:document.getElementById('mh'+k)}});
+    function setAll(on){flags.forEach(function(f){f.f.classList.toggle('on',on);f.h.classList.toggle('on',on)})}
+    if(still){setAll(true);lens.setAttribute('transform','translate(560 360)');return}
+    if(s._lens)return;s._lens=1;
+    var P=7500;
+    function frame(ts){
+      if(!run){return}
+      var p=((ts-t0)/P), q=Math.min(1,p), y=90+270*q, x=390+Math.sin(q*Math.PI*2.2)*140;
+      lens.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
+      flags.forEach(function(f){if(y>f.y-4){f.f.classList.add('on');f.h.classList.add('on')}});
+      if(p>=1.35){setAll(false);t0=ts}
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function(es){if(es[0].isIntersecting&&!run){run=true;t0=performance.now();setAll(false);requestAnimationFrame(frame)}else if(!es[0].isIntersecting){run=false}},{threshold:.3}).observe(s);
+  });
 
   /* ---------- H ---------- */
   (function(){
