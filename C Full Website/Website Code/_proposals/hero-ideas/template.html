@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Homepage hero, drie ideeën · Conify</title>
+<title>Homepage hero, zes ideeën · Conify</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,67 @@ body{background:#e9ebf1}
 .stk .tag{position:absolute;left:50%;top:-14px;transform:translateX(-50%);padding:5px 12px;border-radius:980px;background:rgba(11,15,34,.86);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6}
 .stk .lay:hover .tag{opacity:1}
 @media (max-width:760px){.stk .l-left,.stk .l-right{display:none}.stk .l-mid{width:92%;left:4%}.stk{aspect-ratio:1180/560}}
+
+/* ---------- D: three words, three modes ---------- */
+.hxd .tile__eyebrow{display:flex;flex-wrap:wrap;gap:0 .55em;font-size:clamp(1rem,1.5vw,1.25rem)}
+.hxd .tile__eyebrow span{color:rgba(255,255,255,.34);transition:color .5s var(--ease)}
+.hxd .tile__eyebrow span.on{color:var(--yellow)}
+.md{position:relative;width:min(100%,520px);aspect-ratio:5/4;margin-inline:auto;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.md svg{position:absolute;inset:0;width:100%;height:100%}
+.md .g{opacity:0;transition:opacity .6s var(--ease)}
+.md[data-s="0"] .g0,.md[data-s="1"] .g1,.md[data-s="2"] .g2{opacity:1}
+.md .lbl{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.md .path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2;stroke-dasharray:4 7}
+.md .nd{fill:#161b33;stroke:rgba(255,255,255,.55);stroke-width:2}
+.md .row{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.14)}
+.md .bar{fill:rgba(255,255,255,.3)}
+.md .tick{fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22}
+.md .cb{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.45);stroke-width:2;transition:fill .3s}
+.md[data-s="1"] .cb{animation:md-cb .01s forwards}
+.md[data-s="1"] .r1 .tick{animation:md-draw .4s .5s var(--ease-out) forwards}
+.md[data-s="1"] .r2 .tick{animation:md-draw .4s 1.1s var(--ease-out) forwards}
+.md[data-s="1"] .r3 .tick{animation:md-draw .4s 1.7s var(--ease-out) forwards}
+.md[data-s="1"] .r1 .cb{fill:var(--yellow);stroke:var(--yellow);transition-delay:.5s}
+.md[data-s="1"] .r2 .cb{fill:var(--yellow);stroke:var(--yellow);transition-delay:1.1s}
+.md[data-s="1"] .r3 .cb{fill:var(--yellow);stroke:var(--yellow);transition-delay:1.7s}
+@keyframes md-draw{to{stroke-dashoffset:0}}
+.md .br{stroke:rgba(255,255,255,.55);stroke-width:2;fill:none;stroke-dasharray:140;stroke-dashoffset:140}
+.md .bn{fill:#161b33;stroke:var(--yellow);stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.md[data-s="2"] .br{animation:md-draw .8s var(--ease-out) forwards}
+.md[data-s="2"] .bn{animation:md-pop .5s var(--ease-out) forwards}
+.md[data-s="2"] .b1{animation-delay:0s}.md[data-s="2"] .b2{animation-delay:.15s}.md[data-s="2"] .b3{animation-delay:.3s}.md[data-s="2"] .b4{animation-delay:.45s}.md[data-s="2"] .b5{animation-delay:.6s}
+.md[data-s="2"] .bn.b1{animation-delay:.6s}.md[data-s="2"] .bn.b2{animation-delay:.75s}.md[data-s="2"] .bn.b3{animation-delay:.9s}.md[data-s="2"] .bn.b4{animation-delay:1.05s}.md[data-s="2"] .bn.b5{animation-delay:1.2s}
+@keyframes md-pop{to{transform:scale(1)}}
+.qa .md .g1,.qa .md .g2{opacity:0}
+
+/* ---------- E: dashboard that fills itself ---------- */
+.ed{position:relative;width:min(100%,540px);margin-inline:auto;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:18px;display:grid;gap:12px}
+.ed .top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ed .k{border-radius:12px;background:rgba(255,255,255,.06);padding:12px;display:grid;gap:8px;justify-items:start}
+.ed .k i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.3)}
+.ed .k i.s{width:48%}.ed .k i.l{width:72%}
+.ed .ring{width:46px;height:46px;transform:rotate(-90deg)}
+.ed .ring circle{fill:none;stroke-width:5}
+.ed .ring .t{stroke:rgba(255,255,255,.14)}
+.ed .ring .v{stroke:var(--yellow);stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113;transition:stroke-dashoffset 1.6s var(--ease-out)}
+.ed.go .ring .v{stroke-dashoffset:26}
+.ed .bars{display:flex;align-items:flex-end;gap:5px;height:46px}
+.ed .bars b{flex:1;border-radius:3px 3px 0 0;background:rgba(255,255,255,.3);height:8%;transition:height .9s var(--ease-out)}
+.ed.go .bars b{height:var(--h)}
+.ed .pg{width:100%;height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;align-self:end}
+.ed .pg u{display:block;height:100%;width:0;border-radius:5px;background:var(--yellow);transition:width 3.2s var(--ease)}
+.ed.go .pg u{width:86%}
+.ed .list{display:grid;gap:8px}
+.ed .li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-radius:10px;background:rgba(255,255,255,.05);padding:11px 12px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease-out)}
+.ed.go .li{opacity:1;transform:none}
+.ed .li i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.28)}
+.ed .li .p{width:58px;height:18px;border-radius:9px;background:#e5473d;transition:background-color .5s var(--ease)}
+.ed .li .p.mid{background:#fcc00a}
+.ed .li .p.ok{background:#3ecf8e}
+.ed .cap{margin-top:2px;text-align:center;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3)}
+
+/* ---------- F: the desk scene as a loop ---------- */
+.rv-wrap .hs.hs--loop{padding-bottom:0}
 .qa .dv .b,.qa .dv .st{transition:none}
 @media (prefers-reduced-motion:reduce){.stk .lay,.stk .lay .par{transition:none}.hxa__cur{animation:none}}
 </style>
@@ -100,9 +161,9 @@ body{background:#e9ebf1}
 <body>
 
 <header class="rv-intro">
-  <h1>Homepage hero: drie ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
-  <p>Drie uitwerkingen van de animatie voor de hero, elk met de huidige tekst en de huidige achtergrond van de site. Nog niets staat op de website. Beweeg met je muis, hover en klik; gebruik "Opnieuw afspelen" bij A.</p>
-  <div class="rv-jump"><a href="#a">A · Data wordt bewijs</a><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a></div>
+  <h1>Homepage hero: zes ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
+  <p>Zes uitwerkingen van de animatie voor de hero, elk met de huidige tekst en de huidige achtergrond van de site. Nog niets staat op de website. Beweeg met je muis, hover en klik; gebruik "Opnieuw afspelen" bij A.</p>
+  <div class="rv-jump"><a href="#a">A · Data wordt bewijs</a><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a><a href="#d">D · Drie woorden</a><a href="#e">E · Dashboard</a><a href="#f">F · Bureau-film</a></div>
 </header>
 
 <!-- A ============================================================ -->
@@ -154,9 +215,87 @@ body{background:#e9ebf1}
 </section></div>
 <div class="rv-note"><div><b>Wat je ziet</b>Het Policy Manager-venster voorop, Diligent en 3rdRisk erachter. Ze komen na elkaar binnen.</div><div><b>Waarom het past</b>Dit is het snelst: de vensters bestaan al en laten direct echt product zien.</div><div><b>Let op</b>Welke drie producten, en in welke volgorde, is een inhoudelijke keuze. Hier is dat een voorbeeld.</div></div>
 
-<p class="rv-foot">Alle drie respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon wordt A kleiner, B blijft werken en C toont alleen het voorste venster.</p>
+<!-- D ============================================================ -->
+<div class="rv-bar" id="d"><b>D · Drie woorden, drie standen</b><span>"operate · comply · innovate" is het kenmerk van de hero. Elk woord licht geel op terwijl het diagram ernaast de bijbehorende stand laat zien: een stromend proces, een checklist die zichzelf afvinkt, en een nieuw knooppunt dat uitloopt.</span></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2 hxd" id="heroD" aria-label="Hero D" style="--p:var(--yellow)">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div>
+    <p class="tile__eyebrow"><span>operate</span><span>&middot;</span><span>comply</span><span>&middot;</span><span>innovate</span></p>
+    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
+    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="md" id="md" data-s="0" aria-hidden="true">
+    <svg viewBox="0 0 520 416">
+      <g class="g g0">
+        <path id="mdp" class="path" d="M40 210 C120 90 200 330 280 210 S410 140 480 200"/>
+        <circle class="nd" cx="40" cy="210" r="11"/><circle class="nd" cx="160" cy="214" r="11"/><circle class="nd" cx="280" cy="210" r="11"/><circle class="nd" cx="390" cy="172" r="11"/><circle class="nd" cx="480" cy="200" r="11"/>
+        <circle r="6" fill="#fcc00a"><animateMotion dur="4s" repeatCount="indefinite" begin="0s"><mpath href="#mdp"/></animateMotion></circle>
+        <circle r="6" fill="#fcc00a"><animateMotion dur="4s" repeatCount="indefinite" begin="-1.3s"><mpath href="#mdp"/></animateMotion></circle>
+        <circle r="6" fill="#fcc00a"><animateMotion dur="4s" repeatCount="indefinite" begin="-2.6s"><mpath href="#mdp"/></animateMotion></circle>
+      </g>
+      <g class="g g1">
+        <g class="r1"><rect class="row" x="60" y="110" width="400" height="56" rx="12"/><circle class="cb" cx="94" cy="138" r="13"/><path class="tick" d="M87 138 l5 5 l9 -10"/><rect class="bar" x="126" y="132" width="210" height="9" rx="4.5"/></g>
+        <g class="r2"><rect class="row" x="60" y="190" width="400" height="56" rx="12"/><circle class="cb" cx="94" cy="218" r="13"/><path class="tick" d="M87 218 l5 5 l9 -10"/><rect class="bar" x="126" y="212" width="160" height="9" rx="4.5"/></g>
+        <g class="r3"><rect class="row" x="60" y="270" width="400" height="56" rx="12"/><circle class="cb" cx="94" cy="298" r="13"/><path class="tick" d="M87 298 l5 5 l9 -10"/><rect class="bar" x="126" y="292" width="250" height="9" rx="4.5"/></g>
+      </g>
+      <g class="g g2">
+        <path class="br b1" d="M260 220 L120 110"/><path class="br b2" d="M260 220 L150 300"/><path class="br b3" d="M260 220 L260 80"/><path class="br b4" d="M260 220 L390 120"/><path class="br b5" d="M260 220 L400 300"/>
+        <circle class="bn b1" cx="120" cy="110" r="14"/><circle class="bn b2" cx="150" cy="300" r="14"/><circle class="bn b3" cx="260" cy="80" r="14"/><circle class="bn b4" cx="390" cy="120" r="14"/><circle class="bn b5" cx="400" cy="300" r="14"/>
+        <circle cx="260" cy="220" r="24" fill="#2e3b73" stroke="#fcc00a" stroke-width="3"/>
+      </g>
+    </svg>
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Drie standen van 3,5 seconde: een proces met bewegende stippen, drie punten die zichzelf afvinken, een knooppunt dat nieuwe takken laat groeien.</div><div><b>Waarom het past</b>De slogan krijgt een beeld zonder dat er een belofte bij komt. Het is ook de goedkoopste variant: alleen CSS en een kleine timer.</div><div><b>Let op</b>Abstract: het zegt niets over producten. Dat past bij een hero, maar laat nog geen product zien.</div></div>
+
+<!-- E ============================================================ -->
+<div class="rv-bar" id="e"><b>E · Dashboard dat zichzelf vult</b><span>Een neutraal dashboard vult zich: een ring, staafjes en een voortgangsbalk groeien, en de rode meldingen schakelen rij voor rij om naar geel en groen. Er staan bewust geen cijfers of teksten in.</span><button type="button" id="replayE">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2" id="heroE" aria-label="Hero E" style="--p:var(--yellow)">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div>
+    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
+    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="ed" id="ed" aria-hidden="true">
+    <div class="top">
+      <div class="k"><svg class="ring" viewBox="0 0 46 46"><circle class="t" cx="23" cy="23" r="18"/><circle class="v" cx="23" cy="23" r="18"/></svg><i class="l"></i></div>
+      <div class="k"><div class="bars" style="width:100%"><b style="--h:38%"></b><b style="--h:62%"></b><b style="--h:48%"></b><b style="--h:82%"></b><b style="--h:70%"></b><b style="--h:100%"></b></div><i class="s"></i></div>
+      <div class="k"><i class="l"></i><i class="s"></i><div class="pg"><u></u></div></div>
+    </div>
+    <div class="list">
+      <div class="li"><i style="width:62%"></i><span class="p"></span></div>
+      <div class="li"><i style="width:48%"></i><span class="p"></span></div>
+      <div class="li"><i style="width:70%"></i><span class="p"></span></div>
+      <div class="li"><i style="width:54%"></i><span class="p"></span></div>
+    </div>
+    <div class="cap">illustratie</div>
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Eerst vult het dashboard zich, daarna worden de vier meldingen een voor een opgelost: rood, geel, groen.</div><div><b>Waarom het past</b>"In control" wordt zichtbaar: een scherm dat van alarmerend naar beheerst gaat.</div><div><b>Let op</b>Groen komt niet uit het huisstijlpalet; ik gebruik het alleen voor de status. Cijfers en labels zijn weggelaten zodat er niets als bewering gelezen kan worden.</div></div>
+
+<!-- F ============================================================ -->
+<div class="rv-bar" id="f"><b>F · De bureau-film als lus</b><span>De geparkeerde bureau-scène van V1.1, zonder scrolltruc: geen camera die door de monitor zoomt, maar dezelfde scherm-acts (3rdRisk, daarna twee slides) die herhalen zolang de hero in beeld is. Dit is de bestaande code in lus-stand.</span></div>
+<div class="rv-wrap"><section class="tile tile--hero hs hs--loop theme-navy" id="heroF" aria-label="Hero F" style="--p:var(--yellow)">
+  <div class="hs__stage">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hs__copy">
+      <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+      <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
+      <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+      <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+    </div>
+    @@DESK@@
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een scherm met 3rdRisk aan het werk, dan twee slides (de eerste gaat over implementatie door Conify), steeds opnieuw.</div><div><b>Waarom het past</b>Het is al gebouwd en getest; alleen de scrollkoppeling valt weg. Dit is de snelste route naar echte bewegende product-UI.</div><div><b>Let op</b>De scène toont nu 3rdRisk, terwijl de homepage Policy Manager uitlicht. Een scène voor Policy Manager moet nog geschreven worden. Eerder was dit geparkeerd omdat er een mooiere versie komt.</div></div>
+
+<p class="rv-foot">Alle zes respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon stapelen A, B, D en E onder de tekst, en C toont alleen het voorste venster. Idee 6 uit de eerste lijst (de getypte kop) zit in A.</p>
 
 <script src="../../js/conify.js"></script>
+<script src="../../js/viz.js"></script>
 <script>
 (function(){
   var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -263,6 +402,33 @@ body{background:#e9ebf1}
     place();
     if(still){box.classList.add('is-in');return}
     new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v){box.classList.add('is-in')}if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}else if(!v){running=false}},{threshold:.2}).observe(box);
+  })();
+
+
+  /* ---------- D ---------- */
+  (function(){
+    var box=document.getElementById('md'), hero=document.getElementById('heroD'), words=hero.querySelectorAll('.tile__eyebrow span:nth-child(odd)'), s=0, timer=0;
+    function set(i){s=i;box.setAttribute('data-s',i);words.forEach(function(w,k){w.classList.toggle('on',k===i)})}
+    if(still){set(0);words.forEach(function(w){w.classList.add('on')});box.querySelectorAll('.g').forEach(function(g){g.style.opacity=1});return}
+    function run(on){clearInterval(timer);if(on){set(s);timer=setInterval(function(){set((s+1)%3)},3500)}}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){run(es[0].isIntersecting)},{threshold:.3}).observe(hero);else run(true);
+  })();
+
+  /* ---------- E ---------- */
+  (function(){
+    var ed=document.getElementById('ed'), hero=document.getElementById('heroE'), pills=ed.querySelectorAll('.li .p'), timers=[], started=false;
+    function later(f,ms){timers.push(setTimeout(f,ms))}
+    function finish(){ed.classList.add('go');pills.forEach(function(p){p.classList.remove('mid');p.classList.add('ok')})}
+    function play(){
+      timers.forEach(clearTimeout);timers=[];
+      ed.classList.remove('go');pills.forEach(function(p){p.classList.remove('mid','ok')});
+      if(still){finish();return}
+      later(function(){ed.classList.add('go')},250);
+      pills.forEach(function(p,i){later(function(){p.classList.add('mid')},2200+i*700);later(function(){p.classList.remove('mid');p.classList.add('ok')},2900+i*700)});
+      later(play,10500);
+    }
+    document.getElementById('replayE').addEventListener('click',play);
+    if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.35}).observe(hero);else play();
   })();
 
   /* ---------- C ---------- */
