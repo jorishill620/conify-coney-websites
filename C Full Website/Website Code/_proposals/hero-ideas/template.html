@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="nl" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homepage hero, drie ideeën · Conify</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/conify.css">
+<style>
+/* Review page only. Not part of the site. */
+body{background:#e9ebf1}
+.rv-intro{max-width:880px;margin:0 auto;padding:56px var(--gutter) 28px}
+.rv-intro h1{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em}
+.rv-intro p{margin-top:.8rem;color:var(--ink-2)}
+.rv-jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem}
+.rv-jump a{padding:8px 16px;border-radius:980px;background:#fff;font-weight:500;font-size:.9rem;box-shadow:0 0 0 1px var(--line)}
+.rv-jump a:hover{background:var(--navy);color:#fff}
+.rv-bar{max-width:1320px;margin:56px auto 12px;padding:0 var(--gutter);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.rv-bar b{font-family:var(--font-head);font-size:1.15rem}
+.rv-bar span{color:var(--ink-2);font-size:.9rem;max-width:62ch}
+.rv-bar button{margin-left:auto;padding:6px 14px;border-radius:980px;background:var(--navy);color:#fff;font-size:.8rem;font-weight:500}
+.rv-note{max-width:1320px;margin:12px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rv-note div{background:#fff;border-radius:14px;padding:14px 16px;font-size:.85rem;color:var(--ink-2);line-height:1.4}
+.rv-note b{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+@media (max-width:760px){.rv-note{grid-template-columns:1fr}}
+.rv-wrap{max-width:1500px;margin:0 auto;padding:0 12px}
+.rv-foot{max-width:880px;margin:56px auto;padding:0 var(--gutter);color:var(--ink-2);font-size:.9rem}
+
+/* shared hero layout for A and B: copy left, visual right */
+.hx2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;text-align:left;gap:clamp(24px,4vw,64px);padding:clamp(48px,6vw,88px) clamp(24px,5.5vw,96px)}
+.hx2 .tile__name{max-width:none;font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.hx2 .tile__sub{margin-inline:0}
+.hx2 .btn-row{justify-content:flex-start}
+@media (max-width:900px){.hx2{grid-template-columns:1fr;text-align:center}.hx2 .tile__sub{margin-inline:auto}.hx2 .btn-row{justify-content:center}}
+
+/* ---------- A: data becomes proof ---------- */
+.hxa__l1,.hxa__l2{display:block}
+.hxa__l1{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.hxa.is-go .hxa__l1{opacity:1;transform:none}
+.hxa__l2{min-height:1.1em;white-space:nowrap}
+.hxa__cur{display:inline-block;width:.07em;height:.85em;margin-left:.04em;background:var(--yellow);vertical-align:-.08em;animation:hx-blink 1s steps(1) infinite}
+.hxa.is-typed .hxa__cur{display:none}
+@keyframes hx-blink{50%{opacity:0}}
+.hxa__sub,.hxa__cta{opacity:0;transition:opacity .9s var(--ease)}
+.hxa.is-typed .hxa__sub,.hxa.is-typed .hxa__cta{opacity:1}
+.dv{position:relative;width:min(100%,520px);aspect-ratio:5/4;margin-inline:auto;border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .8s var(--ease),background-color .8s var(--ease)}
+.dv.is-on{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(252,192,10,.45)}
+.dv .b{position:absolute;height:9px;border-radius:5px;background:rgba(255,255,255,.34);transition:transform 1.1s var(--ease-out),opacity .7s var(--ease);will-change:transform}
+.dv .b.h{background:rgba(255,255,255,.62);height:7px}
+.dv .hl{position:absolute;left:3.5%;right:3.5%;height:11.5%;border-radius:10px;background:rgba(252,192,10,.10);opacity:0;transition:opacity .5s var(--ease)}
+.dv .hl.ok{opacity:1}
+.dv .st{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.38);transition:transform 1.1s var(--ease-out),opacity .7s var(--ease),background-color .35s var(--ease),box-shadow .35s var(--ease)}
+.dv .st::after{content:"";position:absolute;left:5.4px;top:3.2px;width:4.6px;height:8px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s var(--ease-out) .1s}
+.dv .st.ok{background:var(--yellow);box-shadow:0 0 0 5px rgba(252,192,10,.16)}
+.dv .st.ok::after{transform:rotate(45deg) scale(1)}
+.dv .cap{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;color:var(--fg-3);text-transform:uppercase}
+
+/* ---------- B: constellation ---------- */
+.cn{width:min(100%,540px);margin-inline:auto}
+.cn svg{width:100%;height:auto;overflow:visible}
+.cn .ln{stroke:rgba(255,255,255,.16);stroke-width:1;stroke-dasharray:2 6;transition:stroke .3s var(--ease),stroke-width .3s}
+.cn .nd{cursor:pointer;opacity:0;transition:opacity .7s var(--ease)}
+.cn.is-in .nd{opacity:1}
+.cn .nd circle.ring{fill:#0b0f22;stroke-width:2;transition:r .25s var(--ease)}
+.cn .nd text{fill:#d7dbec;font:500 12.5px var(--font-body);text-anchor:middle;transition:fill .25s}
+.cn .nd:hover text,.cn .nd:focus-visible text,.cn .nd.is-hot text{fill:#fff}
+.cn .nd:focus{outline:none}
+.cn .core text{fill:#fff;font:700 15px var(--font-head);text-anchor:middle;letter-spacing:-.01em}
+.cn__tip{min-height:5.2em;margin-top:6px;text-align:center}
+.cn__tip b{display:block;font-family:var(--font-head);font-size:1.05rem}
+.cn__tip span{display:block;margin-top:2px;color:var(--fg-2);font-size:.95rem;max-width:34em;margin-inline:auto}
+
+/* ---------- C: stacked windows ---------- */
+.hxc{padding:clamp(48px,6vw,88px) 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hxc__copy{padding-inline:var(--gutter)}
+.hxc__copy .tile__name{margin-inline:auto}
+.stk{position:relative;width:min(100%,1180px);aspect-ratio:1180/470;margin-top:clamp(28px,4vw,56px);overflow:visible}
+.stk .lay{position:absolute;bottom:-8%;opacity:0;transition:opacity .9s var(--ease),transform 1.2s var(--ease-out);display:block}
+.stk .lay .par{display:block;transform:translate3d(calc(var(--px,0) * var(--d) * 1px),calc(var(--py,0) * var(--d) * 1px),0);transition:transform .5s var(--ease-out)}
+.stk .l-left{width:46%;left:0;bottom:-2%;z-index:1;--d:7;transform:translateY(30%) rotate(-5deg)}
+.stk .l-right{width:46%;right:0;bottom:-2%;z-index:1;--d:7;transform:translateY(30%) rotate(5deg)}
+.stk .l-mid{width:60%;left:20%;z-index:2;--d:14;transform:translateY(34%)}
+.stk.is-in .l-left{opacity:1;transform:translateY(0) rotate(-5deg);transition-delay:.05s}
+.stk.is-in .l-right{opacity:1;transform:translateY(0) rotate(5deg);transition-delay:.18s}
+.stk.is-in .l-mid{opacity:1;transform:translateY(0);transition-delay:.38s}
+.stk.is-in .lay:hover{z-index:5}
+.stk.is-in .l-left:hover{transform:translateY(-3%) rotate(-3deg);transition-delay:0s}
+.stk.is-in .l-right:hover{transform:translateY(-3%) rotate(3deg);transition-delay:0s}
+.stk.is-in .l-mid:hover{transform:translateY(-3%);transition-delay:0s}
+.stk .tag{position:absolute;left:50%;top:-14px;transform:translateX(-50%);padding:5px 12px;border-radius:980px;background:rgba(11,15,34,.86);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6}
+.stk .lay:hover .tag{opacity:1}
+@media (max-width:760px){.stk .l-left,.stk .l-right{display:none}.stk .l-mid{width:92%;left:4%}.stk{aspect-ratio:1180/560}}
+.qa .dv .b,.qa .dv .st{transition:none}
+@media (prefers-reduced-motion:reduce){.stk .lay,.stk .lay .par{transition:none}.hxa__cur{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="rv-intro">
+  <h1>Homepage hero: drie ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
+  <p>Drie uitwerkingen van de animatie voor de hero, elk met de huidige tekst en de huidige achtergrond van de site. Nog niets staat op de website. Beweeg met je muis, hover en klik; gebruik "Opnieuw afspelen" bij A.</p>
+  <div class="rv-jump"><a href="#a">A · Data wordt bewijs</a><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a></div>
+</header>
+
+<!-- A ============================================================ -->
+<div class="rv-bar" id="a"><b>A · Data wordt bewijs</b><span>Losse datapunten vormen een tabel, rij voor rij krijgt een geel vinkje. De kop bouwt zich op en de tweede zin wordt getypt.</span><button type="button" id="replayA">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2 hxa" id="heroA" aria-label="Hero A" style="--p:var(--yellow)">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div>
+    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+    <h2 class="tile__name"><span class="hxa__l1">Aantoonbaar in control.</span><span class="hxa__l2"><span class="hxa__t"></span><span class="yellow-dot hxa__dot"></span><span class="hxa__cur" aria-hidden="true"></span></span></h2>
+    <p class="tile__sub hxa__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row hxa__cta"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="dv" id="dvA" aria-hidden="true"></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Verspreide data die zich ordent tot een tabel, waarna elke rij een geel vinkje krijgt.</div><div><b>Waarom het past</b>Het illustreert "Aantoonbaar" letterlijk en bevat geen cijfers of beweringen.</div><div><b>Let op</b>De hero wordt tweekoloms (tekst links, beeld rechts) in plaats van gecentreerd.</div></div>
+
+<!-- B ============================================================ -->
+<div class="rv-bar" id="b"><b>B · Zes platformen, één partner</b><span>Zes producten in hun eigen kleur draaien traag rond Conify. Hover stopt de rotatie en toont de omschrijving, klik opent de productpagina.</span></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2" id="heroB" aria-label="Hero B" style="--p:var(--yellow)">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div>
+    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
+    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="cn" id="cn">
+    <svg viewBox="50 40 420 360" role="group" aria-label="De zes platformen rond Conify"></svg>
+    <div class="cn__tip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Hover op een platform voor meer, klik om de pagina te openen.</span></div>
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Zes knooppunten in de productkleuren, kleine pulsen die naar het midden lopen, traag draaiend.</div><div><b>Waarom het past</b>Toont "één partner, zes platformen" in één beeld en werkt als navigatie.</div><div><b>Let op</b>Houd het vlak en traag, anders voelt het snel als een gimmick. De omschrijvingen komen uit de lineup-kaarten.</div></div>
+
+<!-- C ============================================================ -->
+<div class="rv-bar" id="c"><b>C · Productvensters als stapel</b><span>Drie echte productvensters schuiven achter elkaar de hero in en volgen licht je muis (parallax). Hover tilt een venster op, klik opent de pagina.</span></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hxc" id="heroC" aria-label="Hero C" style="--p:var(--yellow);padding-bottom:0;overflow:hidden">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hxc__copy">
+    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
+    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="stk" id="stk">
+    <a class="lay l-left" href="../../diligent.html" aria-label="Diligent One Platform"><span class="tag">Diligent One Platform</span><span class="par">@@DILIGENT@@</span></a>
+    <a class="lay l-right" href="../../3rdrisk.html" aria-label="3rdRisk"><span class="tag">3rdRisk</span><span class="par">@@3RDRISK@@</span></a>
+    <a class="lay l-mid" href="../../policy-manager.html" aria-label="Policy Manager"><span class="tag">Policy Manager</span><span class="par">@@POLICY@@</span></a>
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Het Policy Manager-venster voorop, Diligent en 3rdRisk erachter. Ze komen na elkaar binnen.</div><div><b>Waarom het past</b>Dit is het snelst: de vensters bestaan al en laten direct echt product zien.</div><div><b>Let op</b>Welke drie producten, en in welke volgorde, is een inhoudelijke keuze. Hier is dat een voorbeeld.</div></div>
+
+<p class="rv-foot">Alle drie respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon wordt A kleiner, B blijft werken en C toont alleen het voorste venster.</p>
+
+<script src="../../js/conify.js"></script>
+<script>
+(function(){
+  var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(qa)document.documentElement.classList.add('qa');
+  var rnd=function(a,b){return a+Math.random()*(b-a)};
+
+  /* ---------- A ---------- */
+  (function(){
+    var hero=document.getElementById('heroA'), dv=document.getElementById('dvA'), t=hero.querySelector('.hxa__t'), dot=hero.querySelector('.hxa__dot');
+    var TEXT='Met je eigen data', rows=5, items=[], sts=[], hls=[], timers=[], started=false;
+    function later(f,ms){timers.push(setTimeout(f,ms))}
+    var cols=[{x:9,w:15},{x:31,w:21},{x:58,w:13}];
+    function mk(cls,x,y,w){var e=document.createElement('i');e.className=cls;e.style.left=x+'%';e.style.top=y+'%';if(w)e.style.width=w+'%';dv.appendChild(e);return e}
+    // header row + 5 rows
+    var ys=[10].concat([27,41,55,69,83]);
+    for(var r=0;r<=rows;r++){
+      if(r>0){var h=mk('hl',0,ys[r]-5.75);hls.push(h)}
+      cols.forEach(function(c,ci){var b=mk('b'+(r===0?' h':''),c.x,ys[r],c.w*(r===0?.7:(.75+((r*7+ci*3)%5)/10)));items.push(b)});
+      if(r>0){var s=mk('st',87,ys[r]+.7);sts.push(s);items.push(s)}
+    }
+    var cap=document.createElement('div');cap.className='cap';cap.textContent='ruwe data  >  aantoonbaar';dv.appendChild(cap);
+    function scatter(instant){
+      items.forEach(function(e){
+        var dx=rnd(-190,190),dy=rnd(-150,150),sc=rnd(.18,.4);
+        e.style.transitionDuration=instant?'0s':'';e.style.transitionDelay='0s';
+        e.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';e.style.opacity=instant?'0':'0';
+      });
+    }
+    function gather(){
+      items.forEach(function(e,i){e.style.transitionDuration='';e.style.transitionDelay=(i*22)+'ms';e.style.transform='none';e.style.opacity='1'});
+    }
+    function ticks(){sts.forEach(function(s,i){later(function(){s.classList.add('ok');hls[i].classList.add('ok')},i*480)})}
+    function reset(){sts.forEach(function(s){s.classList.remove('ok')});hls.forEach(function(h){h.classList.remove('ok')});dv.classList.remove('is-on')}
+    function cycle(){
+      reset();scatter(true);
+      later(function(){items.forEach(function(e){e.style.transitionDuration='.6s';e.style.opacity='.55'})},40);
+      later(gather,1100);
+      later(function(){dv.classList.add('is-on')},2700);
+      later(ticks,3100);
+      later(function(){items.forEach(function(e,i){e.style.transitionDelay=(i*8)+'ms';e.style.transitionDuration='.9s'});reset();scatter(false)},10400);
+      later(cycle,11800);
+    }
+    function type(){
+      var i=0;(function step(){ if(i<=TEXT.length){t.textContent=TEXT.slice(0,i++);later(step,rnd(38,85))}else{dot.textContent='.';hero.classList.add('is-typed')}})();
+    }
+    function showFinal(){hero.classList.add('is-go','is-typed');t.textContent=TEXT;dot.textContent='.';items.forEach(function(e){e.style.transform='none';e.style.opacity='1'});sts.forEach(function(s){s.classList.add('ok')});hls.forEach(function(h){h.classList.add('ok')});dv.classList.add('is-on')}
+    function play(){
+      timers.forEach(clearTimeout);timers=[];
+      hero.classList.remove('is-go','is-typed');t.textContent='';dot.textContent='';
+      if(still){showFinal();return}
+      later(function(){hero.classList.add('is-go')},200);
+      later(type,1300);
+      cycle();
+    }
+    document.getElementById('replayA').addEventListener('click',play);
+    if(!still&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es,io){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.35}).observe(hero);
+    }else play();
+  })();
+
+  /* ---------- B ---------- */
+  (function(){
+    var P=[
+      {n:'KNIME',c:'#f2b100',h:'../../knime.html',d:'Open analytics-platform om data te verzamelen, combineren, analyseren en automatiseren. Zonder programmeerkennis.'},
+      {n:'Diligent One',c:'#e5473d',h:'../../diligent.html',d:'Eén geïntegreerd cloudplatform voor governance, risk, audit en compliance.'},
+      {n:'ACL Analytics',c:'#f37837',h:'../../acl-analytics.html',d:'Data-analyse voor audit, risk en compliance. Volledige populaties in plaats van steekproeven.'},
+      {n:'Process Science',c:'#3b7ddd',h:'../../process-science.html',d:'Process mining én business intelligence in één overzicht: hoe je processen echt verlopen, en wat dat betekent voor je KPI’s.'},
+      {n:'Evidant',c:'#14a39a',h:'../../evidant.html',d:'De Data Transform Refinery maakt van ruwe systeemdata schone, gekoppelde en analyseklare procesdata.'},
+      {n:'3rdRisk',c:'#7a5af5',h:'../../3rdrisk.html',d:'AI-native third-party risk management. Van onboarding en due diligence tot monitoring van je leveranciers.'}
+    ];
+    var box=document.getElementById('cn'), svg=box.querySelector('svg'), tip=box.querySelector('.cn__tip'), NS='http://www.w3.org/2000/svg';
+    var CX=260,CY=212,R=158, DEF=tip.innerHTML;
+    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+    var lines=P.map(function(){return el('line',{class:'ln',x1:CX,y1:CY,x2:CX,y2:CY})});
+    var pulses=P.map(function(p){return el('circle',{r:3,fill:p.c,opacity:0})});
+    var core=el('g',{class:'core'});
+    el('circle',{cx:CX,cy:CY,r:50,fill:'none',stroke:'rgba(252,192,10,.25)','stroke-width':1},core);
+    el('circle',{cx:CX,cy:CY,r:38,fill:'#2e3b73',stroke:'#fcc00a','stroke-width':2},core);
+    var tx=el('text',{x:CX,y:CY+5},core);tx.textContent='conify';
+    var nodes=P.map(function(p,i){
+      var a=el('a',{href:p.h,class:'nd','aria-label':p.n+': '+p.d});
+      el('circle',{class:'ring',r:26,stroke:p.c},a);el('circle',{r:8,fill:p.c},a);
+      var t=el('text',{y:46},a);t.textContent=p.n;
+      a.style.transitionDelay=(i*110)+'ms';
+      function on(){hot=i;a.classList.add('is-hot');lines[i].style.stroke='#fcc00a';lines[i].style.strokeWidth=1.6;tip.innerHTML='<b style="color:'+p.c+'">'+p.n+'</b><span>'+p.d+'</span>'}
+      function off(){hot=-1;a.classList.remove('is-hot');lines[i].style.stroke='';lines[i].style.strokeWidth='';tip.innerHTML=DEF}
+      a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
+      return a;
+    });
+    var ang=-Math.PI/2, speed=.06, hot=-1, last=0, running=false, ph=P.map(function(_,i){return i*.17});
+    function frame(ts){
+      if(!running)return; var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+      speed+=((hot>-1?0:.06)-speed)*Math.min(1,dt*5);ang+=speed*dt;
+      P.forEach(function(p,i){
+        var a=ang+i*Math.PI*2/P.length, x=CX+Math.cos(a)*R*1.12, y=CY+Math.sin(a)*R*.86;
+        nodes[i].setAttribute('transform','translate('+x+' '+y+') scale('+(hot===i?1.18:1)+')');
+        lines[i].setAttribute('x2',x);lines[i].setAttribute('y2',y);
+        ph[i]=(ph[i]+dt*.16)%1;var q=ph[i];
+        pulses[i].setAttribute('cx',x+(CX-x)*q);pulses[i].setAttribute('cy',y+(CY-y)*q);pulses[i].setAttribute('opacity',Math.sin(q*Math.PI)*.9);
+      });
+      requestAnimationFrame(frame);
+    }
+    function place(){P.forEach(function(p,i){var a=-Math.PI/2+i*Math.PI*2/P.length,x=CX+Math.cos(a)*R*1.12,y=CY+Math.sin(a)*R*.86;nodes[i].setAttribute('transform','translate('+x+' '+y+')');lines[i].setAttribute('x2',x);lines[i].setAttribute('y2',y)})}
+    place();
+    if(still){box.classList.add('is-in');return}
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v){box.classList.add('is-in')}if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}else if(!v){running=false}},{threshold:.2}).observe(box);
+  })();
+
+  /* ---------- C ---------- */
+  (function(){
+    var stk=document.getElementById('stk'), hero=document.getElementById('heroC');
+    if(still){stk.classList.add('is-in');return}
+    new IntersectionObserver(function(es,io){if(es[0].isIntersecting){stk.classList.add('is-in');io.disconnect()}},{threshold:.25}).observe(stk);
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();stk.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);stk.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)});
+    hero.addEventListener('pointerleave',function(){stk.style.setProperty('--px',0);stk.style.setProperty('--py',0)});
+  })();
+})();
+</script>
+</body>
+</html>

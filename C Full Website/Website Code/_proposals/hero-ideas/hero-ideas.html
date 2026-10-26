@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="nl" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homepage hero, drie ideeën · Conify</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/conify.css">
+<style>
+/* Review page only. Not part of the site. */
+body{background:#e9ebf1}
+.rv-intro{max-width:880px;margin:0 auto;padding:56px var(--gutter) 28px}
+.rv-intro h1{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em}
+.rv-intro p{margin-top:.8rem;color:var(--ink-2)}
+.rv-jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.2rem}
+.rv-jump a{padding:8px 16px;border-radius:980px;background:#fff;font-weight:500;font-size:.9rem;box-shadow:0 0 0 1px var(--line)}
+.rv-jump a:hover{background:var(--navy);color:#fff}
+.rv-bar{max-width:1320px;margin:56px auto 12px;padding:0 var(--gutter);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.rv-bar b{font-family:var(--font-head);font-size:1.15rem}
+.rv-bar span{color:var(--ink-2);font-size:.9rem;max-width:62ch}
+.rv-bar button{margin-left:auto;padding:6px 14px;border-radius:980px;background:var(--navy);color:#fff;font-size:.8rem;font-weight:500}
+.rv-note{max-width:1320px;margin:12px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rv-note div{background:#fff;border-radius:14px;padding:14px 16px;font-size:.85rem;color:var(--ink-2);line-height:1.4}
+.rv-note b{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+@media (max-width:760px){.rv-note{grid-template-columns:1fr}}
+.rv-wrap{max-width:1500px;margin:0 auto;padding:0 12px}
+.rv-foot{max-width:880px;margin:56px auto;padding:0 var(--gutter);color:var(--ink-2);font-size:.9rem}
+
+/* shared hero layout for A and B: copy left, visual right */
+.hx2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;text-align:left;gap:clamp(24px,4vw,64px);padding:clamp(48px,6vw,88px) clamp(24px,5.5vw,96px)}
+.hx2 .tile__name{max-width:none;font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.hx2 .tile__sub{margin-inline:0}
+.hx2 .btn-row{justify-content:flex-start}
+@media (max-width:900px){.hx2{grid-template-columns:1fr;text-align:center}.hx2 .tile__sub{margin-inline:auto}.hx2 .btn-row{justify-content:center}}
+
+/* ---------- A: data becomes proof ---------- */
+.hxa__l1,.hxa__l2{display:block}
+.hxa__l1{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.hxa.is-go .hxa__l1{opacity:1;transform:none}
+.hxa__l2{min-height:1.1em;white-space:nowrap}
+.hxa__cur{display:inline-block;width:.07em;height:.85em;margin-left:.04em;background:var(--yellow);vertical-align:-.08em;animation:hx-blink 1s steps(1) infinite}
+.hxa.is-typed .hxa__cur{display:none}
+@keyframes hx-blink{50%{opacity:0}}
+.hxa__sub,.hxa__cta{opacity:0;transition:opacity .9s var(--ease)}
+.hxa.is-typed .hxa__sub,.hxa.is-typed .hxa__cta{opacity:1}
+.dv{position:relative;width:min(100%,520px);aspect-ratio:5/4;margin-inline:auto;border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .8s var(--ease),background-color .8s var(--ease)}
+.dv.is-on{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(252,192,10,.45)}
+.dv .b{position:absolute;height:9px;border-radius:5px;background:rgba(255,255,255,.34);transition:transform 1.1s var(--ease-out),opacity .7s var(--ease);will-change:transform}
+.dv .b.h{background:rgba(255,255,255,.62);height:7px}
+.dv .hl{position:absolute;left:3.5%;right:3.5%;height:11.5%;border-radius:10px;background:rgba(252,192,10,.10);opacity:0;transition:opacity .5s var(--ease)}
+.dv .hl.ok{opacity:1}
+.dv .st{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.38);transition:transform 1.1s var(--ease-out),opacity .7s var(--ease),background-color .35s var(--ease),box-shadow .35s var(--ease)}
+.dv .st::after{content:"";position:absolute;left:5.4px;top:3.2px;width:4.6px;height:8px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s var(--ease-out) .1s}
+.dv .st.ok{background:var(--yellow);box-shadow:0 0 0 5px rgba(252,192,10,.16)}
+.dv .st.ok::after{transform:rotate(45deg) scale(1)}
+.dv .cap{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;color:var(--fg-3);text-transform:uppercase}
+
+/* ---------- B: constellation ---------- */
+.cn{width:min(100%,540px);margin-inline:auto}
+.cn svg{width:100%;height:auto;overflow:visible}
+.cn .ln{stroke:rgba(255,255,255,.16);stroke-width:1;stroke-dasharray:2 6;transition:stroke .3s var(--ease),stroke-width .3s}
+.cn .nd{cursor:pointer;opacity:0;transition:opacity .7s var(--ease)}
+.cn.is-in .nd{opacity:1}
+.cn .nd circle.ring{fill:#0b0f22;stroke-width:2;transition:r .25s var(--ease)}
+.cn .nd text{fill:#d7dbec;font:500 12.5px var(--font-body);text-anchor:middle;transition:fill .25s}
+.cn .nd:hover text,.cn .nd:focus-visible text,.cn .nd.is-hot text{fill:#fff}
+.cn .nd:focus{outline:none}
+.cn .core text{fill:#fff;font:700 15px var(--font-head);text-anchor:middle;letter-spacing:-.01em}
+.cn__tip{min-height:5.2em;margin-top:6px;text-align:center}
+.cn__tip b{display:block;font-family:var(--font-head);font-size:1.05rem}
+.cn__tip span{display:block;margin-top:2px;color:var(--fg-2);font-size:.95rem;max-width:34em;margin-inline:auto}
+
+/* ---------- C: stacked windows ---------- */
+.hxc{padding:clamp(48px,6vw,88px) 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hxc__copy{padding-inline:var(--gutter)}
+.hxc__copy .tile__name{margin-inline:auto}
+.stk{position:relative;width:min(100%,1180px);aspect-ratio:1180/470;margin-top:clamp(28px,4vw,56px);overflow:visible}
+.stk .lay{position:absolute;bottom:-8%;opacity:0;transition:opacity .9s var(--ease),transform 1.2s var(--ease-out);display:block}
+.stk .lay .par{display:block;transform:translate3d(calc(var(--px,0) * var(--d) * 1px),calc(var(--py,0) * var(--d) * 1px),0);transition:transform .5s var(--ease-out)}
+.stk .l-left{width:46%;left:0;bottom:-2%;z-index:1;--d:7;transform:translateY(30%) rotate(-5deg)}
+.stk .l-right{width:46%;right:0;bottom:-2%;z-index:1;--d:7;transform:translateY(30%) rotate(5deg)}
+.stk .l-mid{width:60%;left:20%;z-index:2;--d:14;transform:translateY(34%)}
+.stk.is-in .l-left{opacity:1;transform:translateY(0) rotate(-5deg);transition-delay:.05s}
+.stk.is-in .l-right{opacity:1;transform:translateY(0) rotate(5deg);transition-delay:.18s}
+.stk.is-in .l-mid{opacity:1;transform:translateY(0);transition-delay:.38s}
+.stk.is-in .lay:hover{z-index:5}
+.stk.is-in .l-left:hover{transform:translateY(-3%) rotate(-3deg);transition-delay:0s}
+.stk.is-in .l-right:hover{transform:translateY(-3%) rotate(3deg);transition-delay:0s}
+.stk.is-in .l-mid:hover{transform:translateY(-3%);transition-delay:0s}
+.stk .tag{position:absolute;left:50%;top:-14px;transform:translateX(-50%);padding:5px 12px;border-radius:980px;background:rgba(11,15,34,.86);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6}
+.stk .lay:hover .tag{opacity:1}
+@media (max-width:760px){.stk .l-left,.stk .l-right{display:none}.stk .l-mid{width:92%;left:4%}.stk{aspect-ratio:1180/560}}
+.qa .dv .b,.qa .dv .st{transition:none}
+@media (prefers-reduced-motion:reduce){.stk .lay,.stk .lay .par{transition:none}.hxa__cur{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="rv-intro">
+  <h1>Homepage hero: drie ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
+  <p>Drie uitwerkingen van de animatie voor de hero, elk met de huidige tekst en de huidige achtergrond van de site. Nog niets staat op de website. Beweeg met je muis, hover en klik; gebruik "Opnieuw afspelen" bij A.</p>
+  <div class="rv-jump"><a href="#a">A · Data wordt bewijs</a><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a></div>
+</header>
+
+<!-- A ============================================================ -->
+<div class="rv-bar" id="a"><b>A · Data wordt bewijs</b><span>Losse datapunten vormen een tabel, rij voor rij krijgt een geel vinkje. De kop bouwt zich op en de tweede zin wordt getypt.</span><button type="button" id="replayA">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2 hxa" id="heroA" aria-label="Hero A" style="--p:var(--yellow)">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div>
+    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+    <h2 class="tile__name"><span class="hxa__l1">Aantoonbaar in control.</span><span class="hxa__l2"><span class="hxa__t"></span><span class="yellow-dot hxa__dot"></span><span class="hxa__cur" aria-hidden="true"></span></span></h2>
+    <p class="tile__sub hxa__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row hxa__cta"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="dv" id="dvA" aria-hidden="true"></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Verspreide data die zich ordent tot een tabel, waarna elke rij een geel vinkje krijgt.</div><div><b>Waarom het past</b>Het illustreert "Aantoonbaar" letterlijk en bevat geen cijfers of beweringen.</div><div><b>Let op</b>De hero wordt tweekoloms (tekst links, beeld rechts) in plaats van gecentreerd.</div></div>
+
+<!-- B ============================================================ -->
+<div class="rv-bar" id="b"><b>B · Zes platformen, één partner</b><span>Zes producten in hun eigen kleur draaien traag rond Conify. Hover stopt de rotatie en toont de omschrijving, klik opent de productpagina.</span></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2" id="heroB" aria-label="Hero B" style="--p:var(--yellow)">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div>
+    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
+    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="cn" id="cn">
+    <svg viewBox="50 40 420 360" role="group" aria-label="De zes platformen rond Conify"></svg>
+    <div class="cn__tip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Hover op een platform voor meer, klik om de pagina te openen.</span></div>
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Zes knooppunten in de productkleuren, kleine pulsen die naar het midden lopen, traag draaiend.</div><div><b>Waarom het past</b>Toont "één partner, zes platformen" in één beeld en werkt als navigatie.</div><div><b>Let op</b>Houd het vlak en traag, anders voelt het snel als een gimmick. De omschrijvingen komen uit de lineup-kaarten.</div></div>
+
+<!-- C ============================================================ -->
+<div class="rv-bar" id="c"><b>C · Productvensters als stapel</b><span>Drie echte productvensters schuiven achter elkaar de hero in en volgen licht je muis (parallax). Hover tilt een venster op, klik opent de pagina.</span></div>
+<div class="rv-wrap"><section class="tile tile--hero theme-navy hxc" id="heroC" aria-label="Hero C" style="--p:var(--yellow);padding-bottom:0;overflow:hidden">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hxc__copy">
+    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
+    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
+    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
+    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
+  </div>
+  <div class="stk" id="stk">
+    <a class="lay l-left" href="../../diligent.html" aria-label="Diligent One Platform"><span class="tag">Diligent One Platform</span><span class="par"><style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
+@font-face{font-family:'CF Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:block;src:url(../../assets/fonts/cf-plus-jakarta-sans.woff2) format('woff2')}
+
+
+/* Illustratie: ontworpen op 1200 x 750 px, schaalt mee met de breedte van de container */
+.cf-d1{position:relative;width:100%;aspect-ratio:1200/750;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cf-d1 .stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;transform:scale(var(--cf-s,1));font:400 14px/1.2 'CF Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;color:#2b2d33;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.cf-d1 .stage *{box-sizing:border-box;margin:0;padding:0;border:0}
+.cf-d1 svg{display:block;max-width:none;overflow:visible}
+.cf-d1 .t{position:absolute;top:calc(var(--y) - .6em);line-height:1.2;white-space:nowrap}
+.cf-d1 .win{position:absolute;inset:0;border-radius:12px;background:#fff;overflow:hidden}
+.cf-d1 .win::after{content:"";position:absolute;inset:0;border:1px solid #dcdde0;border-radius:12px;pointer-events:none}
+.cf-d1 .tbar{position:absolute;left:0;top:0;width:1200px;height:40.5px;background:#f2f2f3;border-bottom:1px solid #dcdde0}
+.cf-d1 .tl{position:absolute;top:14.5px;width:11px;height:11px;border-radius:50%;background:#d9d9db}
+.cf-d1 .wt{left:0;width:1200px;text-align:center;font-size:13px;color:#56585e}
+.cf-d1 .hdr{position:absolute;left:0;top:40.5px;width:1200px;height:64px;border-bottom:1px solid #dcdde0}
+.cf-d1 .logo{position:absolute;left:25px;top:56.5px;width:31.5px;height:31.5px;border-radius:7px;background:#d6262c;display:flex;align-items:center;justify-content:center}
+.cf-d1 .logo i{width:10px;height:10px;border:2px solid #fff;border-radius:50%}
+.cf-d1 .ic{position:absolute;color:#3a3d45}
+.cf-d1 .h{left:33.5px;font-size:27px;font-weight:500;letter-spacing:-.01em;color:#262a33}
+.cf-d1 .h span{color:#d6262c}
+.cf-d1 .d1-tile{position:absolute;width:174px;height:122.5px;border:1px solid #e1e2e5;border-radius:12px;background:#fff}
+.cf-d1 .d1-tile svg{position:absolute;left:73px;top:31px;width:26px;height:26px;color:#d6262c;stroke-width:1.9}
+.cf-d1 .d1-tile b{position:absolute;left:0;right:0;top:calc(82px - .6em);text-align:center;font-weight:400;font-size:15px;line-height:1.2;color:#2f3238;white-space:nowrap}
+.cf-d1 .spk circle{display:none}</style>
+
+<figure class="device" data-product="diligent">
+  <div class="device__screen">
+    <div class="cf-d1" data-cf-root data-cf-w="1200" role="img" aria-label="Illustratie van het Diligent One Platform met de modules voor Audit en Analytics, Compliance en Ethics en Issues en Reporting">
+<div class="stage" aria-hidden="true">
+<div class="win">
+
+<div class="tbar"></div>
+<div class="tl" style="left:16.5px"></div><div class="tl" style="left:35.5px"></div><div class="tl" style="left:54.5px"></div>
+<div class="t wt" style="--y:20px">Diligent One Platform</div>
+
+<div class="hdr"></div>
+<div class="logo"><i></i></div>
+<div class="t" style="left:73.5px;--y:74px;font-size:17px">Jouw organisatie</div>
+<svg class="i ic" style="left:215.5px;top:65px;width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+<svg class="ic" style="left:262.5px;top:65px;width:17px;height:17px" viewBox="0 0 17 17"><g fill="#3a3d45"><circle cx="2" cy="2" r="1.15"/><circle cx="8.5" cy="2" r="1.15"/><circle cx="15" cy="2" r="1.15"/><circle cx="2" cy="8.5" r="1.15"/><circle cx="8.5" cy="8.5" r="1.15"/><circle cx="15" cy="8.5" r="1.15"/><circle cx="2" cy="15" r="1.15"/><circle cx="8.5" cy="15" r="1.15"/><circle cx="15" cy="15" r="1.15"/></g></svg>
+<svg class="i ic" style="left:1033px;top:62px;width:22px;height:22px;stroke-width:1.7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></svg>
+<svg class="i ic" style="left:1081px;top:62px;width:22px;height:22px;stroke-width:1.7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17H5"/> <path d="M19 7h-9"/> <circle cx="17" cy="17" r="3"/> <circle cx="7" cy="7" r="3"/></svg>
+<div class="ic" style="left:1126px;top:56.5px;width:1px;height:31.5px;background:#dcdde0"></div>
+<div class="ic" style="left:1143.5px;top:55.5px;width:34px;height:34px;border-radius:50%;background:#eeeff2;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#2b2d33">JH</div>
+
+<div class="t h" style="--y:146.5px">Audit &amp; <span>Analytics</span></div>
+<div class="d1-tile" style="left:33.5px;top:177.5px"><svg class="i spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/> <path d="M20 2v4"/> <path d="M22 4h-4"/> <circle cx="4" cy="20" r="2"/></svg><b>ACL AI Studio</b></div>
+<div class="d1-tile" style="left:225px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg><b>Task Manager</b></div>
+<div class="d1-tile" style="left:417px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/> <path d="m9 14 2 2 4-4"/></svg><b>Assurance Plans</b></div>
+<div class="d1-tile" style="left:608.5px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><b>Projects</b></div>
+<div class="d1-tile" style="left:800px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><b>Frameworks</b></div>
+<div class="d1-tile" style="left:992px;top:177.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M8 7v7"/> <path d="M12 7v4"/> <path d="M16 7v9"/></svg><b>Task Tracker</b></div>
+<div class="d1-tile" style="left:33.5px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/> <path d="M12 6v6l4 2"/></svg><b>Timesheets</b></div>
+<div class="d1-tile" style="left:225px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="M8 13h.01"/> <path d="M12 13h.01"/> <path d="M16 13h.01"/> <path d="M8 17h.01"/> <path d="M12 17h.01"/> <path d="M16 17h.01"/></svg><b>Scheduler</b></div>
+<div class="d1-tile" style="left:417px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/> <rect width="16" height="12" x="4" y="8" rx="2"/> <path d="M2 14h2"/> <path d="M20 14h2"/> <path d="M15 13v2"/> <path d="M9 13v2"/></svg><b>Robots</b></div>
+<div class="d1-tile" style="left:608.5px;top:317.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/> <path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><b>Mission Control</b></div>
+
+<div class="t h" style="--y:490px">Compliance &amp; <span>Ethics</span></div>
+<div class="d1-tile" style="left:33.5px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/> <path d="M15 5.764v15"/> <path d="M9 3.236v15"/></svg><b>Compliance Maps</b></div>
+<div class="d1-tile" style="left:225px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></svg><b>Policy Manager</b></div>
+<div class="d1-tile" style="left:417px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10h.01"/> <path d="M12 14h.01"/> <path d="M12 6h.01"/> <path d="M16 10h.01"/> <path d="M16 14h.01"/> <path d="M16 6h.01"/> <path d="M8 10h.01"/> <path d="M8 14h.01"/> <path d="M8 6h.01"/> <path d="M9 22v-3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/> <rect x="4" y="2" width="16" height="20" rx="2"/></svg><b>Third Party Manager</b></div>
+<div class="d1-tile" style="left:608.5px;top:522px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.7.7 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/> <path d="m9 11 2 2 4-4"/></svg><b>Resolution Hub</b></div>
+
+<div class="t h" style="--y:694px">Issues &amp; <span>Reporting</span></div>
+<div class="d1-tile" style="left:33.5px;top:726px"></div>
+<div class="d1-tile" style="left:225px;top:726px"></div>
+<div class="d1-tile" style="left:417px;top:726px"></div>
+<div class="d1-tile" style="left:608.5px;top:726px"></div>
+<div class="d1-tile" style="left:800px;top:726px"></div>
+<div class="d1-tile" style="left:992px;top:726px"></div>
+
+</div>
+</div>
+  </div>
+</figure></span></a>
+    <a class="lay l-right" href="../../3rdrisk.html" aria-label="3rdRisk"><span class="tag">3rdRisk</span><span class="par"><style>/* Ingebedde lettertypen (SIL Open Font License): geen externe verzoeken, overal dezelfde weergave */
+@font-face{font-family:'CF Figtree';font-style:normal;font-weight:300 900;font-display:block;src:url(../../assets/fonts/cf-figtree.woff2) format('woff2')}
+
+
+/* Illustratie: ontworpen op 1280 x 830 px, schaalt mee met de breedte van de container */
+.cf-rr{position:relative;width:100%;aspect-ratio:1280/830;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cf-rr .stage{position:absolute;left:0;top:0;width:1280px;height:830px;transform-origin:0 0;transform:scale(var(--cf-s,1));font:400 12px/1.2 'CF Figtree',ui-sans-serif,system-ui,sans-serif;color:#1c1f26;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.cf-rr .stage *{box-sizing:border-box;margin:0;padding:0;border:0;font-style:normal}
+.cf-rr svg{display:block;max-width:none;overflow:visible}
+.cf-rr .t{position:absolute;top:calc(var(--y) - .6em);line-height:1.2;white-space:nowrap}
+
+/* Venster en titelbalk */
+.cf-rr .win{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:#fdfcf9}
+.cf-rr .win::after{content:"";position:absolute;inset:0;border:1px solid #d6d4d1;border-radius:12px;pointer-events:none;z-index:9}
+.cf-rr .tbar{position:absolute;left:0;top:0;width:1280px;height:38px;background:#f3f2f0;border-bottom:1px solid #dddbd8}
+.cf-rr .tl{position:absolute;top:13.5px;width:11px;height:11px;border-radius:50%;background:#dcdad7}
+.cf-rr .wt{left:0;width:1280px;text-align:center;font-size:12.5px;color:#8c8986}
+
+/* Zijbalk */
+.cf-rr .side{position:absolute;left:0;top:38px;width:224px;height:792px;background:#fff;border-right:1px solid #ebe9e6}
+.cf-rr .logo{position:absolute;left:18px;top:64px;width:38px;height:42px;border-radius:8px;background:#ef3434}
+.cf-rr .brand{left:67.5px;font-size:35.5px;font-weight:500;letter-spacing:-.012em;color:#151619}
+.cf-rr .act{position:absolute;left:0;top:134px;width:223px;height:41px;background:#ef3434}
+.cf-rr .nav{left:27px;font-size:12px;font-weight:600;color:#9ea3ac}
+.cf-rr .nav.on{color:#fff;font-weight:700}
+.cf-rr .sec{left:24px;font-size:10.3px;font-weight:700;letter-spacing:.012em;color:#272b34}
+.cf-rr .chev{position:absolute;left:187px;width:24px;height:24px;color:#25272d;stroke-width:1.8}
+
+/* Bovenbalk */
+.cf-rr .top{position:absolute;left:224px;top:38px;width:1056px;height:61px;background:#fff}
+.cf-rr .vs{position:absolute;top:38px;width:1px;height:61px;background:#e9e7e4}
+.cf-rr .rr-btn{position:absolute;top:52px;height:34.5px;border:1.5px solid #262b36;border-radius:4px;background:#fff;color:#262b36;font-size:10.8px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.cf-rr .rr-btn.dk{background:#262b36;color:#fff;justify-content:center}
+.cf-rr .rr-btn.ic{justify-content:center}
+.cf-rr .cd{position:absolute;left:59px;top:4.75px;width:22px;height:22px;stroke-width:2.2}
+.cf-rr .bdg{position:absolute;width:18px;height:18px;border-radius:50%;color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cf-rr .gl{fill:currentColor}
+
+/* Kaart */
+.cf-rr .hero{position:absolute;left:224px;top:99px;width:1056px;height:317px;overflow:hidden;background:#fffefa}
+.cf-rr .map{position:absolute;left:0;top:0;width:1056px;height:317px}
+.cf-rr .land{fill:#dadada;fill-rule:evenodd}
+.cf-rr .lake{fill:#fffefa}
+.cf-rr .bord{fill:none;stroke:#fff;stroke-width:.6;stroke-linejoin:round;stroke-linecap:round}
+.cf-rr .mk{position:absolute;border-radius:50%;background:#3b2c32;transform:translate(-50%,-50%)}
+.cf-rr .clu{position:absolute;width:39px;height:39px;margin:-19.5px 0 0 -19.5px;border-radius:50%;background:rgba(70,58,62,.2);display:flex;align-items:center;justify-content:center}
+.cf-rr .clu b{width:19px;height:19px;border-radius:50%;background:#a12e30;box-shadow:0 0 0 5px rgba(70,58,62,.3);color:#fff;font-size:10.5px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.cf-rr .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(238,51,51) 0,rgba(238,51,51,0) 530px)}
+.cf-rr .h1{left:36px;font-size:17px;font-weight:700;color:#fff}
+.cf-rr .rr-hs{left:36px;font-size:13px;font-weight:300;color:#fff}
+.cf-rr .hb{position:absolute;left:35px;top:127px;width:104px;height:35.5px;border-radius:3px;background:#fff;color:#1f222b;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cf-rr .mc{position:absolute;left:1000px;width:30.5px;height:30.5px;border-radius:2px;background:#ee3333;color:#fff;display:flex;align-items:center;justify-content:center}
+.cf-rr .mc.off{background:#d9d9d9}
+.cf-rr .mc svg{width:15px;height:15px;stroke-width:2.2}
+
+/* Panelen */
+.cf-rr .pn{position:absolute;top:380px;height:450px;background:#fff;box-shadow:0 0 0 1px #ebeae7}
+.cf-rr .ph{left:18px;font-size:11px;color:#1c1f26}
+.cf-rr .cnt{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border-radius:50%;background:#e7e9ee;color:#3b404c;font-size:9.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.cf-rr .cnt.w{background:#fff;color:#262b36;font-weight:700}
+.cf-rr .dark{position:absolute;left:0;top:47px;width:100%;height:141px;background:#262b36}
+.cf-rr .dk{left:18px;font-size:10.8px;font-weight:600;color:#fff}
+.cf-rr .row{position:absolute;left:0;width:100%;height:65.5px;border-bottom:1px solid #eef0f2}
+.cf-rr .av{position:absolute;top:15px;width:35px;height:35px;border-radius:50%}
+.cf-rr .av.f{box-shadow:0 0 0 2px #fff}
+.cf-rr .ttl{left:148.5px;font-size:11.5px;color:#e1322e}
+.cf-rr .tag{position:absolute;left:148px;top:33px;width:76px;height:17px;border-radius:3px;color:#fff;font-size:9.5px;font-weight:500;letter-spacing:.03em;display:flex;align-items:center;justify-content:center}
+.cf-rr .dsc{left:230.5px;font-size:11.5px;color:#1f2229}
+.cf-rr .due{left:432px;font-size:10.5px;color:#6a6f78}
+.cf-rr .bar{position:absolute;left:432px;top:36px;width:156px;height:8.5px;border-radius:5px;background:#eef0f3;overflow:hidden}
+.cf-rr .bar i{display:block;height:100%;border-radius:5px}
+.cf-rr .rc{position:absolute;left:619.5px;top:20px;width:24px;height:24px;color:#8d929b;stroke-width:2}
+.cf-rr .ago{position:absolute;left:0;width:100%;height:19px;background:#f1f2f4}
+.cf-rr .agot{left:13px;font-size:10.5px;color:#3a3e46}
+.cf-rr .sv{position:absolute;width:35px;height:35px;margin:-17.5px 0 0 -17.5px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cf-rr .sv.b{background:#e9eaed}
+.cf-rr .sv.f{background:#fff;box-shadow:inset 0 0 0 1px #dcdee2;color:#52565f}
+.cf-rr .sv svg{width:19px;height:19px;stroke-width:1.6}
+.cf-rr .st{left:110px;font-size:11.5px;color:#e1322e}
+.cf-rr .sc{position:absolute;left:160px;height:17px;display:flex;align-items:center;font-size:11.5px;white-space:nowrap}
+.cf-rr .sc .o{color:#a3a7af}
+.cf-rr .sc .ar{width:12px;height:12px;margin:0 6px 0 5px;color:#9a9ea6;stroke-width:1.8}
+.cf-rr .sc .n{width:33px;height:17px;border-radius:3px;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.cf-rr .sc .td{width:19px;height:19px;margin:0 3px 0 9px;color:#e1322e;stroke-width:2.4}
+.cf-rr .sc .d{color:#e1322e;font-weight:500}
+.cf-rr .ell{position:absolute;left:272.5px;width:23px;height:23px;border-radius:50%;background:#eef0f2;display:flex;align-items:center;justify-content:center;gap:2.5px}
+.cf-rr .ell i{width:3px;height:3px;border-radius:50%;background:#3c4049}
+.cf-rr .eu{position:absolute;left:111px;width:15px;height:15px;border-radius:50%;background:#198a42;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cf-rr .co{left:133.5px;font-size:11px;color:#2a2e36}
+.cf-rr .ai{position:absolute;left:1195px;top:655px;width:56px;height:56px;border-radius:50%;background:#ee3333;box-shadow:0 4px 12px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;z-index:5}
+.cf-rr .ai span{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}</style>
+
+<figure class="device" data-product="3rdrisk">
+  <div class="device__screen">
+    <div class="cf-rr" data-cf-root data-cf-w="1280" role="img" aria-label="Illustratie van het 3rdRisk-dashboard van Diligent, met een wereldkaart van leveranciers, geplande activiteiten en meldingen over cybersecurityscores">
+<div class="stage" aria-hidden="true">
+<div class="win">
+
+<div class="tbar"></div>
+<div class="tl" style="left:15.5px"></div><div class="tl" style="left:34px"></div><div class="tl" style="left:52px"></div>
+<div class="t wt" style="--y:19px">3rdRisk · Dashboard</div>
+
+<div class="side"></div>
+<div class="logo"></div>
+<div class="t brand" style="--y:85px">Diligent</div>
+<div class="act"></div>
+<div class="t nav on" style="--y:154.5px">Dashboard</div>
+<div class="t sec" style="--y:193px">CONTROL ENVIRONMENT</div>
+<div class="t nav" style="--y:231px">Risks</div>
+<div class="t nav" style="--y:272px">Compliance</div><svg class="i chev" style="top:260px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t nav" style="--y:313px">Third-parties</div><svg class="i chev" style="top:301px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t sec" style="--y:352px">DEVIATIONS</div>
+<div class="t nav" style="--y:390px">Issues</div>
+<div class="t sec" style="--y:428px">IMPROVEMENTS</div>
+<div class="t nav" style="--y:466px">Action plans</div>
+<div class="t sec" style="--y:505px">ASSESSMENTS</div>
+<div class="t nav" style="--y:543px">Internal control</div><svg class="i chev" style="top:531px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t nav" style="--y:584px">Ecosystem</div><svg class="i chev" style="top:572px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+<div class="t sec" style="--y:622px">TOMORROW AND BEYOND</div>
+<div class="t nav" style="--y:660px">Calendar</div>
+<div class="t nav" style="--y:702px">Schedule</div>
+
+<div class="top"></div>
+<div class="rr-btn dk" style="left:754px;width:86px">Content Hub</div>
+<div class="vs" style="left:852px"></div>
+<div class="rr-btn" style="left:864px;width:102.5px;padding-left:10px">Product updates</div>
+<div class="bdg" style="left:956px;top:43.5px;background:#e3262b">2</div>
+<div class="rr-btn" style="left:974px;width:85.5px;padding-left:8.5px">Feedback<svg class="i cd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+<div class="vs" style="left:1072px"></div>
+<div class="rr-btn ic" style="left:1086px;width:43.5px"><svg class="gl" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M8.5 1.75a1.25 1.25 0 0 1 2.5 0V6h2V1.75a1.25 1.25 0 0 1 2.5 0V6h1.25A1.25 1.25 0 0 1 18 7.25V10a6 6 0 0 1-4.75 5.87v5.63a1.25 1.25 0 0 1-2.5 0v-5.63A6 6 0 0 1 6 10V7.25A1.25 1.25 0 0 1 7.25 6H8.5z"/></svg></div>
+<div class="bdg" style="left:1118px;top:42.5px;background:#178a3f"></div>
+<div class="vs" style="left:1142px"></div>
+<div class="rr-btn ic" style="left:1155px;width:43.5px"><svg class="gl" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M12 2.25a1.5 1.5 0 0 1 1.5 1.5v.66a6.25 6.25 0 0 1 4.75 6.09v4l1.6 2.4a1 1 0 0 1-.83 1.55H4.98a1 1 0 0 1-.83-1.55l1.6-2.4v-4a6.25 6.25 0 0 1 4.75-6.09v-.66A1.5 1.5 0 0 1 12 2.25zM9.75 19.75h4.5a2.25 2.25 0 0 1-4.5 0z"/></svg></div>
+<div class="bdg" style="left:1187px;top:44px;background:#262b36">10</div>
+<div class="rr-btn ic" style="left:1218px;width:40.5px"><svg class="gl" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="7.2" r="4.7"/><path d="M3.6 21.2c.6-4.6 4-7.4 8.4-7.4s7.8 2.8 8.4 7.4z"/></svg></div>
+
+<div class="hero">
+<img class="map" src="../../assets/renders/3rdrisk-world.svg" alt="" aria-hidden="true">
+<i class="mk" style="left:155px;top:216px;width:17px;height:17px"></i>
+<i class="mk" style="left:141px;top:277.5px;width:6px;height:6px"></i>
+<i class="mk" style="left:460px;top:144.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:482px;top:144.5px;width:20px;height:20px"></i>
+<i class="mk" style="left:496.5px;top:180.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:543.5px;top:185.5px;width:9px;height:9px"></i>
+<i class="mk" style="left:601px;top:232.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:712.5px;top:238.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:861px;top:244.5px;width:8px;height:8px"></i>
+<i class="mk" style="left:756.5px;top:281px;width:8px;height:8px"></i>
+<i class="mk" style="left:877px;top:281px;width:8px;height:8px"></i>
+<i class="mk" style="left:900px;top:277px;width:8px;height:8px"></i>
+<div class="clu" style="left:513.5px;top:167px"><b>6</b></div>
+<div class="clu" style="left:468px;top:213.5px"><b>2</b></div>
+<div class="shade"></div>
+<div class="t h1" style="--y:57.5px">Dashboard</div>
+<div class="t rr-hs" style="--y:87.5px">Use the insights on your 3rdRisk dashboard to make smarter</div>
+<div class="t rr-hs" style="--y:106.5px">business decisions.</div>
+<div class="hb">Docs: Dashboard</div>
+<div class="mc" style="top:170px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+<div class="mc" style="top:205px"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+<div class="mc off" style="top:239.5px"><svg viewBox="0 0 14 14"><path d="M1 7h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="pn" style="left:247px;width:668px">
+<div class="t ph" style="--y:23px">This week</div><div class="cnt" style="left:83.5px;top:23px">12</div>
+<div class="dark"></div>
+<div class="t dk" style="--y:70px">Next week</div><div class="cnt w" style="left:88.5px;top:70px">7</div>
+<div class="t dk" style="--y:117px">This month</div><div class="cnt w" style="left:88.5px;top:117px">31</div>
+<div class="t dk" style="--y:164px">All activities</div><div class="cnt w" style="left:97.5px;top:164px">98</div>
+
+<div class="row" style="top:188px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#d3d4d8"/><circle cx="17.5" cy="13.4" r="6.1" fill="#8e9096"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#8e9096"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#5e6067"/><circle cx="17.5" cy="13.4" r="6.1" fill="#c9cace"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#c9cace"/></svg>
+<div class="t ttl" style="--y:23.5px">Re-evaluate issue</div>
+<div class="tag" style="background:#f39c0c">ISMS-2213</div>
+<div class="t dsc" style="--y:41.5px">Access control exception</div>
+<div class="t due" style="--y:28.5px">3 days overdue</div>
+<div class="bar"><i style="width:100%;background:#9e1c20"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+
+<div class="row" style="top:253.5px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#8e8f94"/><circle cx="17.5" cy="13.4" r="6.1" fill="#55565c"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#55565c"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#8f9095"/><circle cx="17.5" cy="13.4" r="6.1" fill="#e2e2e5"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#e2e2e5"/></svg>
+<div class="t ttl" style="--y:23.5px">Re-evaluate risk</div>
+<div class="tag" style="background:#198a42">RIS-14</div>
+<div class="t dsc" style="--y:41.5px">Exit plan payment provider</div>
+<div class="t due" style="--y:28.5px">Due tomorrow</div>
+<div class="bar"><i style="width:89.7%;background:#f5a00b"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+
+<div class="row" style="top:319px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#55575d"/><circle cx="17.5" cy="13.4" r="6.1" fill="#c4c5c9"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#c4c5c9"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#d6d7da"/><circle cx="17.5" cy="13.4" r="6.1" fill="#8b8c91"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#8b8c91"/></svg>
+<div class="t ttl" style="--y:23.5px">Review assessment</div>
+<div class="tag" style="background:#e0282b">ASM-108</div>
+<div class="t dsc" style="--y:41.5px">SOC 2 Type II report, Nimbus Cloud</div>
+<div class="t due" style="--y:28.5px">Due in 4 days</div>
+<div class="bar"><i style="width:61.5%;background:#198a42"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+
+<div class="row" style="top:384.5px">
+<svg class="av" style="left:29.5px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#8f9095"/><circle cx="17.5" cy="13.4" r="6.1" fill="#4f5056"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#4f5056"/></svg>
+<svg class="av f" style="left:50px" viewBox="0 0 35 35"><circle cx="17.5" cy="17.5" r="17.5" fill="#e1e1e4"/><circle cx="17.5" cy="13.4" r="6.1" fill="#9c9da2"/><path d="M5.6 30.1c1.8-5.6 6.3-8.6 11.9-8.6s10.1 3 11.9 8.6a17.5 17.5 0 0 1-23.8 0z" fill="#9c9da2"/></svg>
+<div class="t ttl" style="--y:23.5px">Follow up incident</div>
+<div class="tag" style="background:#f39c0c">INC-31</div>
+<div class="t dsc" style="--y:41.5px">Data breach at sub-processor</div>
+<div class="t due" style="--y:28.5px">Due in 9 days</div>
+<div class="bar"><i style="width:34%;background:#198a42"></i></div>
+<svg class="i rc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+</div>
+
+<div class="pn" style="left:933px;width:326px">
+<div class="t ph" style="--y:23px">Senses</div><div class="cnt" style="left:69.5px;top:23px">6</div>
+<div class="dark"></div>
+<div class="t dk" style="--y:70px">Cybersecurity</div><div class="cnt w" style="left:104.5px;top:70px">4</div>
+<div class="t dk" style="--y:117px">Financial</div><div class="cnt w" style="left:79.5px;top:117px">1</div>
+<div class="t dk" style="--y:164px">Sustainability</div><div class="cnt w" style="left:102.5px;top:164px">1</div>
+
+<div class="ago" style="top:188px"></div><div class="t agot" style="--y:197.5px">5 hours ago</div>
+<div class="sv b" style="left:47.5px;top:249.5px"></div>
+<div class="sv f" style="left:66px;top:249.5px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
+<div class="t st" style="--y:239.5px">Cybersecurity</div>
+<div class="t st" style="--y:254.5px">score</div>
+<div class="t st" style="--y:269.5px">decrease</div>
+<div class="sc" style="top:254px"><span class="o">91</span><svg class="i ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg><span class="n" style="background:#198a42">84</span><svg class="i td" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6"/> <path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="d">7</span></div>
+<div class="ell" style="top:251.5px"><i></i><i></i><i></i></div>
+<div class="eu" style="top:280px">€</div><div class="t co" style="--y:287.5px">Nimbus Cloud B.V.</div>
+
+<div class="ago" style="top:320px"></div><div class="t agot" style="--y:329px">2 weeks ago</div>
+<div class="sv b" style="left:47.5px;top:380px"></div>
+<div class="sv f" style="left:66px;top:380px"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/> <path d="M3 5V19A9 3 0 0 0 21 19V5"/> <path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
+<div class="t st" style="--y:369.5px">Cybersecurity</div>
+<div class="t st" style="--y:384.5px">score</div>
+<div class="t st" style="--y:399.5px">decrease</div>
+<div class="sc" style="top:385px"><span class="o">84</span><svg class="i ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg><span class="n" style="background:#f5a00b">76</span><svg class="i td" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17h6v-6"/> <path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span class="d">8</span></div>
+<div class="ell" style="top:382px"><i></i><i></i><i></i></div>
+<div class="eu" style="top:411px">€</div><div class="t co" style="--y:418.5px">DataVault GmbH</div>
+</div>
+
+<div class="ai"><span><svg viewBox="0 0 38 38" style="width:38px;height:38px"><path fill="#ee3333" d="M17.5 10c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5z"/><path fill="#ee3333" d="M24.5 21.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5z"/></svg></span></div>
+
+</div>
+</div>
+  </div>
+</figure></span></a>
+    <a class="lay l-mid" href="../../policy-manager.html" aria-label="Policy Manager"><span class="tag">Policy Manager</span><span class="par"><style>@font-face{font-family:'CF Figtree';font-style:normal;font-weight:300 900;font-display:block;src:url(../../assets/fonts/cf-figtree.woff2) format('woff2')}</style>
+<figure class="device" data-product="policy">
+  <div class="device__screen">
+    <svg class="pmh" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 830" text-rendering="geometricPrecision" width="1280" height="830" style="display:block;width:100%;height:auto" role="img" aria-label="Illustratie van Diligent Policy Manager: de reviewcyclus van een beleidsdocument" font-family="'CF Figtree', Figtree, system-ui, sans-serif"><defs><clipPath id="pmh-clip"><rect width="1280" height="830" rx="14"/></clipPath></defs><g clip-path="url(#pmh-clip)"><rect width="1280" height="830" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="38" fill="#F4F3F1"/>
+<rect x="0" y="37" width="1280" height="1" fill="#E4E2DE"/>
+<rect x="16" y="13.5" width="11" height="11" rx="5.5" fill="#DDDAD5"/>
+<rect x="34" y="13.5" width="11" height="11" rx="5.5" fill="#DDDAD5"/>
+<rect x="52" y="13.5" width="11" height="11" rx="5.5" fill="#DDDAD5"/>
+<text x="555.25" y="22.5" font-size="12" font-weight="500" fill="#8B8986">Policy Manager · Review cycle</text>
+<rect x="0" y="38" width="1280" height="792" fill="#FFFFFF"/>
+<rect x="0" y="38" width="276" height="792" fill="#2A2E37"/>
+<svg x="19" y="56.5" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"></path></svg>
+<rect x="58" y="53" width="24" height="27" rx="6" fill="#EE312E"/>
+<text x="89" y="74" font-size="21" font-weight="600" fill="#FFFFFF">Diligent</text>
+<svg x="24" y="123" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"></path></svg>
+<text x="66.5" y="137.5" font-size="16" font-weight="400" fill="#FFFFFF">Policy manager</text>
+<rect x="10.5" y="220" width="255" height="43.69" rx="10" fill="#E82430"/>
+<svg x="22" y="175" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="13" height="14" rx="2"></rect><path d="M7.5 2.5h5v2.5h-5z"></path><path d="m7 11.2 2.2 2.2 4-4.4"></path></svg>
+<text x="66.5" y="191.5" font-size="16" font-weight="400" fill="#FFFFFF">Tasks</text>
+<svg x="22" y="231" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.8h6.4l3.8 3.8v10.6H5z"></path><path d="M11.2 2.8v4h4M7.6 10.6h5M7.6 13.6h5"></path></svg>
+<text x="66.5" y="247.5" font-size="16" font-weight="400" fill="#FFFFFF">Documents</text>
+<svg x="22" y="286.59" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h14M5 14V9.5M8.3 14V6M11.6 14V8M14.9 14V4.5"></path></svg>
+<text x="66.5" y="303.09" font-size="16" font-weight="400" fill="#FFFFFF">Reports</text>
+<svg x="233" y="287.59" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5H3.5v13h13V11"></path><path d="M8.5 11.5 16 4M11 4h5v5"></path></svg>
+<svg x="22" y="342" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="14.4" height="12" rx="1"></rect><path d="M2.8 7.2h14.4"></path></svg>
+<text x="66.5" y="358.5" font-size="16" font-weight="400" fill="#FFFFFF">Policy Portal</text>
+<svg x="233" y="343" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5H3.5v13h13V11"></path><path d="M8.5 11.5 16 4M11 4h5v5"></path></svg>
+<svg x="23" y="411" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6.5" r="3"></circle><path d="M2.8 16.5c.4-3.2 2.6-5 5.2-5 1 0 1.9.2 2.7.7"></path><circle cx="14.5" cy="14" r="1.8"></circle><path d="M14.5 10.6v1.6M14.5 15.8v1.6M11.1 14h1.6M16.3 14h1.6"></path></svg>
+<text x="66.5" y="426.5" font-size="16" font-weight="400" fill="#FFFFFF">Administration</text>
+<svg x="235" y="413" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="22.5" y="465.89" width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.09 8.37 L18.32 8.83 L18.32 11.17 L16.09 11.63 L15.46 13.15 L16.71 15.06 L15.06 16.71 L13.15 15.46 L11.63 16.09 L11.17 18.32 L8.83 18.32 L8.37 16.09 L6.85 15.46 L4.94 16.71 L3.29 15.06 L4.54 13.15 L3.91 11.63 L1.68 11.17 L1.68 8.83 L3.91 8.37 L4.54 6.85 L3.29 4.94 L4.94 3.29 L6.85 4.54 L8.37 3.91 L8.83 1.68 L11.17 1.68 L11.63 3.91 L13.15 4.54 L15.06 3.29 L16.71 4.94 L15.46 6.85Z"></path><circle cx="10" cy="10" r="2.7"></circle></svg>
+<text x="66.5" y="481.89" font-size="16" font-weight="400" fill="#FFFFFF">Preferences</text>
+<rect x="0" y="386" width="276" height="1" fill="#D7DCE2" fill-opacity="0.55"/>
+<rect x="0" y="94.5" width="276" height="1" fill="#D7DCE2" fill-opacity="0.6"/>
+<rect x="276" y="94.5" width="1004" height="1" fill="#DBDBDB"/>
+<rect x="303" y="51" width="33" height="31" rx="8" fill="#FFECEE"/>
+<svg x="310.5" y="57.5" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#2A2E37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V3.5h8V17M12 7.5h4V17M2.5 17h15"></path><path d="M6.4 6h1.2M8.4 6h1.2M6.4 9h1.2M8.4 9h1.2M6.4 12h1.2M8.4 12h1.2M13.6 10h.8M13.6 13h.8"></path></svg>
+<text x="344" y="72" font-size="16" font-weight="500" fill="#23262D">Demo organization</text>
+<svg x="494" y="58.5" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="1185" y="55.5" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.6"></circle><path d="M7.9 7.7a2.2 2.2 0 1 1 3 2c-.6.3-.9.8-.9 1.4v.4"></path><circle cx="10" cy="14.2" r=".4" fill="#23262D"></circle></svg>
+<svg x="1229" y="55.5" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.6"></circle><circle cx="10" cy="8.2" r="2.5"></circle><path d="M5.3 15.4c1-1.7 2.7-2.6 4.7-2.6s3.7.9 4.7 2.6"></path></svg>
+<text x="306.8" y="138" font-size="14.3" font-weight="500" fill="#6E7278">Policy manager</text>
+<svg x="422.8" y="126" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#6E7278" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg>
+<text x="456.8" y="138" font-size="14.3" font-weight="500" fill="#23262D">Documents</text>
+<svg x="550.8" y="126" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#6E7278" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg>
+<text x="584.8" y="138" font-size="14.3" font-weight="500" fill="#23262D">HR</text>
+<svg x="624.8" y="126" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#6E7278" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg>
+<text x="658.8" y="138" font-size="14.3" font-weight="500" fill="#23262D">Anti-bribery policy</text>
+<svg x="314" y="159.39" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4.5M9 5 4 10l5 5"></path></svg>
+<text x="353.5" y="178" font-size="29.5" font-weight="600" fill="#23262D">Anti-bribery policy</text>
+<rect x="1215.3" y="151.89" width="35.39" height="35.39" rx="8.5" fill="none" stroke="#23262D" stroke-width="1"/>
+<svg x="1223.98" y="160.58" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5v9M6.3 9 10 12.7 13.7 9M4 13.5v3h12v-3"></path></svg>
+<rect x="309.89" y="206.8" width="137.59" height="29.69" rx="7" fill="#F5F6F8"/>
+<text x="325.19" y="226.14" font-size="14" font-weight="600" fill="#23262D">Document detail</text>
+<rect x="458.78" y="206.8" width="116.59" height="29.69" rx="7" fill="#D7232C"/>
+<text x="474.08" y="226.14" font-size="14" font-weight="600" fill="#FFFFFF">Review cycle</text>
+<rect x="586.67" y="206.8" width="140.59" height="29.69" rx="7" fill="#F5F6F8"/>
+<text x="601.97" y="226.14" font-size="14" font-weight="600" fill="#23262D">Cross references</text>
+<rect x="306.39" y="262.69" width="372.3" height="517.89" rx="12" fill="#FFFFFF"/>
+<rect x="306.89" y="263.19" width="371.3" height="516.89" rx="11.5" fill="none" stroke="#DCDCDC" stroke-width="1"/>
+<text x="329.39" y="300.19" font-size="21" font-weight="600" fill="#23262D">Review Cycle</text>
+<text x="329.39" y="325.19" font-size="13.8" font-weight="400" fill="#6E7278">Review Flow: HR Policies</text>
+<svg x="588.48" y="286.48" width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.6"></circle><path d="M10 9.2v4.6"></path><circle cx="10" cy="6.4" r=".5" fill="#23262D"></circle></svg>
+<svg x="632.39" y="286.48" width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10a6.4 6.4 0 1 0 1.9-4.5L3.4 7.6"></path><path d="M3.4 3.8v3.8h3.8M10 6.6V10l2.4 1.6"></path></svg>
+<rect x="307.39" y="343.19" width="372.3" height="1" fill="#DCDCDC"/>
+<rect x="329.28" y="365.28" width="327.3" height="35.39" rx="6.5" fill="none" stroke="#767676" stroke-width="1"/>
+<svg x="341.78" y="373.47" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="#5B6068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="5.2"></circle><path d="m12.6 12.6 4 4"></path></svg>
+<text x="368.78" y="388.47" font-size="15.8" font-weight="400" fill="#5B6068">Search</text>
+<rect x="328.78" y="424.78" width="328.3" height="66.89" fill="#F4F9FF"/>
+<rect x="328.78" y="490.67" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="424.78" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="457.72" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="449.72" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="447.72" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle><path d="m6.6 10.2 2.3 2.3 4.6-4.8"></path></svg>
+<text x="439.28" y="462.72" font-size="13.9" font-weight="400" fill="#23262D">Drafting</text>
+<svg x="628.78" y="449.72" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="557.58" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="491.69" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="524.62" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="516.62" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="514.62" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="529.62" font-size="13.9" font-weight="400" fill="#23262D">Revising</text>
+<svg x="628.78" y="516.62" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="624.47" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="558.58" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="591.52" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="583.52" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="581.52" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="596.52" font-size="13.9" font-weight="400" fill="#23262D">Approving</text>
+<svg x="628.78" y="583.52" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="691.38" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="625.48" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="658.42" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="650.42" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="648.42" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="663.42" font-size="13.9" font-weight="400" fill="#23262D">Publishing</text>
+<svg x="628.78" y="650.42" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="328.78" y="758.27" width="328.3" height="1" fill="#DEE1E3"/>
+<rect x="354.67" y="692.38" width="1" height="65.89" fill="#DDDBDC"/>
+<rect x="354.67" y="725.31" width="9" height="1" fill="#DDDBDC"/>
+<svg x="379.78" y="717.31" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#3A3F47" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+<svg x="410.28" y="715.31" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"></circle></svg>
+<text x="439.28" y="730.31" font-size="13.9" font-weight="400" fill="#23262D">Closure</text>
+<svg x="628.78" y="717.31" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="702.3" y="262.69" width="550.39" height="536.3" rx="12" fill="#FFFFFF"/>
+<rect x="702.8" y="263.19" width="549.39" height="535.3" rx="11.5" fill="none" stroke="#DCDCDC" stroke-width="1"/>
+<text x="724.39" y="317.19" font-size="21" font-weight="600" fill="#23262D">Drafting</text>
+<text x="723.89" y="362.88" font-size="12" font-weight="600" fill="#23262D">Due by</text>
+<text x="901.8" y="362.88" font-size="12" font-weight="600" fill="#23262D">Task ID</text>
+<text x="1078.59" y="362.88" font-size="12" font-weight="600" fill="#23262D">Route to</text>
+<rect x="723.8" y="374.48" width="153.89" height="36.39" rx="7" fill="#F5F6F8"/>
+<rect x="724.3" y="374.98" width="152.89" height="35.39" rx="6.5" fill="none" stroke="#747474" stroke-width="1"/>
+<text x="736.3" y="398.17" font-size="16" font-weight="400" fill="#23262D">11/20/2026</text>
+<rect x="901.8" y="374.48" width="153.69" height="36.39" rx="7" fill="#F5F6F8"/>
+<rect x="902.3" y="374.98" width="152.69" height="35.39" rx="6.5" fill="none" stroke="#747474" stroke-width="1"/>
+<text x="914.3" y="398.17" font-size="16" font-weight="400" fill="#23262D">1048217</text>
+<rect x="1078.59" y="374.48" width="153.5" height="36.39" rx="7" fill="#F5F6F8"/>
+<rect x="1079.09" y="374.98" width="152.5" height="35.39" rx="6.5" fill="none" stroke="#747474" stroke-width="1"/>
+<text x="1091.09" y="398.17" font-size="16" font-weight="400" fill="#23262D">Compliance</text>
+<text x="723.8" y="458.19" font-size="21" font-weight="600" fill="#23262D">To do</text>
+<path d="M732.8 477.28H1224.09A8 8 0 0 1 1232.09 485.28V512.88H724.8V485.28A8 8 0 0 1 732.8 477.28Z" fill="#F5F6F8"/>
+<text x="739.19" y="499.58" font-size="12.2" font-weight="600" fill="#23262D">Description</text>
+<text x="967.48" y="499.58" font-size="12.2" font-weight="600" fill="#23262D">Due By</text>
+<text x="1071.89" y="499.58" font-size="12.2" font-weight="600" fill="#23262D">Status</text>
+<rect x="724.8" y="552.47" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="537.17" font-size="14" font-weight="400" fill="#23262D">Take ownership of the Drafting…</text>
+<text x="967.48" y="537.17" font-size="14" font-weight="400" fill="#23262D">10/23/2026</text>
+<rect x="1070.39" y="521.77" width="59" height="21.8" rx="10.9" fill="#4CC8E2"/>
+<text x="1080.89" y="537.16" font-size="12.2" font-weight="600" fill="#1F2329">Active</text>
+<svg x="1183.39" y="524.67" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="593.08" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="577.78" font-size="14" font-weight="400" fill="#23262D">Open the Document Editor an…</text>
+<text x="967.48" y="577.78" font-size="14" font-weight="400" fill="#23262D">10/30/2026</text>
+<rect x="1070.39" y="562.38" width="66" height="21.8" rx="10.9" fill="#E7E8EC"/>
+<text x="1080.89" y="577.77" font-size="12.2" font-weight="600" fill="#1F2329">Pending</text>
+<svg x="1183.39" y="565.28" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="633.67" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="618.38" font-size="14" font-weight="400" fill="#23262D">Update key metadata in Gener…</text>
+<text x="967.48" y="618.38" font-size="14" font-weight="400" fill="#23262D">10/16/2026</text>
+<rect x="1070.39" y="602.98" width="77" height="21.8" rx="10.9" fill="#95C744"/>
+<text x="1080.89" y="618.37" font-size="12.2" font-weight="600" fill="#1F2329">Complete</text>
+<svg x="1183.39" y="605.88" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="674.28" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="658.98" font-size="14" font-weight="400" fill="#23262D">Save your changes and Mark C…</text>
+<text x="967.48" y="658.98" font-size="14" font-weight="400" fill="#23262D">11/06/2026</text>
+<rect x="1070.39" y="643.59" width="66" height="21.8" rx="10.9" fill="#E7E8EC"/>
+<text x="1080.89" y="658.98" font-size="12.2" font-weight="600" fill="#1F2329">Pending</text>
+<svg x="1183.39" y="646.48" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="714.88" width="507.3" height="1" fill="#E1E2E4"/>
+<text x="739.19" y="699.58" font-size="14" font-weight="400" fill="#23262D">Add a summary of your changes</text>
+<text x="967.48" y="699.58" font-size="14" font-weight="400" fill="#23262D">11/13/2026</text>
+<rect x="1070.39" y="684.18" width="66" height="21.8" rx="10.9" fill="#E7E8EC"/>
+<text x="1080.89" y="699.57" font-size="12.2" font-weight="600" fill="#1F2329">Pending</text>
+<svg x="1183.39" y="687.08" width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="1.6" fill="#23262D"></circle><circle cx="2" cy="8" r="1.6" fill="#23262D"></circle><circle cx="2" cy="14" r="1.6" fill="#23262D"></circle></svg>
+<rect x="724.8" y="776.08" width="507.3" height="1" fill="#DCDCDC"/>
+<text x="731.8" y="758.08" font-size="15.4" font-weight="600" fill="#23262D">Notes (2)</text>
+<svg x="1202.09" y="744.58" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#23262D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5 10 13l5.5-5.5"></path></svg>
+</g><rect x=".5" y=".5" width="1279" height="829" rx="13.5" fill="none" stroke="#111827" stroke-opacity=".12"/></svg>
+  </div>
+</figure></span></a>
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Het Policy Manager-venster voorop, Diligent en 3rdRisk erachter. Ze komen na elkaar binnen.</div><div><b>Waarom het past</b>Dit is het snelst: de vensters bestaan al en laten direct echt product zien.</div><div><b>Let op</b>Welke drie producten, en in welke volgorde, is een inhoudelijke keuze. Hier is dat een voorbeeld.</div></div>
+
+<p class="rv-foot">Alle drie respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon wordt A kleiner, B blijft werken en C toont alleen het voorste venster.</p>
+
+<script src="../../js/conify.js"></script>
+<script>
+(function(){
+  var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(qa)document.documentElement.classList.add('qa');
+  var rnd=function(a,b){return a+Math.random()*(b-a)};
+
+  /* ---------- A ---------- */
+  (function(){
+    var hero=document.getElementById('heroA'), dv=document.getElementById('dvA'), t=hero.querySelector('.hxa__t'), dot=hero.querySelector('.hxa__dot');
+    var TEXT='Met je eigen data', rows=5, items=[], sts=[], hls=[], timers=[], started=false;
+    function later(f,ms){timers.push(setTimeout(f,ms))}
+    var cols=[{x:9,w:15},{x:31,w:21},{x:58,w:13}];
+    function mk(cls,x,y,w){var e=document.createElement('i');e.className=cls;e.style.left=x+'%';e.style.top=y+'%';if(w)e.style.width=w+'%';dv.appendChild(e);return e}
+    // header row + 5 rows
+    var ys=[10].concat([27,41,55,69,83]);
+    for(var r=0;r<=rows;r++){
+      if(r>0){var h=mk('hl',0,ys[r]-5.75);hls.push(h)}
+      cols.forEach(function(c,ci){var b=mk('b'+(r===0?' h':''),c.x,ys[r],c.w*(r===0?.7:(.75+((r*7+ci*3)%5)/10)));items.push(b)});
+      if(r>0){var s=mk('st',87,ys[r]+.7);sts.push(s);items.push(s)}
+    }
+    var cap=document.createElement('div');cap.className='cap';cap.textContent='ruwe data  >  aantoonbaar';dv.appendChild(cap);
+    function scatter(instant){
+      items.forEach(function(e){
+        var dx=rnd(-190,190),dy=rnd(-150,150),sc=rnd(.18,.4);
+        e.style.transitionDuration=instant?'0s':'';e.style.transitionDelay='0s';
+        e.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';e.style.opacity=instant?'0':'0';
+      });
+    }
+    function gather(){
+      items.forEach(function(e,i){e.style.transitionDuration='';e.style.transitionDelay=(i*22)+'ms';e.style.transform='none';e.style.opacity='1'});
+    }
+    function ticks(){sts.forEach(function(s,i){later(function(){s.classList.add('ok');hls[i].classList.add('ok')},i*480)})}
+    function reset(){sts.forEach(function(s){s.classList.remove('ok')});hls.forEach(function(h){h.classList.remove('ok')});dv.classList.remove('is-on')}
+    function cycle(){
+      reset();scatter(true);
+      later(function(){items.forEach(function(e){e.style.transitionDuration='.6s';e.style.opacity='.55'})},40);
+      later(gather,1100);
+      later(function(){dv.classList.add('is-on')},2700);
+      later(ticks,3100);
+      later(function(){items.forEach(function(e,i){e.style.transitionDelay=(i*8)+'ms';e.style.transitionDuration='.9s'});reset();scatter(false)},10400);
+      later(cycle,11800);
+    }
+    function type(){
+      var i=0;(function step(){ if(i<=TEXT.length){t.textContent=TEXT.slice(0,i++);later(step,rnd(38,85))}else{dot.textContent='.';hero.classList.add('is-typed')}})();
+    }
+    function showFinal(){hero.classList.add('is-go','is-typed');t.textContent=TEXT;dot.textContent='.';items.forEach(function(e){e.style.transform='none';e.style.opacity='1'});sts.forEach(function(s){s.classList.add('ok')});hls.forEach(function(h){h.classList.add('ok')});dv.classList.add('is-on')}
+    function play(){
+      timers.forEach(clearTimeout);timers=[];
+      hero.classList.remove('is-go','is-typed');t.textContent='';dot.textContent='';
+      if(still){showFinal();return}
+      later(function(){hero.classList.add('is-go')},200);
+      later(type,1300);
+      cycle();
+    }
+    document.getElementById('replayA').addEventListener('click',play);
+    if(!still&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es,io){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.35}).observe(hero);
+    }else play();
+  })();
+
+  /* ---------- B ---------- */
+  (function(){
+    var P=[
+      {n:'KNIME',c:'#f2b100',h:'../../knime.html',d:'Open analytics-platform om data te verzamelen, combineren, analyseren en automatiseren. Zonder programmeerkennis.'},
+      {n:'Diligent One',c:'#e5473d',h:'../../diligent.html',d:'Eén geïntegreerd cloudplatform voor governance, risk, audit en compliance.'},
+      {n:'ACL Analytics',c:'#f37837',h:'../../acl-analytics.html',d:'Data-analyse voor audit, risk en compliance. Volledige populaties in plaats van steekproeven.'},
+      {n:'Process Science',c:'#3b7ddd',h:'../../process-science.html',d:'Process mining én business intelligence in één overzicht: hoe je processen echt verlopen, en wat dat betekent voor je KPI’s.'},
+      {n:'Evidant',c:'#14a39a',h:'../../evidant.html',d:'De Data Transform Refinery maakt van ruwe systeemdata schone, gekoppelde en analyseklare procesdata.'},
+      {n:'3rdRisk',c:'#7a5af5',h:'../../3rdrisk.html',d:'AI-native third-party risk management. Van onboarding en due diligence tot monitoring van je leveranciers.'}
+    ];
+    var box=document.getElementById('cn'), svg=box.querySelector('svg'), tip=box.querySelector('.cn__tip'), NS='http://www.w3.org/2000/svg';
+    var CX=260,CY=212,R=158, DEF=tip.innerHTML;
+    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+    var lines=P.map(function(){return el('line',{class:'ln',x1:CX,y1:CY,x2:CX,y2:CY})});
+    var pulses=P.map(function(p){return el('circle',{r:3,fill:p.c,opacity:0})});
+    var core=el('g',{class:'core'});
+    el('circle',{cx:CX,cy:CY,r:50,fill:'none',stroke:'rgba(252,192,10,.25)','stroke-width':1},core);
+    el('circle',{cx:CX,cy:CY,r:38,fill:'#2e3b73',stroke:'#fcc00a','stroke-width':2},core);
+    var tx=el('text',{x:CX,y:CY+5},core);tx.textContent='conify';
+    var nodes=P.map(function(p,i){
+      var a=el('a',{href:p.h,class:'nd','aria-label':p.n+': '+p.d});
+      el('circle',{class:'ring',r:26,stroke:p.c},a);el('circle',{r:8,fill:p.c},a);
+      var t=el('text',{y:46},a);t.textContent=p.n;
+      a.style.transitionDelay=(i*110)+'ms';
+      function on(){hot=i;a.classList.add('is-hot');lines[i].style.stroke='#fcc00a';lines[i].style.strokeWidth=1.6;tip.innerHTML='<b style="color:'+p.c+'">'+p.n+'</b><span>'+p.d+'</span>'}
+      function off(){hot=-1;a.classList.remove('is-hot');lines[i].style.stroke='';lines[i].style.strokeWidth='';tip.innerHTML=DEF}
+      a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
+      return a;
+    });
+    var ang=-Math.PI/2, speed=.06, hot=-1, last=0, running=false, ph=P.map(function(_,i){return i*.17});
+    function frame(ts){
+      if(!running)return; var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+      speed+=((hot>-1?0:.06)-speed)*Math.min(1,dt*5);ang+=speed*dt;
+      P.forEach(function(p,i){
+        var a=ang+i*Math.PI*2/P.length, x=CX+Math.cos(a)*R*1.12, y=CY+Math.sin(a)*R*.86;
+        nodes[i].setAttribute('transform','translate('+x+' '+y+') scale('+(hot===i?1.18:1)+')');
+        lines[i].setAttribute('x2',x);lines[i].setAttribute('y2',y);
+        ph[i]=(ph[i]+dt*.16)%1;var q=ph[i];
+        pulses[i].setAttribute('cx',x+(CX-x)*q);pulses[i].setAttribute('cy',y+(CY-y)*q);pulses[i].setAttribute('opacity',Math.sin(q*Math.PI)*.9);
+      });
+      requestAnimationFrame(frame);
+    }
+    function place(){P.forEach(function(p,i){var a=-Math.PI/2+i*Math.PI*2/P.length,x=CX+Math.cos(a)*R*1.12,y=CY+Math.sin(a)*R*.86;nodes[i].setAttribute('transform','translate('+x+' '+y+')');lines[i].setAttribute('x2',x);lines[i].setAttribute('y2',y)})}
+    place();
+    if(still){box.classList.add('is-in');return}
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v){box.classList.add('is-in')}if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}else if(!v){running=false}},{threshold:.2}).observe(box);
+  })();
+
+  /* ---------- C ---------- */
+  (function(){
+    var stk=document.getElementById('stk'), hero=document.getElementById('heroC');
+    if(still){stk.classList.add('is-in');return}
+    new IntersectionObserver(function(es,io){if(es[0].isIntersecting){stk.classList.add('is-in');io.disconnect()}},{threshold:.25}).observe(stk);
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();stk.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);stk.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)});
+    hero.addEventListener('pointerleave',function(){stk.style.setProperty('--px',0);stk.style.setProperty('--py',0)});
+  })();
+})();
+</script>
+</body>
+</html>
