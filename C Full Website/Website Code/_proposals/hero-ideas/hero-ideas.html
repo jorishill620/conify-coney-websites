@@ -36,28 +36,6 @@ body{background:#e9ebf1}
 .hx2 .btn-row{justify-content:flex-start}
 @media (max-width:900px){.hx2{grid-template-columns:1fr;text-align:center}.hx2 .tile__sub{margin-inline:auto}.hx2 .btn-row{justify-content:center}}
 
-/* ---------- A: data becomes proof ---------- */
-.hxa__l1,.hxa__l2{display:block}
-.hxa__l1{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
-.hxa.is-go .hxa__l1{opacity:1;transform:none}
-.hxa__l2{min-height:1.1em;white-space:nowrap}
-.hxa__cur{display:inline-block;width:.07em;height:.85em;margin-left:.04em;background:var(--yellow);vertical-align:-.08em;animation:hx-blink 1s steps(1) infinite}
-.hxa.is-typed .hxa__cur{display:none}
-@keyframes hx-blink{50%{opacity:0}}
-.hxa__sub,.hxa__cta{opacity:0;transition:opacity .9s var(--ease)}
-.hxa.is-typed .hxa__sub,.hxa.is-typed .hxa__cta{opacity:1}
-.dv{position:relative;width:min(100%,520px);aspect-ratio:5/4;margin-inline:auto;border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:box-shadow .8s var(--ease),background-color .8s var(--ease)}
-.dv.is-on{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(252,192,10,.45)}
-.dv .b{position:absolute;height:9px;border-radius:5px;background:rgba(255,255,255,.34);transition:transform 1.1s var(--ease-out),opacity .7s var(--ease);will-change:transform}
-.dv .b.h{background:rgba(255,255,255,.62);height:7px}
-.dv .hl{position:absolute;left:3.5%;right:3.5%;height:11.5%;border-radius:10px;background:rgba(252,192,10,.10);opacity:0;transition:opacity .5s var(--ease)}
-.dv .hl.ok{opacity:1}
-.dv .st{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.38);transition:transform 1.1s var(--ease-out),opacity .7s var(--ease),background-color .35s var(--ease),box-shadow .35s var(--ease)}
-.dv .st::after{content:"";position:absolute;left:5.4px;top:3.2px;width:4.6px;height:8px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s var(--ease-out) .1s}
-.dv .st.ok{background:var(--yellow);box-shadow:0 0 0 5px rgba(252,192,10,.16)}
-.dv .st.ok::after{transform:rotate(45deg) scale(1)}
-.dv .cap{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;color:var(--fg-3);text-transform:uppercase}
-
 /* ---------- B: constellation ---------- */
 .cn{width:min(100%,540px);margin-inline:auto}
 .cn svg{width:100%;height:auto;overflow:visible}
@@ -126,59 +104,118 @@ body{background:#e9ebf1}
 @keyframes md-pop{to{transform:scale(1)}}
 .qa .md .g1,.qa .md .g2{opacity:0}
 
-/* ---------- E: dashboard that fills itself ---------- */
-.ed{position:relative;width:min(100%,540px);margin-inline:auto;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:18px;display:grid;gap:12px}
-.ed .top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ed .k{border-radius:12px;background:rgba(255,255,255,.06);padding:12px;display:grid;gap:8px;justify-items:start}
-.ed .k i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.3)}
-.ed .k i.s{width:48%}.ed .k i.l{width:72%}
-.ed .ring{width:46px;height:46px;transform:rotate(-90deg)}
-.ed .ring circle{fill:none;stroke-width:5}
-.ed .ring .t{stroke:rgba(255,255,255,.14)}
-.ed .ring .v{stroke:var(--yellow);stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113;transition:stroke-dashoffset 1.6s var(--ease-out)}
-.ed.go .ring .v{stroke-dashoffset:26}
-.ed .bars{display:flex;align-items:flex-end;gap:5px;height:46px}
-.ed .bars b{flex:1;border-radius:3px 3px 0 0;background:rgba(255,255,255,.3);height:8%;transition:height .9s var(--ease-out)}
-.ed.go .bars b{height:var(--h)}
-.ed .pg{width:100%;height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;align-self:end}
-.ed .pg u{display:block;height:100%;width:0;border-radius:5px;background:var(--yellow);transition:width 3.2s var(--ease)}
-.ed.go .pg u{width:86%}
-.ed .list{display:grid;gap:8px}
-.ed .li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-radius:10px;background:rgba(255,255,255,.05);padding:11px 12px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease-out)}
-.ed.go .li{opacity:1;transform:none}
-.ed .li i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.28)}
-.ed .li .p{width:58px;height:18px;border-radius:9px;background:#e5473d;transition:background-color .5s var(--ease)}
-.ed .li .p.mid{background:#fcc00a}
-.ed .li .p.ok{background:#3ecf8e}
-.ed .cap{margin-top:2px;text-align:center;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3)}
-
-/* ---------- F: the desk scene as a loop ---------- */
-.rv-wrap .hs.hs--loop{padding-bottom:0}
-.qa .dv .b,.qa .dv .st{transition:none}
 @media (prefers-reduced-motion:reduce){.stk .lay,.stk .lay .par{transition:none}.hxa__cur{animation:none}}
+
+/* =============== sketch style (G, H, I) =============== */
+.sk{--paper:#f6f7fa;--ink:#212c56;--hair:rgba(33,44,86,.14);--soft:rgba(33,44,86,.62);position:relative;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px rgba(33,44,86,.28);overflow:hidden;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;
+  background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:72px 72px;background-position:-1px -1px}
+.sk::before{content:"";position:absolute;inset:14px;border:1px dashed rgba(33,44,86,.28);pointer-events:none}
+.sk .pl{position:absolute;width:11px;height:11px;pointer-events:none}
+.sk .pl::before,.sk .pl::after{content:"";position:absolute;background:var(--ink)}
+.sk .pl::before{left:5px;top:0;width:1px;height:11px}.sk .pl::after{top:5px;left:0;height:1px;width:11px}
+.sk .pl.a{left:9px;top:9px}.sk .pl.b{right:9px;top:9px}.sk .pl.c{left:9px;bottom:9px}.sk .pl.d{right:9px;bottom:9px}
+.sk--dark{--paper:#1a2347;--ink:#ffffff;--hair:rgba(255,255,255,.08);--soft:rgba(255,255,255,.62);background-color:#1a2347;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.sk--dark::before{border-color:rgba(255,255,255,.22)}
+.sk--dark .pl::before,.sk--dark .pl::after{background:#fff}
+.sk__top{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.1fr);height:48px;margin:14px 14px 0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair),0 0 0 1px rgba(33,44,86,.28)}
+.sk__top>*{display:flex;align-items:center;padding:0 16px;border-right:1px solid rgba(33,44,86,.28)}
+.sk__top>*:last-child{border-right:0;justify-content:space-between;color:var(--ink)}
+.sk__top img{height:22px;width:auto}
+.sk__top .cta{background:var(--yellow);color:#212c56;font-weight:600}
+.sk__h{font-family:var(--font-head);font-weight:700;text-transform:uppercase;letter-spacing:-.025em;line-height:.98;font-size:clamp(2.1rem,5vw,4.4rem);color:var(--ink)}
+.sk__h .yd{color:var(--yellow);text-shadow:0 0 0 #212c56}
+.sk .y{background:var(--yellow);color:#212c56;padding:0 .2em}
+.sk .lab{font-size:.72rem;letter-spacing:.07em;color:var(--soft)}
+
+/* G ------------------------------------------------------- */
+.skG{min-height:clamp(620px,62vw,820px)}
+.skG .stage{position:absolute;left:14px;right:14px;top:62px;bottom:14px;display:grid;place-items:center;padding:4% 6% 24%}
+.skG .stage svg{width:min(100%,780px);height:auto;overflow:visible}
+.d{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.d.thin{stroke-width:1;stroke:rgba(33,44,86,.55)}
+.d.y{stroke:#e0a800;stroke-width:2.4}
+.go .d{animation:sk-draw 1.1s var(--ease-out) forwards;animation-delay:var(--dl,0s)}
+@keyframes sk-draw{to{stroke-dashoffset:0}}
+.skG .tx{font:500 10px var(--font-mono);fill:rgba(33,44,86,.7);letter-spacing:.08em;opacity:0;transition:opacity .6s var(--ease)}
+.skG.done .tx{opacity:1}
+.skG .hsx{opacity:0;transition:opacity .5s var(--ease)}
+.skG.done .hsx{opacity:1}
+.skG .hsx rect.sq{fill:var(--yellow);stroke:#212c56;stroke-width:1.4}
+.skG .hsx rect.pls{fill:none;stroke:#e0a800;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:sk-pulse 2.2s ease-out infinite}
+@keyframes sk-pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.skG .scan{position:absolute;left:14px;right:14px;top:62px;height:0;z-index:2;border-top:2px solid var(--yellow);box-shadow:0 -1px 0 rgba(33,44,86,.35);opacity:0}
+.skG .scan b{position:absolute;left:0;top:-26px;padding:3px 9px;background:var(--yellow);color:#212c56;font-weight:600;font-size:.78rem;letter-spacing:.05em}
+.skG.run .scan{opacity:1;animation:sk-scan var(--T,3.4s) linear forwards}
+.skG.done .scan{opacity:0;transition:opacity .4s}
+@keyframes sk-scan{from{top:62px}to{top:calc(100% - 14px)}}
+.skG .copy{position:absolute;left:34px;bottom:30px;z-index:2;width:min(56%,720px);opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease-out)}
+.skG.done .copy{opacity:1;transform:none}
+.skG .copy .lab{display:block;margin-bottom:12px}
+.skG .meta{position:absolute;right:34px;bottom:30px;z-index:2;width:min(34%,400px);display:grid;gap:7px;opacity:0;transition:opacity .9s var(--ease) .25s}
+.skG.done .meta{opacity:1}
+.skG .meta .t{border-bottom:1px dashed rgba(33,44,86,.4);padding-bottom:7px;margin-bottom:2px;color:var(--soft)}
+.skG .meta div{display:grid;grid-template-columns:96px 12px 1fr;gap:6px;font-size:.7rem;line-height:1.35}
+.skG .meta dt,.skG .meta dd{margin:0}
+@media (max-width:900px){.skG{min-height:0;padding-bottom:20px}.skG .stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:36px 16px 12px;margin-top:14px}.skG .copy,.skG .meta{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:6px 28px 0}.skG .meta{margin-top:22px}.skG .scan{display:none}}
+
+/* H ------------------------------------------------------- */
+.skH{padding:78px clamp(24px,5vw,72px) 54px}
+.skH .head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.skH .rl{position:relative;margin-top:clamp(28px,4vw,52px)}
+.skH .rl svg{width:100%;height:auto;overflow:visible}
+.skH .trk{stroke:rgba(33,44,86,.42);stroke-width:1.6;stroke-dasharray:3 8;fill:none}
+.skH .fill{stroke:var(--ink);stroke-width:2;fill:none}
+.skH .st circle.o{fill:var(--paper);stroke:var(--ink);stroke-width:1.8;transition:fill .4s var(--ease)}
+.skH .st.on circle.o{fill:var(--yellow)}
+.skH .st .gl{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease-out)}
+.skH .st.on .gl{stroke-dashoffset:0}
+.skH .dot{fill:var(--yellow);stroke:var(--ink);stroke-width:1.6}
+.skH .cells{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px;box-shadow:0 0 0 1px rgba(33,44,86,.28)}
+.skH .cells>div{padding:18px 20px 22px;border-right:1px solid rgba(33,44,86,.28);background:rgba(246,247,250,.92);position:relative;transition:background-color .4s}
+.skH .cells>div:last-child{border-right:0}
+.skH .cells>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:transparent;transition:background-color .4s}
+.skH .cells>div.on{background:#fff}
+.skH .cells>div.on::before{background:var(--yellow)}
+.skH .cells h3{font-family:var(--font-head);font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:700;letter-spacing:-.01em;margin:10px 0 8px;text-transform:uppercase}
+.skH .cells p{font-family:var(--font-body);font-size:.95rem;line-height:1.45;letter-spacing:0;text-transform:none;color:var(--soft)}
+@media (max-width:760px){.skH .cells{grid-template-columns:1fr}.skH .cells>div{border-right:0;border-bottom:1px solid rgba(33,44,86,.28)}}
+
+/* I ------------------------------------------------------- */
+.skI{padding:78px clamp(20px,4vw,56px) 52px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,48px);align-items:center}
+.skI .top{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.skI .top .sk__h{font-size:clamp(1.9rem,4vw,3.4rem);max-width:15ch}
+.skI svg{width:100%;height:auto;overflow:visible}
+.skI .d{stroke:#fff}
+.skI .d.thin{stroke:rgba(255,255,255,.45)}
+.skI .sq{fill:var(--yellow);stroke:#1a2347;stroke-width:1.4;cursor:pointer;transition:transform .25s var(--ease)}
+.skI .hsp{cursor:pointer;opacity:0;transition:opacity .5s var(--ease)}
+.skI.is-in .hsp{opacity:1}
+.skI .hsp text{font:600 10px var(--font-mono);fill:#1a2347;text-anchor:middle;pointer-events:none}
+.skI .hsp .ring{fill:none;stroke:var(--yellow);stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0}
+.skI .hsp.on .ring{animation:sk-pulse 1.8s ease-out infinite}
+.skI .hsp.on .sq{transform:scale(1.25);transform-box:fill-box;transform-origin:center}
+.skI .rowhl{fill:rgba(252,192,10,.16);opacity:0;transition:opacity .35s}
+.skI .rowhl.on{opacity:1}
+.skI .list{box-shadow:0 0 0 1px rgba(255,255,255,.22);background:rgba(26,35,71,.9)}
+.skI .list button{display:grid;grid-template-columns:34px 1fr;gap:6px 12px;width:100%;text-align:left;padding:15px 16px;color:#fff;border-bottom:1px solid rgba(255,255,255,.18);position:relative;transition:background-color .3s var(--ease)}
+.skI .list button:last-child{border-bottom:0}
+.skI .list button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background-color .3s}
+.skI .list button.on{background:rgba(255,255,255,.06)}
+.skI .list button.on::before{background:var(--yellow)}
+.skI .list b{font-weight:500;color:var(--yellow)}
+.skI .list strong{font-family:var(--font-body);font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.3}
+.skI .list em{grid-column:2;font-style:normal;color:rgba(255,255,255,.62);font-size:.68rem}
+@media (max-width:860px){.skI{grid-template-columns:1fr}}
+.qa .d{animation:none!important;stroke-dashoffset:0!important}
 </style>
 </head>
 <body>
 
 <header class="rv-intro">
   <h1>Homepage hero: zes ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
-  <p>Zes uitwerkingen van de animatie voor de hero, elk met de huidige tekst en de huidige achtergrond van de site. Nog niets staat op de website. Beweeg met je muis, hover en klik; gebruik "Opnieuw afspelen" bij A.</p>
-  <div class="rv-jump"><a href="#a">A · Data wordt bewijs</a><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a><a href="#d">D · Drie woorden</a><a href="#e">E · Dashboard</a><a href="#f">F · Bureau-film</a></div>
+  <p>Zes uitwerkingen van de animatie voor de hero. A, E en F zijn vervallen; B, C en D zijn ongewijzigd. G, H en I zijn nieuw en volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. Nog niets staat op de website. Hover, klik en gebruik "Opnieuw afspelen" waar dat staat.</p>
+  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#c">C · Productvensters</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#h">H · Werkwijze op de lijn</a><a href="#i">I · Klik op de bevinding</a></div>
 </header>
-
-<!-- A ============================================================ -->
-<div class="rv-bar" id="a"><b>A · Data wordt bewijs</b><span>Losse datapunten vormen een tabel, rij voor rij krijgt een geel vinkje. De kop bouwt zich op en de tweede zin wordt getypt.</span><button type="button" id="replayA">Opnieuw afspelen</button></div>
-<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2 hxa" id="heroA" aria-label="Hero A" style="--p:var(--yellow)">
-  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div>
-    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
-    <h2 class="tile__name"><span class="hxa__l1">Aantoonbaar in control.</span><span class="hxa__l2"><span class="hxa__t"></span><span class="yellow-dot hxa__dot"></span><span class="hxa__cur" aria-hidden="true"></span></span></h2>
-    <p class="tile__sub hxa__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
-    <div class="btn-row hxa__cta"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
-  </div>
-  <div class="dv" id="dvA" aria-hidden="true"></div>
-</section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Verspreide data die zich ordent tot een tabel, waarna elke rij een geel vinkje krijgt.</div><div><b>Waarom het past</b>Het illustreert "Aantoonbaar" letterlijk en bevat geen cijfers of beweringen.</div><div><b>Let op</b>De hero wordt tweekoloms (tekst links, beeld rechts) in plaats van gecentreerd.</div></div>
 
 <!-- B ============================================================ -->
 <div class="rv-bar" id="b"><b>B · Zes platformen, één partner</b><span>Zes producten in hun eigen kleur draaien traag rond Conify. Hover stopt de rotatie en toont de omschrijving, klik opent de productpagina.</span></div>
@@ -731,268 +768,107 @@ body{background:#e9ebf1}
 </section></div>
 <div class="rv-note"><div><b>Wat je ziet</b>Drie standen van 3,5 seconde: een proces met bewegende stippen, drie punten die zichzelf afvinken, een knooppunt dat nieuwe takken laat groeien.</div><div><b>Waarom het past</b>De slogan krijgt een beeld zonder dat er een belofte bij komt. Het is ook de goedkoopste variant: alleen CSS en een kleine timer.</div><div><b>Let op</b>Abstract: het zegt niets over producten. Dat past bij een hero, maar laat nog geen product zien.</div></div>
 
-<!-- E ============================================================ -->
-<div class="rv-bar" id="e"><b>E · Dashboard dat zichzelf vult</b><span>Een neutraal dashboard vult zich: een ring, staafjes en een voortgangsbalk groeien, en de rode meldingen schakelen rij voor rij om naar geel en groen. Er staan bewust geen cijfers of teksten in.</span><button type="button" id="replayE">Opnieuw afspelen</button></div>
-<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2" id="heroE" aria-label="Hero E" style="--p:var(--yellow)">
-  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div>
-    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
-    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
-    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
-    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
-  </div>
-  <div class="ed" id="ed" aria-hidden="true">
-    <div class="top">
-      <div class="k"><svg class="ring" viewBox="0 0 46 46"><circle class="t" cx="23" cy="23" r="18"/><circle class="v" cx="23" cy="23" r="18"/></svg><i class="l"></i></div>
-      <div class="k"><div class="bars" style="width:100%"><b style="--h:38%"></b><b style="--h:62%"></b><b style="--h:48%"></b><b style="--h:82%"></b><b style="--h:70%"></b><b style="--h:100%"></b></div><i class="s"></i></div>
-      <div class="k"><i class="l"></i><i class="s"></i><div class="pg"><u></u></div></div>
-    </div>
-    <div class="list">
-      <div class="li"><i style="width:62%"></i><span class="p"></span></div>
-      <div class="li"><i style="width:48%"></i><span class="p"></span></div>
-      <div class="li"><i style="width:70%"></i><span class="p"></span></div>
-      <div class="li"><i style="width:54%"></i><span class="p"></span></div>
-    </div>
-    <div class="cap">illustratie</div>
-  </div>
-</section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Eerst vult het dashboard zich, daarna worden de vier meldingen een voor een opgelost: rood, geel, groen.</div><div><b>Waarom het past</b>"In control" wordt zichtbaar: een scherm dat van alarmerend naar beheerst gaat.</div><div><b>Let op</b>Groen komt niet uit het huisstijlpalet; ik gebruik het alleen voor de status. Cijfers en labels zijn weggelaten zodat er niets als bewering gelezen kan worden.</div></div>
-
-<!-- F ============================================================ -->
-<div class="rv-bar" id="f"><b>F · De bureau-film als lus</b><span>De geparkeerde bureau-scène van V1.1, zonder scrolltruc: geen camera die door de monitor zoomt, maar dezelfde scherm-acts (3rdRisk, daarna twee slides) die herhalen zolang de hero in beeld is. Dit is de bestaande code in lus-stand.</span></div>
-<div class="rv-wrap"><section class="tile tile--hero hs hs--loop theme-navy" id="heroF" aria-label="Hero F" style="--p:var(--yellow)">
-  <div class="hs__stage">
-    <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="hs__copy">
-      <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
-      <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
-      <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
-      <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
-    </div>
-    
-<div class="hs__scene" data-viz="desk" style="--pp:var(--p-3rdrisk)">
-
-  
-  
-  <div class="hs__room" aria-hidden="true">
-    <svg class="hs__svg" viewBox="0 0 1400 480" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <radialGradient id="dk-spill" cx="50%" cy="42%" r="60%">
-          <stop offset="0" stop-color="#fcc00a" stop-opacity=".20"/>
-          <stop offset="1" stop-color="#fcc00a" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="dk-desk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#28325e"/>
-          <stop offset="1" stop-color="#1b2346"/>
-        </linearGradient>
-      </defs>
-
-      
-      <ellipse cx="700" cy="300" rx="480" ry="200" fill="url(#dk-spill)"/>
-
-      
-      <rect x="30" y="330" width="1340" height="30" rx="8" fill="url(#dk-desk)"/>
-      <rect x="30" y="356" width="1340" height="20" rx="6" fill="#151c3c"/>
-      
-      <rect x="576" y="334" width="248" height="17" rx="5" fill="#2b3562"/>
-      <g stroke="#3d487a" stroke-width="1.2" opacity=".9">
-        <line x1="586" y1="340" x2="814" y2="340"/>
-        <line x1="586" y1="346" x2="814" y2="346"/>
+<!-- G ============================================================ -->
+<div class="rv-bar" id="g"><b>G · Blauwdruk-opening</b><span>De hero opent als technische tekening: een gele scanlijn loopt over het scherm terwijl een teller naar 100% telt en de tekening zich opbouwt. Daarna verschijnen de kop, een gegevensblok in mono-letters en gele hotspots. Direct afgeleid van de opening van heronaiapp.com.</span><button type="button" id="replayG">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="sk skG" id="heroG" aria-label="Hero G">
+  <i class="pl a"></i><i class="pl b"></i><i class="pl c"></i><i class="pl d"></i>
+  <div class="sk__top"><div><img src="../../assets/logos/conify-logo.png" alt="Conify"></div><div>Menu &nbsp;&#8801;</div><div class="cta"><span>Maak een afspraak</span><span>&rarr;</span></div></div>
+  <div class="scan"><b id="gPct">0%</b></div>
+  <div class="stage">
+    <svg viewBox="-30 0 820 450" role="img" aria-label="Technische tekening van een monitor met een dashboard">
+      <g id="gDraw">
+        <rect class="d" x="130" y="24" width="500" height="300" rx="14"/>
+        <rect class="d thin" x="148" y="42" width="464" height="264" rx="6"/>
+        <path class="d" d="M360 324 L350 376 M400 324 L410 376"/>
+        <path class="d" d="M300 380 H460"/>
+        <path class="d" d="M40 388 H720"/>
+        <path class="d thin" d="M232 42 V306"/>
+        <path class="d" d="M162 74 H216 M162 96 H206 M162 118 H212 M162 140 H200"/>
+        <path class="d thin" d="M232 78 H612"/>
+        <path class="d" d="M250 62 H318"/>
+        <path class="d" d="M254 270 H592 M254 270 V100"/>
+        <rect class="d" x="272" y="214" width="28" height="56"/><rect class="d" x="312" y="188" width="28" height="82"/><rect class="d" x="352" y="226" width="28" height="44"/><rect class="d" x="392" y="160" width="28" height="110"/><rect class="d" x="432" y="196" width="28" height="74"/>
+        <path class="d thin" d="M488 112 H592 M488 136 H576 M488 160 H592 M488 184 H566 M488 208 H592 M488 232 H580"/>
+        <circle class="d y" cx="552" cy="68" r="14"/><path class="d y" d="M545 68 l5 5 l10 -11"/>
+        <path class="d thin" d="M130 410 H630 M130 404 V416 M630 404 V416"/>
+        <path class="d thin" d="M96 24 V324 M90 24 H102 M90 324 H102"/>
+        <path class="d thin" d="M640 90 L670 56 H780 M640 250 L670 284 H780"/>
       </g>
-      <ellipse cx="862" cy="343" rx="13" ry="8" fill="#2b3562"/>
-      
-      <rect x="404" y="308" width="28" height="26" rx="6" fill="#2b3562"/>
-      <path d="M432 314h7a8 8 0 0 1 0 15h-7" fill="none" stroke="#2b3562" stroke-width="4"/>
-      
-      <rect x="264" y="330" width="74" height="20" rx="4" fill="#243057" transform="rotate(-6 301 340)"/>
-      <rect x="288" y="325" width="74" height="20" rx="4" fill="#2b3562" transform="rotate(4 325 335)"/>
-      
-      <path d="M1084 332h44l-6 24h-32z" fill="#2b3562"/>
-      <g fill="#2f7f6e" opacity=".85">
-        <ellipse cx="1093" cy="310" rx="8" ry="17" transform="rotate(-22 1093 310)"/>
-        <ellipse cx="1106" cy="303" rx="8" ry="21"/>
-        <ellipse cx="1119" cy="311" rx="8" ry="17" transform="rotate(22 1119 311)"/>
-      </g>
-
-      
-      <g class="dk-person">
-        <rect x="536" y="466" width="328" height="110" rx="28" fill="#10152c" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
-        <path d="M556 548c9-60 34-99 65-114 45-22 103-22 148 0 31 15 56 54 65 114z" fill="#151b38" stroke="rgba(255,255,255,.16)" stroke-width="2.5"/>
-        <circle cx="700" cy="398" r="52" fill="#151b38" stroke="rgba(255,255,255,.16)" stroke-width="2.5"/>
-        <path d="M654 382a47 47 0 0 1 92 0" fill="none" stroke="#1f2749" stroke-width="11" stroke-linecap="round"/>
-        <path d="M618 486c-11-38-4-66 10-86" fill="none" stroke="#151b38" stroke-width="28" stroke-linecap="round"/>
-        <path d="M782 486c11-38 4-66-10-86" fill="none" stroke="#151b38" stroke-width="28" stroke-linecap="round"/>
-        
-        <path d="M656 380a49 49 0 0 1 44-34" fill="none" stroke="#fcc00a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
-        <path d="M598 482c-6-30-1-54 9-70" fill="none" stroke="#fcc00a" stroke-opacity=".26" stroke-width="3" stroke-linecap="round"/>
-      </g>
+      <g class="tx"><text x="380" y="432" text-anchor="middle">1:1 · SCHAAL</text><text x="676" y="49">[01] DATA IN</text><text x="676" y="277">[02] AANTOONBAAR</text><text x="40" y="376">BUREAU</text></g>
+      <g class="hsx"><g><rect class="pls" x="270" y="150" width="12" height="12"/><rect class="sq" x="270" y="150" width="12" height="12"/></g><g><rect class="pls" x="590" y="104" width="12" height="12"/><rect class="sq" x="590" y="104" width="12" height="12"/></g></g>
     </svg>
-
-    
-    <div class="hs__bezel"></div>
-    <div class="hs__stand"></div>
-    <div class="hs__foot"></div>
   </div>
+  <div class="copy"><span class="lab">[ Welkom bij Conify ]</span><h2 class="sk__h">Aantoonbaar in control. Met je eigen data<span class="yd">.</span></h2></div>
+  <dl class="meta"><div class="t">Conify in het kort</div>
+    <div><dt>Type</dt><dd>:</dd><dd>Software, implementatie, training</dd></div>
+    <div><dt>Focus</dt><dd>:</dd><dd>Audit, risk, compliance en data-analyse</dd></div>
+    <div><dt>Platformen</dt><dd>:</dd><dd>Zes, onafhankelijk advies</dd></div>
+  </dl>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Scanlijn en teller bouwen een lijntekening van een monitor met dashboard op. Als de teller 100% haalt, verschijnen kop, gegevensblok en twee pulserende gele hotspots.</div><div><b>Waarom het past</b>Het is de dichtstbijzijnde vertaling van de referentie: één metafoor, één accentkleur en mono-labels. Het gegevensblok gebruikt alleen wat al in de hero staat.</div><div><b>Let op</b>De opening duurt 3,5 seconde bij elk bezoek. Ik zou haar eenmalig per sessie tonen. Geel op licht papier is te zwak voor tekst, dus geel is hier alleen vlak en lijn en alle tekst is navy.</div></div>
 
-
-  <div class="hs__screen" aria-hidden="true">
-    <div class="hs__ui">
-
-      
-      <div class="hs__act tr1">
-        <div class="tr__app">
-          <header class="tr__bar">
-            <span class="tr__logo">3rdRisk</span>
-            <span class="tr__crumb">Derde partijen · Q1 2026</span>
-            <span class="tr__chip">DORA</span><span class="tr__chip">NIS2</span>
-          </header>
-          <div class="tr__body">
-            <aside class="tr__side">
-              <b class="is-on">Overzicht</b><b>Onboarding</b><b>Due diligence</b><b>Monitoring</b><b>Rapportage</b>
-            </aside>
-            <div class="tr__list">
-              <p class="tr__listhead"><span>Leverancier</span><span>Land</span><span>Score</span><span>Status</span></p>
-              <ul>
-                <li style="--i:0"><span>Northwind Ltd</span><span>UK</span><i class="is-high">82</i><span class="tr__st is-alert">sanctiehit</span></li>
-                <li style="--i:1"><span>Vermeer BV</span><span>NL</span><i class="is-low">18</i><span class="tr__st">goedgekeurd</span></li>
-                <li style="--i:2"><span>Kramer Staal</span><span>NL</span><i class="is-mid">44</i><span class="tr__st">in beoordeling</span></li>
-                <li style="--i:3"><span>Nordic Parts AB</span><span>SE</span><i class="is-low">22</i><span class="tr__st">goedgekeurd</span></li>
-                <li style="--i:4"><span>Helix Cloud Inc</span><span>US</span><i class="is-mid">51</i><span class="tr__st">SOC 2 gelezen</span></li>
-                <li style="--i:5"><span>Hofman Logistiek</span><span>NL</span><i class="is-low">26</i><span class="tr__st">goedgekeurd</span></li>
-                <li style="--i:6"><span>Atlas Payments</span><span>US</span><i class="is-mid">47</i><span class="tr__st">contract in analyse</span></li>
-                <li style="--i:7"><span>Meridian BV</span><span>NL</span><i class="is-low">15</i><span class="tr__st">goedgekeurd</span></li>
-                <li style="--i:8"><span>Baltic Freight UAB</span><span>LT</span><i class="is-high">68</i><span class="tr__st is-alert">onderaannemer onbekend</span></li>
-              </ul>
-            </div>
-            <aside class="tr__ai">
-              <p class="tr__aihead"><svg class="glyph"><use href="#g-sparkles"/></svg>AI-documentanalyse</p>
-              <p class="tr__file">SOC 2 Type II · Helix Cloud Inc · 42 p.</p>
-              <span class="tr__progress"><i></i></span>
-              <ul class="tr__findings">
-                <li style="--i:0">Onderaannemers in scope</li>
-                <li style="--i:1">Exit-clausule ontbreekt</li>
-                <li style="--i:2">Herstel binnen 30 dagen</li>
-              </ul>
-              <p class="tr__kpi"><b data-count="148" data-act="1">148</b><span>derde partijen in beeld</span></p>
-            </aside>
-          </div>
-          <footer class="tr__foot">
-            <span><b data-count="12" data-act="1">12</b>hoog risico</span>
-            <span><b data-count="34" data-act="1">34</b>in beoordeling</span>
-            <span><b>92%</b>DORA-gereed</span>
-            <span class="tr__foot__note">Laatste scan: vandaag 06:00</span>
-          </footer>
-          <span class="tr__toast"><svg class="glyph"><use href="#g-alert"/></svg>Sanctielijst-hit: Northwind Ltd</span>
-        </div>
-      </div>
-
-      
-      <div class="hs__act tr2">
-        <div class="slide">
-          <p class="slide__eyebrow"><i aria-hidden="true"></i>Uitgelicht</p>
-          <h3 class="slide__title">3rdRisk</h3>
-          <p class="slide__sub">Grip op elke derde partij. AI-native third-party risk management, sinds 2026 onderdeel van Diligent.</p>
-          <ul class="slide__points">
-            <li style="--i:0"><svg class="glyph"><use href="#g-layers"/></svg><b>Eén register voor al je derde partijen</b><span>Van onboarding tot continue monitoring</span></li>
-            <li style="--i:1"><svg class="glyph"><use href="#g-sparkles"/></svg><b>AI leest SOC 2-rapporten en contracten</b><span>Bevindingen en clausules eruit, zonder handwerk</span></li>
-            <li style="--i:2"><svg class="glyph"><use href="#g-scale"/></svg><b>Klaar voor DORA en NIS2</b><span>Register, rapportage en bewijs op orde</span></li>
-          </ul>
-        </div>
-      </div>
-
-      
-      <div class="hs__act tr3">
-        <div class="slide slide--end">
-          <p class="slide__eyebrow"><i aria-hidden="true"></i>Van aankoop tot livegang</p>
-          <h3 class="slide__title">Implementatie door Conify<span class="yellow-dot">.</span></h3>
-          <ol class="slide__steps">
-            <li style="--i:0"><b>Kick-off</b><span>Doelen, scope en planning</span></li>
-            <li style="--i:1"><b>Inrichting</b><span>Koppelingen en import van leveranciers</span></li>
-            <li style="--i:2"><b>Workflows</b><span>Risicomodel en beoordelingen ingericht</span></li>
-            <li style="--i:3"><b>Live</b><span>Training en livegang</span></li>
-          </ol>
-          <p class="slide__foot">Licentie, implementatie en training: alles kan via Conify, in de omvang die je kiest.</p>
-        </div>
-      </div>
-
+<!-- H ============================================================ -->
+<div class="rv-bar" id="h"><b>H · Werkwijze op de lijn</b><span>Een gestippelde lijn met drie stations. Een gele stip loopt erlangs en elk station tekent zijn pictogram als de stip aankomt: advies, implementatie, training. Gebaseerd op de "Observe, advise, act, learn"-sectie van de referentie.</span></div>
+<div class="rv-wrap"><section class="sk skH" id="heroH" aria-label="Hero H">
+  <i class="pl a"></i><i class="pl b"></i><i class="pl c"></i><i class="pl d"></i>
+  <div class="head"><div><span class="lab">[ Werkwijze ]</span><h2 class="sk__h" style="margin-top:12px;max-width:14ch">Eén partner, van advies tot gebruik<span class="yd">.</span></h2></div><span class="lab">Operate &middot; comply &middot; innovate</span></div>
+  <div class="rl">
+    <svg viewBox="0 0 900 150" aria-hidden="true">
+      <path class="trk" d="M60 75 H840"/><path class="fill" id="hFill" d="M60 75 H60"/>
+      <g class="st" id="hs0" transform="translate(150 75)"><circle class="o" r="34"/><g transform="translate(-14 -14)"><circle class="gl" pathLength="1" cx="11" cy="11" r="8"/><path class="gl" pathLength="1" d="M17 17 L26 26"/></g></g>
+      <g class="st" id="hs1" transform="translate(450 75)"><circle class="o" r="34"/><g transform="translate(-14 -14)"><circle class="gl" pathLength="1" cx="14" cy="14" r="5"/><path class="gl" pathLength="1" d="M14 2 V6 M14 22 V26 M2 14 H6 M22 14 H26 M5.5 5.5 L8.3 8.3 M19.7 19.7 L22.5 22.5 M22.5 5.5 L19.7 8.3 M8.3 19.7 L5.5 22.5"/></g></g>
+      <g class="st" id="hs2" transform="translate(750 75)"><circle class="o" r="34"/><g transform="translate(-14 -14)"><path class="gl" pathLength="1" d="M3 5 H12 Q14 5 14 7 V25 Q14 23 12 23 H3 Z M25 5 H16 Q14 5 14 7 V25 Q14 23 16 23 H25 Z"/></g></g>
+      <circle class="dot" id="hDot" r="8" cx="60" cy="75"/>
+    </svg>
+    <div class="cells">
+      <div id="hc0"><span class="lab">[01]</span><h3>Advies</h3><p>Onafhankelijk advies over zes platformen, zodat de software past bij je vraag.</p></div>
+      <div id="hc1"><span class="lab">[02]</span><h3>Implementatie</h3><p>Wij leveren en implementeren de software voor audit, risk, compliance en data-analyse.</p></div>
+      <div id="hc2"><span class="lab">[03]</span><h3>Training</h3><p>En we trainen je team om ermee te werken, zodat het na livegang blijft werken.</p></div>
     </div>
   </div>
-</div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een stip doorloopt de drie stappen in 9 seconden, trekt een navy lijn achter zich aan en kleurt elk station geel. Het bijbehorende blok krijgt een gele rand.</div><div><b>Waarom het past</b>Het is de rustigste variant en vertelt het verhaal "Eén partner" zonder product-UI. De teksten komen uit de hero-tekst.</div><div><b>Let op</b>Dit is eerder een hero-onderdeel dan een volledige hero: het werkt onder of naast de huidige kop.</div></div>
 
-  
-  <ol class="hs__caps">
-    <li class="hs__cap" data-act="1" style="--i:1"><b>Uitgelicht product<span class="yellow-dot">.</span></b> 3rdRisk houdt elke leverancier, verwerker en onderaannemer in beeld: onboarding, due diligence en continue monitoring op één plek.</li>
-    <li class="hs__cap" data-act="2" style="--i:2"><b>Wat het je oplevert<span class="yellow-dot">.</span></b> AI leest SOC 2-rapporten en contracten, signaleert wat ontbreekt en houdt je register actueel. Klaar voor DORA en NIS2.</li>
-    <li class="hs__cap" data-act="3" style="--i:3"><b>Waarom via Conify<span class="yellow-dot">.</span></b> Eén aanspreekpunt voor licentie, implementatie en training. Wij richten het platform in op jouw processen en leiden je team op. Illustratie, geen schermafbeelding van het platform.</li>
-  </ol>
-
+<!-- I ============================================================ -->
+<div class="rv-bar" id="i"><b>I · Klik op de bevinding</b><span>Een lijntekening van een rapport met vier gele hotspots, in navy. Klik een punt of een regel en de bijbehorende bevinding licht op. Gebaseerd op "click on violation" van de referentie. De voorbeelden zijn fictief en gemarkeerd als voorbeeld.</span></div>
+<div class="rv-wrap"><section class="sk sk--dark skI" id="heroI" aria-label="Hero I">
+  <i class="pl a"></i><i class="pl b"></i><i class="pl c"></i><i class="pl d"></i>
+  <div class="top"><div><span class="lab">[ Voorbeeld ]</span><h2 class="sk__h" style="margin-top:12px">Aantoonbaar in control<span class="yd">.</span></h2></div><span class="lab">[ Klik op een punt ]</span></div>
+  <div>
+    <svg viewBox="0 0 620 420" role="img" aria-label="Lijntekening van een rapport met vier markeringen">
+      <rect class="rowhl" id="iHl0" x="62" y="96" width="496" height="40"/><rect class="rowhl" id="iHl1" x="62" y="156" width="496" height="40"/><rect class="rowhl" id="iHl2" x="62" y="216" width="496" height="40"/><rect class="rowhl" id="iHl3" x="62" y="276" width="496" height="40"/>
+      <g id="iDraw">
+        <rect class="d" x="40" y="24" width="540" height="372" rx="8"/>
+        <path class="d" d="M62 62 H200"/><path class="d thin" d="M62 80 H560"/>
+        <path class="d thin" d="M62 136 H560 M62 196 H560 M62 256 H560 M62 316 H560 M62 356 H560"/>
+        <path class="d" d="M76 116 H230 M76 176 H190 M76 236 H260 M76 296 H210"/>
+        <path class="d thin" d="M300 116 H380 M300 176 H400 M300 236 H360 M300 296 H390"/>
+        <path class="d thin" d="M450 116 H520 M450 176 H500 M450 236 H530 M450 296 H510"/>
+        <circle class="d" cx="540" cy="52" r="10"/><path class="d" d="M535 52 l4 4 l7 -8"/>
+      </g>
+      <g class="hsp" id="iH0" transform="translate(420 116)"><rect class="ring" x="-9" y="-9" width="18" height="18"/><rect class="sq" x="-9" y="-9" width="18" height="18"/><text y="3.5">1</text></g>
+      <g class="hsp" id="iH1" transform="translate(430 176)"><rect class="ring" x="-9" y="-9" width="18" height="18"/><rect class="sq" x="-9" y="-9" width="18" height="18"/><text y="3.5">2</text></g>
+      <g class="hsp" id="iH2" transform="translate(370 236)"><rect class="ring" x="-9" y="-9" width="18" height="18"/><rect class="sq" x="-9" y="-9" width="18" height="18"/><text y="3.5">3</text></g>
+      <g class="hsp" id="iH3" transform="translate(412 296)"><rect class="ring" x="-9" y="-9" width="18" height="18"/><rect class="sq" x="-9" y="-9" width="18" height="18"/><text y="3.5">4</text></g>
+    </svg>
+  </div>
+  <div class="list" id="iList">
+    <button type="button"><b>[01]</b><strong>Betaling zonder goedgekeurde inkooporder</strong><em>Gevonden met ACL Analytics</em></button>
+    <button type="button"><b>[02]</b><strong>Leverancier zonder afgeronde due diligence</strong><em>Gevonden met 3rdRisk</em></button>
+    <button type="button"><b>[03]</b><strong>Beleid nog niet bevestigd door een afdeling</strong><em>Gevonden met Policy Manager</em></button>
+    <button type="button"><b>[04]</b><strong>Factuur betaald vóór akkoord</strong><em>Gevonden met Process Science</em></button>
   </div>
 </section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Een scherm met 3rdRisk aan het werk, dan twee slides (de eerste gaat over implementatie door Conify), steeds opnieuw.</div><div><b>Waarom het past</b>Het is al gebouwd en getest; alleen de scrollkoppeling valt weg. Dit is de snelste route naar echte bewegende product-UI.</div><div><b>Let op</b>De scène toont nu 3rdRisk, terwijl de homepage Policy Manager uitlicht. Een scène voor Policy Manager moet nog geschreven worden. Eerder was dit geparkeerd omdat er een mooiere versie komt.</div></div>
+<div class="rv-note"><div><b>Wat je ziet</b>De tekening bouwt zich op, daarna lopen de vier punten vanzelf af. Zodra je klikt, stopt de automatiek en blijft jouw keuze staan.</div><div><b>Waarom het past</b>Het koppelt vier producten aan een concrete uitkomst, in plaats van aan een lijst met functies. De donkere variant sluit aan op de huidige navy hero.</div><div><b>Let op</b>De vier bevindingen zijn verzonnen voorbeelden en staan als "Voorbeeld" gemarkeerd. Met "Gevonden met" claimt de tekst wel een koppeling tussen product en bevinding; dat moet jij of een productspecialist goedkeuren.</div></div>
 
-<p class="rv-foot">Alle zes respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon stapelen A, B, D en E onder de tekst, en C toont alleen het voorste venster. Idee 6 uit de eerste lijst (de getypte kop) zit in A.</p>
+<p class="rv-foot">Alle zes respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon stapelen B, D, G, H en I onder elkaar, en C toont alleen het voorste venster.</p>
 
 <script src="../../js/conify.js"></script>
-<script src="../../js/viz.js"></script>
 <script>
 (function(){
   var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(qa)document.documentElement.classList.add('qa');
   var rnd=function(a,b){return a+Math.random()*(b-a)};
-
-  /* ---------- A ---------- */
-  (function(){
-    var hero=document.getElementById('heroA'), dv=document.getElementById('dvA'), t=hero.querySelector('.hxa__t'), dot=hero.querySelector('.hxa__dot');
-    var TEXT='Met je eigen data', rows=5, items=[], sts=[], hls=[], timers=[], started=false;
-    function later(f,ms){timers.push(setTimeout(f,ms))}
-    var cols=[{x:9,w:15},{x:31,w:21},{x:58,w:13}];
-    function mk(cls,x,y,w){var e=document.createElement('i');e.className=cls;e.style.left=x+'%';e.style.top=y+'%';if(w)e.style.width=w+'%';dv.appendChild(e);return e}
-    // header row + 5 rows
-    var ys=[10].concat([27,41,55,69,83]);
-    for(var r=0;r<=rows;r++){
-      if(r>0){var h=mk('hl',0,ys[r]-5.75);hls.push(h)}
-      cols.forEach(function(c,ci){var b=mk('b'+(r===0?' h':''),c.x,ys[r],c.w*(r===0?.7:(.75+((r*7+ci*3)%5)/10)));items.push(b)});
-      if(r>0){var s=mk('st',87,ys[r]+.7);sts.push(s);items.push(s)}
-    }
-    var cap=document.createElement('div');cap.className='cap';cap.textContent='ruwe data  >  aantoonbaar';dv.appendChild(cap);
-    function scatter(instant){
-      items.forEach(function(e){
-        var dx=rnd(-190,190),dy=rnd(-150,150),sc=rnd(.18,.4);
-        e.style.transitionDuration=instant?'0s':'';e.style.transitionDelay='0s';
-        e.style.transform='translate('+dx+'px,'+dy+'px) scale('+sc+')';e.style.opacity=instant?'0':'0';
-      });
-    }
-    function gather(){
-      items.forEach(function(e,i){e.style.transitionDuration='';e.style.transitionDelay=(i*22)+'ms';e.style.transform='none';e.style.opacity='1'});
-    }
-    function ticks(){sts.forEach(function(s,i){later(function(){s.classList.add('ok');hls[i].classList.add('ok')},i*480)})}
-    function reset(){sts.forEach(function(s){s.classList.remove('ok')});hls.forEach(function(h){h.classList.remove('ok')});dv.classList.remove('is-on')}
-    function cycle(){
-      reset();scatter(true);
-      later(function(){items.forEach(function(e){e.style.transitionDuration='.6s';e.style.opacity='.55'})},40);
-      later(gather,1100);
-      later(function(){dv.classList.add('is-on')},2700);
-      later(ticks,3100);
-      later(function(){items.forEach(function(e,i){e.style.transitionDelay=(i*8)+'ms';e.style.transitionDuration='.9s'});reset();scatter(false)},10400);
-      later(cycle,11800);
-    }
-    function type(){
-      var i=0;(function step(){ if(i<=TEXT.length){t.textContent=TEXT.slice(0,i++);later(step,rnd(38,85))}else{dot.textContent='.';hero.classList.add('is-typed')}})();
-    }
-    function showFinal(){hero.classList.add('is-go','is-typed');t.textContent=TEXT;dot.textContent='.';items.forEach(function(e){e.style.transform='none';e.style.opacity='1'});sts.forEach(function(s){s.classList.add('ok')});hls.forEach(function(h){h.classList.add('ok')});dv.classList.add('is-on')}
-    function play(){
-      timers.forEach(clearTimeout);timers=[];
-      hero.classList.remove('is-go','is-typed');t.textContent='';dot.textContent='';
-      if(still){showFinal();return}
-      later(function(){hero.classList.add('is-go')},200);
-      later(type,1300);
-      cycle();
-    }
-    document.getElementById('replayA').addEventListener('click',play);
-    if(!still&&'IntersectionObserver' in window){
-      new IntersectionObserver(function(es,io){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.35}).observe(hero);
-    }else play();
-  })();
 
   /* ---------- B ---------- */
   (function(){
@@ -1052,21 +928,57 @@ body{background:#e9ebf1}
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){run(es[0].isIntersecting)},{threshold:.3}).observe(hero);else run(true);
   })();
 
-  /* ---------- E ---------- */
+
+  /* ---------- sketch helpers ---------- */
+  function prep(svg){svg.querySelectorAll('.d').forEach(function(e){e.setAttribute('pathLength',1)})}
+
+  /* ---------- G ---------- */
   (function(){
-    var ed=document.getElementById('ed'), hero=document.getElementById('heroE'), pills=ed.querySelectorAll('.li .p'), timers=[], started=false;
+    var s=document.getElementById('heroG'), svg=s.querySelector('svg'), pct=document.getElementById('gPct'), T=3400, timers=[], started=false;
+    prep(svg);
+    var H=450;
+    svg.querySelectorAll('#gDraw .d').forEach(function(e){var y=e.getBBox().y,h=e.getBBox().height;e.style.setProperty('--dl',((y+h*.25)/H*(T/1000-1.1)).toFixed(2)+'s')});
     function later(f,ms){timers.push(setTimeout(f,ms))}
-    function finish(){ed.classList.add('go');pills.forEach(function(p){p.classList.remove('mid');p.classList.add('ok')})}
+    function final(){s.classList.remove('run');s.classList.add('go','done');pct.textContent='100%'}
     function play(){
       timers.forEach(clearTimeout);timers=[];
-      ed.classList.remove('go');pills.forEach(function(p){p.classList.remove('mid','ok')});
-      if(still){finish();return}
-      later(function(){ed.classList.add('go')},250);
-      pills.forEach(function(p,i){later(function(){p.classList.add('mid')},2200+i*700);later(function(){p.classList.remove('mid');p.classList.add('ok')},2900+i*700)});
-      later(play,10500);
+      s.classList.remove('go','run','done');void s.offsetWidth;
+      if(still){final();return}
+      s.style.setProperty('--T',T+'ms');
+      s.classList.add('go','run');
+      var t0=performance.now();(function tick(){var p=Math.min(1,(performance.now()-t0)/T);pct.textContent=Math.round(p*100)+'%';if(p<1&&s.classList.contains('run'))requestAnimationFrame(tick)})();
+      later(function(){s.classList.remove('run');s.classList.add('done')},T+150);
     }
-    document.getElementById('replayE').addEventListener('click',play);
-    if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.35}).observe(hero);else play();
+    document.getElementById('replayG').addEventListener('click',play);
+    if(!still&&'IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.4}).observe(s);else play();
+  })();
+
+  /* ---------- H ---------- */
+  (function(){
+    var s=document.getElementById('heroH'), dot=document.getElementById('hDot'), fill=document.getElementById('hFill'), X=[150,450,750], st=[0,1,2].map(function(i){return document.getElementById('hs'+i)}), cells=[0,1,2].map(function(i){return document.getElementById('hc'+i)});
+    var A=60,B=840,LOOP=11000,run=false,t0=0;
+    function paint(x){dot.setAttribute('cx',x);fill.setAttribute('d','M'+A+' 75 H'+x);X.forEach(function(sx,i){var on=x>=sx-2;st[i].classList.toggle('on',on);cells[i].classList.toggle('on',on&&(i===2||x<X[i+1]-2))})}
+    if(still){paint(B);cells.forEach(function(c){c.classList.add('on')});return}
+    function frame(ts){
+      if(!run)return;
+      var p=((ts-t0)%LOOP)/LOOP, q=p<.82?p/.82:1, e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+      paint(A+(B-A)*(p<.82?e:1)); if(p>.96){paint(A)}
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;t0=performance.now();requestAnimationFrame(frame)}else if(!v)run=false},{threshold:.3}).observe(s);
+  })();
+
+  /* ---------- I ---------- */
+  (function(){
+    var s=document.getElementById('heroI'), svg=s.querySelector('svg'), btn=[].slice.call(document.querySelectorAll('#iList button')), hs=[0,1,2,3].map(function(i){return document.getElementById('iH'+i)}), hl=[0,1,2,3].map(function(i){return document.getElementById('iHl'+i)}), cur=-1, auto=0, locked=false, started=false;
+    prep(svg);
+    svg.querySelectorAll('#iDraw .d').forEach(function(e){var b=e.getBBox();e.style.setProperty('--dl',((b.y/420)*1.4).toFixed(2)+'s')});
+    function pick(i){cur=i;btn.forEach(function(b,k){b.classList.toggle('on',k===i)});hs.forEach(function(h,k){h.classList.toggle('on',k===i)});hl.forEach(function(h,k){h.classList.toggle('on',k===i)})}
+    btn.forEach(function(b,i){b.addEventListener('click',function(){locked=true;clearInterval(auto);pick(i)})});
+    hs.forEach(function(h,i){h.addEventListener('click',function(){locked=true;clearInterval(auto);pick(i)})});
+    function go(){s.classList.add('is-in','go');pick(0);auto=setInterval(function(){if(!locked&&!document.hidden)pick((cur+1)%4)},2600)}
+    if(still){s.classList.add('is-in','go');pick(0);return}
+    new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;go()}},{threshold:.35}).observe(s);
   })();
 
   /* ---------- C ---------- */
