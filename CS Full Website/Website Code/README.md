@@ -159,7 +159,7 @@ red-to-orange gradient as the signature, Montserrat and IBM Plex Sans.
 The homepage hero has the same shape and proportions as the one on conify.nl:
 a tagline, the headline, one paragraph and one button, centred in a tile of
 `clamp(460px,44vw,600px)`. Nothing sits under it — no figures strip and no
-product windows. The tagline is "transformeren, analyseren, overdragen", lowercase like Conify's
+product windows. The tagline is "transformeren · analyseren · overdragen", set like Conify's
 "operate · comply · innovate"; on
 navy it takes the orange accent (4.8:1), because red would not carry there.
 
