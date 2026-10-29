@@ -38,6 +38,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 
 | Version | Date | Site | What changed | Uploaded to |
 |---|---|---|---|---|
+| 1.0.20261029.1846 | 29 Oct 2026 | Coney | Homepage tagline in lower case, like Conify's "operate · comply · innovate" | not yet uploaded |
 | 1.0.20261023.1515 | 23 Oct 2026 | Coney | **Fixes images 404'ing on WordPress**: assets/img was never packaged. The live site's stock photos are dropped altogether and replaced by the site's own renders; Services, Academy, Hoe wij werken and Contact lose their hero visual; Contact leads with the agenda | not yet uploaded |
 | 1.0.20261023.1450 | 23 Oct 2026 | Coney | Homepage: the "Waar wij mee kunnen helpen" heading dropped; the three panels stand on their own | not yet uploaded |
 | 1.0.20261023.1412 | 23 Oct 2026 | Coney | Homepage hero in the Conify shape: tagline "Transformeren, Analyseren, Overdragen", headline, one paragraph, one button; the figures strip and the product windows under it are gone | not yet uploaded |
