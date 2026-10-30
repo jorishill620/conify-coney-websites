@@ -365,14 +365,68 @@ body{background:#e9ebf1}
 .zn__foot b{font-family:var(--font-head);font-size:1.4rem;color:var(--yellow)}
 @media (max-width:900px){.zn{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.zn__bl i,.zn__live i{animation:none}}
+
+/* ===== O, P, Q, R: big visuals ===== */
+.zbig{position:relative;overflow:hidden;border-radius:28px;background:#212c56;color:#fff;min-height:clamp(600px,56vw,780px)}
+.zx__eyebrow{font:500 .8rem var(--font-mono);letter-spacing:.14em;text-transform:lowercase;color:var(--yellow)}
+.zbig__copy{position:relative;z-index:3;max-width:620px;padding:clamp(48px,6vw,96px) clamp(24px,5.5vw,96px)}
+.zbig__h{font-family:var(--font-head);font-weight:700;font-size:clamp(2.4rem,5vw,4.4rem);letter-spacing:-.03em;line-height:1.02;margin-top:14px}
+.zbig__sub{margin-top:16px;max-width:46ch;color:rgba(255,255,255,.78);font-size:1.05rem}
+.zbig .btn-row{margin-top:clamp(18px,2.4vw,28px)}
+@media (max-width:900px){.zbig__copy{max-width:none}}
+/* O */
+.zo{background:radial-gradient(900px 600px at 70% 55%,#34438a 0,#212c56 62%)}
+.zo__scene{position:absolute;right:0;top:0;bottom:0;width:66%;perspective:1700px;perspective-origin:50% 30%}
+.zo__stack{position:absolute;left:55%;top:58%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(var(--rz,-38deg)) scale(var(--sc,.86));--gap:4px}
+.zo__stack.ex{--gap:84px}
+.zo__l{position:absolute;left:-200px;top:-200px;width:400px;height:400px;transform-style:preserve-3d;transform:translateZ(calc(var(--i) * var(--gap)));transition:transform 1.5s var(--ease-out);transition-delay:calc(var(--i) * 70ms);display:block}
+.zo__plate{position:absolute;inset:0;border-radius:28px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 20%,rgba(33,44,86,.6));box-shadow:0 0 50px color-mix(in srgb,var(--c) 38%,transparent),inset 0 0 40px color-mix(in srgb,var(--c) 22%,transparent);transition:box-shadow .3s,background .3s;overflow:hidden}
+.zo__plate::before{content:"";position:absolute;inset:0;opacity:.55}
+.zo__l:nth-child(1) .zo__plate::before{background:linear-gradient(var(--c) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--c) 1px,transparent 1px) 0 0/28px 28px}
+.zo__l:nth-child(2) .zo__plate::before{background:radial-gradient(var(--c) 2.4px,transparent 3px) 0 0/22px 22px}
+.zo__l:nth-child(3) .zo__plate::before{background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 26px);-webkit-mask:linear-gradient(0deg,#000 20%,transparent 80%);mask:linear-gradient(0deg,#000 20%,transparent 80%)}
+.zo__l:nth-child(4) .zo__plate::before{background:repeating-radial-gradient(circle at 70% 70%,var(--c) 0 2px,transparent 2px 24px)}
+.zo__l:nth-child(5) .zo__plate::before{background:repeating-linear-gradient(45deg,var(--c) 0 2px,transparent 2px 16px)}
+.zo__l:nth-child(6) .zo__plate::before{background:conic-gradient(from 20deg at 30% 70%,var(--c),transparent 25%,var(--c) 50%,transparent 75%,var(--c))}
+.zo__plate b{position:absolute;left:20px;top:18px;font:600 .95rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.zo__stack.hov .zo__l{opacity:.45;transition:transform 1.2s var(--ease-out),opacity .3s}
+.zo__stack.hov .zo__l.on{opacity:1;transform:translateZ(calc(var(--i) * var(--gap) + 46px))}
+.zo__l.on .zo__plate{background:color-mix(in srgb,var(--c) 45%,rgba(33,44,86,.5));box-shadow:0 0 80px color-mix(in srgb,var(--c) 70%,transparent),inset 0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}
+.zo__tip{position:absolute;right:clamp(20px,3vw,48px);bottom:clamp(20px,3vw,40px);z-index:4;max-width:340px;padding:16px 18px;border-radius:16px;background:rgba(23,31,66,.7);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;gap:4px}
+.zo__tip b{font-family:var(--font-head)}.zo__tip span{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.4}
+@media (max-width:900px){.zo__scene{position:relative;width:100%;height:520px}.zo__stack{--sc:.72}.zo__tip{position:relative;margin:0 16px 16px;right:auto;bottom:auto;max-width:none}}
+/* P */
+.zp{background:radial-gradient(800px 700px at 78% 50%,#2d3b7a 0,#212c56 60%)}
+.zp__globe{position:absolute;right:-10%;top:50%;width:min(86%,820px);aspect-ratio:1;transform:translateY(-50%);z-index:1}
+.zp__globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.zp__lab{position:absolute;inset:0;pointer-events:none}
+.zp__lab a{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);padding:8px 15px;border-radius:980px;background:rgba(33,44,86,.82);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-weight:500;font-size:.88rem;color:#fff;white-space:nowrap;display:flex;gap:8px;align-items:center;transition:background .25s,color .25s,opacity .3s}
+.zp__lab a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.zp__lab a:hover{background:var(--c);color:#171f42}
+.zp__globe{cursor:grab}.zp__globe.drag{cursor:grabbing}
+@media (max-width:900px){.zp{min-height:0}.zp__globe{position:relative;right:auto;top:auto;transform:none;width:min(110%,560px);margin:-20px auto 0}.zp__lab a{font-size:.74rem;padding:6px 10px}}
+/* Q */
+.zq{display:grid;align-content:space-between;gap:20px;padding:clamp(40px,5vw,72px) clamp(20px,4vw,64px);background:#171f42}
+.zq__word{position:relative;width:100%;aspect-ratio:3.6/1}
+.zq__word canvas{position:absolute;inset:0;width:100%;height:100%}
+.zq__row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end}
+.zq__h{font-family:var(--font-head);font-weight:700;font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.025em;line-height:1.08}
+@media (max-width:900px){.zq__row{grid-template-columns:1fr}.zq__word{aspect-ratio:2.2/1}}
+/* R */
+.zr{display:grid;align-content:end}
+.zr__cv{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#212c56,#3b7ddd 55%,#f37837)}
+.zr::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(23,31,66,.82),rgba(23,31,66,.35) 55%,transparent 80%);pointer-events:none}
+.zr__copy{max-width:900px;padding-bottom:clamp(40px,6vw,88px);text-shadow:0 2px 40px rgba(10,14,35,.45)}
+.zr__h{font-size:clamp(2.8rem,7vw,6.2rem);line-height:.98}
+.zr .zbig__sub{color:#fff}
 </style>
 </head>
 <body>
 
 <header class="rv-intro">
   <h1>Homepage hero: ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
-  <p>Uitwerkingen van de animatie voor de hero. B is ongewijzigd; D, G en J zijn uitgebreid; G en J volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. K, L, M en N zijn nieuw, na een rondgang langs Awwwards-winnaars en sites als Linear, Stripe, Ramp en Attio: een productrondleiding, een gordijn met kinetische letters, een puntenveld en een live controle. Nog niets staat op de website. Hover, klik en gebruik "Opnieuw afspelen" waar dat staat.</p>
-  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#j">J · Kantoor als menu</a><a href="#k">K · Rondleiding</a><a href="#l">L · Gordijn</a><a href="#m">M · Puntenveld</a><a href="#n">N · Live controle</a></div>
+  <p>Uitwerkingen van de animatie voor de hero. B is ongewijzigd; D, G en J zijn uitgebreid; G en J volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. O, P, Q en R zijn grote beelden: een 3D-stapel, een dataglobe, letters vol data en een WebGL-gradiënt. K, L, M en N zijn eerder toegevoegd, na een rondgang langs Awwwards-winnaars en sites als Linear, Stripe, Ramp en Attio: een productrondleiding, een gordijn met kinetische letters, een puntenveld en een live controle. Nog niets staat op de website. Hover, klik en gebruik "Opnieuw afspelen" waar dat staat.</p>
+  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#j">J · Kantoor als menu</a><a href="#k">K · Rondleiding</a><a href="#l">L · Gordijn</a><a href="#m">M · Puntenveld</a><a href="#n">N · Live controle</a><a href="#o">O · Gelaagd platform</a><a href="#p">P · Dataglobe</a><a href="#q">Q · Letters vol data</a><a href="#r">R · Gradiënt</a></div>
 </header>
 
 <!-- B ============================================================ -->
@@ -595,6 +649,40 @@ body{background:#e9ebf1}
   <div class="zn__card" aria-label="Voorbeeld van een controle"><div class="zn__top"><span class="zn__live"><i></i>Controle draait</span><em>Voorbeeld</em></div><div class="zn__big"><b>0</b><span>regels getest</span></div><div class="zn__bar"><i></i></div><ul class="zn__rows"></ul><div class="zn__foot"><span>Afwijkingen gevonden</span><b>0</b></div></div>
 </section></div>
 <div class="rv-note"><div><b>Wat je ziet</b>Een glazen kaart op een bewegende gradiënt. De teller loopt op, de lijst scrolt met regels die worden afgevinkt en af en toe licht er een regel geel op: afwijking gevonden. Rechtsboven staat steeds &quot;Voorbeeld&quot;.</div><div><b>Waarom het past</b>Het vertaalt &quot;hele populatie in plaats van steekproef&quot; in beweging, zonder een enkel getal te beweren. Alle cijfers zijn demonstratie en staan ook zo gelabeld.</div><div><b>Let op</b>De getallen zijn verzonnen voor de demo en horen niet als resultaat te worden gelezen. Wil je echte cijfers, dan heb ik een bron van Conify of een klant nodig.</div></div>
+
+
+<!-- O ============================================================ -->
+<div class="rv-bar" id="o"><b>O · Het gelaagde platform</b><span>Eén groot 3D-object: de zes platformen als lagen die uit elkaar schuiven. Beweeg je muis en het geheel draait mee; hover op een laag en die komt omhoog.</span><button type="button" id="replayO">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="zo zbig theme-navy" id="heroO" aria-label="Hero O">
+  <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Zes platformen, één partner voor software, implementatie en training.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+  <div class="zo__scene"><div class="zo__stack"></div><div class="zo__tip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Hover op een laag voor meer.</span></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Zes kleurige glazen platen in een isometrisch aanzicht. Bij het laden liggen ze op elkaar en schuiven ze uit elkaar, elk met een eigen patroon. De muis draait de hele stapel; hover tilt een laag op en toont de omschrijving.</div><div><b>Waarom het past</b>Het is één groot, onthoudbaar beeld dat zegt: dit zijn de lagen van je controleomgeving. Elke plaat is een link naar het product.</div><div><b>Let op</b>Echte 3D met CSS, dus geen bibliotheek nodig. De volgorde van de lagen is alleen visueel en zegt niets over hoe de producten technisch samenhangen.</div></div>
+
+<!-- P ============================================================ -->
+<div class="rv-bar" id="p"><b>P · Dataglobe</b><span>Een grote roterende bol van datapunten met lichtbogen tussen de zes platformen. Sleep om te draaien; hover op een platform en de bol draait ernaartoe.</span></div>
+<div class="rv-wrap"><section class="zp zbig theme-navy" id="heroP" aria-label="Hero P">
+  <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Alles wat je data nodig heeft om aantoonbaar in control te zijn, bij één partner.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+  <div class="zp__globe"><canvas aria-hidden="true"></canvas><div class="zp__lab"></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een bol van ruim duizend punten die langzaam draait en half buiten beeld valt. Gele lichtbogen verbinden de zes platformen, met een lichtpuntje dat over elke boog loopt. Sleep met je muis om te draaien.</div><div><b>Waarom het past</b>Groot, rustig en direct herkenbaar als &quot;data&quot;. De zes labels zijn links naar de producten.</div><div><b>Let op</b>Tekent in een canvas en pauzeert buiten beeld. De bol is decor: de bogen betekenen niets technisch. Op een telefoon staat de bol onder de tekst en zijn de labels kleiner.</div></div>
+
+<!-- Q ============================================================ -->
+<div class="rv-bar" id="q"><b>Q · Letters vol data</b><span>Het woord CONTROL, reusachtig, gevuld met stromende data die zich als vinkjes zet. Het vult de hele breedte en is de enige afbeelding.</span></div>
+<div class="rv-wrap"><section class="zq zbig theme-navy" id="heroQ" aria-label="Hero Q">
+  <div class="zq__top"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p></div>
+  <div class="zq__word" aria-hidden="true"><canvas></canvas></div>
+  <div class="zq__row"><h2 class="zq__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><div><p class="zbig__sub">Conify levert de software, de implementatie en de training.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Het woord CONTROL over de volle breedte. In de letters stromen cijfers en tekens omlaag; onderweg verandert een deel in een geel vinkje. Daaronder staat de kop in normale grootte.</div><div><b>Waarom het past</b>De kop zegt het al: aantoonbaar in control. Dit beeld laat zien hoe ruwe data in letters en vinkjes verandert, en het werkt zonder productbeelden.</div><div><b>Let op</b>Het woord staat in een canvas en is dus niet leesbaar voor schermlezers; daarom staat de echte kop eronder. Het lettertype wordt in het canvas getekend zodra het geladen is.</div></div>
+
+<!-- R ============================================================ -->
+<div class="rv-bar" id="r"><b>R · Vloeiende gradiënt</b><span>Geïnspireerd op de levende gradiënt van Stripe: een schermvullende WebGL-shader met navy, blauw, oranje en geel dat als inkt door het beeld stroomt en voor je muis wijkt.</span></div>
+<div class="rv-wrap"><section class="zr zbig theme-navy" id="heroR" aria-label="Hero R">
+  <canvas class="zr__cv" aria-hidden="true"></canvas>
+  <div class="zbig__copy zr__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h zr__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Software, implementatie en training. Eén partner, zes platformen.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een schermvullende, langzaam stromende gradiënt in de huiskleuren. De muis duwt de kleuren weg. Kop en knoppen liggen er groot overheen.</div><div><b>Waarom het past</b>De sterkste &quot;wow&quot; voor de minste afleiding: geen product, geen tekening, alleen kleur en beweging. Past bij een premium merk.</div><div><b>Let op</b>Gebruikt WebGL; zonder WebGL of bij verminderde beweging valt het terug op een vaste gradiënt. De gele vlakken zijn licht, dus ik houd ze weg onder de tekst.</div></div>
 
 <p class="rv-foot">Alle opties respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon stapelen alle opties onder elkaar.</p>
 
@@ -827,6 +915,132 @@ body{background:#e9ebf1}
     if(still)return;
     function frame(ts){if(!on)return;var dt=Math.min(.1,(ts-last)/1000||0);last=ts;n+=dt*5200;if(n>tgt){n=1284000}acc+=dt;if(acc>.9){acc=0;addRow(Math.random()<.2)}paint();requestAnimationFrame(frame)}
     vis(s,function(v){on=v;if(v){last=performance.now();requestAnimationFrame(frame)}});
+  })();
+})();
+</script>
+
+<script>
+(function(){
+  var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function vis(el,cb){if('IntersectionObserver' in window)new IntersectionObserver(function(es){cb(es[0].isIntersecting)},{threshold:.15}).observe(el);else cb(true)}
+  var P=[
+    ['KNIME','#f2b100','knime.html','Open analytics-platform om data te verzamelen, combineren, analyseren en automatiseren. Zonder programmeerkennis.'],
+    ['Diligent One','#e5473d','diligent.html','Eén geïntegreerd cloudplatform voor governance, risk, audit en compliance.'],
+    ['ACL Analytics','#f37837','acl-analytics.html','Data-analyse voor audit, risk en compliance. Volledige populaties in plaats van steekproeven.'],
+    ['Process Science','#3b7ddd','process-science.html','Process mining én business intelligence in één overzicht: hoe je processen echt verlopen.'],
+    ['Evidant','#14a39a','evidant.html','De Data Transform Refinery maakt van ruwe systeemdata schone, gekoppelde en analyseklare procesdata.'],
+    ['3rdRisk','#7a5af5','3rdrisk.html','AI-native third-party risk management. Van onboarding en due diligence tot monitoring van je leveranciers.']
+  ];
+
+  /* ---------- O: layered platform (CSS 3D) ---------- */
+  (function(){
+    var s=document.getElementById('heroO'), st=s.querySelector('.zo__stack'), tip=s.querySelector('.zo__tip'), DEF=tip.innerHTML, rz=-38, trz=-38, sc=1, on=false, T0=0, ex=0;
+    var order=[4,0,3,2,5,1]; // bottom to top
+    order.forEach(function(k,i){
+      var p=P[k], a=document.createElement('a');a.className='zo__l';a.href='../../'+p[2];a.style.cssText='--i:'+i+';--c:'+p[1];a.setAttribute('aria-label',p[0]);
+      a.innerHTML='<div class="zo__plate"><b>'+p[0]+'</b></div>';
+      a.addEventListener('mouseenter',function(){st.classList.add('hov');a.classList.add('on');tip.innerHTML='<b style="color:'+p[1]+'">'+p[0]+'</b><span>'+p[3]+'</span>'});
+      a.addEventListener('mouseleave',function(){st.classList.remove('hov');a.classList.remove('on');tip.innerHTML=DEF});
+      st.appendChild(a);
+    });
+    function explode(){st.classList.remove('ex');void st.offsetWidth;setTimeout(function(){st.classList.add('ex')},still?0:350)}
+    document.getElementById('replayO').addEventListener('click',explode);
+    function frame(ts){if(!on)return;rz+=(trz-rz)*.06;var sw=Math.sin(ts/3600)*4;st.style.setProperty('--rz',(rz+sw).toFixed(2)+'deg');requestAnimationFrame(frame)}
+    s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();trz=-38+((e.clientX-r.left)/r.width-.5)*46});
+    s.addEventListener('pointerleave',function(){trz=-38});
+    if(still){st.classList.add('ex');return}
+    vis(s,function(v){on=v;if(v){if(!T0){T0=1;explode()}requestAnimationFrame(frame)}});
+  })();
+
+  /* ---------- P: data globe ---------- */
+  (function(){
+    var s=document.getElementById('heroP'), box=s.querySelector('.zp__globe'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d'), lab=s.querySelector('.zp__lab'), N=1100, pts=[], nodes=[], S=0, dpr=1, on=false;
+    var ang=0.6, tilt=.32, vel=.0016, drag=false, lx=0, ly=0, hot=-1, goal=null, t=0;
+    for(var i=0;i<N;i++){var y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), th=i*2.399963;pts.push([Math.cos(th)*r,y,Math.sin(th)*r,Math.random()<.04])}
+    var LL=[[.5,-2.3],[.1,-.9],[-.25,.2],[.45,1.2],[-.4,2.2],[.2,2.9]];
+    P.forEach(function(p,i){var la=LL[i][0],lo=LL[i][1];nodes.push({v:[Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)],p:p,a:null,ph:i*.16});
+      var a=document.createElement('a');a.href='../../'+p[2];a.style.setProperty('--c',p[1]);a.textContent=p[0];a.addEventListener('mouseenter',function(){hot=i;goal=Math.atan2(nodes[i].v[0],nodes[i].v[2])});a.addEventListener('mouseleave',function(){hot=-1;goal=null});lab.appendChild(a);nodes[i].a=a});
+    function size(){var r=box.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);S=r.width;cv.width=S*dpr;cv.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+    function rot(v){var c=Math.cos(ang),s2=Math.sin(ang),x=v[0]*c+v[2]*s2,z=-v[0]*s2+v[2]*c,y=v[1],ct=Math.cos(tilt),st=Math.sin(tilt);return[x,y*ct-z*st,y*st+z*ct]}
+    function proj(v,k){var q=rot(v),R=S*.40*(k||1);return[S/2+q[0]*R,S/2-q[1]*R,q[2]]}
+    function slerp(a,b,f){var d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),o=Math.acos(d),so=Math.sin(o)||1,A=Math.sin((1-f)*o)/so,B=Math.sin(f*o)/so;return[A*a[0]+B*b[0],A*a[1]+B*b[1],A*a[2]+B*b[2]]}
+    function draw(){
+      ctx.clearRect(0,0,S,S);
+      var g=ctx.createRadialGradient(S/2,S/2,S*.1,S/2,S/2,S*.5);g.addColorStop(0,'rgba(252,192,10,.10)');g.addColorStop(.7,'rgba(59,125,221,.10)');g.addColorStop(1,'rgba(33,44,86,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(S/2,S/2,S*.5,0,6.2832);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(S/2,S/2,S*.40,0,6.2832);ctx.stroke();
+      for(var i=0;i<N;i++){var p=proj(pts[i]);var d=(p[2]+1)/2;ctx.fillStyle=pts[i][3]?'rgba(252,192,10,'+(.25+.75*d)+')':'rgba(255,255,255,'+(.14+.86*d)+')';var r=(pts[i][3]?3.4:2.1)*(.55+d*.9);ctx.fillRect(p[0]-r/2,p[1]-r/2,r,r)}
+      for(var a=0;a<nodes.length;a++){var b=(a+1)%nodes.length,c=(a+2)%nodes.length;[b,c].forEach(function(o,idx){
+        ctx.beginPath();var f=0,first=true;for(var k=0;k<=28;k++){f=k/28;var m=slerp(nodes[a].v,nodes[o].v,f),h=1+.16*Math.sin(f*Math.PI),pp=proj(m,h);if(first){ctx.moveTo(pp[0],pp[1]);first=false}else ctx.lineTo(pp[0],pp[1])}
+        ctx.strokeStyle=(hot===a||hot===o)?'rgba(252,192,10,.95)':'rgba(252,192,10,'+(idx?.16:.34)+')';ctx.lineWidth=(hot===a||hot===o)?2:1.2;ctx.stroke();
+        var q=((t*.00022+nodes[a].ph)%1),m2=slerp(nodes[a].v,nodes[o].v,q),pp2=proj(m2,1+.16*Math.sin(q*Math.PI));if(pp2[2]>-.3){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(pp2[0],pp2[1],2.4,0,6.2832);ctx.fill()}})}
+      nodes.forEach(function(n,i){var p=proj(n.v,1.0);ctx.fillStyle=n.p[1];ctx.beginPath();ctx.arc(p[0],p[1],hot===i?7:4.5,0,6.2832);ctx.fill();
+        var lp=proj(n.v,1.12),front=lp[2]>-.1;n.a.style.left=(lp[0]/S*100)+'%';n.a.style.top=(lp[1]/S*100)+'%';n.a.style.opacity=front?1:.0;n.a.style.pointerEvents=front?'auto':'none'});
+    }
+    function frame(ts){if(!on)return;t=ts;
+      if(goal!==null){var d=goal-ang;d=Math.atan2(Math.sin(d),Math.cos(d));ang+=d*.06}else if(!drag)ang+=vel;
+      draw();requestAnimationFrame(frame)}
+    box.addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;drag=true;box.classList.add('drag');lx=e.clientX;ly=e.clientY;box.setPointerCapture(e.pointerId)});
+    box.addEventListener('pointermove',function(e){if(!drag)return;ang+=(e.clientX-lx)*.006;tilt=Math.max(-.6,Math.min(.9,tilt+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+    function up(){drag=false;box.classList.remove('drag')}
+    box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+    addEventListener('resize',size);size();
+    if(still)return;
+    vis(s,function(v){on=v;if(v)requestAnimationFrame(frame)});
+  })();
+
+  /* ---------- Q: data letters ---------- */
+  (function(){
+    var s=document.getElementById('heroQ'), box=s.querySelector('.zq__word'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d'), mask=document.createElement('canvas'), mx=mask.getContext('2d'), W=0,H=0,dpr=1,cols=[],CS=18,on=false,last=0, ready=false;
+    var CH='01010101ABCDEF#%/+=<>'.split('');
+    function size(){var r=box.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=mask.width=W*dpr;cv.height=mask.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);mx.setTransform(dpr,0,0,dpr,0,0);
+      mx.clearRect(0,0,W,H);var fs=H*.92;mx.font='800 '+fs+'px Montserrat, sans-serif';while(mx.measureText('CONTROL.').width>W*.99&&fs>20){fs-=4;mx.font='800 '+fs+'px Montserrat, sans-serif'}
+      mx.textBaseline='alphabetic';mx.textAlign='center';mx.fillStyle='#fff';mx.fillText('CONTROL.',W/2,H*.5+fs*.36);
+      cols=[];for(var x=0;x<W;x+=CS*.5)cols.push({x:x,y:Math.random()*H,v:40+Math.random()*90,ck:Math.random()<.3});
+      draw(0)}
+    function draw(dt){
+      ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);var gg=ctx.createLinearGradient(0,0,W,H);gg.addColorStop(0,'#3a4b96');gg.addColorStop(.6,'#2f3f85');gg.addColorStop(1,'#5a4a8a');ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
+      ctx.font='700 '+CS*.8+'px "IBM Plex Mono", monospace';ctx.textAlign='center';
+      cols.forEach(function(c){c.y+=c.v*dt;if(c.y>H+CS*8){c.y=-CS*Math.random()*8;c.ck=Math.random()<.3}
+        for(var k=0;k<14;k++){var y=c.y-k*CS,a=1-k/14;if(y<-CS||y>H+CS)continue;
+          var yellow=c.ck&&k===0;ctx.fillStyle=yellow?'rgba(252,192,10,1)':(k===0?'rgba(255,255,255,1)':'rgba(255,255,255,'+(a*.8)+')');
+          ctx.fillText(yellow?'✓':CH[(Math.floor(c.x*3+y*.7))%CH.length],c.x,y)}});
+      ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,W,H);
+      ctx.globalCompositeOperation='destination-over';ctx.fillStyle='rgba(255,255,255,.06)';ctx.drawImage(mask,0,0,W,H);ctx.globalCompositeOperation='source-over';
+    }
+    function frame(ts){if(!on)return;var dt=Math.min(.05,(ts-last)/1000||0);last=ts;draw(dt);requestAnimationFrame(frame)}
+    (document.fonts&&document.fonts.load?document.fonts.load('800 100px Montserrat'):Promise.resolve()).then(function(){ready=true;size()});
+    addEventListener('resize',function(){if(ready)size()});size();
+    if(still)return;
+    vis(s,function(v){on=v;if(v){last=performance.now();requestAnimationFrame(frame)}});
+  })();
+
+  /* ---------- R: WebGL gradient ---------- */
+  (function(){
+    var s=document.getElementById('heroR'), cv=s.querySelector('canvas'), gl=null;
+    try{gl=cv.getContext('webgl',{antialias:false,alpha:false})}catch(e){}
+    if(!gl)return;
+    var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var fs='precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;\n'+
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\n'+
+    'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}\n'+
+    'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float d=length(p-mm);p+=(p-mm)*.35/(d*d*6.+.6)*.25;\n'+
+    'vec2 q=vec2(fbm(p*1.5+t*.05),fbm(p*1.5+vec2(5.2,1.3)-t*.045));vec2 w=vec2(fbm(p*1.7+4.*q+vec2(1.7,9.2)+t*.07),fbm(p*1.7+4.*q+vec2(8.3,2.8)-t*.06));float f=fbm(p*1.3+4.*w);\n'+
+    'vec3 deep=vec3(.07,.09,.22),navy=vec3(.129,.172,.337),blu=vec3(.23,.49,.87),org=vec3(.953,.471,.216),yel=vec3(.988,.753,.039);\n'+
+    'vec3 c=mix(deep,navy,smoothstep(.2,.8,f));c=mix(c,blu,smoothstep(.42,.9,q.x)*.65);c=mix(c,org,smoothstep(.55,1.,w.y)*.75);c=mix(c,yel,smoothstep(.66,1.,f*w.x*1.9)*.85);\n'+
+    'c+=smoothstep(.03,0.,abs(fract(f*8.+t*.04)-.5)-.46)*.06;c*=1.-.5*dot(uv-.5,uv-.5)*1.6;float lowL=smoothstep(.65,.0,uv.y)*.35;c*=1.-lowL*.0;gl_FragColor=vec4(c,1.);}';
+    function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+    var v=sh(gl.VERTEX_SHADER,vs), f=sh(gl.FRAGMENT_SHADER,fs); if(!v||!f)return;
+    var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
+    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m'), mx=.6,my=.5,tx=.6,ty=.5,on=false,t0=performance.now();
+    function size(){var r=s.getBoundingClientRect(),k=.6;cv.width=Math.max(2,r.width*k);cv.height=Math.max(2,r.height*k);gl.viewport(0,0,cv.width,cv.height)}
+    function draw(ts){mx+=(tx-mx)*.06;my+=(ty-my)*.06;gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(ts-t0)/1000+20);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+    function frame(ts){if(!on)return;draw(ts);requestAnimationFrame(frame)}
+    s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=1-(e.clientY-r.top)/r.height});
+    addEventListener('resize',function(){size();draw(performance.now())});size();draw(performance.now());
+    if(still)return;
+    vis(s,function(vv){on=vv;if(vv)requestAnimationFrame(frame)});
   })();
 })();
 </script>
