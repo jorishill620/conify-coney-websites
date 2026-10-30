@@ -419,14 +419,52 @@ body{background:#e9ebf1}
 .zr__copy{max-width:900px;padding-bottom:clamp(40px,6vw,88px);text-shadow:0 2px 40px rgba(10,14,35,.45)}
 .zr__h{font-size:clamp(2.8rem,7vw,6.2rem);line-height:.98}
 .zr .zbig__sub{color:#fff}
+
+/* ===== S, T, U, V: story intros ===== */
+.zq2 .zscene{position:absolute;right:0;top:0;bottom:0;width:66%}
+.zq2 .zscene canvas{position:absolute;inset:0;width:100%;height:100%}
+.zq2{background:radial-gradient(900px 600px at 70% 55%,#34438a 0,#212c56 62%)}
+.zdock{position:absolute;right:clamp(20px,3vw,48px);bottom:clamp(20px,3vw,40px);z-index:6;width:min(340px,86%)}
+.zph{list-style:none;margin:0;padding:14px 16px;border-radius:16px;background:rgba(23,31,66,.7);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;gap:7px;font:500 .78rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);transition:opacity .5s}
+.zph li{display:flex;align-items:center;gap:10px}
+.zph li::before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+.zph li.on{color:var(--yellow)}.zph li.on::before{background:var(--yellow);animation:zph-p 1s ease-in-out infinite}
+.zph li.dn{color:#fff}.zph li.dn::before{background:#4ade80;box-shadow:none}
+@keyframes zph-p{50%{opacity:.35}}
+.ztip{display:none;padding:16px 18px;border-radius:16px;background:rgba(23,31,66,.7);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);gap:4px}
+.ztip b{font-family:var(--font-head)}.ztip span{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.4}
+.zdock.done .zph{display:none}.zdock.done .ztip{display:grid}
+.zlab{position:absolute;inset:0;pointer-events:none}
+.zlab a{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);padding:8px 15px;border-radius:980px;background:rgba(33,44,86,.85);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);font-weight:500;font-size:.88rem;color:#fff;white-space:nowrap;display:flex;gap:8px;align-items:center;opacity:0;visibility:hidden;transition:opacity .6s,background .25s,color .25s}
+.zlab a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.zq2.done .zlab a{opacity:1;visibility:visible}
+.zlab a:hover{background:var(--c);color:#171f42}
+@media (max-width:900px){.zq2{min-height:0}.zq2 .zscene{position:relative;width:100%;height:520px}.zdock{position:relative;right:auto;bottom:auto;width:auto;margin:0 16px 16px}.zlab a{font-size:.74rem;padding:6px 10px}}
+/* U */
+.zu__plane{position:absolute;left:50%;top:52%;width:min(118%,880px);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(56deg) rotateZ(-34deg);transform-style:preserve-3d;border-radius:30px;background:rgba(23,31,66,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14),0 0 80px rgba(59,125,221,.25)}
+.zu__plane canvas{border-radius:30px}
+.zu__plane .zlab a{transform:translate(-50%,-50%) rotateZ(34deg) rotateX(-56deg)}
+@media (max-width:900px){.zu__plane{width:min(92%,400px)}}
+/* V */
+.zv .zscene{perspective:1500px;display:grid;place-items:center}
+.zv__box{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.zv__cube{position:relative;width:0;height:0;transform-style:preserve-3d;--S:92px}
+.zv__c{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.zv__c .f{position:absolute;width:var(--S);height:var(--S);margin:calc(var(--S) / -2) 0 0 calc(var(--S) / -2);background:#171f42;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1);display:grid;place-items:center;backface-visibility:hidden;font:600 1.1rem var(--font-mono);color:rgba(255,255,255,.55);transition:background .6s,box-shadow .6s}
+.zv__c .f::after{content:attr(data-t)}
+.zv__c .f.col{background:var(--c);box-shadow:inset 0 0 0 3px rgba(23,31,66,.55),inset 0 0 24px rgba(255,255,255,.15);color:transparent}
+.zv__a{position:absolute;left:0;top:0;width:calc(var(--S) * 3);height:calc(var(--S) * 3);margin:calc(var(--S) * -1.5) 0 0 calc(var(--S) * -1.5);display:grid;place-items:center;text-align:center;border-radius:14px;color:#171f42;font:700 clamp(1rem,1.9vw,1.5rem) var(--font-head);opacity:0;pointer-events:none;backface-visibility:hidden;background:color-mix(in srgb,var(--c) 0%,transparent);transition:opacity .8s,background .25s}
+.zv.done .zv__a{opacity:1;pointer-events:auto}
+.zv__a:hover{background:color-mix(in srgb,#fff 28%,transparent)}
+@media (max-width:900px){.zv .zscene{height:460px}}
 </style>
 </head>
 <body>
 
 <header class="rv-intro">
   <h1>Homepage hero: ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
-  <p>Uitwerkingen van de animatie voor de hero. B is ongewijzigd; D, G en J zijn uitgebreid; G en J volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. O, P, Q en R zijn grote beelden: een 3D-stapel, een dataglobe, letters vol data en een WebGL-gradiënt. K, L, M en N zijn eerder toegevoegd, na een rondgang langs Awwwards-winnaars en sites als Linear, Stripe, Ramp en Attio: een productrondleiding, een gordijn met kinetische letters, een puntenveld en een live controle. Nog niets staat op de website. Hover, klik en gebruik "Opnieuw afspelen" waar dat staat.</p>
-  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#j">J · Kantoor als menu</a><a href="#k">K · Rondleiding</a><a href="#l">L · Gordijn</a><a href="#m">M · Puntenveld</a><a href="#n">N · Live controle</a><a href="#o">O · Gelaagd platform</a><a href="#p">P · Dataglobe</a><a href="#q">Q · Letters vol data</a><a href="#r">R · Gradiënt</a></div>
+  <p>Uitwerkingen van de animatie voor de hero. B is ongewijzigd; D, G en J zijn uitgebreid; G en J volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. S, T, U en V zijn in de stijl van O: een lange opening waarin data wordt verwerkt, die eindigt in zes platformen die je kunt aanklikken. O, P, Q en R zijn grote beelden: een 3D-stapel, een dataglobe, letters vol data en een WebGL-gradiënt. K, L, M en N zijn eerder toegevoegd, na een rondgang langs Awwwards-winnaars en sites als Linear, Stripe, Ramp en Attio: een productrondleiding, een gordijn met kinetische letters, een puntenveld en een live controle. Nog niets staat op de website. Hover, klik en gebruik "Opnieuw afspelen" waar dat staat.</p>
+  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#j">J · Kantoor als menu</a><a href="#k">K · Rondleiding</a><a href="#l">L · Gordijn</a><a href="#m">M · Puntenveld</a><a href="#n">N · Live controle</a><a href="#o">O · Gelaagd platform</a><a href="#p">P · Dataglobe</a><a href="#q">Q · Letters vol data</a><a href="#r">R · Gradiënt</a><a href="#s">S · Fabriek</a><a href="#t">T · Kristallen</a><a href="#u">U · Procesmap</a><a href="#v">V · Kubus</a></div>
 </header>
 
 <!-- B ============================================================ -->
@@ -683,6 +721,39 @@ body{background:#e9ebf1}
   <div class="zbig__copy zr__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h zr__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Software, implementatie en training. Eén partner, zes platformen.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
 </section></div>
 <div class="rv-note"><div><b>Wat je ziet</b>Een schermvullende, langzaam stromende gradiënt in de huiskleuren. De muis duwt de kleuren weg. Kop en knoppen liggen er groot overheen.</div><div><b>Waarom het past</b>De sterkste &quot;wow&quot; voor de minste afleiding: geen product, geen tekening, alleen kleur en beweging. Past bij een premium merk.</div><div><b>Let op</b>Gebruikt WebGL; zonder WebGL of bij verminderde beweging valt het terug op een vaste gradiënt. De gele vlakken zijn licht, dus ik houd ze weg onder de tekst.</div></div>
+
+
+<!-- S ============================================================ -->
+<div class="rv-bar" id="s"><b>S · Dataverwerkingsfabriek</b><span>Een isometrische lopende band: rommelige data komt binnen, wordt verzameld, opgeschoond en geanalyseerd, en stapelt zich op tot zes torens: de zes platformen. Daarna zijn de torens knoppen.</span><button type="button" id="replayS">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="zbig zq2 zs theme-navy" id="heroS" aria-label="Hero S">
+  <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Software, implementatie en training voor je controleomgeving.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+  <div class="zscene"><canvas aria-hidden="true"></canvas><div class="zlab"></div></div><div class="zdock"><ol class="zph"><li>Data verzamelen</li><li>Opschonen</li><li>Analyseren</li><li>Klaar</li></ol><div class="ztip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Klik op een platform voor meer.</span></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Blokjes met willekeurige kleuren en maten rollen een band op. Een poort ordent ze, een tweede gooit het slechte materiaal er rood af, een derde scant en geeft elk blokje zijn kleur. Ze springen op zes torens die langzaam groeien. Na ongeveer tien seconden zijn de torens links naar de platformen.</div><div><b>Waarom het past</b>Het vertelt in beeld wat Conify doet: ruwe data wordt betrouwbaar en bruikbaar. Het eindbeeld is hetzelfde idee als O (zes dingen die je kunt aanklikken), maar nu verdiend door een verhaal.</div><div><b>Let op</b>Canvas, geen bibliotheek. De opening duurt ongeveer tien seconden; de knoppen werken ook tijdens de opening niet, dus ik zou een &quot;Overslaan&quot;-knop toevoegen of de opening eenmalig tonen. De torenhoogte is gelijk gemaakt en betekent niets.</div></div>
+
+<!-- T ============================================================ -->
+<div class="rv-bar" id="t"><b>T · Puntenwolk wordt kristal</b><span>Een wolk van 1400 losse datapunten: eerst rommelig, dan ontdaan van uitschieters, dan gegroepeerd in zes clusters en tot slot gekristalliseerd tot zes draaiende kristallen die je kunt aanklikken.</span><button type="button" id="replayT">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="zbig zq2 zt theme-navy" id="heroT" aria-label="Hero T">
+  <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Van losse datapunten naar zes platformen die je kunt aanklikken.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+  <div class="zscene"><canvas aria-hidden="true"></canvas><div class="zlab"></div></div><div class="zdock"><ol class="zph"><li>Data verzamelen</li><li>Opschonen</li><li>Analyseren</li><li>Klaar</li></ol><div class="ztip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Klik op een platform voor meer.</span></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een grijze wolk punten drijft rond. Een gele scanring beweegt erdoorheen; uitschieters kleuren rood en vliegen weg. De rest sorteert zichzelf in zes kleurclusters en kristalliseert tot zes octaëders die om hun as draaien. Sleep om de hele scène te draaien.</div><div><b>Waarom het past</b>Het is het scherpste beeld van &quot;analyseren&quot;: orde uit ruis. De zes kristallen zijn de zes producten, elk in zijn eigen kleur.</div><div><b>Let op</b>Zware effecten (1400 punten) lopen soepel op een gewone laptop, maar ik test het op een oudere machine voor het live gaat. De opening duurt ongeveer elf seconden.</div></div>
+
+<!-- U ============================================================ -->
+<div class="rv-bar" id="u"><b>U · Spaghetti wordt proces</b><span>Een scheef liggend vlak met een kluwen van verbindingen, zoals een echte processlandkaart eruitziet voordat je hem opschoont. Het kluwen wordt geanalyseerd, uitgedund en netjes gerangschikt, en de knooppunten worden de zes platformen.</span><button type="button" id="replayU">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="zbig zq2 zu theme-navy" id="heroU" aria-label="Hero U">
+  <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Zie hoe het werkt, en wat er beter kan.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+  <div class="zscene"><div class="zu__plane"><canvas aria-hidden="true"></canvas><div class="zlab"></div></div></div><div class="zdock"><ol class="zph"><li>Data verzamelen</li><li>Opschonen</li><li>Analyseren</li><li>Klaar</li></ol><div class="ztip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Klik op een platform voor meer.</span></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Op een schuin vlak verschijnen losse punten, dan een warboel van lijnen met stippen die erdoorheen racen. Herhalingslussen lichten oranje op en verdwijnen, de rest schuift naar een nette keten, en de zes knooppunten worden de platformen. Een geel knelpunt pulseert.</div><div><b>Waarom het past</b>Dit is process mining in één beeld, dus het sluit aan op Process Science, en het is begrijpelijk voor iemand die het vak niet kent.</div><div><b>Let op</b>Het landkaartje is een illustratie, geen echt proces. De schuine stand is CSS 3D; de labels blijven rechtop.</div></div>
+
+<!-- V ============================================================ -->
+<div class="rv-bar" id="v"><b>V · Kubus die zichzelf oplost</b><span>Een kubus van losse blokjes vliegt uit data-brokken bij elkaar, wordt door elkaar gehusseld en lost zichzelf op: elke zijde krijgt één kleur. Daarna zijn de zes zijden de zes platformen.</span><button type="button" id="replayV">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="zbig zq2 zv theme-navy" id="heroV" aria-label="Hero V">
+  <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Chaos wordt orde, en elke zijde is een platform.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+  <div class="zscene"><div class="zv__box"><div class="zv__cube"></div></div></div><div class="zdock"><ol class="zph"><li>Data verzamelen</li><li>Opschonen</li><li>Analyseren</li><li>Klaar</li></ol><div class="ztip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Klik op een platform voor meer.</span></div></div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>27 blokjes met cijfers en letters vliegen uit alle hoeken naar elkaar. De kubus staat door elkaar; dan draaien lagen om en om tot elke zijde één kleur heeft. Daarna zweeft hij rustig en kun je elke zijde aanklikken.</div><div><b>Waarom het past</b>Iedereen herkent het: uit de chaos komt orde. De zes kleuren zijn de zes producten. Het is meteen de meest speelse van de vier.</div><div><b>Let op</b>De oplossing is geen echte zoekmachine: de kubus wordt eerst door elkaar gehusseld en dan omgekeerd teruggedraaid. De opening duurt ongeveer tien seconden.</div></div>
 
 <p class="rv-foot">Alle opties respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon stapelen alle opties onder elkaar.</p>
 
@@ -1041,6 +1112,265 @@ body{background:#e9ebf1}
     addEventListener('resize',function(){size();draw(performance.now())});size();draw(performance.now());
     if(still)return;
     vis(s,function(vv){on=vv;if(vv)requestAnimationFrame(frame)});
+  })();
+})();
+</script>
+
+<script>
+(function(){
+  var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function vis(el,cb){if('IntersectionObserver' in window)new IntersectionObserver(function(es){cb(es[0].isIntersecting)},{threshold:.15}).observe(el);else cb(true)}
+  var P=[
+    ['KNIME','#f2b100','knime.html','Open analytics-platform om data te verzamelen, combineren, analyseren en automatiseren. Zonder programmeerkennis.'],
+    ['Diligent One','#e5473d','diligent.html','Eén geïntegreerd cloudplatform voor governance, risk, audit en compliance.'],
+    ['ACL Analytics','#f37837','acl-analytics.html','Data-analyse voor audit, risk en compliance. Volledige populaties in plaats van steekproeven.'],
+    ['Process Science','#3b7ddd','process-science.html','Process mining én business intelligence in één overzicht: hoe je processen echt verlopen.'],
+    ['Evidant','#14a39a','evidant.html','De Data Transform Refinery maakt van ruwe systeemdata schone, gekoppelde en analyseklare procesdata.'],
+    ['3rdRisk','#7a5af5','3rdrisk.html','AI-native third-party risk management. Van onboarding en due diligence tot monitoring van je leveranciers.']
+  ];
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  var sm=function(x){x=clamp(x,0,1);return x*x*(3-2*x)};
+  var ph=function(a,b,t){return sm((t-a)/(b-a))};
+  /* shared chrome: phase list, tip, links */
+  function chrome(root){
+    var lis=root.querySelectorAll('.zph li'), dock=root.querySelector('.zdock'), tip=root.querySelector('.ztip'), DEF=tip.innerHTML, cur=-1;
+    return {
+      phase:function(i){if(i===cur)return;cur=i;lis.forEach(function(l,k){l.classList.toggle('on',k===i);l.classList.toggle('dn',k<i)});var d=i>=3;dock.classList.toggle('done',d);root.classList.toggle('done',d)},
+      reset:function(){cur=-1;this.phase(0);dock.classList.remove('done');root.classList.remove('done');tip.innerHTML=DEF},
+      show:function(i){tip.innerHTML='<b style="color:'+P[i][1]+'">'+P[i][0]+'</b><span>'+P[i][3]+'</span>'},
+      hide:function(){tip.innerHTML=DEF},
+      link:function(host,i,onIn,onOut){var a=document.createElement('a');a.href='../../'+P[i][2];a.style.setProperty('--c',P[i][1]);a.textContent=P[i][0];var me=this;
+        a.addEventListener('mouseenter',function(){me.show(i);onIn&&onIn(i)});a.addEventListener('mouseleave',function(){me.hide();onOut&&onOut(i)});host.appendChild(a);return a}
+    };
+  }
+  function fit(cv,ctx,box){var r=box.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);return[r.width,r.height]}
+  function loop(root,cb,fn){ /* run fn(dt,t) while visible; restartable */
+    var on=false,last=0,t=0,id=0;
+    function frame(ts){if(!on)return;var dt=Math.min(.05,(ts-last)/1000||0);last=ts;t+=dt;fn(dt,t);id=requestAnimationFrame(frame)}
+    return {start:function(){if(on)return;on=true;last=performance.now();id=requestAnimationFrame(frame)},stop:function(){on=false;cancelAnimationFrame(id)},reset:function(){t=0},get t(){return t},set t(v){t=v}};
+  }
+
+  /* ================= S: data factory ================= */
+  (function(){
+    var s=document.getElementById('heroS'), box=s.querySelector('.zscene'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d'), lab=box.querySelector('.zlab'), ch=chrome(s);
+    var W,H,U,OX,OY,cubes,cnt,disp,pulse,spawned,acc,belt,done,hot=-1,flash={c:-9,a:-9};
+    var COL=P.map(function(p){return p[1]}), ORD=[4,0,3,2,1,5], MESS=COL.concat(['#9aa3c7','#c9cfe6','#ffffff','#6f7bb0','#ff8fa3','#7bd88f']);
+    var TX=17.4, links=[];
+    function iso(x,y,z){return[OX+(x-y)*.866*U,OY+(x+y)*.5*U-z*U]}
+    function shade(hex,k){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+Math.min(255,Math.round(r*k))+','+Math.min(255,Math.round(g*k))+','+Math.min(255,Math.round(b*k))+')'}
+    function poly(p,f){ctx.beginPath();p.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=f;ctx.fill()}
+    function bx(x,y,z,w,d,h,col,a){ctx.globalAlpha=a==null?1:a;
+      poly([iso(x,y+d,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],shade(col,.84));
+      poly([iso(x+w,y,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x+w,y,z+h)],shade(col,.6));
+      poly([iso(x,y,z+h),iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],shade(col,1.14));ctx.globalAlpha=1}
+    function size(){var d=fit(cv,ctx,box);W=d[0];H=d[1];U=Math.min(W/27,H/23);OX=W/2-9.2*.866*U-W*.02;OY=H/2-2.45*U-H*.07;place()}
+    function place(){links.forEach(function(a,j){var p=iso(TX+.5,-2.9+j*1.3+.5,.3);a.style.transform='translate(-100%,-50%)';a.style.left=((p[0]-70)/W*100)+'%';a.style.top=((p[1]+16+j*15)/H*100)+'%'})}
+    function reset(){cubes=[];cnt=[0,0,0,0,0,0];disp=[0,0,0,0,0,0];pulse=[-9,-9,-9,-9,-9,-9];spawned=0;acc=0;belt=0;done=false;ch.reset();lp.reset()}
+    function spawn(){var y=1.2+(Math.random()-.5)*3.4,z=.3+Math.random()*1.7,sz=.26+Math.random()*.4;cubes.push({x:-2.4,y:y,y0:y,z:z,z0:z,sz:sz,s0:sz,col:MESS[(Math.random()*MESS.length)|0],bad:Math.random()<.22,i:spawned%6,st:0,a:1,ph:Math.random()*6,vt:0,ft:0});spawned++}
+    function step(dt,t){
+      belt+=dt*3.2;
+      var rate=t<7.5?(3+t*.7):.9;acc+=dt*rate;while(acc>=1){acc-=1;spawn()}
+      cubes.forEach(function(c){
+        if(c.st===0){c.x+=3.2*dt;var k=sm((c.x-1.6)/2.2);c.y=c.y0+(1.2-c.y0)*k+Math.sin(t*3+c.ph)*.3*(1-k);c.z=c.z0+(.3-c.z0)*k+Math.abs(Math.sin(t*2+c.ph))*.35*(1-k);c.sz=c.s0+(.44-c.s0)*k;
+          if(c.x>7.6&&!c.k1){c.k1=1;flash.c=t;if(c.bad){c.col='#e5473d';c.st=1}else c.col='#e8ecf8'}
+          if(c.x>12.3&&!c.k2){c.k2=1;flash.a=t;c.col=COL[c.i]}
+          if(c.x>16.1){c.st=2;c.fx=c.x;c.fy=c.y;c.fz=c.z}}
+        else if(c.st===1){c.vt+=dt;c.x+=1.4*dt;c.y+=3.2*dt;c.z=Math.max(-1,.3-c.vt*c.vt*3);c.a=clamp(1-c.vt/1.1,0,1);if(c.vt>1.1)c.dead=1}
+        else{c.ft+=dt/.8;var j=ORD.indexOf(c.i),tx=TX+.5,ty=-2.9+j*1.3+.5,tz=.3+Math.min(cnt[c.i],9)*.5+.25,p=Math.min(1,c.ft);c.x=c.fx+(tx-c.fx)*p;c.y=c.fy+(ty-c.fy)*p;c.z=c.fz+(tz-c.fz)*p+Math.sin(p*Math.PI)*1.8;if(c.ft>=1){cnt[c.i]++;pulse[c.i]=t;c.dead=1}}
+      });
+      cubes=cubes.filter(function(c){return !c.dead});
+      for(var i=0;i<6;i++){var tg=done?9:cnt[i];disp[i]+=(tg-disp[i])*Math.min(1,dt*(done?1.2:5))}
+      ch.phase(t<2.5?0:t<5?1:t<10?2:3);
+      if(t>=10&&!done){done=true}
+    }
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      /* platform + belt */
+      bx(16.4,-3.4,0,4.4,8.6,.3,'#34437f');
+      bx(0,0,0,16.2,2.4,.3,'#2a355f');
+      ctx.strokeStyle='rgba(255,255,255,.13)';ctx.lineWidth=1.5;for(var xx=(belt%1);xx<16.2;xx+=1){var a=iso(xx,0,.3),b=iso(xx,2.4,.3);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+      var items=[];
+      [[3,'VERZAMELEN',flash.c],[7.3,'OPSCHONEN',flash.c],[11.9,'ANALYSEREN',flash.a]].forEach(function(g,gi){var gx=g[0];
+        items.push({k:gx-.9,f:function(){bx(gx,-.9,0,.5,.5,3,'#3a4a8f')}});
+        items.push({k:gx+2.45,f:function(){var fl=Math.max(0,1-(t-g[2])*2),y0=gi===2?'#fcc00a':'#6a7bd0';bx(gx,-.9,3,1.1,4.2,.45,'#3a4a8f');bx(gx+.2,-.5,3.45,.7,3.4,.08,fl>0?'#fcc00a':y0);
+          var p=iso(gx+.55,1.2,4.4);ctx.fillStyle='rgba(255,255,255,'+(.55+fl*.45)+')';ctx.font='500 11px "IBM Plex Mono",monospace';ctx.textAlign='center';ctx.fillText(g[1],p[0],p[1]);
+          if(gi===2){var zz=.4+(Math.sin(t*3)*.5+.5)*2.4,a=iso(gx+.55,-.5,zz),b=iso(gx+.55,2.9,zz);ctx.strokeStyle='rgba(252,192,10,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.fillStyle='rgba(252,192,10,.08)';poly([iso(gx+.55,-.5,0),iso(gx+.55,2.9,0),iso(gx+.55,2.9,3),iso(gx+.55,-.5,3)],'rgba(252,192,10,.07)')}}});
+        items.push({k:gx+3.1,f:function(){bx(gx,2.8,0,.5,.5,3,'#3a4a8f')}})});
+      cubes.forEach(function(c){items.push({k:c.x+c.y,f:function(){bx(c.x-c.sz/2,c.y-c.sz/2,c.z,c.sz,c.sz,c.sz,c.col,c.a);
+        if(c.st===1&&c.a>.3){var p=iso(c.x,c.y,c.z+c.sz+.4);ctx.fillStyle='#ff8d85';ctx.font='700 15px sans-serif';ctx.textAlign='center';ctx.fillText('×',p[0],p[1])}}})});
+      for(var j=0;j<6;j++)(function(j){var pi=ORD[j];items.push({k:TX+(-2.9+j*1.3)+1.5,f:function(){var h=Math.max(.05,disp[pi]*.5),pu=Math.max(0,1-(t-pulse[pi])*3);bx(TX,-2.9+j*1.3,.3,1,1,h,COL[pi]);if(hot===pi||pu>0){ctx.globalAlpha=Math.max(hot===pi?.35:0,pu*.5);bx(TX-.08,-2.98+j*1.3,.3,1.16,1.16,h+.12,'#ffffff');ctx.globalAlpha=1}}})})(j);
+      items.sort(function(a,b){return a.k-b.k}).forEach(function(o){o.f()});
+    }
+    var lp=loop(s,null,function(dt,t){step(dt,t);draw(t);place()});
+    ORD.forEach(function(pi,j){links.push(ch.link(lab,pi,function(){hot=pi},function(){hot=-1}))});
+    addEventListener('resize',size);reset();size();
+    document.getElementById('replayS').addEventListener('click',function(){reset();size();lp.start()});
+    if(still){for(var i=0;i<6;i++){cnt[i]=disp[i]=9}done=true;ch.phase(3);draw(99);place();return}
+    vis(s,function(v){if(v)lp.start();else lp.stop()});
+    draw(0);
+  })();
+
+  /* ================= T: point cloud to crystals ================= */
+  (function(){
+    var s=document.getElementById('heroT'), box=s.querySelector('.zscene'), cv=box.querySelector('canvas'), ctx=cv.getContext('2d'), lab=box.querySelector('.zlab'), ch=chrome(s);
+    var W,H,R,N=1400,pts=[],C=[],ang=.3,tilt=.36,drag=false,lx=0,ly=0,hot=-1,done=false,links=[];
+    var rgb=P.map(function(p){var n=parseInt(p[1].slice(1),16);return[n>>16,n>>8&255,n&255]});
+    function g(){return (Math.random()+Math.random()+Math.random()-1.5)/1.5}
+    function octa(){var a=-Math.log(Math.random()),b=-Math.log(Math.random()),c=-Math.log(Math.random()),q=a+b+c;a/=q;b/=q;c/=q;return[(Math.random()<.5?-1:1)*a,(Math.random()<.5?-1:1)*b,(Math.random()<.5?-1:1)*c]}
+    for(var k=0;k<6;k++){var a=k/6*Math.PI*2+.4;C.push([Math.cos(a)*.78,(k%2?.2:-.2),Math.sin(a)*.78])}
+    for(var i=0;i<N;i++){var r=Math.cbrt(Math.random())*1.25,th=Math.acos(2*Math.random()-1),pp=Math.random()*6.2832,k2=i%6,o=octa();
+      pts.push({c:[r*Math.sin(th)*Math.cos(pp),r*Math.cos(th),r*Math.sin(th)*Math.sin(pp)],k:k2,bad:Math.random()<.27,cl:[C[k2][0]+g()*.15,C[k2][1]+g()*.15,C[k2][2]+g()*.15],cr:[o[0]*.22,o[1]*.22,o[2]*.22],sz:.8+Math.random()*1.2})}
+    function rotY(v,a){var c=Math.cos(a),s2=Math.sin(a);return[v[0]*c+v[2]*s2,v[1],-v[0]*s2+v[2]*c]}
+    function proj(v){var c=Math.cos(ang),s2=Math.sin(ang),x=v[0]*c+v[2]*s2,z=-v[0]*s2+v[2]*c,y=v[1],ct=Math.cos(tilt),st=Math.sin(tilt),y2=y*ct-z*st,z2=y*st+z*ct,f=1/(1-z2*.25);return[W/2+x*R*f,H/2-y2*R*f,z2,f]}
+    function size(){var d=fit(cv,ctx,box);W=d[0];H=d[1];R=Math.min(W,H)*.34}
+    var T=0;
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      var eC=ph(2.5,5,t),eK=ph(5,8.5,t),eX=ph(8.5,11,t);
+      ch.phase(t<2.5?0:t<5?1:t<10?2:3);
+      if(t>=11&&!done){done=true}
+      var yaw=t*.12;
+      if(t>2.5&&t<8.5){var sy=-1.3+((t-2.5)%2.4)/2.4*2.6,pr=[];ctx.strokeStyle='rgba(252,192,10,.55)';ctx.lineWidth=1.4;ctx.beginPath();for(var q=0;q<=48;q++){var aa=q/48*6.2832,rr=Math.sqrt(Math.max(0,1.45*1.45-sy*sy*.6)),p=proj([Math.cos(aa)*rr,sy,Math.sin(aa)*rr]);q?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke()}
+      var cp=C.map(function(c){return c}), cc=[];
+      for(var i=0;i<N;i++){var p=pts[i],v;
+        var base=[p.c[0]*(1-.22*eC),p.c[1]*(1-.22*eC),p.c[2]*(1-.22*eC)];
+        var al=1,col;
+        if(p.bad){v=[p.c[0]*(1+eC*2.1),p.c[1]*(1+eC*2.1),p.c[2]*(1+eC*2.1)];al=1-eC;col=[255,Math.round(255-eC*150),Math.round(255-eC*170)]}
+        else{var sw=(1-eK)*1.2*eK;v=[base[0]+(p.cl[0]-base[0])*eK,base[1]+(p.cl[1]-base[1])*eK,base[2]+(p.cl[2]-base[2])*eK];
+          v=rotY(v,sw);
+          if(eX>0){var off=rotY([p.cr[0],p.cr[1],p.cr[2]],t*.7+p.k),tgt=[C[p.k][0]+off[0],C[p.k][1]+off[1],C[p.k][2]+off[2]];v=[v[0]+(tgt[0]-v[0])*eX,v[1]+(tgt[1]-v[1])*eX,v[2]+(tgt[2]-v[2])*eX]}
+          var cl=rgb[p.k];col=[Math.round(190+(cl[0]-190)*eK),Math.round(200+(cl[1]-200)*eK),Math.round(225+(cl[2]-225)*eK)]}
+        v=rotY(v,yaw*(1-.0));
+        if(al<=.02)continue;
+        var q2=proj(v),d=(q2[2]+1.4)/2.8,s3=p.sz*q2[3]*(1+eX*.3);ctx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+(al*(.25+.75*clamp(d,0,1))).toFixed(2)+')';ctx.fillRect(q2[0]-s3/2,q2[1]-s3/2,s3,s3)}
+      for(var k=0;k<6;k++){var cen=rotY(C[k],yaw),pc=proj(cen);
+        if(eX>0){var V=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(function(u){var o=rotY([u[0]*.22,u[1]*.22,u[2]*.22],t*.7+k);return proj(rotY([C[k][0]+o[0],C[k][1]+o[1],C[k][2]+o[2]],yaw))});
+          ctx.strokeStyle='rgba('+rgb[k][0]+','+rgb[k][1]+','+rgb[k][2]+','+(.85*eX)+')';ctx.lineWidth=hot===k?2.6:1.4;ctx.beginPath();[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]].forEach(function(e){ctx.moveTo(V[e[0]][0],V[e[0]][1]);ctx.lineTo(V[e[1]][0],V[e[1]][1])});ctx.stroke();
+          if(hot===k){ctx.fillStyle='rgba('+rgb[k][0]+','+rgb[k][1]+','+rgb[k][2]+',.28)';ctx.beginPath();ctx.arc(pc[0],pc[1],R*.2,0,6.2832);ctx.fill()}}
+        links[k].style.left=(pc[0]/W*100)+'%';links[k].style.top=((pc[1]-R*.28)/H*100)+'%'}
+    }
+    var lp=loop(s,null,function(dt,t){draw(t)});
+    P.forEach(function(p,k){links.push(ch.link(lab,k,function(){hot=k},function(){hot=-1}))});
+    box.addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;drag=true;lx=e.clientX;ly=e.clientY;box.setPointerCapture(e.pointerId)});
+    box.addEventListener('pointermove',function(e){if(!drag)return;ang+=(e.clientX-lx)*.006;tilt=clamp(tilt+(e.clientY-ly)*.004,-.5,.9);lx=e.clientX;ly=e.clientY});
+    box.addEventListener('pointerup',function(){drag=false});
+    addEventListener('resize',function(){size();if(still)draw(99)});size();
+    document.getElementById('replayT').addEventListener('click',function(){done=false;ch.reset();size();lp.reset();lp.start()});
+    if(still){ch.phase(3);draw(99);return}
+    vis(s,function(v){if(v)lp.start();else lp.stop()});
+    draw(0);
+  })();
+
+  /* ================= U: spaghetti to process map ================= */
+  (function(){
+    var s=document.getElementById('heroU'), plane=s.querySelector('.zu__plane'), cv=plane.querySelector('canvas'), ctx=cv.getContext('2d'), lab=plane.querySelector('.zlab'), ch=chrome(s);
+    var W,H,done=false,links=[],hot=-1;
+    var CH=[4,0,3,2,1,5], CL=[[.12,.62],[.3,.34],[.48,.64],[.66,.34],[.82,.62],[.92,.38]];
+    var nodes=[],edges=[],dots=[];
+    for(var i=0;i<12;i++){var chIdx=i<6?CH.indexOf(i):-1;nodes.push({m:[.1+Math.random()*.8,.1+Math.random()*.8],c:i<6?CL[chIdx]:[.5,.5],pi:i,p:i<6})}
+    for(var e=0;e<120;e++){var a=(Math.random()*12)|0,b=(Math.random()*12)|0;if(a===b){e--;continue}edges.push({a:a,b:b,w:Math.random(),o:[(Math.random()-.5)*.5,(Math.random()-.5)*.5],loop:Math.random()<.12})}
+    for(var d=0;d<110;d++)dots.push({e:(Math.random()*edges.length)|0,u:Math.random(),v:.12+Math.random()*.25,c:(Math.random()*6)|0,s:(Math.random()*5)|0,cu:Math.random(),cs:(Math.random()*5)|0})
+    function pos(n,eM){return[n.m[0]+(n.c[0]-n.m[0])*eM,n.m[1]+(n.c[1]-n.m[1])*eM]}
+    function size(){var r=cv.getBoundingClientRect();W=cv.offsetWidth||r.width;H=cv.offsetHeight||r.height;var dd=Math.min(2,devicePixelRatio||1);cv.width=W*dd;cv.height=H*dd;ctx.setTransform(dd,0,0,dd,0,0)}
+    function qpt(A,B,O,u){var mx=(A[0]+B[0])/2+O[0]*.5,my=(A[1]+B[1])/2+O[1]*.5,iu=1-u;return[iu*iu*A[0]+2*iu*u*mx+u*u*B[0],iu*iu*A[1]+2*iu*u*my+u*u*B[1]]}
+    function draw(t,dt){
+      ctx.clearRect(0,0,W,H);
+      var eN=ph(0,2,t),eE=ph(2.5,5,t),eP=ph(5,8,t),eM=ph(6.5,9,t),eF=ph(8.5,10.5,t);
+      ch.phase(t<2.5?0:t<5?1:t<10?2:3);if(t>=10.5)done=true;
+      var X=function(p){return p[0]*W},Y=function(p){return p[1]*H};
+      var NP=nodes.map(function(n){return pos(n,eM)});
+      /* grid */
+      ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;for(var g=1;g<10;g++){ctx.beginPath();ctx.moveTo(g*W/10,0);ctx.lineTo(g*W/10,H);ctx.moveTo(0,g*H/10);ctx.lineTo(W,g*H/10);ctx.stroke()}
+      /* tangled edges */
+      edges.forEach(function(e){var keep=e.w>eP*1.05,al=eE*(keep?1:clamp(1-(eP-e.w*.95)*8,0,1));
+        var an=nodes[e.a],bn=nodes[e.b];if(!an.p&&eP>.9&&0)return;
+        if(al<=.01)return;var A=NP[e.a],B=NP[e.b],flashOn=e.loop&&t>5&&t<8.2;
+        ctx.strokeStyle=flashOn?'rgba(243,120,55,'+(al*.95)+')':'rgba(180,195,255,'+(al*.22)+')';ctx.lineWidth=flashOn?2:1;
+        ctx.beginPath();ctx.moveTo(X(A),Y(A));var mx=(A[0]+B[0])/2+e.o[0]*.5*(1-eM),my=(A[1]+B[1])/2+e.o[1]*.5*(1-eM);ctx.quadraticCurveTo(mx*W,my*H,X(B),Y(B));ctx.stroke()});
+      /* clean chain */
+      if(eF>0){ctx.lineWidth=2.4;for(var j=0;j<5;j++){var A2=NP[CH[j]],B2=NP[CH[j+1]];ctx.strokeStyle='rgba(252,192,10,'+(.8*eF)+')';ctx.beginPath();ctx.moveTo(X(A2),Y(A2));ctx.lineTo(X(A2)+(X(B2)-X(A2))*eF,Y(A2)+(Y(B2)-Y(A2))*eF);ctx.stroke()}}
+      /* case dots */
+      dots.forEach(function(d){d.u+=dt*d.v;if(d.u>1){d.u=0;d.e=(Math.random()*edges.length)|0}
+        var col=P[d.c][1];
+        if(eF<1&&eE>0){var e=edges[d.e],aliveE=e.w>eP*1.05,A=NP[e.a],B=NP[e.b];if(aliveE||eP<.2){var p=qpt(A,B,[e.o[0]*(1-eM),e.o[1]*(1-eM)],d.u);ctx.fillStyle=col;ctx.globalAlpha=(1-eF)*eE;ctx.beginPath();ctx.arc(X(p),Y(p),2.6,0,6.2832);ctx.fill();ctx.globalAlpha=1}}
+        if(eF>0){d.cu+=dt*.12;if(d.cu>=1){d.cu=0;d.cs=(d.cs+1)%5}var A3=NP[CH[d.cs]],B3=NP[CH[d.cs+1]],px=A3[0]+(B3[0]-A3[0])*d.cu,py=A3[1]+(B3[1]-A3[1])*d.cu;ctx.fillStyle=col;ctx.globalAlpha=eF;ctx.beginPath();ctx.arc(px*W,py*H,3,0,6.2832);ctx.fill();ctx.globalAlpha=1}});
+      /* nodes */
+      nodes.forEach(function(n,i){var p=NP[i],al=n.p?eN:eN*(1-eM);if(al<=.01)return;var col=n.p?P[n.pi][1]:'#9aa3c7',r=n.p?10+eF*9+(hot===n.pi?4:0):6;
+        ctx.globalAlpha=al;ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(p),Y(p),r,0,6.2832);ctx.fill();
+        if(n.p&&eF>0){ctx.strokeStyle='rgba(255,255,255,'+(.6*eF)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(p),Y(p),r+5,0,6.2832);ctx.stroke()}
+        ctx.globalAlpha=1;
+        if(n.pi===3&&eF>0){var pu=(t*1.2)%1;ctx.strokeStyle='rgba(252,192,10,'+(1-pu)*.9+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(X(p),Y(p),14+pu*34,0,6.2832);ctx.stroke()}
+        if(n.p){var li=links[n.pi];li.style.left=(p[0]*100)+'%';li.style.top=(p[1]*100-1)+'%'}});
+    }
+    var lp=loop(s,null,function(dt,t){draw(t,dt)});
+    P.forEach(function(p,k){links.push(ch.link(lab,k,function(){hot=k},function(){hot=-1}))});
+    addEventListener('resize',function(){size();if(still)draw(99,0)});size();
+    document.getElementById('replayU').addEventListener('click',function(){done=false;ch.reset();size();lp.reset();lp.start()});
+    if(still){ch.phase(3);draw(99,0);return}
+    vis(s,function(v){if(v)lp.start();else lp.stop()});
+    draw(0,0);
+  })();
+
+  /* ================= V: cube that solves itself ================= */
+  (function(){
+    var s=document.getElementById('heroV'), cube=s.querySelector('.zv__cube'), scene=s.querySelector('.zscene'), ch=chrome(s);
+    var S=92, cs=[], moves=[], FACES=[{n:'z',s:1,t:'translateZ(calc(var(--S) / 2))',i:4},{n:'z',s:-1,t:'rotateY(180deg) translateZ(calc(var(--S) / 2))',i:5},{n:'x',s:1,t:'rotateY(90deg) translateZ(calc(var(--S) / 2))',i:2},{n:'x',s:-1,t:'rotateY(-90deg) translateZ(calc(var(--S) / 2))',i:3},{n:'y',s:-1,t:'rotateX(90deg) translateZ(calc(var(--S) / 2))',i:0},{n:'y',s:1,t:'rotateX(-90deg) translateZ(calc(var(--S) / 2))',i:1}];
+    /* product per face index 0..5: top, bottom, right, left, front, back */
+    var FP=[2,0,1,3,4,5];
+    var DIG=['0','1','A7','F3','#','%','01','9C','E0','+'];
+    function Ra(a,d){var c=0,sn=d;return a===0?[[1,0,0],[0,c,-sn],[0,sn,c]]:a===1?[[c,0,sn],[0,1,0],[-sn,0,c]]:[[c,-sn,0],[sn,c,0],[0,0,1]]}
+    function mv(M,v){return[M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2],M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2],M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2]]}
+    function mm(A,B){var R=[[0,0,0],[0,0,0],[0,0,0]];for(var i=0;i<3;i++)for(var j=0;j<3;j++)R[i][j]=A[i][0]*B[0][j]+A[i][1]*B[1][j]+A[i][2]*B[2][j];return R}
+    function rnd3(M){return M.map(function(r){return r.map(function(v){return Math.round(v)})})}
+    function Rg(a,th){var c=Math.cos(th),sn=Math.sin(th);return a===0?[[1,0,0],[0,c,-sn],[0,sn,c]]:a===1?[[c,0,sn],[0,1,0],[-sn,0,c]]:[[c,-sn,0],[sn,c,0],[0,0,1]]}
+    function build(){
+      cube.innerHTML='';cs=[];
+      for(var x=-1;x<=1;x++)for(var y=-1;y<=1;y++)for(var z=-1;z<=1;z++){
+        var el=document.createElement('div');el.className='zv__c';
+        FACES.forEach(function(f){var p=(f.n==='x'?x:f.n==='y'?y:z),d=document.createElement('div');d.className='f';d.style.transform=f.t;
+          if(p===f.s){d.dataset.k=f.i;d.dataset.t=DIG[(Math.random()*DIG.length)|0];d.style.setProperty('--c',P[FP[f.i]][1])}el.appendChild(d)});
+        cube.appendChild(el);
+        cs.push({el:el,p:[x,y,z],R:[[1,0,0],[0,1,0],[0,0,1]],off:[(Math.random()-.5)*620,(Math.random()-.5)*520,(Math.random()-.5)*520],ra:[Math.random()-.5,Math.random()-.5,Math.random()-.5],ran:(Math.random()-.5)*7})}
+      /* links on the six faces */
+      FACES.forEach(function(f){var a=document.createElement('a');a.className='zv__a';a.href='../../'+P[FP[f.i]][2];a.style.setProperty('--c',P[FP[f.i]][1]);a.setAttribute('aria-label',P[FP[f.i]][0]);a.innerHTML='<span>'+P[FP[f.i]][0]+'</span>';
+        a.style.transform=f.t.replace('calc(var(--S) / 2)','calc(var(--S) * 1.5 + 2px)');
+        a.addEventListener('mouseenter',function(){ch.show(FP[f.i])});a.addEventListener('mouseleave',ch.hide.bind(ch));cube.appendChild(a)});
+    }
+    function applyDiscrete(m){var Rm=Ra(m.a,m.d);cs.forEach(function(c){if(c.p[m.a]===m.l){c.p=rnd3(mm(Rm,[[c.p[0]],[c.p[1]],[c.p[2]]])).map(function(r){return r[0]});c.R=rnd3(mm(Rm,c.R))}})}
+    function setT(c,th,a,l,g,t){
+      var M=c.R,tp=[c.p[0]*S,c.p[1]*S,c.p[2]*S];
+      if(a>=0&&c.p[a]===l){var Rr=Rg(a,th);M=mm(Rr,M);tp=mv(Rr,tp)}
+      var sp=1+(1-g)*0;
+      var m='matrix3d('+[M[0][0],M[1][0],M[2][0],0,M[0][1],M[1][1],M[2][1],0,M[0][2],M[1][2],M[2][2],0,tp[0],tp[1],tp[2],1].map(function(v){return +v.toFixed(4)}).join(',')+')';
+      var sc=(1-g);
+      c.el.style.transform='translate3d('+(c.off[0]*sc).toFixed(1)+'px,'+(c.off[1]*sc).toFixed(1)+'px,'+(c.off[2]*sc).toFixed(1)+'px) rotate3d('+c.ra[0].toFixed(3)+','+c.ra[1].toFixed(3)+','+c.ra[2].toFixed(3)+','+(c.ran*sc).toFixed(3)+'rad) '+m;
+    }
+    var T=0,solveMoves,mi,mt,state,rx=-26,ry=-32,trx=-26,try_=-32,spin=0;
+    var MOVE_T=.3, SOLVE_AT=3.6;
+    function scramble(){moves=[];var lastA=-1,lastL=9;for(var i=0;i<20;i++){var a,l;do{a=(Math.random()*3)|0;l=((Math.random()*3)|0)-1}while(a===lastA&&l===lastL);lastA=a;lastL=l;var m={a:a,l:l,d:Math.random()<.5?1:-1};moves.push(m);applyDiscrete(m)}
+      solveMoves=moves.slice().reverse().map(function(m){return{a:m.a,l:m.l,d:-m.d}})}
+    function fitSize(){var r=scene.getBoundingClientRect();S=Math.round(clamp(Math.min(r.width,r.height)/4.7,50,110));cube.style.setProperty('--S',S+'px')}
+    function reset(){build();fitSize();scramble();mi=0;mt=0;T=0;state=0;spin=0;ch.reset();cube.querySelectorAll('.f[data-k]').forEach(function(f){f.classList.remove('col')});cs.forEach(function(c){setT(c,0,-1,0,0)})}
+    function frame(dt,t){
+      T=t;var g=ph(0,2.2,t);
+      if(t<2.2)ch.phase(0);
+      else if(t<SOLVE_AT){ch.phase(1);if(!state){state=1;cube.querySelectorAll('.f[data-k]').forEach(function(f){f.classList.add('col')})}}
+      var th=0,a=-1,l=0;
+      if(t>=SOLVE_AT&&mi<solveMoves.length){ch.phase(2);var m=solveMoves[mi];mt+=dt;var p=sm(mt/MOVE_T);a=m.a;l=m.l;th=m.d*p*Math.PI/2;
+        if(mt>=MOVE_T){applyDiscrete(m);mi++;mt=0;a=-1;th=0}}
+      if(mi>=solveMoves.length&&t>=SOLVE_AT){if(state<2){state=2}ch.phase(3);spin+=dt}
+      cs.forEach(function(c){setT(c,th,a,l,g,t)});
+      try_+= (state===2?dt*9:dt*14);
+      rx+=(trx-rx)*.06;
+      cube.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+try_.toFixed(2)+'deg)';
+    }
+    var lp=loop(s,null,frame);
+    scene.addEventListener('pointermove',function(e){var r=scene.getBoundingClientRect();trx=-26+((e.clientY-r.top)/r.height-.5)*-30;try_+=((e.clientX-r.left)/r.width-.5)*.6});
+    addEventListener('resize',function(){fitSize()});
+    reset();
+    document.getElementById('replayV').addEventListener('click',function(){lp.stop();reset();lp.reset();lp.start()});
+    if(still){mi=solveMoves.length;moves.forEach(function(){});solveMoves.forEach(function(m){applyDiscrete(m)});cube.querySelectorAll('.f[data-k]').forEach(function(f){f.classList.add('col')});cs.forEach(function(c){setT(c,0,-1,0,1)});ch.phase(3);cube.style.transform='rotateX(-26deg) rotateY(-32deg)';return}
+    vis(s,function(v){if(v)lp.start();else lp.stop()});
   })();
 })();
 </script>
