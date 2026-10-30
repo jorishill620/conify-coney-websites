@@ -153,6 +153,10 @@ strong,b{font-weight:600}
 .p-evidant{--p:var(--p-evidant)}
 .p-3rdrisk{--p:var(--p-3rdrisk)}
 .p-policy{--p:var(--p-policy)}
+/* ACL AI Studio: Diligent's own red-to-purple, as on diligent.com. --p stays the red for icons and dots; the gradient colours the product name and .grad-text. */
+.p-aistudio{--p:var(--p-diligent);--p-end:#9a4df0}
+.p-aistudio .phero__product,.p-aistudio .grad-text{background:linear-gradient(100deg,var(--p) 5%,var(--p-end) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-aistudio .theme-light .grad-text,.p-aistudio .theme-grey .grad-text{background:linear-gradient(100deg,#d23a31 5%,#8238d8 95%);-webkit-background-clip:text;background-clip:text}
 
 /* 04 TYPOGRAPHY --------------------------------------------- */
 .t-hero{font-size:var(--fs-hero);line-height:1.04;letter-spacing:-.025em}
