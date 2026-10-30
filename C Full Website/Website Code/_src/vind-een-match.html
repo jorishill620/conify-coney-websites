@@ -1,6 +1,6 @@
 <!--meta
 title: Vind een match voor mij · Conify
-desc:  Zes vragen, één minuut: ontdek welke software bij jouw vraagstuk past. KNIME, Diligent One Platform, ACL Analytics, Process Science, Evidant of 3rdRisk.
+desc:  Zes vragen, één minuut: ontdek welke software bij jouw vraagstuk past. KNIME, Diligent One Platform, ACL Analytics, Policy Manager, Process Science, Evidant of 3rdRisk.
 slug:  vind-een-match
 nav:
 body:  page page-match
@@ -26,6 +26,7 @@ crumbs: Vind een match
             <li style="--c:var(--p-knime)"><svg class="glyph" aria-hidden="true"><use href="#g-knime"/></svg>KNIME</li>
             <li style="--c:var(--p-diligent)"><svg class="glyph" aria-hidden="true"><use href="#g-diligent"/></svg>Diligent One Platform</li>
             <li style="--c:var(--p-acl)"><svg class="glyph" aria-hidden="true"><use href="#g-acl"/></svg>ACL Analytics</li>
+            <li style="--c:var(--p-policy)"><svg class="glyph" aria-hidden="true"><use href="#g-policy"/></svg>Policy Manager</li>
             <li style="--c:var(--p-process)"><svg class="glyph" aria-hidden="true"><use href="#g-process"/></svg>Process Science</li>
             <li style="--c:var(--p-evidant)"><svg class="glyph" aria-hidden="true"><use href="#g-evidant"/></svg>Evidant</li>
             <li style="--c:var(--p-3rdrisk)"><svg class="glyph" aria-hidden="true"><use href="#g-3rdrisk"/></svg>3rdRisk</li>
@@ -42,6 +43,7 @@ crumbs: Vind een match
           <a data-key="knime" href="knime.html">KNIME</a>
           <a data-key="diligent" href="diligent.html">Diligent One Platform</a>
           <a data-key="acl" href="acl-analytics.html">ACL Analytics</a>
+          <a data-key="policy" href="policy-manager.html">Policy Manager</a>
           <a data-key="process" href="process-science.html">Process Science</a>
           <a data-key="evidant" href="evidant.html">Evidant</a>
           <a data-key="3rdrisk" href="3rdrisk.html">3rdRisk</a>
@@ -49,7 +51,6 @@ crumbs: Vind een match
           <a data-key="ce" href="diligent.html#oplossingen">Compliance &amp; Ethics</a>
           <a data-key="rsm" href="diligent.html#oplossingen">Risk &amp; Security Management</a>
           <a data-key="training" href="training.html">Training</a>
-          <a data-key="implementatie" href="implementatie.html">Implementatie</a>
           <a data-key="contact" href="contact.html">Contact</a>
         </nav>
 
@@ -64,13 +65,14 @@ crumbs: Vind een match
        Each answer gives points to one or more products (score). The product with
        the most points is the match; the answer texts under "why" explain it.
        "module" points a Diligent result to the most relevant Diligent One Platform module.
-       Products: knime, diligent, acl, process, evidant, 3rdrisk. -->
+       Products: knime, diligent, acl, policy, process, evidant, 3rdrisk. -->
   <script type="application/json" id="match-data">
 {
   "products": {
     "acl":      { "name": "ACL Analytics",   "color": "var(--p-acl)",      "icon": "g-acl",      "line": "Niet een steekproef. De hele populatie.",               "training": "ACL Analytics Basics en Advanced", "anchor": "training-acl" },
     "diligent": { "name": "Diligent One Platform",    "color": "var(--p-diligent)", "icon": "g-diligent", "line": "Grip op governance, risk en compliance. In één platform.", "training": "Trainingen in audit, risk en compliance management", "anchor": "training-diligent" },
     "knime":    { "name": "KNIME",           "color": "var(--p-knime)",    "icon": "g-knime",    "line": "Workflows die het maximale uit je data halen.",           "training": "KNIME-training, van introductie tot gevorderd", "anchor": "training-knime" },
+    "policy":   { "name": "Policy Manager", "color": "var(--p-policy)",   "icon": "g-policy",   "line": "Beleid dat aantoonbaar landt.",                          "training": "Trainingen in Diligent One Platform", "anchor": "training-diligent" },
     "process":  { "name": "Process Science", "color": "var(--p-process)",  "icon": "g-process",  "line": "Zie hoe je processen écht verlopen.",                     "training": "Training op maat voor je analisten", "anchor": "training-maatwerk" },
     "evidant":  { "name": "Evidant",         "color": "var(--p-evidant)",  "icon": "g-evidant",  "line": "Betrouwbare data onder elke analyse.",                     "training": "Training op maat voor je datateam", "anchor": "training-maatwerk" },
     "3rdrisk":  { "name": "3rdRisk",         "color": "var(--p-3rdrisk)",  "icon": "g-3rdrisk",  "line": "Grip op elke derde partij.",                              "training": "Training op maat voor inkoop, risk en compliance", "anchor": "training-maatwerk" }
@@ -81,22 +83,26 @@ crumbs: Vind een match
     "acl+diligent":     "Analyses uit ACL Analytics landen direct in Diligent One Platform, bij je audits en controls.",
     "3rdrisk+diligent": "3rdRisk hoort bij Diligent: leveranciersrisico's en je GRC-platform versterken elkaar.",
     "acl+knime":        "KNIME bereidt data voor en automatiseert, ACL Analytics toetst de hele populatie.",
+    "diligent+policy":  "Policy Manager is onderdeel van Diligent One Platform: je beleid staat naast je risico's, controls en compliance-eisen.",
+    "acl+policy":       "ACL Analytics toetst of de praktijk klopt, Policy Manager legt vast welk beleid daarvoor geldt.",
+    "3rdrisk+policy":   "Policy Manager legt het beleid vast, 3rdRisk toont of je leveranciers het naleven.",
     "knime+process":    "KNIME koppelt en schoont data op, Process Science maakt er procesinzicht van.",
     "evidant+knime":    "Evidant zet ERP-data om naar eventdata, KNIME automatiseert de rest van je analyses.",
     "diligent+process": "Procesinzichten uit Process Science onderbouwen je risico's en controls in Diligent One Platform."
   },
   "questions": [
     { "id": "rol", "q": "Waar werk je?", "type": "one", "options": [
-      { "id": "audit",   "label": "Internal audit",        "icon": "g-audit",    "why": "Je werkt in internal audit.",          "score": { "acl": 2, "diligent": 2 }, "module": "acm" },
+      { "id": "audit",   "label": "Internal audit",        "icon": "g-audit",    "why": "Je werkt in internal audit.",          "score": { "acl": 2, "diligent": 2, "policy": 1 }, "module": "acm" },
       { "id": "finance", "label": "Finance & control",     "icon": "g-chart",    "why": "Je werkt in finance & control.",       "score": { "acl": 2, "process": 2, "knime": 1 } },
-      { "id": "risk",    "label": "Risk & compliance",     "icon": "g-scale",    "why": "Je werkt in risk & compliance.",       "score": { "diligent": 3, "3rdrisk": 1 }, "module": "ce" },
-      { "id": "it",      "label": "IT & security",         "icon": "g-lock",     "why": "Je werkt in IT & security.",           "score": { "diligent": 2, "3rdrisk": 1 }, "module": "rsm" },
+      { "id": "risk",    "label": "Risk & compliance",     "icon": "g-scale",    "why": "Je werkt in risk & compliance.",       "score": { "diligent": 3, "policy": 2, "3rdrisk": 1 }, "module": "ce" },
+      { "id": "it",      "label": "IT & security",         "icon": "g-lock",     "why": "Je werkt in IT & security.",           "score": { "diligent": 2, "policy": 1, "3rdrisk": 1 }, "module": "rsm" },
       { "id": "inkoop",  "label": "Inkoop & leveranciers", "icon": "g-cart",     "why": "Je werkt met inkoop en leveranciers.", "score": { "3rdrisk": 3, "process": 1 } },
       { "id": "data",    "label": "Data & BI",             "icon": "g-database", "why": "Je werkt met data en BI.",             "score": { "knime": 3, "evidant": 1, "process": 1 } }
     ]},
     { "id": "doel", "q": "Wat wil je vooral oplossen?", "hint": "Kies er maximaal twee.", "type": "many", "max": 2, "options": [
       { "id": "populatie",    "label": "Hele populaties testen in plaats van steekproeven", "icon": "g-search",   "why": "Je wilt de hele populatie testen in plaats van steekproeven.",    "score": { "acl": 4, "knime": 1 } },
       { "id": "grc",          "label": "Risico's, controls en compliance op één plek",      "icon": "g-layers",   "why": "Je wilt risico's, controls en compliance op één plek beheren.",   "score": { "diligent": 4 } },
+      { "id": "beleid",       "label": "Beleid opstellen, laten goedkeuren en laten bevestigen", "icon": "g-policy", "why": "Je wilt beleid beheerst opstellen, laten goedkeuren en laten bevestigen.", "score": { "policy": 4, "diligent": 1 } },
       { "id": "processen",    "label": "Processen en knelpunten zichtbaar maken",           "icon": "g-branch",   "why": "Je wilt zien hoe processen echt verlopen en waar het vastloopt.", "score": { "process": 4, "evidant": 1 } },
       { "id": "automatiseren","label": "Data koppelen, opschonen en automatiseren",         "icon": "g-refresh",  "why": "Je wilt data koppelen, opschonen en analyses automatiseren.",     "score": { "knime": 4, "acl": 1 } },
       { "id": "erpdata",      "label": "Betrouwbare data uit SAP of een ander ERP",         "icon": "g-database", "why": "Je hebt betrouwbare, analyseklare data uit je ERP nodig.",         "score": { "evidant": 4, "process": 1 } },
@@ -104,11 +110,11 @@ crumbs: Vind een match
     ]},
     { "id": "regels", "q": "Speelt er regelgeving mee?", "hint": "Kies wat van toepassing is.", "type": "many", "chips": true, "options": [
       { "id": "dora", "label": "DORA",                     "why": "DORA vraagt grip op je ICT-leveranciers.",                        "score": { "3rdrisk": 3, "diligent": 1 }, "module": "rsm" },
-      { "id": "nis2", "label": "NIS2",                     "why": "NIS2 vraagt aantoonbare beveiliging, ook in je keten.",            "score": { "3rdrisk": 2, "diligent": 2 }, "module": "rsm" },
+      { "id": "nis2", "label": "NIS2",                     "why": "NIS2 vraagt aantoonbare beveiliging, ook in je keten.",            "score": { "3rdrisk": 2, "diligent": 2, "policy": 1 }, "module": "rsm" },
       { "id": "csrd", "label": "CSRD / CSDDD",             "why": "CSRD en CSDDD vragen verantwoording over duurzaamheid en je keten.", "score": { "3rdrisk": 2, "diligent": 1 }, "module": "ce" },
-      { "id": "iso",  "label": "ISO 27001",                "why": "ISO 27001 vraagt een aantoonbaar beheerd ISMS.",                   "score": { "diligent": 2 }, "module": "rsm" },
-      { "id": "avg",  "label": "AVG",                      "why": "De AVG vraagt aantoonbare privacycompliance.",                     "score": { "diligent": 2 }, "module": "ce" },
-      { "id": "ib",   "label": "Interne beheersing / SOx", "why": "Je moet aantonen dat je interne beheersing werkt.",                "score": { "acl": 2, "diligent": 1 }, "module": "acm" },
+      { "id": "iso",  "label": "ISO 27001",                "why": "ISO 27001 vraagt een aantoonbaar beheerd ISMS.",                   "score": { "diligent": 2, "policy": 2 }, "module": "rsm" },
+      { "id": "avg",  "label": "AVG",                      "why": "De AVG vraagt aantoonbare privacycompliance.",                     "score": { "diligent": 2, "policy": 2 }, "module": "ce" },
+      { "id": "ib",   "label": "Interne beheersing / SOx", "why": "Je moet aantonen dat je interne beheersing werkt.",                "score": { "acl": 2, "diligent": 1, "policy": 1 }, "module": "acm" },
       { "id": "geen", "label": "Nee, of weet ik niet",     "exclusive": true }
     ]},
     { "id": "data", "q": "Waar staat je data vooral?", "type": "one", "options": [
@@ -118,15 +124,15 @@ crumbs: Vind een match
       { "id": "mix",   "label": "Veel verschillende systemen",  "icon": "g-grid",   "why": "Je data staat verspreid over veel systemen.",   "score": { "knime": 3, "evidant": 1 } }
     ]},
     { "id": "wie", "q": "Wie gaat ermee werken?", "type": "one", "options": [
-      { "id": "auditors",  "label": "Auditors of het compliance-team",  "icon": "g-users",     "why": "Auditors en compliance-specialisten gaan ermee werken.", "score": { "acl": 2, "diligent": 2 } },
+      { "id": "auditors",  "label": "Auditors of het compliance-team",  "icon": "g-users",     "why": "Auditors en compliance-specialisten gaan ermee werken.", "score": { "acl": 2, "diligent": 2, "policy": 1 } },
       { "id": "analisten", "label": "Analisten die zelf willen bouwen", "icon": "g-code",      "why": "Analisten willen zelf analyses bouwen.",                 "score": { "knime": 3, "acl": 1 } },
-      { "id": "business",  "label": "Business users, zonder code",      "icon": "g-briefcase", "why": "Business users moeten er zonder code mee werken.",       "score": { "process": 2, "diligent": 1, "3rdrisk": 1 } },
+      { "id": "business",  "label": "Business users, zonder code",      "icon": "g-briefcase", "why": "Business users moeten er zonder code mee werken.",       "score": { "process": 2, "diligent": 1, "3rdrisk": 1, "policy": 1 } },
       { "id": "itdata",    "label": "Het IT- of datateam",              "icon": "g-server",    "why": "Het IT- of datateam gaat ermee aan de slag.",            "score": { "evidant": 2, "knime": 2 } }
     ]},
     { "id": "nu", "q": "Hoe pakken jullie het nu aan?", "type": "one", "options": [
-      { "id": "excel", "label": "Met Excel en e-mail",                   "icon": "g-mail",   "why": "Nu gebeurt veel met Excel en e-mail.",              "score": { "diligent": 1, "acl": 1, "knime": 1 } },
-      { "id": "losse", "label": "Met losse tools die niet samenwerken",  "icon": "g-merge",  "why": "Losse tools werken nu niet samen.",                 "score": { "diligent": 2, "knime": 1 } },
-      { "id": "grc",   "label": "We hebben al een GRC-platform",         "icon": "g-layers", "why": "Er is al een GRC-platform om op aan te sluiten.",   "score": { "acl": 1, "3rdrisk": 1, "process": 1 } },
+      { "id": "excel", "label": "Met Excel en e-mail",                   "icon": "g-mail",   "why": "Nu gebeurt veel met Excel en e-mail.",              "score": { "diligent": 1, "acl": 1, "knime": 1, "policy": 1 } },
+      { "id": "losse", "label": "Met losse tools die niet samenwerken",  "icon": "g-merge",  "why": "Losse tools werken nu niet samen.",                 "score": { "diligent": 2, "knime": 1, "policy": 1 } },
+      { "id": "grc",   "label": "We hebben al een GRC-platform",         "icon": "g-layers", "why": "Er is al een GRC-platform om op aan te sluiten.",   "score": { "acl": 1, "3rdrisk": 1, "process": 1, "policy": 1 } },
       { "id": "bi",    "label": "We hebben al een BI-omgeving",          "icon": "g-chart",  "why": "Er is al een BI-omgeving om op aan te sluiten.",    "score": { "process": 2, "evidant": 1 } }
     ]}
   ]

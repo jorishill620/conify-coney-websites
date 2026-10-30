@@ -84,7 +84,7 @@
   modules.match = function (root) {
     var data = JSON.parse($('#match-data').textContent);
     var Q = data.questions, P = data.products;
-    var ORDER = ['acl', 'diligent', 'knime', 'process', 'evidant', '3rdrisk'];   // tie-break
+    var ORDER = ['acl', 'diligent', 'knime', 'policy', 'process', 'evidant', '3rdrisk'];   // tie-break
     var start = $('.match__start', root), quiz = $('.match__quiz', root), result = $('.match__result', root);
     var links = {};
     $$('.match__links a', root).forEach(function (a) { links[a.dataset.key] = a.getAttribute('href'); });
@@ -211,7 +211,6 @@
             '<i><b style="width:' + Math.max(3, Math.round(r.total[k] / top * 100)) + '%"></b></i></li>';
         }).join('') + '</ol>' +
         '<div class="match__included">' +
-          '<p>' + icon('g-check-circle') + '<span><strong>Implementatie inbegrepen.</strong> Ons eigen team richt ' + esc(p.name) + ' in en begeleidt de livegang.</span></p>' +
           '<p>' + icon('g-training') + '<span><strong>Training erbij:</strong> ' + esc(p.training) + '. <a class="more" href="' + links.training + '#' + p.anchor + '">Bekijk de trainingen</a></span></p>' +
         '</div>' +
         '<div class="btn-row mt-3">' +
