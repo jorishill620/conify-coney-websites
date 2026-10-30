@@ -38,6 +38,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 
 | Version | Date | Site | What changed | Uploaded to |
 |---|---|---|---|---|
+| 1.0.20261030.1607 | 30 Oct 2026 | Coney | Control & Risk Monitoring visual: date counts in whole days | not yet uploaded |
 | 1.0.20261030.1546 | 30 Oct 2026 | Coney | Homepage subtitle reworded; one accent on the three homepage panels; Conify named as sister company (no more "new brand"); no strip above the hero | not yet uploaded |
 | 1.0.20261029.1849 | 29 Oct 2026 | Coney | Homepage tagline set like Conify's: lower case, middots — "transformeren · analyseren · overdragen" | not yet uploaded |
 | 1.0.20261023.1515 | 23 Oct 2026 | Coney | **Fixes images 404'ing on WordPress**: assets/img was never packaged. The live site's stock photos are dropped altogether and replaced by the site's own renders; Services, Academy, Hoe wij werken and Contact lose their hero visual; Contact leads with the agenda | not yet uploaded |

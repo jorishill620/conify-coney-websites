@@ -255,6 +255,7 @@
     function x(day) { return X0 + (day - 1) / (DAYS - 1) * (X1 - X0); }
     function laneY(i) { return LANE_Y + i * (LANE_H + LANE_GAP); }
     function date(day) {
+      day = Math.floor(day);
       var m = day <= 31 ? ['jul', day] : day <= 62 ? ['aug', day - 31] : ['sep', day - 62];
       return m[1] + ' ' + m[0];
     }
