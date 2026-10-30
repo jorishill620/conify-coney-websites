@@ -44,6 +44,7 @@ PAGES = {
     "process-science": ("Conify – Process Science", "process-science", "Process Science", [], []),
     "evidant": ("Conify – Evidant", "evidant", "Evidant", [], []),
     "3rdrisk": ("Conify – 3rdRisk", "3rdrisk", "3rdRisk", [], []),
+    "acl-ai-studio": ("Conify – ACL AI Studio", "acl-ai-studio", "ACL AI Studio", [], []),
     "policy-manager": ("Conify – Policy Manager", "policy-manager", "Policy Manager", [], []),
     "implementatie": ("Conify – Implementatie", "implementatie", "Implementatie", [], []),
     "training": ("Conify – Training", "training", "Training", [], ["conify-academy"]),
