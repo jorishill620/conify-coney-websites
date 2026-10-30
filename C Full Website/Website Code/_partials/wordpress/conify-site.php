@@ -344,6 +344,39 @@ add_filter( 'pre_get_document_title', function ( $title ) {
 	$own = conify_site_seo( 'title' );
 	return $own ? $own : $title;
 } );
+/* Hidden pages: reachable by address only. Not indexed, not followed, not in the sitemap. */
+function conify_site_is_hidden() {
+	$current = conify_site_current_template();
+	return $current && in_array( $current, conify_site( 'hidden' ), true );
+}
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( conify_site_is_hidden() ) {
+		$robots['noindex']  = true;
+		$robots['nofollow'] = true;
+		unset( $robots['max-image-preview'] );
+	}
+	return $robots;
+} );
+add_filter( 'wpseo_robots', function ( $robots ) {
+	return conify_site_is_hidden() ? 'noindex, nofollow' : $robots;
+} );
+add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
+	if ( 'page' !== $post_type ) {
+		return $args;
+	}
+	$connected = get_option( 'conify_site_pages', array() );
+	$pages     = conify_site( 'pages' );
+	$ids       = array();
+	foreach ( $pages as $key => $page ) {
+		if ( in_array( $page['template'], conify_site( 'hidden' ), true ) && ! empty( $connected[ $key ] ) ) {
+			$ids[] = (int) $connected[ $key ];
+		}
+	}
+	if ( $ids ) {
+		$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? $args['post__not_in'] : array(), $ids );
+	}
+	return $args;
+}, 10, 2 );
 add_action( 'wp_head', function () {
 	if ( defined( 'WPSEO_VERSION' ) ) {
 		return;

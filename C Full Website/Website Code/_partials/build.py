@@ -44,7 +44,7 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canonical}">
+{robots}<link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
@@ -291,6 +291,7 @@ def build():
             assets=asset_version(),
             title=meta["title"],
             desc=meta["desc"],
+            robots='<meta name="robots" content="%s">\n' % meta["robots"] if meta.get("robots") else "",
             canonical=canonical,
             body_class=meta.get("body", "page"),
             header=mark_current(header, slug, meta.get("nav", "")),

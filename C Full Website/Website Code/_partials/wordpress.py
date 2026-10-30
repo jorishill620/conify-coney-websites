@@ -55,6 +55,10 @@ PAGES = {
     "maak-een-afspraak": ("Conify – Maak een afspraak", "maak-een-afspraak", "Maak een afspraak", [], []),
 }
 
+# Pages that are reachable by address only: no links anywhere, noindex, and kept out of the
+# WordPress sitemap. Add the key here (and drop the links) to hide a page.
+HIDDEN = ["acl-ai-studio"]
+
 # Old pages the new design merged into another page: old slug → (page, #anchor).
 # Switched on with the "Redirects" checkbox on the setup screen.
 REDIRECTS = {
@@ -283,6 +287,7 @@ def main():
         "templates": templates,
         "pages": pages,
         "viz": viz,
+        "hidden": [PLUGIN + "/" + template_file(k) for k in HIDDEN],
         "forms": FORMS,
         "form_templates": form_templates,
         "seo": seo,
