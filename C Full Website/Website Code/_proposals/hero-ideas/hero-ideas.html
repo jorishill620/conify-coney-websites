@@ -21,6 +21,7 @@ body{background:#e9ebf1}
 .rv-bar{max-width:1320px;margin:56px auto 12px;padding:0 var(--gutter);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
 .rv-bar b{font-family:var(--font-head);font-size:1.15rem}
 .rv-bar span{color:var(--ink-2);font-size:.9rem;max-width:62ch}
+.rv-scrub{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--ink-2)}.rv-scrub input{width:160px;accent-color:var(--navy)}.rv-scrub+button{margin-left:0}
 .rv-bar button{margin-left:auto;padding:6px 14px;border-radius:980px;background:var(--navy);color:#fff;font-size:.8rem;font-weight:500}
 .rv-note{max-width:1320px;margin:12px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .rv-note div{background:#fff;border-radius:14px;padding:14px 16px;font-size:.85rem;color:var(--ink-2);line-height:1.4}
@@ -377,6 +378,8 @@ body{background:#e9ebf1}
 .zo__pills a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .zo__pills a:hover,.zo__pills a.on{background:var(--c);color:#171f42;box-shadow:none}
 .zo__pills a:hover::before,.zo__pills a.on::before{background:#171f42}
+.zskip{position:absolute;right:clamp(16px,2.4vw,32px);top:clamp(16px,2.4vw,28px);z-index:7;padding:7px 14px;border-radius:980px;background:rgba(23,31,66,.6);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff;font:500 .78rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;transition:background .25s}.zskip:hover{background:rgba(255,255,255,.18)}.done .zskip{display:none}
+.zo__l:focus-visible .zo__plate{outline:3px solid #fff;outline-offset:4px}
 /* O */
 .zo__scene{position:absolute;right:0;top:0;bottom:0;width:66%;perspective:1700px;perspective-origin:50% 28%;z-index:1}
 .zo__stack{position:absolute;left:55%;top:60%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(var(--rx,60deg)) rotateZ(var(--rz,-38deg)) scale(var(--sc,.86))}
@@ -425,26 +428,9 @@ body{background:#e9ebf1}
 
 <header class="rv-intro">
   <h1>Homepage hero: ideeën om te beoordelen<span class="yellow-dot">.</span></h1>
-  <p>Uitwerkingen van de animatie voor de hero. B is ongewijzigd; D, G en J zijn uitgebreid; G en J volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. L en M komen uit een rondgang langs Awwwards-winnaars: een gordijn met kinetische letters en een puntenveld. Q, R en V zijn grote beelden: letters vol data, een WebGL-gradiënt en een kubus die zichzelf oplost. <b>O, P en T zijn opnieuw opgebouwd</b> tot een filmische opening van negen tot tien seconden die overgaat in iets wat je kunt gebruiken: een 3D-stapel met levende lagen, een aarde met satellieten en een WebGL-wolk van 16.000 punten die kristalliseert. Klik ergens in het beeld om de opening over te slaan. Nog niets staat op de website. Hover, klik en gebruik &ldquo;Opnieuw afspelen&rdquo; waar dat staat.</p>
-  <div class="rv-jump"><a href="#b">B · Zes platformen</a><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#j">J · Kantoor als menu</a><a href="#l">L · Gordijn</a><a href="#m">M · Puntenveld</a><a href="#o">O · Gelaagd platform</a><a href="#p">P · Dataglobe</a><a href="#q">Q · Letters vol data</a><a href="#r">R · Gradiënt</a><a href="#t">T · Kristallen</a><a href="#v">V · Kubus</a></div>
+  <p>Uitwerkingen van de animatie voor de hero. D, G en J zijn uitgebreid; G en J volgen de schetsstijl van heronaiapp.com (technische tekening, fijne rasterlijnen, mono-labels, één accentkleur), in navy, wit en geel. M is een puntenveld, Q en V zijn grote beelden (letters vol data, een kubus die zichzelf oplost). <b>O, P en T zijn de uitgewerkte favorieten</b>: een filmische opening van negen tot tien seconden die overgaat in iets wat je kunt gebruiken. Elke opening heeft een knop &ldquo;Overslaan&rdquo;, een schuifbalk om door de opening te lopen en (met <code>?once</code> achter het adres) speelt hij maar één keer per sessie. B, L en R zijn geschrapt; ze staan nog in de git-geschiedenis. Nog niets staat op de website.</p>
+  <div class="rv-jump"><a href="#d">D · Drie woorden</a><a href="#g">G · Blauwdruk-opening</a><a href="#j">J · Kantoor als menu</a><a href="#m">M · Puntenveld</a><a href="#o">O · Gelaagd platform</a><a href="#p">P · Dataglobe</a><a href="#q">Q · Letters vol data</a><a href="#t">T · Kristallen</a><a href="#v">V · Kubus</a></div>
 </header>
-
-<!-- B ============================================================ -->
-<div class="rv-bar" id="b"><b>B · Zes platformen, één partner</b><span>Zes producten in hun eigen kleur draaien traag rond Conify. Hover stopt de rotatie en toont de omschrijving, klik opent de productpagina.</span></div>
-<div class="rv-wrap"><section class="tile tile--hero theme-navy hx2" id="heroB" aria-label="Hero B" style="--p:var(--yellow)">
-  <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div>
-    <p class="tile__eyebrow">operate &middot; comply &middot; innovate</p>
-    <h2 class="tile__name">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2>
-    <p class="tile__sub">Conify levert en implementeert de software voor audit, risk, compliance en data-analyse, en traint je team om ermee te werken. Eén partner, onafhankelijk advies over zes platformen.</p>
-    <div class="btn-row"><a class="btn" href="../../over-ons.html#werkwijze">Wat doet Conify precies?</a></div>
-  </div>
-  <div class="cn" id="cn">
-    <svg viewBox="50 40 420 360" role="group" aria-label="De zes platformen rond Conify"></svg>
-    <div class="cn__tip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Hover op een platform voor meer, klik om de pagina te openen.</span></div>
-  </div>
-</section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Zes knooppunten in de productkleuren, kleine pulsen die naar het midden lopen, traag draaiend.</div><div><b>Waarom het past</b>Toont "één partner, zes platformen" in één beeld en werkt als navigatie.</div><div><b>Let op</b>Houd het vlak en traag, anders voelt het snel als een gimmick. De omschrijvingen komen uit de lineup-kaarten.</div></div>
 
 <!-- D ============================================================ -->
 <div class="rv-bar" id="d"><b>D · Drie woorden, drie standen</b><span>"operate · comply · innovate" is het kenmerk van de hero. Elk woord licht geel op terwijl het diagram ernaast de bijbehorende stand laat zien: een stromend proces, een checklist die zichzelf afvinkt, en een nieuw knooppunt dat uitloopt.</span></div>
@@ -607,19 +593,6 @@ body{background:#e9ebf1}
 <div class="rv-note"><div><b>Wat je ziet</b>Een kantoor met vier verdiepingen die zich laat tekenen, met een lift die op en neer gaat, wolken, vogels en een auto op straat. Elke verdieping is een knop met een label rechts. Hover: de verdieping kleurt geel van links naar rechts en de kamer gaat aan het werk (serverlampjes knipperen, plaknotities verschijnen, het planbord vult zich, cursisten wiebelen en iemand steekt een hand op, de agenda tikt een datum af en de deur gaat open).</div><div><b>Waarom het past</b>De hero wordt het menu: Technologie, Implementatie, Training en Maak een afspraak zijn de vier plekken waar bezoekers naartoe moeten, en elke verdieping verwijst naar de bestaande pagina.</div><div><b>Let op</b>De links werken in deze preview naar de pagina&apos;s in de map. Op een telefoon is er geen hover: een tik gaat direct naar de pagina. Deze tekening heeft de meeste lijnen, dus houd de opbouwtijd in de gaten.</div></div>
 
 
-<!-- L ============================================================ -->
-<div class="rv-bar" id="l"><b>L · Gordijn en kinetische letters</b><span>Geïnspireerd op de Awwwards-winnaars (A24, Spyker): een volle-scherm opening met teller, een gordijn dat omhoog schuift, woorden die uit een masker omhoogkomen en een marquee die meebuigt met je muis.</span><button type="button" id="replayL">Opnieuw afspelen</button></div>
-<div class="rv-wrap"><section class="zl theme-navy" id="heroL" aria-label="Hero L">
-  <div class="zl__pre" aria-hidden="true"><div class="zl__cnt"><b>0</b><span>%</span></div><p>Conify</p></div>
-  <div class="zl__main">
-    <p class="zl__eyebrow">operate &middot; comply &middot; innovate</p>
-    <h2 class="zl__h"><span class="w"><i>Aantoonbaar</i></span> <span class="w"><i>in</i></span> <span class="w"><i>control.</i></span><br><span class="w"><i>Met</i></span> <span class="w"><i>je</i></span> <span class="w"><i>eigen</i></span> <span class="w"><i>data<b class="yellow-dot">.</b></i></span></h2>
-    <div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../vind-een-match.html">Vind een match</a></div>
-  </div>
-  <div class="zl__mq" aria-hidden="true"><div class="zl__track"><span>Software</span><span>Implementatie</span><span>Training</span><span>Software</span><span>Implementatie</span><span>Training</span><span>Software</span><span>Implementatie</span><span>Training</span><span>Software</span><span>Implementatie</span><span>Training</span></div></div>
-</section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Eerst een teller van 0 tot 100% op een navy vlak, dan schuift het gordijn omhoog en komen de woorden een voor een uit hun masker. Onderin loopt een marquee met Software, Implementatie en Training; beweeg je muis en de tekst helt mee met de snelheid.</div><div><b>Waarom het past</b>Dit is de stijl van de prijswinnaars: groot, stil en met een duidelijk moment van onthulling. De drie woorden zijn precies wat Conify levert.</div><div><b>Let op</b>De opening kost twee seconden bij elk bezoek; ik zou haar eenmalig per sessie tonen. Op een telefoon is de marquee kleiner en de buiging valt weg.</div></div>
-
 <!-- M ============================================================ -->
 <div class="rv-bar" id="m"><b>M · Puntenveld</b><span>Geïnspireerd op de stippenrasters van Ramp en de cursor-effecten op Awwwards: een veld van stippen dat reageert op je muis. Klik voor een rimpel; de zes platformen drijven mee en kleuren het veld in hun eigen kleur.</span></div>
 <div class="rv-wrap"><section class="zm theme-navy" id="heroM" aria-label="Hero M">
@@ -630,8 +603,9 @@ body{background:#e9ebf1}
 <div class="rv-note"><div><b>Wat je ziet</b>Een raster van stippen dat onder je muis opzwelt en geel oplicht. Klik ergens en er loopt een rimpel door het veld. Zes platformen drijven rond de kop; hover op een platform en de stippen eromheen krijgen de kleur van dat product.</div><div><b>Waarom het past</b>Het is rustig en toch levend, en het verbindt de zes producten met de kop zonder uitleg. Het veld kan later ook de achtergrond van andere pagina&apos;s worden.</div><div><b>Let op</b>Het veld tekent in een canvas en pauzeert zodra het buiten beeld is. Op een telefoon is er geen muis: het veld blijft dan rustig en de platformen staan in een rij.</div></div>
 
 <!-- O ============================================================ -->
-<div class="rv-bar" id="o"><b>O · Het gelaagde platform</b><span>Data valt als regen op een leeg platform; zes lagen landen één voor één, schuiven uit elkaar en worden live: elke laag toont wat dat platform doet. Daarna is het een navigatie: hover tilt een laag, klik opent het product.</span><button type="button" id="replayO">Opnieuw afspelen</button></div>
+<div class="rv-bar" id="o"><b>O · Het gelaagde platform</b><span>Data valt als regen op een leeg platform; zes lagen landen één voor één, schuiven uit elkaar en worden live: elke laag toont wat dat platform doet. Daarna is het een navigatie: hover tilt een laag, klik opent het product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="11" step="0.05" value="0" data-for="O" aria-label="Opening doorlopen"></label><button type="button" id="replayO">Opnieuw afspelen</button></div>
 <div class="rv-wrap"><section class="zo zbig theme-navy" id="heroO" aria-label="Hero O">
+  <button type="button" class="zskip">Overslaan</button>
   <canvas class="zo__bg" aria-hidden="true"></canvas>
   <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Zes platformen, één partner voor software, implementatie en training.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div><div class="zo__pills" aria-label="Direct naar een platform"></div></div>
   <div class="zo__scene"><div class="zo__stack"><div class="zo__scan"></div></div></div>
@@ -641,8 +615,9 @@ body{background:#e9ebf1}
 <div class="rv-note"><div><b>Wat je ziet</b>Data regent neer op een leeg platform. Zes glazen lagen landen één voor één met een schokgolf, schuiven uit elkaar, en een lichtring loopt omhoog die elke laag tot leven wekt: een werkstroom, een risicomatrix, een histogram met uitschieters, een procesmap, een raffinaderij en een radar. Daarna: hover tilt een laag op, klik opent het product, en de muis draait de hele stapel.</div><div><b>Waarom het past</b>Het zegt in één beeld wat Conify is: lagen die samen je controleomgeving vormen, en elk met een eigen, herkenbaar gezicht. De opening duurt zo&rsquo;n negen seconden en is te overslaan met een klik.</div><div><b>Let op</b>Echte CSS-3D, plus zes kleine canvassen die live tekenen. De illustraties zijn schematisch en tonen geen echte schermen. De volgorde van de lagen is alleen visueel.</div></div>
 
 <!-- P ============================================================ -->
-<div class="rv-bar" id="p"><b>P · Dataglobe</b><span>Een wolk datapunten stort samen tot een aarde, een scanlijn laat de continenten oplichten, vanuit Nederland schieten lichtbogen de wereld over en zes platformen lanceren als satellieten in hun eigen baan. Sleep om te draaien; hover op een satelliet en zijn baan licht op.</span><button type="button" id="replayP">Opnieuw afspelen</button></div>
+<div class="rv-bar" id="p"><b>P · Dataglobe</b><span>Een wolk datapunten stort samen tot een aarde, een scanlijn laat de continenten oplichten, vanuit Nederland schieten lichtbogen de wereld over en zes platformen lanceren als satellieten in hun eigen baan. Sleep om te draaien; hover op een satelliet en zijn baan licht op.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="11" step="0.05" value="0" data-for="P" aria-label="Opening doorlopen"></label><button type="button" id="replayP">Opnieuw afspelen</button></div>
 <div class="rv-wrap"><section class="zp2 zbig theme-navy" id="heroP" aria-label="Hero P">
+  <button type="button" class="zskip">Overslaan</button>
   <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Alles wat je data nodig heeft om aantoonbaar in control te zijn, bij één partner.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
   <div class="zp2__stage"><canvas aria-hidden="true"></canvas><div class="zp2__lab"></div></div>
   <div class="zdock"><ol class="zph"><li>Data verzamelen</li><li>Wereld in kaart</li><li>Platformen lanceren</li><li>Klaar</li></ol><div class="ztip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Hover op een satelliet voor meer, klik om te openen.</span></div></div>
@@ -658,18 +633,10 @@ body{background:#e9ebf1}
 </section></div>
 <div class="rv-note"><div><b>Wat je ziet</b>Het woord CONTROL over de volle breedte. In de letters stromen cijfers en tekens omlaag; onderweg verandert een deel in een geel vinkje. Daaronder staat de kop in normale grootte.</div><div><b>Waarom het past</b>De kop zegt het al: aantoonbaar in control. Dit beeld laat zien hoe ruwe data in letters en vinkjes verandert, en het werkt zonder productbeelden.</div><div><b>Let op</b>Het woord staat in een canvas en is dus niet leesbaar voor schermlezers; daarom staat de echte kop eronder. Het lettertype wordt in het canvas getekend zodra het geladen is.</div></div>
 
-<!-- R ============================================================ -->
-<div class="rv-bar" id="r"><b>R · Vloeiende gradiënt</b><span>Geïnspireerd op de levende gradiënt van Stripe: een schermvullende WebGL-shader met navy, blauw, oranje en geel dat als inkt door het beeld stroomt en voor je muis wijkt.</span></div>
-<div class="rv-wrap"><section class="zr zbig theme-navy" id="heroR" aria-label="Hero R">
-  <canvas class="zr__cv" aria-hidden="true"></canvas>
-  <div class="zbig__copy zr__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h zr__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Software, implementatie en training. Eén partner, zes platformen.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
-</section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Een schermvullende, langzaam stromende gradiënt in de huiskleuren. De muis duwt de kleuren weg. Kop en knoppen liggen er groot overheen.</div><div><b>Waarom het past</b>De sterkste &quot;wow&quot; voor de minste afleiding: geen product, geen tekening, alleen kleur en beweging. Past bij een premium merk.</div><div><b>Let op</b>Gebruikt WebGL; zonder WebGL of bij verminderde beweging valt het terug op een vaste gradiënt. De gele vlakken zijn licht, dus ik houd ze weg onder de tekst.</div></div>
-
-
 <!-- T ============================================================ -->
-<div class="rv-bar" id="t"><b>T · Puntenwolk wordt kristal</b><span>Zestienduizend datapunten in WebGL: eerst een wolk met uitschieters, dan een scanvlak dat opschoont, dan zes clusters, dan zes kristallen. Sleep om te draaien; hover op een kristal en het groeit en gloeit.</span><button type="button" id="replayT">Opnieuw afspelen</button></div>
+<div class="rv-bar" id="t"><b>T · Puntenwolk wordt kristal</b><span>Zestienduizend datapunten in WebGL: eerst een wolk met uitschieters, dan een scanvlak dat opschoont, dan zes clusters, dan zes kristallen. Sleep om te draaien; hover op een kristal en het groeit en gloeit.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="11" step="0.05" value="0" data-for="T" aria-label="Opening doorlopen"></label><button type="button" id="replayT">Opnieuw afspelen</button></div>
 <div class="rv-wrap"><section class="zt2 zbig theme-navy" id="heroT" aria-label="Hero T">
+  <button type="button" class="zskip">Overslaan</button>
   <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Van losse datapunten naar zes platformen die je kunt aanklikken.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
   <div class="zt2__stage"><canvas class="gl" aria-hidden="true"></canvas><canvas class="ov" aria-hidden="true"></canvas><div class="zt2__lab"></div></div>
   <div class="zdock"><div class="zt2__stat"><span>datapunten</span><b class="n">0</b><span>uitschieters verwijderd</span><b class="o r">0</b></div><ol class="zph"><li>Data verzamelen</li><li>Opschonen</li><li>Analyseren</li><li>Klaar</li></ol><div class="ztip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Klik op een kristal voor meer.</span></div></div>
@@ -692,55 +659,6 @@ body{background:#e9ebf1}
   var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(qa)document.documentElement.classList.add('qa');
   var rnd=function(a,b){return a+Math.random()*(b-a)};
-
-  /* ---------- B ---------- */
-  (function(){
-    var P=[
-      {n:'KNIME',c:'#f2b100',h:'../../knime.html',d:'Open analytics-platform om data te verzamelen, combineren, analyseren en automatiseren. Zonder programmeerkennis.'},
-      {n:'Diligent One',c:'#e5473d',h:'../../diligent.html',d:'Eén geïntegreerd cloudplatform voor governance, risk, audit en compliance.'},
-      {n:'ACL Analytics',c:'#f37837',h:'../../acl-analytics.html',d:'Data-analyse voor audit, risk en compliance. Volledige populaties in plaats van steekproeven.'},
-      {n:'Process Science',c:'#3b7ddd',h:'../../process-science.html',d:'Process mining én business intelligence in één overzicht: hoe je processen echt verlopen, en wat dat betekent voor je KPI’s.'},
-      {n:'Evidant',c:'#14a39a',h:'../../evidant.html',d:'De Data Transform Refinery maakt van ruwe systeemdata schone, gekoppelde en analyseklare procesdata.'},
-      {n:'3rdRisk',c:'#7a5af5',h:'../../3rdrisk.html',d:'AI-native third-party risk management. Van onboarding en due diligence tot monitoring van je leveranciers.'}
-    ];
-    var box=document.getElementById('cn'), svg=box.querySelector('svg'), tip=box.querySelector('.cn__tip'), NS='http://www.w3.org/2000/svg';
-    var CX=260,CY=212,R=158, DEF=tip.innerHTML;
-    function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
-    var lines=P.map(function(){return el('line',{class:'ln',x1:CX,y1:CY,x2:CX,y2:CY})});
-    var pulses=P.map(function(p){return el('circle',{r:3,fill:p.c,opacity:0})});
-    var core=el('g',{class:'core'});
-    el('circle',{cx:CX,cy:CY,r:50,fill:'none',stroke:'rgba(252,192,10,.25)','stroke-width':1},core);
-    el('circle',{cx:CX,cy:CY,r:38,fill:'#2e3b73',stroke:'#fcc00a','stroke-width':2},core);
-    var tx=el('text',{x:CX,y:CY+5},core);tx.textContent='conify';
-    var nodes=P.map(function(p,i){
-      var a=el('a',{href:p.h,class:'nd','aria-label':p.n+': '+p.d});
-      el('circle',{class:'ring',r:26,stroke:p.c},a);el('circle',{r:8,fill:p.c},a);
-      var t=el('text',{y:46},a);t.textContent=p.n;
-      a.style.transitionDelay=(i*110)+'ms';
-      function on(){hot=i;a.classList.add('is-hot');lines[i].style.stroke='#fcc00a';lines[i].style.strokeWidth=1.6;tip.innerHTML='<b style="color:'+p.c+'">'+p.n+'</b><span>'+p.d+'</span>'}
-      function off(){hot=-1;a.classList.remove('is-hot');lines[i].style.stroke='';lines[i].style.strokeWidth='';tip.innerHTML=DEF}
-      a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
-      return a;
-    });
-    var ang=-Math.PI/2, speed=.06, hot=-1, last=0, running=false, ph=P.map(function(_,i){return i*.17});
-    function frame(ts){
-      if(!running)return; var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-      speed+=((hot>-1?0:.06)-speed)*Math.min(1,dt*5);ang+=speed*dt;
-      P.forEach(function(p,i){
-        var a=ang+i*Math.PI*2/P.length, x=CX+Math.cos(a)*R*1.12, y=CY+Math.sin(a)*R*.86;
-        nodes[i].setAttribute('transform','translate('+x+' '+y+') scale('+(hot===i?1.18:1)+')');
-        lines[i].setAttribute('x2',x);lines[i].setAttribute('y2',y);
-        ph[i]=(ph[i]+dt*.16)%1;var q=ph[i];
-        pulses[i].setAttribute('cx',x+(CX-x)*q);pulses[i].setAttribute('cy',y+(CY-y)*q);pulses[i].setAttribute('opacity',Math.sin(q*Math.PI)*.9);
-      });
-      requestAnimationFrame(frame);
-    }
-    function place(){P.forEach(function(p,i){var a=-Math.PI/2+i*Math.PI*2/P.length,x=CX+Math.cos(a)*R*1.12,y=CY+Math.sin(a)*R*.86;nodes[i].setAttribute('transform','translate('+x+' '+y+')');lines[i].setAttribute('x2',x);lines[i].setAttribute('y2',y)})}
-    place();
-    if(still){box.classList.add('is-in');return}
-    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v){box.classList.add('is-in')}if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}else if(!v){running=false}},{threshold:.2}).observe(box);
-  })();
-
 
   /* ---------- D ---------- */
   (function(){
@@ -822,24 +740,6 @@ body{background:#e9ebf1}
   var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
   function vis(el,cb){if('IntersectionObserver' in window)new IntersectionObserver(function(es){cb(es[0].isIntersecting)},{threshold:.25}).observe(el);else cb(true)}
 
-  /* ---------- L: curtain and kinetic type ---------- */
-  (function(){
-    var s=document.getElementById('heroL'), cnt=s.querySelector('.zl__cnt b'), tr=s.querySelector('.zl__track'), timers=[], started=false;
-    s.querySelectorAll('.zl__h .w').forEach(function(w,k){w.querySelector('i').style.setProperty('--n',k)});
-    function play(){
-      timers.forEach(clearTimeout);timers=[];s.classList.remove('go','still');void s.offsetWidth;cnt.textContent='0';
-      if(still){s.classList.add('still');cnt.textContent='100';return}
-      var t0=performance.now(), D=1700;
-      (function tick(){var p=Math.min(1,(performance.now()-t0)/D);cnt.textContent=Math.round(p*p*(3-2*p)*100);if(p<1)requestAnimationFrame(tick);else timers.push(setTimeout(function(){s.classList.add('go')},250))})();
-      timers.push(setTimeout(function(){s.classList.add('go');cnt.textContent='100'},D+900));
-    }
-    document.getElementById('replayL').addEventListener('click',play);
-    vis(s,function(v){if(v&&!started){started=true;play()}});
-    var lx=0,sk=0;
-    s.addEventListener('pointermove',function(e){var v=e.clientX-lx;lx=e.clientX;sk+=(Math.max(-14,Math.min(14,v*-.6))-sk)*.4;tr.style.setProperty('--sk',sk.toFixed(1)+'deg')});
-    s.addEventListener('pointerleave',function(){tr.style.setProperty('--sk','0deg')});
-  })();
-
   /* ---------- M: dot field ---------- */
   (function(){
     var s=document.getElementById('heroM'), cv=s.querySelector('canvas'), ctx=cv.getContext('2d'), G=28, W=0,H=0,dpr=1, mx=-999,my=-999, rip=[], hot=null, run=false, last=0;
@@ -914,35 +814,7 @@ body{background:#e9ebf1}
     vis(s,function(v){on=v;if(v){last=performance.now();requestAnimationFrame(frame)}});
   })();
 
-  /* ---------- R: WebGL gradient ---------- */
-  (function(){
-    var s=document.getElementById('heroR'), cv=s.querySelector('canvas'), gl=null;
-    try{gl=cv.getContext('webgl',{antialias:false,alpha:false})}catch(e){}
-    if(!gl)return;
-    var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    var fs='precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;\n'+
-    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
-    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}\n'+
-    'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}\n'+
-    'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float d=length(p-mm);p+=(p-mm)*.35/(d*d*6.+.6)*.25;\n'+
-    'vec2 q=vec2(fbm(p*1.5+t*.05),fbm(p*1.5+vec2(5.2,1.3)-t*.045));vec2 w=vec2(fbm(p*1.7+4.*q+vec2(1.7,9.2)+t*.07),fbm(p*1.7+4.*q+vec2(8.3,2.8)-t*.06));float f=fbm(p*1.3+4.*w);\n'+
-    'vec3 deep=vec3(.07,.09,.22),navy=vec3(.129,.172,.337),blu=vec3(.23,.49,.87),org=vec3(.953,.471,.216),yel=vec3(.988,.753,.039);\n'+
-    'vec3 c=mix(deep,navy,smoothstep(.2,.8,f));c=mix(c,blu,smoothstep(.42,.9,q.x)*.65);c=mix(c,org,smoothstep(.55,1.,w.y)*.75);c=mix(c,yel,smoothstep(.66,1.,f*w.x*1.9)*.85);\n'+
-    'c+=smoothstep(.03,0.,abs(fract(f*8.+t*.04)-.5)-.46)*.06;c*=1.-.5*dot(uv-.5,uv-.5)*1.6;float lowL=smoothstep(.65,.0,uv.y)*.35;c*=1.-lowL*.0;gl_FragColor=vec4(c,1.);}';
-    function sh(type,src){var o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
-    var v=sh(gl.VERTEX_SHADER,vs), f=sh(gl.FRAGMENT_SHADER,fs); if(!v||!f)return;
-    var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
-    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-    var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m'), mx=.6,my=.5,tx=.6,ty=.5,on=false,t0=performance.now();
-    function size(){var r=s.getBoundingClientRect(),k=.6;cv.width=Math.max(2,r.width*k);cv.height=Math.max(2,r.height*k);gl.viewport(0,0,cv.width,cv.height)}
-    function draw(ts){mx+=(tx-mx)*.06;my+=(ty-my)*.06;gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(ts-t0)/1000+20);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-    function frame(ts){if(!on)return;draw(ts);requestAnimationFrame(frame)}
-    s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=1-(e.clientY-r.top)/r.height});
-    addEventListener('resize',function(){size();draw(performance.now())});size();draw(performance.now());
-    if(still)return;
-    vis(s,function(vv){on=vv;if(vv)requestAnimationFrame(frame)});
-  })();
+
 })();
 </script>
 
@@ -1072,7 +944,7 @@ body{background:#e9ebf1}
   (function(){
     var s=document.getElementById('heroO'), st=s.querySelector('.zo__stack'), scan=st.querySelector('.zo__scan'), tip=s.querySelector('.zo__tip'), DEF=tip.innerHTML,
         bg=s.querySelector('.zo__bg'), bx=bg.getContext('2d'), hudS=s.querySelector('.zo__hud span'), hudB=s.querySelector('.zo__hud b'), pills=s.querySelector('.zo__pills');
-    var order=[4,0,3,2,5,1], L=[], pl=[], rz=-38,trz=-38,rx=60,trx=60,T=frz?+tq:(still?99:0),END=9.4,hot=-1,W=0,H=0,dpr=1,rain=[],fr=0;
+    var order=[4,0,3,2,5,1], L=[], pl=[], rz=-38,trz=-38,rx=60,trx=60,fz=frz,T=frz?+tq:(still?99:0),END=9.4,hot=-1,W=0,H=0,dpr=1,rain=[],fr=0;
     var LAND0=.7,LSTEP=.72,LDUR=.9,EXP0=5.6,EXPD=1.7,BEAM0=7.0,BEAMD=1.8,GAP0=6,GAP1=88,SZ=320;
     /* the six mini scenes drawn on the plates */
     function bez(p,q,f){var u=1-f,x1=p[0]+.14,x2=q[0]-.14;return[u*u*u*p[0]+3*u*u*f*x1+3*u*f*f*x2+f*f*f*q[0],u*u*u*p[1]+3*u*u*f*p[1]+3*u*f*f*q[1]+f*f*f*q[1]]}
@@ -1117,7 +989,7 @@ body{background:#e9ebf1}
         var fade=clamp((stop-p.y)/(H*.25),0,1);bx.fillStyle=p.c?'rgba(252,192,10,'+p.a*dim*fade+')':'rgba(180,200,255,'+p.a*dim*fade*.8+')';bx.fillRect(p.x,p.y,1.6,p.l)}
     }
     function step(dt){
-      if(!still&&!frz&&T<99){T+=dt}
+      if(!still&&!fz&&T<99){T+=dt}
       var t=T; fr++;
       rz+=(trz-rz)*.06;rx+=(trx-rx)*.06;var sw=Math.sin(performance.now()/3600)*4, sc=mix(.74,.86,eo(t/6.5))*clamp(H/760,.64,1);
       st.style.setProperty('--rz',(rz+sw).toFixed(2)+'deg');st.style.setProperty('--rx',rx.toFixed(2)+'deg');st.style.setProperty('--sc',(innerWidth<=900?.66:sc).toFixed(3));
@@ -1140,8 +1012,12 @@ body{background:#e9ebf1}
     s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();trz=-38+((e.clientX-r.left)/r.width-.5)*46;trx=60-((e.clientY-r.top)/r.height-.5)*16});
     s.addEventListener('pointerleave',function(){trz=-38;trx=60});
     s.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(T<END)T=END});
-    document.getElementById('replayO').addEventListener('click',function(){if(still)return;T=0;setHot(-1);rain.length=0});
+    document.getElementById('replayO').addEventListener('click',function(){if(still)return;fz=false;T=0;setHot(-1);rain.length=0});
     addEventListener('resize',size);size();step(0);
+      var __k='hero-seen-O',__once=/[?&]once\b/.test(location.search);if(__once&&!still&&!frz){try{if(sessionStorage.getItem(__k))T=99}catch(e){}}
+    var __sk=s.querySelector('.zskip');__sk&&__sk.addEventListener('click',function(){if(T<END)T=END});
+    (window.__hero=window.__hero||{}).O={seek:function(v){fz=true;T=v;},end:END};
+    var __sv=setInterval(function(){if(__once&&T>=END){try{sessionStorage.setItem(__k,1)}catch(e){}clearInterval(__sv)}},1000);
     runner(s,step);
   })();
 
@@ -1149,7 +1025,7 @@ body{background:#e9ebf1}
   (function(){
     var s=document.getElementById('heroP'), stage=s.querySelector('.zp2__stage'), cv=stage.querySelector('canvas'), ctx=cv.getContext('2d'), lab=stage.querySelector('.zp2__lab'),
         dock=s.querySelector('.zdock'), lis=dock.querySelectorAll('.zph li'), tip=dock.querySelector('.ztip'), DEF=tip.innerHTML;
-    var W=0,H=0,dpr=1,CX=0,CY=0,R=1,N=innerWidth<700?2200:3800,T=frz?+tq:(still?99:0),END=9.8,spin=-.12,tilt=.36,ttilt=.36,vel=.0013,drag=false,lx=0,ly=0,hot=-1,ph=-1,PI2=6.2832;
+    var W=0,H=0,dpr=1,CX=0,CY=0,R=1,N=innerWidth<700?2200:3800,fz=frz,T=frz?+tq:(still?99:0),END=9.8,spin=-.12,tilt=.36,ttilt=.36,vel=.0013,drag=false,lx=0,ly=0,hot=-1,ph=-1,PI2=6.2832;
     var LAND=[
       [[-168,66],[-162,70],[-141,70],[-128,70],[-115,68],[-95,72],[-85,69],[-80,63],[-94,59],[-93,50],[-82,53],[-78,60],[-70,60],[-62,57],[-56,52],[-65,45],[-70,42],[-76,37],[-81,31],[-80,25],[-83,29],[-90,29.5],[-97,26],[-97,20],[-91,19],[-87,21],[-88,16],[-83,10],[-79,9],[-83,8],[-86,12],[-92,15],[-98,16],[-106,23],[-112,30],[-115,31],[-110,23],[-117,32],[-123,38],[-124,46],[-125,49],[-132,55],[-141,60],[-150,60],[-158,57],[-165,60],[-166,64]],
       [[-55,60],[-44,60],[-40,65],[-22,70],[-20,80],[-40,83],[-65,82],[-70,77],[-58,75],[-52,69]],
@@ -1193,7 +1069,7 @@ body{background:#e9ebf1}
 
     function draw(dt){
       var t=T;
-      if(!still&&!frz&&t<99)T+=dt;t=T;
+      if(!still&&!fz&&t<99)T+=dt;t=T;
       if(!drag){spin+=vel*(dt?dt*60:1);}
       tilt+=(ttilt-tilt)*.05;
       ctx.clearRect(0,0,W,H);
@@ -1254,7 +1130,7 @@ body{background:#e9ebf1}
           ctx.fillStyle=dim?rgba(col,.5):'#fff';ctx.beginPath();ctx.arc(p[0],p[1],rs*.55,0,PI2);ctx.fill()}
         var a=linkEls[k];a.style.left=(p[0]/W*100)+'%';a.style.top=((p[1]-R*.07)/H*100)+'%';var show=doneL&&!occ;a.style.opacity=show?1:0;a.style.visibility=show?'visible':'hidden';a.style.pointerEvents=show?'auto':'none'});
       R=R0;
-      var phn=t<3.4?0:t<6.0?1:t<END-.3?2:3;if(phn!==ph){ph=phn;lis.forEach(function(l,k){l.classList.toggle('on',k===phn);l.classList.toggle('dn',k<phn)});dock.classList.toggle('done',phn>=3);s.classList.toggle('go',true)}
+      var phn=t<3.4?0:t<6.0?1:t<END-.3?2:3;if(phn!==ph){ph=phn;lis.forEach(function(l,k){l.classList.toggle('on',k===phn);l.classList.toggle('dn',k<phn)});dock.classList.toggle('done',phn>=3);s.classList.toggle('done',phn>=3)}
       s.classList.toggle('go',t>.2);
     }
     stage.addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;drag=true;stage.classList.add('drag');lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
@@ -1262,8 +1138,12 @@ body{background:#e9ebf1}
     function up(){drag=false;stage.classList.remove('drag')}stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
     s.addEventListener('pointermove',function(e){if(drag)return;var r=s.getBoundingClientRect();ttilt=.26+((e.clientY-r.top)/r.height-.5)*.2});
     s.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(T<END)T=END});
-    document.getElementById('replayP').addEventListener('click',function(){if(still)return;T=0;ORB.forEach(function(o,k){o.th=k*1.05});setHot(-1)});
+    document.getElementById('replayP').addEventListener('click',function(){if(still)return;fz=false;T=0;ORB.forEach(function(o,k){o.th=k*1.05});setHot(-1)});
     addEventListener('resize',size);size();if(still){ORB.forEach(function(o){o.th+=o.w*3})}draw(0);
+      var __k='hero-seen-P',__once=/[?&]once\b/.test(location.search);if(__once&&!still&&!frz){try{if(sessionStorage.getItem(__k))T=99}catch(e){}}
+    var __sk=s.querySelector('.zskip');__sk&&__sk.addEventListener('click',function(){if(T<END)T=END});
+    (window.__hero=window.__hero||{}).P={seek:function(v){fz=true;T=v;},end:END};
+    var __sv=setInterval(function(){if(__once&&T>=END){try{sessionStorage.setItem(__k,1)}catch(e){}clearInterval(__sv)}},1000);
     runner(s,draw);
   })();
 
@@ -1272,7 +1152,7 @@ body{background:#e9ebf1}
     var s=document.getElementById('heroT'), stage=s.querySelector('.zt2__stage'), glc=stage.querySelector('canvas.gl'), ov=stage.querySelector('canvas.ov'), oc=ov.getContext('2d'), lab=stage.querySelector('.zt2__lab'),
         dock=s.querySelector('.zdock'), lis=dock.querySelectorAll('.zph li'), tip=dock.querySelector('.ztip'), DEF=tip.innerHTML, nEl=dock.querySelector('.zt2__stat .n'), oEl=dock.querySelector('.zt2__stat .o');
     var gl=null;try{gl=glc.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:false})}catch(e){}
-    var N=innerWidth<700?8000:16000, OUT=Math.round(N*.07), W=0,H=0,dpr=1, T=frz?+tq:(still?99:0), END=10.4, yaw=.5,pitch=.42,tpitch=.42,vy=0,drag=false,lx=0,ly=0,hot=-1,ph=-1,mx=-1,my=-1,dd=0,CRY=.4,YS=1.35;
+    var N=innerWidth<700?8000:16000, OUT=0, nDraw=N, acc=0, fcn=0, W=0,H=0,dpr=1, fz=frz,T=frz?+tq:(still?99:0), END=10.4, yaw=.5,pitch=.42,tpitch=.42,vy=0,drag=false,lx=0,ly=0,hot=-1,ph=-1,mx=-1,my=-1,dd=0,CRY=.4,YS=1.35;
     var linkEls=[], cen=[];
     for(var k=0;k<6;k++){var an=k*1.0472+.3;cen.push([Math.cos(an)*1.6,Math.sin(k*1.7)*.22,Math.sin(an)*1.6])}
     P.forEach(function(p,k){var a=document.createElement('a');a.href='../../'+p[2];a.style.setProperty('--c',p[1]);a.textContent=p[0];
@@ -1295,7 +1175,7 @@ body{background:#e9ebf1}
     function gauss(){return (rnd()+rnd()+rnd()+rnd()-2)*.9}
     var FACES=[];[[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[-1,1,1],[-1,1,-1],[-1,-1,1],[-1,-1,-1]].forEach(function(f){FACES.push([[f[0],0,0],[0,f[1],0],[0,0,f[2]]])});
     for(var i=0;i<N;i++){
-      var out=i<OUT, ck=out?-1:Math.floor(rnd()*6), seed=rnd();
+      var out=rnd()<.07; if(out)OUT++; var ck=out?-1:Math.floor(rnd()*6), seed=rnd();
       // cloud: lumpy ellipsoid with a few filaments
       var r=Math.pow(rnd(),.5)*1.9, a1=rnd()*6.2832, b1=Math.acos(2*rnd()-1), x=Math.sin(b1)*Math.cos(a1)*r*1.25, y=Math.cos(b1)*r*.7, z=Math.sin(b1)*Math.sin(a1)*r;
       if(rnd()<.25){var u=rnd()*6.2832*2;x=Math.cos(u)*(.4+u*.12);z=Math.sin(u)*(.4+u*.12);y=(rnd()-.5)*1.2+Math.sin(u*2)*.3}
@@ -1356,12 +1236,13 @@ body{background:#e9ebf1}
     function crystalV(k,t,sc){var ang=t*.6+k*1.1,ca=Math.cos(ang),sa=Math.sin(ang),c=cen[k];return EV.map(function(v){var x=v[0]*CRY*sc,y=v[1]*CRY*YS*sc,z=v[2]*CRY*sc;return[c[0]+x*ca+z*sa,c[1]+y,c[2]-x*sa+z*ca]})}
 
     function frame(dt){
-      if(!still&&!frz&&T<99)T+=dt;var t=T;
+      if(!still&&!fz&&T<99)T+=dt;var t=T;
+      if(prog&&!still&&dt>0&&t>1){acc+=dt;fcn++;if(fcn>=90){if(acc/fcn>.034&&nDraw>5000)nDraw=Math.max(5000,Math.floor(nDraw*.62));acc=0;fcn=0}}
       if(!drag){yaw+=(dt||.016)*.14+vy;vy*=.95}
       pitch+=(tpitch-pitch)*.05;camera();
       var uIn=clamp(t/2.2,0,1), scan=mix(-2.4,3.0,clamp((t-2.5)/2.7,0,1)), p2=ph_(5.4,2.5), p3=ph_(7.9,2.3), idleP=(t>END)?clamp(((t-END)%9)/4.2,0,1):0, pulseOn=t>END&&idleP>0&&idleP<1?Math.sin(idleP*3.1416):0, px=mix(-2.6,2.6,idleP);
       function ph_(a,d){return clamp((t-a)/d,0,1)}
-      if(prog){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniformMatrix4fv(U.uM,false,new Float32Array(MVP));gl.uniform1f(U.uT,t+ (still?3:0));gl.uniform1f(U.uIn,uIn);gl.uniform1f(U.uScan,scan);gl.uniform1f(U.uP2,p2);gl.uniform1f(U.uP3,p3);gl.uniform1f(U.uHot,hot);gl.uniform1f(U.uPulse,pulseOn);gl.uniform1f(U.uPx,px);gl.uniform1f(U.uPS,glc.height*.019);gl.drawArrays(gl.POINTS,0,N)}
+      if(prog){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniformMatrix4fv(U.uM,false,new Float32Array(MVP));gl.uniform1f(U.uT,t+ (still?3:0));gl.uniform1f(U.uIn,uIn);gl.uniform1f(U.uScan,scan);gl.uniform1f(U.uP2,p2);gl.uniform1f(U.uP3,p3);gl.uniform1f(U.uHot,hot);gl.uniform1f(U.uPulse,pulseOn);gl.uniform1f(U.uPx,px);gl.uniform1f(U.uPS,glc.height*.019);gl.drawArrays(gl.POINTS,0,nDraw)}
       /* overlay: scan plane, crystals, labels */
       oc.clearRect(0,0,W,H);
       var sweeping=t>2.5&&t<5.4, plane=sweeping?scan:(pulseOn>0?px:null);
@@ -1377,7 +1258,7 @@ body{background:#e9ebf1}
       oc.globalCompositeOperation='source-over';
       /* counters + phases */
       var swept=0;if(t>2.5){var lo=0,hi=outX.length;while(lo<hi){var m=(lo+hi)>>1;if(outX[m]<scan-.3)lo=m+1;else hi=m}swept=lo}
-      nEl.textContent=Math.round(N*eo(t/2.2)).toLocaleString('nl-NL');oEl.textContent=swept.toLocaleString('nl-NL');
+      nEl.textContent=Math.round(nDraw*eo(t/2.2)).toLocaleString('nl-NL');oEl.textContent=Math.round(swept*nDraw/N).toLocaleString('nl-NL');
       var phn=t<2.5?0:t<5.4?1:t<END-.4?2:3;if(phn!==ph){ph=phn;lis.forEach(function(l,k){l.classList.toggle('on',k===phn);l.classList.toggle('dn',k<phn)});dock.classList.toggle('done',phn>=3);s.classList.toggle('done',phn>=3)}
       s.classList.toggle('go',t>.2);
     }
@@ -1391,11 +1272,18 @@ body{background:#e9ebf1}
     function up(){drag=false;stage.classList.remove('drag')}stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
     stage.addEventListener('click',function(e){if(e.target.closest('a'))return;if(dd>6)return;if(T<END){T=END;return}if(hot>=0)location.href='../../'+P[hot][2]});
     s.addEventListener('pointermove',function(e){if(drag)return;var r=s.getBoundingClientRect();tpitch=.3+((e.clientY-r.top)/r.height)*.25});
-    document.getElementById('replayT').addEventListener('click',function(){if(still)return;T=0;yaw=.5;setHot(-1)});
+    document.getElementById('replayT').addEventListener('click',function(){if(still)return;fz=false;T=0;yaw=.5;setHot(-1)});
     addEventListener('resize',size);size();frame(0);
+      var __k='hero-seen-T',__once=/[?&]once\b/.test(location.search);if(__once&&!still&&!frz){try{if(sessionStorage.getItem(__k))T=99}catch(e){}}
+    var __sk=s.querySelector('.zskip');__sk&&__sk.addEventListener('click',function(){if(T<END)T=END});
+    (window.__hero=window.__hero||{}).T={seek:function(v){fz=true;T=v;},end:END};
+    var __sv=setInterval(function(){if(__once&&T>=END){try{sessionStorage.setItem(__k,1)}catch(e){}clearInterval(__sv)}},1000);
     runner(s,frame);
   })();
 })();
+</script>
+<script>
+document.querySelectorAll('.rv-scrub input').forEach(function(r){r.addEventListener('input',function(){var h=window.__hero&&window.__hero[r.dataset.for];if(h)h.seek(parseFloat(r.value))})});
 </script>
 </body>
 </html>
