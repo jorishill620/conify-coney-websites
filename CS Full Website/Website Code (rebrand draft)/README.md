@@ -1,3 +1,23 @@
+# Coney Solutions: rebrand draft (third version)
+
+Draft of the rebrand in `CS Rebrand - Notities Joris.pdf`, built on the live-content site.
+Not live, not uploaded. Build with `python3 _partials/build.py`; preview via launch
+config `coney-rebrand-draft` (port 4324); plugin via `python3 _partials/wordpress.py`
+(writes to `../WordPress (rebrand draft)/`, never over the live-content zip).
+
+What changed against the live-content version:
+- Diensten = Advies, Realisatie, Training (`advies`, `realisatie`, `training`) and
+  processmining.nu (external, brand purple `#8b3dff`).
+- All software pages and Implementatie ondersteuning removed; the plugin redirects
+  those addresses to conify.nl, and /academy/ to /training/.
+- Homepage, Diensten, Over ons and Hoe wij werken rewritten (positioning, mission,
+  20+ years, Conify as sister company).
+- Open: real use-case results (marked `.todo`), more client logos, the Conify
+  conify.nl targets in `_partials/redirects.csv` need checking, and the new
+  pages must be connected in WordPress (the plugin creates them).
+
+---
+
 # Coney Solutions — the live content, in the new design
 
 The pages that are on www.coneysolutions.nl today, rebuilt in the design system

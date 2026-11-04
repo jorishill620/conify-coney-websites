@@ -1116,7 +1116,7 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .gf__crumbs a:hover{color:var(--ink);text-decoration:underline}
 .gf__crumbs span{color:var(--ink)}
 .gf__crumbs .sep{width:6px;height:6px;border-top:1px solid var(--ink-3);border-right:1px solid var(--ink-3);transform:rotate(45deg)}
-.gf__dir{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding:22px 0 30px}
+.gf__dir{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:22px 0 30px}
 .gf__col summary{list-style:none;font-weight:600;color:var(--ink);margin-bottom:10px;cursor:default}
 .gf__col summary::-webkit-details-marker{display:none}
 .gf__col li{margin-bottom:8px}
@@ -1556,3 +1556,12 @@ body{--btn-bg:var(--red);--btn-bg-h:var(--red-2);--btn-fg:#fff;--link:var(--red)
 .todo{display:inline-block;padding:.15em .6em;border:1.5px dashed var(--orange);border-radius:8px;font-size:.85em;font-weight:600;color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,transparent)}
 .stream-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:734px){.stream-map{grid-template-columns:1fr}}
+
+/* processmining.nu keeps its own brand colour wherever it is named. */
+:root{--pm:#8b3dff;--pm-lt:#b183ff}
+a.pm,.pm-name{color:var(--pm)!important;font-weight:600}
+.theme-dark a.pm,.theme-navy a.pm,.theme-dark .pm-name,.theme-navy .pm-name{color:var(--pm-lt)!important}
+.pmband{--btn-bg:var(--pm);--btn-bg-h:#a066ff;--btn-fg:#fff;background:#0b0b0f;color:#fff;border-radius:var(--radius);padding:clamp(32px,4vw,56px);display:grid;gap:14px;justify-items:start}
+.pmband h2{font-family:var(--font-head);font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em}
+.pmband h2 span{color:var(--pm-lt)}
+.pmband p{max-width:44em;color:#c9c4d6}

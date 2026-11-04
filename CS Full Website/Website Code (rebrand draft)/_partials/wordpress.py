@@ -24,7 +24,7 @@ import csv, html as htmllib, os, re, shutil, subprocess, sys, time, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)                                   # Website Code
 SOURCES = os.path.join(HERE, "wordpress")                      # PHP sources
-OUT_ROOT = os.path.join(os.path.dirname(SITE), "WordPress")    # CS Full Website/WordPress
+OUT_ROOT = os.path.join(os.path.dirname(SITE), "WordPress (rebrand draft)")    # kept apart: never overwrite the live-content plugin
 PLUGIN = "coney-site"
 OUT = os.path.join(OUT_ROOT, PLUGIN)
 
@@ -46,17 +46,9 @@ PAGES = {
     "migration-analytics": ("Coney – Migration Analytics", "migration-analytics", "Migration Analytics", [], []),
     "procesverbetering": ("Coney – Procesverbetering", "procesverbetering", "Procesverbetering met process mining", [], []),
     "transfer-pricing-analytics": ("Coney – Transfer Pricing Analytics", "transfer-pricing-analytics", "Transfer Pricing Analytics", [], []),
-    "implementatie-ondersteuning": ("Coney – Implementatie ondersteuning", "implementatie-ondersteuning", "Implementatie ondersteuning", [], []),
-    "software": ("Coney – Software", "software", "Software", [], []),
-    "knime": ("Coney – KNIME", "software/knime", "KNIME", [], ["knime"]),
-    "diligent-one-platform": ("Coney – Diligent One Platform", "software/diligent-one-platform", "Diligent One Platform", [], ["diligent-one-platform"]),
-    "acl-analytics": ("Coney – ACL Analytics", "software/diligent-one-platform/acl-analytics", "ACL Analytics", [], ["acl-analytics"]),
-    "audit-controls-management": ("Coney – Audit & Controls Management", "software/diligent-one-platform/audit-controls-management", "Audit & Controls Management", [], ["audit-controls-management"]),
-    "compliance-ethics": ("Coney – Compliance & Ethics", "software/diligent-one-platform/compliance-ethics", "Compliance & Ethics", [], ["compliance-ethics"]),
-    "risk-security-management": ("Coney – Risk & Security Management", "software/diligent-one-platform/risk-security-management", "Risk & Security Management", [], ["risk-security-management"]),
-    "evidant": ("Coney – Evidant", "software/evidant", "Evidant", [], ["evidant"]),
-    "process-science": ("Coney – Process Science", "software/process-science", "Process Science", [], ["process-science"]),
-    "academy": ("Coney – Academy", "academy", "Academy", [], []),
+    "advies": ("Coney – Advies", "advies", "Advies", [], []),
+    "realisatie": ("Coney – Realisatie", "realisatie", "Realisatie", [], []),
+    "training": ("Coney – Training", "training", "Training", [], []),
     "over-ons": ("Coney – Over ons", "over-ons", "Over ons", [], []),
     "hoe-wij-werken": ("Coney – Hoe wij werken", "hoe-wij-werken", "Hoe wij werken", [], []),
     "vacatures": ("Coney – Vacatures", "vacatures", "Vacatures", [], []),

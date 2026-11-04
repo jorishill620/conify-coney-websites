@@ -148,7 +148,7 @@ $POSTS[45] = array( 'ID' => 45, 'post_name' => 'home-old', 'post_parent' => 0, '
 $POSTS[ $LIVE['privacy-policy'] ]['post_content'] = "<!-- wp:fl-builder/layout -->\n<h1>PRIVACY POLICY</h1>\n<h3>1 Inleiding</h3>\n<p>Tekst.</p>\n<!-- /wp:fl-builder/layout -->";
 $POSTS[ $LIVE['privacy-policy'] ]['post_title'] = 'Privacy Policy';
 $POSTS[ $LIVE['algemene-voorwaarden'] ]['post_content'] = "<!-- wp:fl-builder/layout -->\n<h3>Coney Solutions</h3><h1>Voorwaarden</h1>\n<h3>Artikel 1</h3><p>Tekst.</p>\n<!-- /wp:fl-builder/layout -->";
-$META[ $LIVE['academy'] ]['_wp_page_template'] = 'default';
+$META[ $LIVE['hoe-wij-werken'] ]['_wp_page_template'] = 'default';
 $META[ $LIVE['over-ons'] ]['_yoast_wpseo_title'] = 'Old Over ons title';
 $META[ $LIVE['over-ons'] ]['_yoast_wpseo_metadesc'] = 'Old Over ons description';
 
@@ -168,9 +168,7 @@ $ok = 0; $fail = 0;
 function check( $cond, $what ) { global $ok, $fail; if ( $cond ) { $ok++; } else { $fail++; echo "FAIL: $what\n"; } }
 
 /* 1. Links before setup resolve to the page that is already there */
-check( coney_site_url( 'academy' ) === 'https://stage.test/academy/', 'academy link' );
-check( coney_site_url( 'knime' ) === 'https://stage.test/software/knime/', 'a nested software page keeps its path' );
-check( coney_site_url( 'acl-analytics' ) === 'https://stage.test/software/diligent-one-platform/acl-analytics/', 'a page two levels deep keeps its path' );
+check( coney_site_url( 'training' ) === 'https://stage.test/training/', 'training link' );
 check( coney_site_url( 'privacy-policy' ) === 'https://stage.test/privacy-policy/', 'privacy keeps its own page' );
 check( coney_site_url( 'index' ) === 'https://stage.test/', 'homepage link' );
 
@@ -183,11 +181,11 @@ $total = count( $DATA['pages'] );
 check( $total === count( $main ), "all $total pages connected (got " . count( $main ) . ')' );
 check( $before === count( $POSTS ), 'no new pages created: they all exist already' );
 check( 45 === $con['index'], 'homepage reuses the front page' );
-foreach ( array( 'academy', 'over-ons', 'contact', 'services', 'software', 'knime', 'vacatures' ) as $key ) {
+foreach ( array( 'over-ons', 'contact', 'services', 'advies', 'realisatie', 'training', 'vacatures' ) as $key ) {
 	check( $LIVE[ $key ] === $con[ $key ], "$key reuses the page that is live today" );
 }
-check( 'coney-site/academy.php' === get_page_template_slug( $LIVE['academy'] ), 'academy template set' );
-check( 'default' === get_post_meta( $LIVE['academy'], '_coney_prev_template' ), 'previous academy template remembered' );
+check( 'coney-site/hoe-wij-werken.php' === get_page_template_slug( $LIVE['hoe-wij-werken'] ), 'hoe-wij-werken template set' );
+check( 'default' === get_post_meta( $LIVE['hoe-wij-werken'], '_coney_prev_template' ), 'previous hoe-wij-werken template remembered' );
 foreach ( $KEEP as $slug => $id ) {
 	check( '' === get_page_template_slug( $id ), "$slug keeps its own template" );
 }
@@ -211,9 +209,6 @@ foreach ( array_intersect_key( $con, array_flip( $main ) ) as $key => $id ) {
 		check( strpos( $html, 'coney-form-fallback' ) !== false, 'contact shows a mail link before forms are chosen' );
 		check( strpos( $html, 'https://stage.test/privacy-policy/' ) !== false, 'contact links to the privacy page' );
 	}
-	if ( 'software' === $key ) {
-		check( strpos( $html, 'https://stage.test/software/knime/' ) !== false, 'software links to its child pages' );
-	}
 }
 /* 3b. The two legal pages show the text that WordPress holds */
 $Q = array( 'id' => $con['privacy-policy'] );
@@ -228,7 +223,7 @@ check( strpos( apply_filters( 'template_include', '/theme/404.php' ), 'templates
 check( 'Pagina niet gevonden · Coney Solutions' === apply_filters( 'wpseo_title', 'Page not found' ), '404 SEO title' );
 
 /* 4. Theme and page-builder files removed on our pages, others kept */
-$Q = array( 'id' => $LIVE['academy'] );
+$Q = array( 'id' => $LIVE['hoe-wij-werken'] );
 $STYLES->queue = array( 'astra-theme-css', 'astra-google-fonts', 'uabb-animate', 'gforms_css', 'coney-site' );
 $STYLES->registered = array(
 	'astra-theme-css'    => (object) array( 'src' => '/wp-content/themes/astra/style.css' ),
@@ -241,8 +236,8 @@ coney_site_strip_assets();
 check( array( 'gforms_css', 'coney-site' ) === $STYLES->queue, 'only theme/builder CSS removed (' . implode( ',', $STYLES->queue ) . ')' );
 
 /* 5. SEO: our title unless Yoast has one */
-$Q = array( 'id' => $LIVE['academy'] );
-check( strpos( apply_filters( 'wpseo_title', 'Yoast default' ), 'Academy' ) !== false, 'SEO title from the static site' );
+$Q = array( 'id' => $LIVE['hoe-wij-werken'] );
+check( strpos( apply_filters( 'wpseo_title', 'Yoast default' ), 'Hoe wij werken' ) !== false, 'SEO title from the static site' );
 $Q = array( 'id' => $LIVE['over-ons'] );
 check( 'Yoast default' === apply_filters( 'wpseo_title', 'Yoast default' ), "a page's own Yoast title wins" );
 
@@ -263,13 +258,18 @@ $Q = array( 'id' => $con['nieuwsbrief'] ); $ENQ = array(); do_action( 'wp_enqueu
 check( in_array( 'gf:55', $ENQ, true ), 'the newsletter form loads on its own page' );
 
 /* 8. Nothing is redirected: the page structure is the live one */
-check( empty( $DATA['redirects'] ) && empty( $DATA['legacy'] ), 'no redirects configured' );
+check( ! empty( $DATA['legacy'] ), 'the removed software pages have legacy redirects' );
 update_option( 'coney_site_redirects', 1 );
 update_option( 'coney_site_legacy', 1 );
-foreach ( array( '/services/', '/software/knime/', '/academy/', '/vacature-grc-consultant/', '/' ) as $path ) {
+foreach ( array( '/services/', '/advies/', '/vacature-grc-consultant/', '/' ) as $path ) {
 	$_SERVER['REQUEST_URI'] = $path; $REDIRECT = null; $Q = array();
 	try { do_action( 'template_redirect' ); } catch ( Exception $e ) {}
 	check( null === $REDIRECT, "$path is not redirected ($REDIRECT)" );
+}
+foreach ( array( '/software/knime/' => 'conify.nl/knime', '/academy/' => '/training/' ) as $path => $to ) {
+	$_SERVER['REQUEST_URI'] = $path; $REDIRECT = null; $Q = array();
+	try { do_action( 'template_redirect' ); } catch ( Exception $e ) {}
+	check( null !== $REDIRECT && strpos( (string) ( is_array( $REDIRECT ) ? $REDIRECT[0] : $REDIRECT ), $to ) !== false, "$path goes to $to" );
 }
 update_option( 'coney_site_legacy', 0 );
 update_option( 'coney_site_redirects', 0 );
@@ -277,16 +277,16 @@ update_option( 'coney_site_redirects', 0 );
 /* 9. Setup screen renders */
 $IS_ADMIN = true;
 ob_start(); coney_site_admin_page(); $admin = ob_get_clean();
-check( strpos( $admin, 'Coney – Software' ) !== false && strpos( $admin, 'Undo' ) !== false, 'setup screen renders' );
+check( strpos( $admin, 'Coney – Advies' ) !== false && strpos( $admin, 'Undo' ) !== false, 'setup screen renders' );
 
 /* 10. Undo, then connect again */
 coney_site_setup_undo();
-check( 'default' === get_page_template_slug( $LIVE['academy'] ), 'academy back to its old template' );
+check( 'default' === get_page_template_slug( $LIVE['hoe-wij-werken'] ), 'hoe-wij-werken back to its old template' );
 check( '' === get_page_template_slug( $LIVE['over-ons'] ), 'over-ons back to default' );
 check( 'publish' === get_post_status( $LIVE['services'] ), 'a reused page is never unpublished' );
 check( 'Old Over ons title' === get_post_meta( $LIVE['over-ons'], '_yoast_wpseo_title' ), 'old Yoast title restored' );
 coney_site_setup_apply();
-check( 'coney-site/software.php' === get_page_template_slug( $LIVE['software'] ), 'connecting again sets the templates' );
+check( 'coney-site/advies.php' === get_page_template_slug( $LIVE['advies'] ), 'connecting again sets the templates' );
 
 echo "$ok passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

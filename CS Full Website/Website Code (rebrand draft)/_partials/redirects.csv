@@ -10,7 +10,7 @@
 /aanvraag-minit-live-demo/;page;Aanvraag Minit live demo;no change;;/aanvraag-minit-live-demo/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /aanvraag-minit-proeflicentie/;page;Aanvraag Minit proeflicentie;no change;;/aanvraag-minit-proeflicentie/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /aanvraag-riskbond-live-demo/;page;Aanvraag RiskBond live demo;no change;;/aanvraag-riskbond-live-demo/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
-/academy/;page;Academy;new design;academy;/academy/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/academy/;page;Academy;redirect;training;/training/;Academy heet nu Training
 /acl-analytics-advanced/;page;ACL Analytics Advanced;no change;;/acl-analytics-advanced/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /acl-analytics-basics/;page;ACL Analytics Basics;no change;;/acl-analytics-basics/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /acl-robotics-live-demo-aanvraag/;page;ACL Robotics live demo aanvraag;no change;;/acl-robotics-live-demo-aanvraag/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
@@ -45,7 +45,7 @@
 /events/;page;events;no change;;/events/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /future-proof/;page;Download E-book Future-proofing internal audit;no change;;/future-proof/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /hoe-wij-werken/;page;Hoe wij werken;new design;hoe-wij-werken;/hoe-wij-werken/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/implementatie-ondersteuning/;page;Implementatie ondersteuning;new design;implementatie-ondersteuning;/implementatie-ondersteuning/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/implementatie-ondersteuning/;page;Implementatie ondersteuning;redirect;https://www.conify.nl/implementatie/;https://www.conify.nl/implementatie/;Software en tooltraining verhuisd naar zusterbedrijf Conify
 /inschrijven-nieuwsbrief-conify/;page;Inschrijven nieuwsbrief conify;no change;;/inschrijven-nieuwsbrief-conify/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /inschrijving-acl-robotics-advanced/;page;Inschrijving ACL Robotics Advanced;no change;;/inschrijving-acl-robotics-advanced/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /inschrijving-acl-robotics-basic/;page;Inschrijving ACL Robotics Basic;no change;;/inschrijving-acl-robotics-basic/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
@@ -77,15 +77,15 @@
 /python-inspiratiesessie/;page;Python Inspiratiesessie;no change;;/python-inspiratiesessie/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /resources/;page;Resources;new design;resources;/resources/;Zelfde pagina, zelfde adres, nieuw ontwerp
 /services/;page;Services;new design;services;/services/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/;page;Software;new design;software;/software/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/diligent-one-platform/;page;Diligent One Platform;new design;diligent-one-platform;/software/diligent-one-platform/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/diligent-one-platform/acl-analytics/;page;ACL Analytics;new design;acl-analytics;/software/diligent-one-platform/acl-analytics/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/diligent-one-platform/audit-controls-management/;page;Audit & Controls Management;new design;audit-controls-management;/software/diligent-one-platform/audit-controls-management/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/diligent-one-platform/compliance-ethics/;page;Compliance & Ethics;new design;compliance-ethics;/software/diligent-one-platform/compliance-ethics/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/diligent-one-platform/risk-security-management/;page;Risk & Security Management;new design;risk-security-management;/software/diligent-one-platform/risk-security-management/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/evidant/;page;Evidant;new design;evidant;/software/evidant/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/knime/;page;KNIME;new design;knime;/software/knime/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/software/process-science/;page;Process Science;new design;process-science;/software/process-science/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/software/;page;Software;redirect;https://www.conify.nl/technologie/;https://www.conify.nl/technologie/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/diligent-one-platform/;page;Diligent One Platform;redirect;https://www.conify.nl/diligent-one-grc/;https://www.conify.nl/diligent-one-grc/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/diligent-one-platform/acl-analytics/;page;ACL Analytics;redirect;https://www.conify.nl/acl-analytics/;https://www.conify.nl/acl-analytics/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/diligent-one-platform/audit-controls-management/;page;Audit & Controls Management;redirect;https://www.conify.nl/diligent-one-grc/;https://www.conify.nl/diligent-one-grc/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/diligent-one-platform/compliance-ethics/;page;Compliance & Ethics;redirect;https://www.conify.nl/diligent-one-grc/;https://www.conify.nl/diligent-one-grc/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/diligent-one-platform/risk-security-management/;page;Risk & Security Management;redirect;https://www.conify.nl/diligent-one-grc/;https://www.conify.nl/diligent-one-grc/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/evidant/;page;Evidant;redirect;https://www.conify.nl/evidant/;https://www.conify.nl/evidant/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/knime/;page;KNIME;redirect;https://www.conify.nl/knime/;https://www.conify.nl/knime/;Software en tooltraining verhuisd naar zusterbedrijf Conify
+/software/process-science/;page;Process Science;redirect;https://www.conify.nl/process-science/;https://www.conify.nl/process-science/;Software en tooltraining verhuisd naar zusterbedrijf Conify
 /solliciteer-nu/;page;Solliciteer nu;no change;;/solliciteer-nu/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /test/;page;Test;no change;;/test/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /transfer-pricing-analytics/;page;Transfer Pricing Analytics;new design;transfer-pricing-analytics;/transfer-pricing-analytics/;Zelfde pagina, zelfde adres, nieuw ontwerp
