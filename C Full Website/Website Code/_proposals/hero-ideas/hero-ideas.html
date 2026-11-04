@@ -775,7 +775,7 @@ body{background:#e9ebf1}
 <div class="rv-note"><div><b>Wat je ziet</b>Een gloeiende wolk van 16.000 punten stroomt het beeld in, met rode uitschieters ertussen. Een scanvlak veegt erdoorheen: uitschieters worden weggeschoten en de rest trekt strak. Dan splitst de wolk in zes kleurclusters, die zich één voor één rond een kern vouwen tot een draaiend kristal. De tellers in het paneel zijn de echte aantallen in de scène.</div><div><b>Waarom het past</b>Het is het scherpste beeld van &ldquo;analyseren&rdquo;: orde uit ruis. De zes kristallen zijn de zes producten. Af en toe loopt een lichtvlak over alles heen, als een gezondheidscheck.</div><div><b>Let op</b>WebGL; zonder WebGL blijft alleen de tekst en staan de platformen als links onder het beeld. Zestienduizend punten is voor elke recente laptop geen probleem, op een telefoon gebruiken we er acht duizend.</div></div>
 
 <!-- W ============================================================ -->
-<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="7" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="themeW" aria-pressed="false">Licht / donker</button><button type="button" id="replayW">Opnieuw afspelen</button></div>
+<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="10.5" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="themeW" aria-pressed="false">Licht / donker</button><button type="button" id="replayW">Opnieuw afspelen</button></div>
 <div class="rv-wrap"><section class="zw zbig theme-navy" id="heroW" aria-label="Hero W">
   <button type="button" class="zskip">Overslaan</button>
   <canvas class="zw__cv" aria-hidden="true"></canvas>
@@ -873,13 +873,14 @@ body{background:#e9ebf1}
   var Q=new URLSearchParams(location.search);
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var still=Q.has('qa')||reduce;
-  var C0=.2,CD=1.2,S0=1.8,STEP=.4,TYPE=.34,H0=4.8,LAND=6.0,GO2=5.8,END=6.4,hp=0,hpt=0,hi=-1;
+  var PRE=3.4,C0=PRE+.2,CD=1.2,S0=PRE+1.8,STEP=.4,TYPE=.34,H0=PRE+4.8,LAND=PRE+6.0,GO2=PRE+5.8,END=PRE+6.4,hp=0,hpt=0,hi=-1;
   var T=still?99:0,frz=false,vis=false,dirty=true,raf=0,last=0;
   if(Q.get('t')!==null&&!isNaN(parseFloat(Q.get('t')))){T=parseFloat(Q.get('t'));frz=true;}
   if(Q.has('once')&&!frz){try{if(sessionStorage.getItem('hero-seen-W'))T=99;else sessionStorage.setItem('hero-seen-W','1');}catch(e){}}
   // deterministic points
   var sd=7;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647;}
   var pts=[];for(var i=0;i<130;i++)pts.push({x:rnd(),y:rnd(),r:1.4+rnd()*2.4,ph:rnd()*6.28,ax:6+rnd()*22,ay:6+rnd()*22,sp:.35+rnd()*.7,a:.45+rnd()*.5,d:rnd()*.35});
+  var stars=[];for(var si=0;si<460;si++)stars.push({a:rnd()*6.2832,u:rnd(),v:.55+rnd()*.9,y:si%9===0});
   var W=0,H=0,dpr=1;
   function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=sec.clientWidth;H=sec.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true;}
   function cl(v){return v<0?0:v>1?1:v;}
@@ -919,6 +920,20 @@ body{background:#e9ebf1}
       var u=cl((T-(S0+i*STEP+.3))/.25);
       if(u>0){ctx.beginPath();ctx.moveTo(tk[i].x,tk[i].y+11);ctx.lineTo(tk[i].x,lerp(tk[i].y+11,tk[i+1].y-11,u));ctx.stroke();}
     }
+    // lightspeed: streaks fly out of the centre, faster and longer until the dot takes over
+    if(T<PRE+.3){
+      var ramp=cl(T/PRE),fadeS=1-cl((T-(PRE-.5))/.8),Dd=.22*T+.95*T*T/PRE,Rm=Math.sqrt(W*W+H*H)*.62,lenK=.012+.2*ramp*ramp;
+      ctx.lineCap='round';
+      for(i=0;i<stars.length;i++){
+        var sr=stars[i],pp=(sr.u+Dd*sr.v)%1,p2=Math.max(0,pp-lenK*sr.v),r1=Rm*Math.pow(pp,2.3),r0=Rm*Math.pow(p2,2.3),
+            cs=Math.cos(sr.a),sn=Math.sin(sr.a);
+        ctx.globalAlpha=Math.min(1,pp*1.6)*fadeS*.9*cl(T/.5+.25);
+        ctx.strokeStyle=sr.y?'#fcc00a':(LT?'#6f789e':'#dfe4f5');
+        ctx.lineWidth=.7+pp*2.1*(.6+sr.v*.5);
+        ctx.beginPath();ctx.moveTo(c.x+cs*r0,c.y+sn*r0);ctx.lineTo(c.x+cs*r1,c.y+sn*r1);ctx.stroke();
+      }
+      ctx.globalAlpha=1;
+    }
     // points
     for(i=0;i<pts.length;i++){
       var p=pts[i],bx=p.x*W,by=p.y*H,t=T*p.sp+p.ph,
@@ -927,7 +942,7 @@ body{background:#e9ebf1}
       if(qq>.995||T>C0+CD+.3)continue;
       var vx=dx-c.x,vy=dy-c.y,k=1-qq,ca=Math.cos(ang),sa=Math.sin(ang);
       var x=c.x+(vx*ca-vy*sa)*k,y=c.y+(vx*sa+vy*ca)*k;
-      ctx.globalAlpha=p.a*(1-qq*.4);
+      ctx.globalAlpha=p.a*(1-qq*.4)*cl((T-(PRE-.5))/.7);
       ctx.fillStyle=qq>.7?'#fcc00a':(LT?'#8a93b3':'#b9c0d9');
       ctx.beginPath();ctx.arc(x,y,p.r*(1+qq*.6),0,6.2832);ctx.fill();
     }
@@ -1700,7 +1715,7 @@ body{background:#e9ebf1}
         oc.strokeStyle='rgba(255,226,120,'+.95*a+')';oc.lineWidth=sweeping?1.6:2.2;oc.stroke()}
       oc.globalCompositeOperation='lighter';
       for(var k=0;k<6;k++){var h=hv[k],sc=1+h*.4,cp=proj(cen[k]),alpha=sm(clamp((t-7.9)*.7-k*.1-.25,0,1)),pf=pulseOn*Math.exp(-Math.pow((cen[k][0]-px)*2.2,2)),dm=1-.45*hd*(1-h);
-        if(alpha>0){var cv2=crystalV(k,t,sc).map(proj),col=P[k][1],AL=alpha*dm,bo=1+h*.7+pf*1.4,R0=(70+46*h+70*pf)*sc;
+        if(alpha>0&&isFinite(cp[0])&&isFinite(cp[1])){var cv2=crystalV(k,t,sc).map(proj),col=P[k][1],AL=alpha*dm,bo=1+h*.7+pf*1.4,R0=(70+46*h+70*pf)*sc;
           var g=oc.createRadialGradient(cp[0],cp[1],0,cp[0],cp[1],R0);g.addColorStop(0,rgba(col,Math.min(1,.22*AL*bo)));g.addColorStop(1,rgba(col,0));oc.fillStyle=g;oc.fillRect(cp[0]-R0,cp[1]-R0,R0*2,R0*2);
           oc.fillStyle=rgba(col,Math.min(.5,.05*AL*(1+h*2.4+pf*3)));oc.beginPath();SH[k].F.forEach(function(f){oc.moveTo(cv2[f[0]][0],cv2[f[0]][1]);oc.lineTo(cv2[f[1]][0],cv2[f[1]][1]);oc.lineTo(cv2[f[2]][0],cv2[f[2]][1]);oc.closePath()});oc.fill();
           oc.strokeStyle=rgba(col,Math.min(1,(.7+h*.3+pf*.4)*AL));oc.lineWidth=1.3+h*1.6+pf*1.2;oc.beginPath();SH[k].E.forEach(function(e){oc.moveTo(cv2[e[0]][0],cv2[e[0]][1]);oc.lineTo(cv2[e[1]][0],cv2[e[1]][1])});oc.stroke();
