@@ -374,6 +374,12 @@ body{background:#e9ebf1}
 .zw:not(.go) .zx__eyebrow,.zw:not(.go) .zw__head{opacity:0}
 .zw:not(.go) .zw__log li{pointer-events:none}
 .zw .zx__eyebrow,.zw__head{transition:opacity .8s}
+.zw__roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.64)}
+.zw__roles button{font:600 .76rem var(--font-body,inherit);letter-spacing:0;text-transform:none;color:#fff;padding:6px 13px;border-radius:980px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.zw__roles button:hover{background:rgba(255,255,255,.16)}
+.zw__roles button[aria-pressed=true]{background:var(--yellow);color:#171f42;box-shadow:none}
+.zw__roles button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.zw:not(.go) .zw__roles{opacity:0}.zw__roles{transition:opacity .8s}
 .zw__head{display:flex;justify-content:space-between;gap:12px;margin:16px 0 8px;font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .zw__head em{font-style:normal;color:var(--yellow);font-size:.8rem;padding:4px 12px;border-radius:980px;box-shadow:inset 0 0 0 1px rgba(252,192,10,.55);background:rgba(252,192,10,.08)}
 .zw__log{list-style:none;margin:0;padding:0}
@@ -753,6 +759,7 @@ body{background:#e9ebf1}
   <canvas class="zw__cv" aria-hidden="true"></canvas>
   <div class="zw__col">
     <p class="zx__eyebrow">operate &middot; comply &middot; innovate</p>
+    <div class="zw__roles" role="group" aria-label="Kies je rol"><span>Jij bent</span><button type="button" aria-pressed="true" data-r="alg">Algemeen</button><button type="button" aria-pressed="false" data-r="fin">Finance</button><button type="button" aria-pressed="false" data-r="aud">Internal audit</button><button type="button" aria-pressed="false" data-r="risk">Risk &amp; compliance</button></div>
     <div class="zw__head"><span>Logboek</span><em>Voorbeeld, fictieve data</em></div>
     <ol class="zw__log">
       <li><a href="../../evidant.html" data-k="evidant" style="--c:#14a39a"><span class="zw__n"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M7 11.4l2.8 2.8L15.4 8.4"/></svg></span><time>09:02:11</time><span class="zw__tx">Brondata schoongemaakt en gekoppeld</span><b class="zw__tag">Evidant</b></a></li>
@@ -769,7 +776,7 @@ body{background:#e9ebf1}
   </div>
   <div class="zw__tip" aria-live="polite"><b>Elke regel is een platform.</b><span>Hover op een regel voor meer, klik om te openen.</span></div>
 </section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Grijze datapunten drijven door het donker en trekken samen tot één gele punt. De punt gaat een logboek schrijven: zeven regels met tijd, tekst en vinkje, verbonden door een dunne lijn, elk met het platform dat die stap deed. De kop en de knoppen staan er na ongeveer een seconde al, dus niemand wacht op de animatie. Na de laatste regel vliegt de punt naar het einde van &ldquo;Aantoonbaar in control&rdquo; en landt daar met een puls. Daarna volgt de punt je muis: wijs een regel aan en hij springt van de kop naar die regel.</div><div><b>Waarom het past</b>De gele punt aan het eind van elke kop is al het merkteken van Conify, en &ldquo;aantoonbaar&rdquo; betekent dat je kunt laten zien hoe je ergens uit kwam: precies wat een logboek doet. Het beeld zegt wat de producten leveren: bewijs, geen mooie plaatjes.</div><div><b>Let op</b>De regels zijn een voorbeeld met fictieve gebeurtenissen en tijden, en zo gelabeld. De volgorde van de platformen in het logboek is verzonnen en zegt niets over hoe ze technisch samenhangen. De opening duurt ongeveer zes seconden; Overslaan en een klik in het beeld werken. Dat de animatie maar één keer per sessie speelt, regelen we pas op de echte site (nu met <code>?once</code>).</div></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Grijze datapunten drijven door het donker en trekken samen tot één gele punt. De punt gaat een logboek schrijven: zeven regels met tijd, tekst en vinkje, verbonden door een dunne lijn, elk met het platform dat die stap deed. De kop en de knoppen staan er na ongeveer een seconde al, dus niemand wacht op de animatie. Na de laatste regel vliegt de punt naar het einde van &ldquo;Aantoonbaar in control&rdquo; en landt daar met een puls. Boven het logboek kies je je rol (Algemeen, Finance, Internal audit, Risk &amp; compliance); het logboek schrijft zich dan opnieuw, in de taal van dat werk. Daarna volgt de punt je muis: wijs een regel aan en hij springt van de kop naar die regel.</div><div><b>Waarom het past</b>De gele punt aan het eind van elke kop is al het merkteken van Conify, en &ldquo;aantoonbaar&rdquo; betekent dat je kunt laten zien hoe je ergens uit kwam: precies wat een logboek doet. Het beeld zegt wat de producten leveren: bewijs, geen mooie plaatjes.</div><div><b>Let op</b>De regels zijn een voorbeeld met fictieve gebeurtenissen en tijden, en zo gelabeld. De regels per rol zijn voorbeelden van gangbaar werk, geen beloftes over wat een product doet; Joris of een collega moet ze nog nalopen. De volgorde van de platformen in het logboek is verzonnen en zegt niets over hoe ze technisch samenhangen. De opening duurt ongeveer zes seconden; Overslaan en een klik in het beeld werken. Dat de animatie maar één keer per sessie speelt, regelen we pas op de echte site (nu met <code>?once</code>).</div></div>
 
 <!-- V ============================================================ -->
 <div class="rv-bar" id="v"><b>V · Kubus die zichzelf oplost</b><span>Een kubus van losse blokjes vliegt uit data-brokken bij elkaar, wordt door elkaar gehusseld en lost zichzelf op: elke zijde krijgt één kleur. Daarna zijn de zes zijden de zes platformen.</span><button type="button" id="replayV">Opnieuw afspelen</button></div>
@@ -823,6 +830,12 @@ body{background:#e9ebf1}
   var lis=[].slice.call(sec.querySelectorAll('.zw__log li'));
   var txs=lis.map(function(l){return l.querySelector('.zw__tx');});
   var full=txs.map(function(e){return e.textContent;});
+  var ROLES={
+    alg:full.slice(),
+    fin:['Facturen en boekingen uit alle systemen verzameld','Grootboek en subadministraties gekoppeld','Dubbele betalingen gevonden in alle facturen','Afwijking in de factuurstroom zichtbaar gemaakt','Risico bij een leverancier beoordeeld','Autorisatiebeleid goedgekeurd en gepubliceerd','Bevinding vastgelegd, toegewezen en gevolgd'],
+    aud:['Bewijs voor de controle verzameld en bewaard','Populatie voorbereid en gecombineerd','Uitzonderingen gevonden in de hele populatie','Afwijking van het norm-proces aangetoond','Risico bij een leverancier beoordeeld','Normenkader goedgekeurd en gepubliceerd','Bevinding gerapporteerd, opvolging bijgehouden'],
+    risk:['Bewijs van beheersmaatregelen verzameld','Risicodata uit alle bronnen gecombineerd','Overschrijding van een limiet gesignaleerd','Afwijking in het proces zichtbaar gemaakt','Risico bij een leverancier beoordeeld','Beleid goedgekeurd en gepubliceerd','Actie vastgelegd, toegewezen en gevolgd']
+  };
   var ticks=lis.map(function(l){return l.querySelector('.zw__n');});
   var ht=sec.querySelector('.zw__ht'),stop=sec.querySelector('.zw__stop'),tip=sec.querySelector('.zw__tip');
   var HEAD=ht.textContent,tipHTML=tip.innerHTML;
@@ -931,6 +944,14 @@ body{background:#e9ebf1}
   if('ResizeObserver' in window)new ResizeObserver(function(){size();render();}).observe(sec);else window.addEventListener('resize',function(){size();render();});
   size();render();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render();});
+  var rbs=[].slice.call(sec.querySelectorAll('.zw__roles button'));
+  rbs.forEach(function(b){b.addEventListener('click',function(e){
+    e.stopPropagation();
+    rbs.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+    full=ROLES[b.getAttribute('data-r')];
+    for(var i=0;i<txs.length;i++)txs[i].textContent='';
+    hpt=0;hp=0;T=still?99:S0-.3;frz=false;dirty=true;render();kick();
+  });});
   function skip(){T=99;frz=false;dirty=true;render();}
   sec.querySelector('.zskip').addEventListener('click',function(e){e.stopPropagation();skip();});
   sec.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(T<END)skip();});
