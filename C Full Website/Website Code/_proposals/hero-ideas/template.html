@@ -775,7 +775,7 @@ body{background:#e9ebf1}
 <div class="rv-note"><div><b>Wat je ziet</b>Een gloeiende wolk van 16.000 punten stroomt het beeld in, met rode uitschieters ertussen. Een scanvlak veegt erdoorheen: uitschieters worden weggeschoten en de rest trekt strak. Dan splitst de wolk in zes kleurclusters, die zich één voor één rond een kern vouwen tot een draaiend kristal. De tellers in het paneel zijn de echte aantallen in de scène.</div><div><b>Waarom het past</b>Het is het scherpste beeld van &ldquo;analyseren&rdquo;: orde uit ruis. De zes kristallen zijn de zes producten. Af en toe loopt een lichtvlak over alles heen, als een gezondheidscheck.</div><div><b>Let op</b>WebGL; zonder WebGL blijft alleen de tekst en staan de platformen als links onder het beeld. Zestienduizend punten is voor elke recente laptop geen probleem, op een telefoon gebruiken we er acht duizend.</div></div>
 
 <!-- W ============================================================ -->
-<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="10.5" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="themeW" aria-pressed="false">Licht / donker</button><button type="button" id="replayW">Opnieuw afspelen</button></div>
+<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="9" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="themeW" aria-pressed="false">Licht / donker</button><button type="button" id="replayW">Opnieuw afspelen</button></div>
 <div class="rv-wrap"><section class="zw zbig theme-navy" id="heroW" aria-label="Hero W">
   <button type="button" class="zskip">Overslaan</button>
   <canvas class="zw__cv" aria-hidden="true"></canvas>
@@ -873,7 +873,7 @@ body{background:#e9ebf1}
   var Q=new URLSearchParams(location.search);
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var still=Q.has('qa')||reduce;
-  var PRE=3.0,DTOT=2.6,C0=PRE+.7,CD=1.2,S0=PRE+2.3,STEP=.4,TYPE=.34,H0=PRE+5.3,LAND=PRE+6.5,GO2=PRE+6.3,END=PRE+6.9,hp=0,hpt=0,hi=-1;
+  var PRE=1.5,DTOT=1.8,C0=PRE+.7,CD=1.2,S0=PRE+2.3,STEP=.4,TYPE=.34,H0=PRE+5.3,LAND=PRE+6.5,GO2=PRE+6.3,END=PRE+6.9,hp=0,hpt=0,hi=-1;
   var T=still?99:0,frz=false,vis=false,dirty=true,raf=0,last=0;
   if(Q.get('t')!==null&&!isNaN(parseFloat(Q.get('t')))){T=parseFloat(Q.get('t'));frz=true;}
   if(Q.has('once')&&!frz){try{if(sessionStorage.getItem('hero-seen-W'))T=99;else sessionStorage.setItem('hero-seen-W','1');}catch(e){}}
