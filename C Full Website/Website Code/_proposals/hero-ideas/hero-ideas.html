@@ -372,12 +372,13 @@ body{background:#e9ebf1}
 .zw__cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .zw__col{position:relative;z-index:3;width:min(100%,900px);margin:0 auto;padding:clamp(44px,5vw,76px) clamp(20px,4vw,48px)}
 .zw:not(.go) .zx__eyebrow,.zw:not(.go) .zw__head{opacity:0}
+.zw:not(.go) .zw__log li{pointer-events:none}
 .zw .zx__eyebrow,.zw__head{transition:opacity .8s}
 .zw__head{display:flex;justify-content:space-between;gap:12px;margin:16px 0 8px;font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.zw__head em{font-style:normal;color:var(--yellow)}
+.zw__head em{font-style:normal;color:var(--yellow);font-size:.8rem;padding:4px 12px;border-radius:980px;box-shadow:inset 0 0 0 1px rgba(252,192,10,.55);background:rgba(252,192,10,.08)}
 .zw__log{list-style:none;margin:0;padding:0}
 .zw__log a{display:grid;grid-template-columns:22px 74px minmax(0,1fr) auto;align-items:center;gap:0 14px;padding:6px 10px 6px 0;border-radius:10px;font:500 clamp(.74rem,1.05vw,.88rem) var(--font-mono);color:rgba(255,255,255,.9);transition:background .25s}
-.zw__log time{color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.zw__log time{color:rgba(255,255,255,.64);font-variant-numeric:tabular-nums}
 .zw__n{display:block;width:22px;height:22px}
 .zw__n svg{display:block;width:22px;height:22px;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .zw__n circle{stroke:rgba(255,255,255,.3);stroke-width:1.6}
@@ -397,6 +398,8 @@ body{background:#e9ebf1}
 .zw__ht{display:inline}
 .zw__stop{display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--yellow);margin-left:.07em;vertical-align:baseline}
 .zw:not(.landed) .zw__stop{visibility:hidden}
+.zw.landed .zw__stop{animation:zw-land .8s var(--ease-out)}
+@keyframes zw-land{0%{transform:scale(3);box-shadow:0 0 0 0 rgba(252,192,10,.8)}60%{box-shadow:0 0 0 .5em rgba(252,192,10,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(252,192,10,0)}}
 .zw .zw__sub,.zw .zw__btns{transition:opacity .8s,transform .8s var(--ease-out)}
 .zw:not(.go2) .zw__sub,.zw:not(.go2) .zw__btns{opacity:0;transform:translateY(14px)}
 .zw__tip{position:absolute;right:clamp(20px,3vw,48px);bottom:clamp(20px,3vw,40px);z-index:4;max-width:320px;padding:14px 16px;border-radius:16px;background:rgba(23,31,66,.74);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;gap:4px}
@@ -744,7 +747,7 @@ body{background:#e9ebf1}
 <div class="rv-note"><div><b>Wat je ziet</b>Een gloeiende wolk van 16.000 punten stroomt het beeld in, met rode uitschieters ertussen. Een scanvlak veegt erdoorheen: uitschieters worden weggeschoten en de rest trekt strak. Dan splitst de wolk in zes kleurclusters, die zich één voor één rond een kern vouwen tot een draaiend kristal. De tellers in het paneel zijn de echte aantallen in de scène.</div><div><b>Waarom het past</b>Het is het scherpste beeld van &ldquo;analyseren&rdquo;: orde uit ruis. De zes kristallen zijn de zes producten. Af en toe loopt een lichtvlak over alles heen, als een gezondheidscheck.</div><div><b>Let op</b>WebGL; zonder WebGL blijft alleen de tekst en staan de platformen als links onder het beeld. Zestienduizend punten is voor elke recente laptop geen probleem, op een telefoon gebruiken we er acht duizend.</div></div>
 
 <!-- W ============================================================ -->
-<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="11" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="replayW">Opnieuw afspelen</button></div>
+<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="7" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="replayW">Opnieuw afspelen</button></div>
 <div class="rv-wrap"><section class="zw zbig theme-navy" id="heroW" aria-label="Hero W">
   <button type="button" class="zskip">Overslaan</button>
   <canvas class="zw__cv" aria-hidden="true"></canvas>
@@ -757,7 +760,7 @@ body{background:#e9ebf1}
       <li><a href="../../acl-analytics.html" data-k="acl" style="--c:#f37837"><span class="zw__n"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M7 11.4l2.8 2.8L15.4 8.4"/></svg></span><time>09:04:03</time><span class="zw__tx">Uitzondering gevonden in de hele populatie</span><b class="zw__tag">ACL Analytics</b></a></li>
       <li><a href="../../process-science.html" data-k="process" style="--c:#3b7ddd"><span class="zw__n"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M7 11.4l2.8 2.8L15.4 8.4"/></svg></span><time>09:06:30</time><span class="zw__tx">Afwijking in het proces zichtbaar gemaakt</span><b class="zw__tag">Process Science</b></a></li>
       <li><a href="../../3rdrisk.html" data-k="3rdrisk" style="--c:#7a5af5"><span class="zw__n"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M7 11.4l2.8 2.8L15.4 8.4"/></svg></span><time>09:09:12</time><span class="zw__tx">Risico bij een leverancier beoordeeld</span><b class="zw__tag">3rdRisk</b></a></li>
-      <li><a href="../../policy-manager.html" data-k="policy" style="--c:#9b1c2e"><span class="zw__n"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M7 11.4l2.8 2.8L15.4 8.4"/></svg></span><time>09:14:55</time><span class="zw__tx">Beleid goedgekeurd en gepubliceerd</span><b class="zw__tag">Policy Manager</b></a></li>
+      <li><a href="../../policy-manager.html" data-k="policy" style="--c:#e0566a"><span class="zw__n"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M7 11.4l2.8 2.8L15.4 8.4"/></svg></span><time>09:14:55</time><span class="zw__tx">Beleid goedgekeurd en gepubliceerd</span><b class="zw__tag">Policy Manager</b></a></li>
       <li><a href="../../diligent.html" data-k="diligent" style="--c:#e5473d"><span class="zw__n"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M7 11.4l2.8 2.8L15.4 8.4"/></svg></span><time>09:21:40</time><span class="zw__tx">Bevinding vastgelegd, toegewezen en gevolgd</span><b class="zw__tag">Diligent One</b></a></li>
     </ol>
     <h2 class="zw__h" aria-label="Aantoonbaar in control."><span class="zw__ht">Aantoonbaar in control</span><span class="zw__stop" aria-hidden="true"></span></h2>
@@ -766,7 +769,7 @@ body{background:#e9ebf1}
   </div>
   <div class="zw__tip" aria-live="polite"><b>Elke regel is een platform.</b><span>Hover op een regel voor meer, klik om te openen.</span></div>
 </section></div>
-<div class="rv-note"><div><b>Wat je ziet</b>Grijze datapunten drijven door het donker en trekken samen tot één gele punt. De punt gaat een logboek schrijven: zeven regels met tijd, tekst en vinkje, verbonden door een dunne lijn, elk met het platform dat die stap deed. Op de laatste regel schrijft de punt &ldquo;Aantoonbaar in control&rdquo; en landt als de punt erachter. Daarna kun je elke regel aanklikken.</div><div><b>Waarom het past</b>De gele punt aan het eind van elke kop is al het merkteken van Conify, en &ldquo;aantoonbaar&rdquo; betekent dat je kunt laten zien hoe je ergens uit kwam: precies wat een logboek doet. Het beeld zegt wat de producten leveren: bewijs, geen mooie plaatjes.</div><div><b>Let op</b>De regels zijn een voorbeeld met fictieve gebeurtenissen en tijden, en zo gelabeld. De volgorde van de platformen in het logboek is verzonnen en zegt niets over hoe ze technisch samenhangen. De opening duurt ruim negen seconden; Overslaan en een klik in het beeld werken.</div></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Grijze datapunten drijven door het donker en trekken samen tot één gele punt. De punt gaat een logboek schrijven: zeven regels met tijd, tekst en vinkje, verbonden door een dunne lijn, elk met het platform dat die stap deed. De kop en de knoppen staan er na ongeveer een seconde al, dus niemand wacht op de animatie. Na de laatste regel vliegt de punt naar het einde van &ldquo;Aantoonbaar in control&rdquo; en landt daar met een puls. Daarna volgt de punt je muis: wijs een regel aan en hij springt van de kop naar die regel.</div><div><b>Waarom het past</b>De gele punt aan het eind van elke kop is al het merkteken van Conify, en &ldquo;aantoonbaar&rdquo; betekent dat je kunt laten zien hoe je ergens uit kwam: precies wat een logboek doet. Het beeld zegt wat de producten leveren: bewijs, geen mooie plaatjes.</div><div><b>Let op</b>De regels zijn een voorbeeld met fictieve gebeurtenissen en tijden, en zo gelabeld. De volgorde van de platformen in het logboek is verzonnen en zegt niets over hoe ze technisch samenhangen. De opening duurt ongeveer zes seconden; Overslaan en een klik in het beeld werken. Dat de animatie maar één keer per sessie speelt, regelen we pas op de echte site (nu met <code>?once</code>).</div></div>
 
 <!-- V ============================================================ -->
 <div class="rv-bar" id="v"><b>V · Kubus die zichzelf oplost</b><span>Een kubus van losse blokjes vliegt uit data-brokken bij elkaar, wordt door elkaar gehusseld en lost zichzelf op: elke zijde krijgt één kleur. Daarna zijn de zes zijden de zes platformen.</span><button type="button" id="replayV">Opnieuw afspelen</button></div>
@@ -835,7 +838,7 @@ body{background:#e9ebf1}
   var Q=new URLSearchParams(location.search);
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var still=Q.has('qa')||reduce;
-  var S0=3.5,STEP=.58,TYPE=.5,H0=7.7,H1=8.7,LAND=9.2,GO2=9.0,END=9.6;
+  var C0=.2,CD=1.2,S0=1.8,STEP=.4,TYPE=.34,H0=4.8,LAND=6.0,GO2=5.8,END=6.4,hp=0,hpt=0,hi=-1;
   var T=still?99:0,frz=false,vis=false,dirty=true,raf=0,last=0;
   if(Q.get('t')!==null&&!isNaN(parseFloat(Q.get('t')))){T=parseFloat(Q.get('t'));frz=true;}
   if(Q.has('once')&&!frz){try{if(sessionStorage.getItem('hero-seen-W'))T=99;else sessionStorage.setItem('hero-seen-W','1');}catch(e){}}
@@ -849,7 +852,7 @@ body{background:#e9ebf1}
   function lerp(a,b,u){return a+(b-a)*u;}
   function centre(el){var r=el.getBoundingClientRect(),s=sec.getBoundingClientRect();return {x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2,w:r.width};}
   function dotAt(tk,st,c){
-    var wp=[[0,c.x,c.y],[2.8,c.x,c.y],[S0-.12,tk[0].x,tk[0].y]],i,s;
+    var wp=[[0,c.x,c.y],[C0+CD,c.x,c.y],[S0-.12,tk[0].x,tk[0].y]],i,s;
     for(i=0;i<tk.length-1;i++){s=S0+i*STEP;wp.push([s+.3,tk[i].x,tk[i].y]);wp.push([s+STEP-.05,tk[i+1].x,tk[i+1].y]);}
     var l=tk.length-1;s=S0+l*STEP;wp.push([s+.3,tk[l].x,tk[l].y]);wp.push([H0,tk[l].x,tk[l].y]);wp.push([GO2,st.x,st.y]);
     if(T<=wp[0][0])return {x:wp[0][1],y:wp[0][2]};
@@ -863,7 +866,7 @@ body{background:#e9ebf1}
     var e=wp[wp.length-1];return {x:e[1],y:e[2]};
   }
   function render(){
-    var go=T>3.2,go2=T>=GO2,landed=T>=LAND,done=T>=END,i;
+    var go=T>C0+CD-.1,go2=T>=.7,landed=T>=LAND,done=T>=END,i;
     sec.classList.toggle('go',go);sec.classList.toggle('go2',go2);sec.classList.toggle('landed',landed);sec.classList.toggle('done',done);
     for(i=0;i<lis.length;i++){
       var s=S0+i*STEP,li=lis[i],n=Math.floor(cl((T-s)/TYPE)*full[i].length+.0001);
@@ -871,14 +874,10 @@ body{background:#e9ebf1}
       var txt=full[i].slice(0,n);if(txs[i].textContent!==txt)txs[i].textContent=txt;
       li.classList.toggle('typing',T>=s&&T<s+TYPE);li.classList.toggle('ok',T>=s+TYPE);
     }
-    var hn=Math.floor(cl((T-H0)/(H1-H0))*HEAD.length+.0001),hk=hn+'';
-    if(ht.getAttribute('data-n')!==hk){ht.setAttribute('data-n',hk);
-      ht.innerHTML=hn>=HEAD.length?'':'';ht.textContent=HEAD.slice(0,hn);
-      if(hn<HEAD.length){var r=document.createElement('span');r.style.opacity='0';r.textContent=HEAD.slice(hn);ht.appendChild(r);}
-    }
+    if(ht.textContent!==HEAD)ht.textContent=HEAD;
     // canvas
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    var tk=ticks.map(centre),st=centre(stop),c={x:W/2,y:H*.42},q=ease((T-1)/1.8);
+    var tk=ticks.map(centre),st=centre(stop),c={x:W/2,y:H*.42},q=ease((T-C0)/CD);
     // connectors (hash chain)
     ctx.lineWidth=1.5;ctx.strokeStyle='rgba(252,192,10,.38)';ctx.lineCap='round';
     for(i=0;i<tk.length-1;i++){
@@ -889,8 +888,8 @@ body{background:#e9ebf1}
     for(i=0;i<pts.length;i++){
       var p=pts[i],bx=p.x*W,by=p.y*H,t=T*p.sp+p.ph,
           dx=bx+Math.sin(t)*p.ax,dy=by+Math.cos(t*.8+p.ph)*p.ay,
-          qq=ease((T-1-p.d)/(1.8-p.d)),ang=(1-qq)*1.6*qq;
-      if(qq>.995||T>3.6)continue;
+          qq=ease((T-C0-p.d*.5)/(CD-p.d*.5)),ang=(1-qq)*1.6*qq;
+      if(qq>.995||T>C0+CD+.3)continue;
       var vx=dx-c.x,vy=dy-c.y,k=1-qq,ca=Math.cos(ang),sa=Math.sin(ang);
       var x=c.x+(vx*ca-vy*sa)*k,y=c.y+(vx*sa+vy*ca)*k;
       ctx.globalAlpha=p.a*(1-qq*.4);
@@ -899,21 +898,31 @@ body{background:#e9ebf1}
     }
     ctx.globalAlpha=1;
     // the dot
-    if(T>=1&&T<LAND){
+    if(T>=C0&&T<LAND){
       var pos=dotAt(tk,st,c),sr=Math.max(3,st.w/2),r;
-      if(T<2.8)r=9*q*q;else if(T<3.4)r=9+2*Math.sin((T-2.8)*14);else if(T<3.9)r=lerp(9,5.5,ease((T-3.4)/.5));else r=5.5+.6*Math.sin(T*6);
+      if(T<C0+CD)r=9*q*q;else if(T<C0+CD+.3)r=9+2*Math.sin((T-C0-CD)*14);else if(T<S0+.2)r=lerp(9,5.5,ease((T-C0-CD-.3)/.4));else r=5.5+.6*Math.sin(T*6);
       if(T>H0)r=lerp(5.5,sr,ease((T-H0)/(GO2-H0)));
       var g=ctx.createRadialGradient(pos.x,pos.y,0,pos.x,pos.y,r*4);
       g.addColorStop(0,'rgba(252,192,10,.42)');g.addColorStop(1,'rgba(252,192,10,0)');
       ctx.fillStyle=g;ctx.beginPath();ctx.arc(pos.x,pos.y,r*4,0,6.2832);ctx.fill();
       ctx.fillStyle='#fcc00a';ctx.beginPath();ctx.arc(pos.x,pos.y,Math.max(r,0),0,6.2832);ctx.fill();
     }
+    // hover: the dot leaves the full stop and visits the line you point at
+    if(T>=END&&hi>=0&&hp>.002){
+      var tq=tk[hi],hx=lerp(st.x,tq.x,ease(hp)),hy=lerp(st.y,tq.y,ease(hp)),hr=lerp(Math.max(3,st.w/2),6.5,ease(hp));
+      var g2=ctx.createRadialGradient(hx,hy,0,hx,hy,hr*4);g2.addColorStop(0,'rgba(252,192,10,.45)');g2.addColorStop(1,'rgba(252,192,10,0)');
+      ctx.strokeStyle='rgba(252,192,10,'+(.35*hp)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(st.x,st.y);ctx.lineTo(hx,hy);ctx.stroke();
+      ctx.fillStyle=g2;ctx.beginPath();ctx.arc(hx,hy,hr*4,0,6.2832);ctx.fill();
+      ctx.fillStyle='#fcc00a';ctx.beginPath();ctx.arc(hx,hy,hr,0,6.2832);ctx.fill();
+    }
+    stop.style.opacity=T>=END&&hp>.002?String(1-.8*ease(hp)):'';
     dirty=false;
   }
   function loop(now){
     raf=0;if(!vis)return;
     var dt=last?Math.min(.05,(now-last)/1000):0;last=now;
     if(!frz&&T<END+.5){T+=dt;dirty=true;}
+    if(Math.abs(hp-hpt)>.002){hp+=(hpt-hp)*Math.min(1,dt*9);dirty=true;}else if(hp!==hpt){hp=hpt;dirty=true;}
     if(dirty)render();
     raf=requestAnimationFrame(loop);
   }
@@ -931,8 +940,9 @@ body{background:#e9ebf1}
     function on(){var d=INFO[a.getAttribute('data-k')];if(!d)return;tip.textContent='';
       var b=document.createElement('b'),s=document.createElement('span'),m=document.createElement('em');
       b.textContent=d[0];s.textContent=d[1];m.textContent='Klik om te openen';tip.appendChild(b);tip.appendChild(s);tip.appendChild(m);}
-    function off(){tip.innerHTML=tipHTML;}
-    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
+    function off(){tip.innerHTML=tipHTML;hpt=0;dirty=true;}
+    function go(){on();if(T>=END){hi=lis.indexOf(li);hpt=1;dirty=true;kick();}}
+    a.addEventListener('mouseenter',go);a.addEventListener('focus',go);a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
   });
   (window.__hero=window.__hero||{}).W={seek:function(v){frz=true;T=v;render();},end:END};
 })();
