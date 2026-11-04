@@ -861,6 +861,12 @@ body{background:#e9ebf1}
   var ticks=lis.map(function(l){return l.querySelector('.zw__n');});
   var ht=sec.querySelector('.zw__ht'),stop=sec.querySelector('.zw__stop'),tip=sec.querySelector('.zw__tip');
   var HEAD=ht.textContent,tipHTML=tip.innerHTML;
+  var L0=.85,LS=.06,LD=.3,lets=[];
+  (function(){ht.textContent='';var ix=0;HEAD.split(' ').forEach(function(w,wi){
+    if(wi)ht.appendChild(document.createTextNode(' '));
+    var ws=document.createElement('span');ws.style.cssText='display:inline-block;white-space:nowrap';
+    w.split('').forEach(function(ch){var l=document.createElement('span');l.textContent=ch;l.style.display='inline-block';l.setAttribute('aria-hidden','true');ws.appendChild(l);lets.push(l);ix++;});
+    ht.appendChild(ws);});})();
   var INFO={
     evidant:['Evidant','Voor het verzamelen en beheren van bewijs bij audit en compliance.'],
     knime:['KNIME','Data voorbereiden, combineren en analyseren, visueel en zonder code.'],
@@ -902,7 +908,7 @@ body{background:#e9ebf1}
     var e=wp[wp.length-1];return {x:e[1],y:e[2]};
   }
   function render(){
-    var go=T>C0+CD-.1,go2=T>=.7,landed=T>=LAND,done=T>=END,i;
+    var go=T>C0+CD-.1,go2=T>=L0+lets.length*LS+LD-.1,landed=T>=LAND,done=T>=END,i;
     sec.classList.toggle('go',go);sec.classList.toggle('go2',go2);sec.classList.toggle('landed',landed);sec.classList.toggle('done',done);
     for(i=0;i<lis.length;i++){
       var s=S0+i*STEP,li=lis[i],n=Math.floor(cl((T-s)/TYPE)*full[i].length+.0001);
@@ -910,7 +916,13 @@ body{background:#e9ebf1}
       var txt=full[i].slice(0,n);if(txs[i].textContent!==txt)txs[i].textContent=txt;
       li.classList.toggle('typing',T>=s&&T<s+TYPE);li.classList.toggle('ok',T>=s+TYPE);
     }
-    if(ht.textContent!==HEAD)ht.textContent=HEAD;
+    for(i=0;i<lets.length;i++){
+      var lo=cl((T-(L0+i*LS))/LD),lk=lo.toFixed(2);
+      if(lets[i].getAttribute('data-o')!==lk){lets[i].setAttribute('data-o',lk);
+        lets[i].style.opacity=lo;lets[i].style.transform=lo<1?'translateY('+((1-lo)*.22).toFixed(3)+'em)':'';
+        lets[i].style.filter=lo<1?'blur('+((1-lo)*5).toFixed(1)+'px)':'';
+        lets[i].style.color=lo>0&&lo<.85?'#fcc00a':'';}
+    }
     // canvas
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     var tk=ticks.map(centre),st=centre(stop),c={x:W/2,y:H*.42},q=ease((T-C0)/CD);
