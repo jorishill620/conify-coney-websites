@@ -7,17 +7,21 @@ body:   page
 crumbs: Hoe wij werken
 -->
 
-<main id="main">
+<main id="main" class="s-process">
 
-  <section class="phero theme-light" aria-labelledby="hero-h">
+  <section class="vhero theme-navy" aria-labelledby="hero-h">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap">
-      <p class="phero__name grad-text" data-reveal>Coney Solutions</p>
-      <h1 id="hero-h" class="phero__title" data-reveal data-delay="1">Hoe wij graag werken</h1>
-      <p class="phero__lead t-intro" data-reveal data-delay="2">Wij werken met jouw team om jouw resultaten te halen, en dragen onze kennis over.</p>
-      <div class="btn-row" data-reveal data-delay="3">
+      <div>
+        <p class="vhero__name" data-reveal>Coney Solutions</p>
+        <h1 id="hero-h" class="vhero__title" data-reveal data-delay="1">Hoe wij graag werken</h1>
+        <p class="vhero__lead t-intro" data-reveal data-delay="2">Wij werken met jouw team om jouw resultaten te halen, en dragen onze kennis over.</p>
+        <div class="btn-row" data-reveal data-delay="3">
         <a class="btn" href="services.html">Onze diensten</a>
         <a class="more" href="contact.html">Neem contact op</a>
       </div>
+      </div>
+      <div class="vhero__art" data-reveal data-delay="2"><!--#include art/training.html--></div>
     </div>
   </section>
 
@@ -26,9 +30,34 @@ crumbs: Hoe wij werken
       <h2 id="hww-h" class="t-sub" data-reveal>Als partner, in drie stappen</h2>
       <div class="mt-2">
         <p data-reveal>Wij werken als partner met organisaties, voor advies, realisatie en training op het gebied van data. Wij werken met jouw team om jouw resultaten te halen.</p>
-        <p data-reveal><strong>Advies (analyseren).</strong> We denken mee, brengen verbetermogelijkheden in kaart en adviseren over passende oplossingen.</p>
-        <p data-reveal><strong>Realisatie (transformeren).</strong> We nemen werk van je over en leveren resultaten.</p>
-        <p data-reveal><strong>Training (overdragen).</strong> We laten de kennis bij je team achter. We zijn geen lange termijn detacheerder: het doel is dat jouw team na ons traject zelf op continue basis inzicht heeft en met de resultaten aan de slag kan. Natuurlijk helpen we bij een vervolgvraag.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-label="Drie stappen" style="padding-top:0">
+    <div class="wrap">
+      <div class="stream-map">
+        <article class="card card--accent card--lift" data-reveal data-delay="0">
+          <span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-compass"/></svg></span>
+          <span class="card__label">Analyseren</span>
+          <h3 class="t-card">Advies</h3>
+          <p>We denken mee, brengen verbetermogelijkheden in kaart en adviseren over passende oplossingen.</p>
+          <svg class="glyph big-ghost" aria-hidden="true"><use href="#g-compass"/></svg>
+        </article>
+        <article class="card card--grad card--lift" data-reveal data-delay="1">
+          <span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-rocket"/></svg></span>
+          <span class="card__label">Transformeren</span>
+          <h3 class="t-card">Realisatie</h3>
+          <p>We nemen werk van je over en leveren resultaten.</p>
+          <svg class="glyph big-ghost" aria-hidden="true"><use href="#g-rocket"/></svg>
+        </article>
+        <article class="card theme-navy card--lift" data-reveal data-delay="2">
+          <span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-academy"/></svg></span>
+          <span class="card__label">Overdragen</span>
+          <h3 class="t-card">Training</h3>
+          <p>We laten de kennis bij je team achter. We zijn geen lange termijn detacheerder: het doel is dat jouw team na ons traject zelf op continue basis inzicht heeft en met de resultaten aan de slag kan. Natuurlijk helpen we bij een vervolgvraag.</p>
+          <svg class="glyph big-ghost" aria-hidden="true"><use href="#g-academy"/></svg>
+        </article>
       </div>
     </div>
   </section>
@@ -37,18 +66,20 @@ crumbs: Hoe wij werken
   <section class="section theme-grey" aria-labelledby="sw-h">
     <div class="wrap">
       <div class="sechead"><h2 id="sw-h" class="t-headline" data-reveal>Samenwerking<span class="brand-dot">.</span></h2></div>
-      <div class="cards-2">
-        <article class="card" data-reveal>
+      <div class="duo">
+        <article class="duo__card duo__card--navy" data-reveal>
           <span class="card__label">Insourcing</span>
-          <h3 class="t-card">In onze eigen, beveiligde omgeving</h3>
+          <h3>In onze eigen, beveiligde omgeving</h3>
           <p>In onze eigen omgeving hebben we beveiligde cli&euml;ntomgevingen ingericht.</p>
-          <p>Wij kunnen onze opdrachtgevers ontzorgen bij het traject van data ontsluiting, data validatie, data wrangling (preparations), het bouwen van analysescripts, visualisaties en uiteraard relevante rapportages. Dit laatste kan bijvoorbeeld via een PowerBI Dashboard of we sluiten aan op gewenste rapportageformat van onze opdrachtgever.</p>
+          <p>Wij ontzorgen bij het traject van data ontsluiting, data validatie, data wrangling, het bouwen van analysescripts, visualisaties en uiteraard relevante rapportages. Bijvoorbeeld via een Power BI-dashboard, of we sluiten aan op het gewenste rapportageformat.</p>
+          <svg class="glyph duo__art" aria-hidden="true"><use href="#g-lock"/></svg>
         </article>
-        <article class="card" data-reveal data-delay="1">
+        <article class="duo__card duo__card--grad" data-reveal data-delay="1">
           <span class="card__label">Co-sourcing</span>
-          <h3 class="t-card">Bij jou op locatie, in jouw team</h3>
-          <p>Er zijn ook opdrachtgevers die graag zien dat wij binnen lopende projecten, op klantlocatie, met inzet van Coney Solutionsspecialisten, flexibele ondersteuning bieden.</p>
-          <p>Voor ons team is dit geen enkel probleem, &eacute;&eacute;n dag in de week, in de maand, of meerdere dagen, wij passen ons aan en worden snel onderdeel van het team van onze opdrachtgevers. We brengen onze kennis mee, we kunnen onze tools meenemen of gebruiken de oplossingen van onze opdrachtgevers.</p>
+          <h3>Bij jou op locatie, in jouw team</h3>
+          <p>Sommige opdrachtgevers zien graag dat wij binnen lopende projecten, op klantlocatie, flexibele ondersteuning bieden met onze specialisten.</p>
+          <p>E&eacute;n dag in de week, in de maand, of meerdere dagen: wij passen ons aan en worden snel onderdeel van je team. We brengen onze kennis mee en werken met onze eigen tools of met die van jou.</p>
+          <svg class="glyph duo__art" aria-hidden="true"><use href="#g-users"/></svg>
         </article>
       </div>
       <div class="btn-row center mt-5" data-reveal><a class="btn" href="services.html">Onze diensten</a></div>

@@ -7,17 +7,21 @@ body:   page
 crumbs: Diensten=services.html > Realisatie
 -->
 
-<main id="main">
+<main id="main" class="s-process">
 
-  <section class="phero theme-light" aria-labelledby="hero-h">
+  <section class="vhero theme-navy" aria-labelledby="hero-h">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap">
-      <p class="phero__name grad-text" data-reveal>Diensten</p>
-      <h1 id="hero-h" class="phero__title" data-reveal data-delay="1">Realisatie</h1>
-      <p class="phero__lead t-intro" data-reveal data-delay="2">Wij nemen werk van je over en leveren resultaten. Jij krijgt de uitkomst, en na afloop de kennis om het zelf te doen.</p>
-      <div class="btn-row" data-reveal data-delay="3">
+      <div>
+        <p class="vhero__name" data-reveal>Diensten</p>
+        <h1 id="hero-h" class="vhero__title" data-reveal data-delay="1">Realisatie</h1>
+        <p class="vhero__lead t-intro" data-reveal data-delay="2">Wij nemen werk van je over en leveren resultaten. Jij krijgt de uitkomst, en na afloop de kennis om het zelf te doen.</p>
+        <div class="btn-row" data-reveal data-delay="3">
         <a class="btn" href="maak-een-afspraak.html">Maak een afspraak</a>
         <a class="more" href="#voorbeelden">Bekijk voorbeelden</a>
       </div>
+      </div>
+      <div class="vhero__art" data-reveal data-delay="2"><!--#include art/realisatie.html--></div>
     </div>
   </section>
 
@@ -32,19 +36,36 @@ crumbs: Diensten=services.html > Realisatie
     </div>
   </section>
 
+  <section class="section theme-dark" aria-labelledby="pl-h">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 id="pl-h" class="t-headline" data-reveal>Van ruwe data naar resultaat<span class="brand-dot">.</span></h2>
+        <p class="t-intro" data-reveal data-delay="1">Wij ontzorgen bij het hele traject.</p>
+      </div>
+      <ol class="pipe" data-reveal>
+        <li><span class="pipe__n"><svg class="glyph" aria-hidden="true"><use href="#g-database"/></svg></span><h3>Ontsluiten</h3><p>Data uit je systemen halen, veilig en volledig.</p></li>
+        <li><span class="pipe__n"><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg></span><h3>Valideren en voorbereiden</h3><p>Controleren, opschonen en klaarzetten (data wrangling).</p></li>
+        <li><span class="pipe__n"><svg class="glyph" aria-hidden="true"><use href="#g-analytics"/></svg></span><h3>Analyseren</h3><p>Analysescripts en visualisaties die antwoord geven op jouw vraag.</p></li>
+        <li><span class="pipe__n"><svg class="glyph" aria-hidden="true"><use href="#g-presentation"/></svg></span><h3>Opleveren</h3><p>Een Power BI-dashboard, of het rapportageformat dat jij gewend bent.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="section theme-grey" aria-labelledby="sw-h">
     <div class="wrap">
       <div class="sechead"><h2 id="sw-h" class="t-headline" data-reveal>Twee manieren van werken<span class="brand-dot">.</span></h2></div>
-      <div class="cards-2">
-        <article class="card" data-reveal>
+      <div class="duo">
+        <article class="duo__card duo__card--navy" data-reveal>
           <span class="card__label">Insourcing</span>
-          <h3 class="t-card">In onze eigen, beveiligde omgeving</h3>
+          <h3>In onze eigen, beveiligde omgeving</h3>
           <p>In onze eigen omgeving hebben we beveiligde cli&euml;ntomgevingen ingericht. Daar voeren we het traject uit en leveren we de resultaten op.</p>
+          <svg class="glyph duo__art" aria-hidden="true"><use href="#g-lock"/></svg>
         </article>
-        <article class="card" data-reveal data-delay="1">
+        <article class="duo__card duo__card--grad" data-reveal data-delay="1">
           <span class="card__label">Co-sourcing</span>
-          <h3 class="t-card">Bij jou op locatie, in jouw team</h3>
+          <h3>Bij jou op locatie, in jouw team</h3>
           <p>Wij bieden flexibele ondersteuning binnen lopende projecten, op jouw locatie. Een dag in de week, in de maand of meerdere dagen: we passen ons aan en worden snel onderdeel van je team.</p>
+          <svg class="glyph duo__art" aria-hidden="true"><use href="#g-users"/></svg>
         </article>
       </div>
       <p class="mt-4" style="max-width:46em" data-reveal>We zijn geen lange termijn detacheerder. Het doel is dat jouw team het na ons traject zelf kan. <a href="hoe-wij-werken.html" style="text-decoration:underline">Zo werken wij samen</a>.</p>
@@ -57,27 +78,21 @@ crumbs: Diensten=services.html > Realisatie
         <h2 id="uc-h" class="t-headline" data-reveal>Voorbeelden van realisatie<span class="brand-dot">.</span></h2>
         <p class="t-intro" data-reveal data-delay="1">Zo hebben we resultaten geleverd.</p>
       </div>
-      <div class="photogrid">
-        <a class="photocard photocard--text" href="migration-analytics.html" data-reveal>
-          <span class="photocard__body">
-            <span class="photocard__eyebrow">Realisatie</span>
-            <h3>Migration Analytics</h3>
-            <span class="photocard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span>
-          </span>
+      <div class="ucards">
+        <a class="ucard" href="migration-analytics.html" data-reveal>
+          <span class="ucard__head ucard__head--orange"><svg class="glyph" aria-hidden="true"><use href="#g-merge"/></svg></span>
+          <span class="ucard__body"><span class="ucard__eyebrow">Realisatie</span><h3>Migration Analytics</h3>
+            <span class="ucard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span></span>
         </a>
-        <a class="photocard photocard--text" href="transfer-pricing-analytics.html" data-reveal>
-          <span class="photocard__body">
-            <span class="photocard__eyebrow">Realisatie</span>
-            <h3>Transfer Pricing Analytics</h3>
-            <span class="photocard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span>
-          </span>
+        <a class="ucard" href="transfer-pricing-analytics.html" data-reveal>
+          <span class="ucard__head ucard__head--navy"><svg class="glyph" aria-hidden="true"><use href="#g-euro"/></svg></span>
+          <span class="ucard__body"><span class="ucard__eyebrow">Realisatie</span><h3>Transfer Pricing Analytics</h3>
+            <span class="ucard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span></span>
         </a>
-        <a class="photocard photocard--text" href="control-monitoring-met-process-mining.html" data-reveal>
-          <span class="photocard__body">
-            <span class="photocard__eyebrow">Advies · process mining</span>
-            <h3>Control Monitoring met Process Mining</h3>
-            <span class="photocard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span>
-          </span>
+        <a class="ucard" href="control-monitoring-met-process-mining.html" data-reveal>
+          <span class="ucard__head ucard__head--purple"><svg class="glyph" aria-hidden="true"><use href="#g-process"/></svg></span>
+          <span class="ucard__body"><span class="ucard__eyebrow">Advies · process mining</span><h3>Control Monitoring met Process Mining</h3>
+            <span class="ucard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span></span>
         </a>
       </div>
     </div>

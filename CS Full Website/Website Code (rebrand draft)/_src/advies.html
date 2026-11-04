@@ -7,17 +7,21 @@ body:   page
 crumbs: Diensten=services.html > Advies
 -->
 
-<main id="main">
+<main id="main" class="s-analytics">
 
-  <section class="phero theme-light" aria-labelledby="hero-h">
+  <section class="vhero theme-navy" aria-labelledby="hero-h">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap">
-      <p class="phero__name grad-text" data-reveal>Diensten</p>
-      <h1 id="hero-h" class="phero__title" data-reveal data-delay="1">Advies</h1>
-      <p class="phero__lead t-intro" data-reveal data-delay="2">Wij leveren wat jij niet in huis hebt: de kennis om vraagstukken over data, processen en risicobeheersing op te lossen.</p>
-      <div class="btn-row" data-reveal data-delay="3">
+      <div>
+        <p class="vhero__name" data-reveal>Diensten</p>
+        <h1 id="hero-h" class="vhero__title" data-reveal data-delay="1">Advies</h1>
+        <p class="vhero__lead t-intro" data-reveal data-delay="2">Wij leveren wat jij niet in huis hebt: de kennis om vraagstukken over data, processen en risicobeheersing op te lossen.</p>
+        <div class="btn-row" data-reveal data-delay="3">
         <a class="btn" href="maak-een-afspraak.html">Maak een afspraak</a>
         <a class="more" href="#voorbeelden">Bekijk voorbeelden</a>
       </div>
+      </div>
+      <div class="vhero__art" data-reveal data-delay="2"><!--#include art/advies.html--></div>
     </div>
   </section>
 
@@ -34,12 +38,27 @@ crumbs: Diensten=services.html > Advies
 
   <section class="section theme-grey" aria-label="Waar advies over gaat">
     <div class="wrap">
-      <ul class="checks checks--2" data-reveal>
-        <li><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Data-advies: welke data heb je, hoe betrouwbaar is die en wat kun je ermee</li>
-        <li><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Risicobeheersing: controls en risico's doorlopend in beeld, in plaats van per kwartaal</li>
-        <li><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Processen: waar ze afwijken, waar het stroever loopt en wat je kunt verbeteren</li>
-        <li><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Onafhankelijk van tools: ons advies is niet gebonden aan software</li>
-      </ul>
+      <div class="cards-2">
+        <article class="card card--accent card--lift" data-reveal><span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-database"/></svg></span><h3 class="t-card">Data-advies</h3><p>Welke data heb je, hoe betrouwbaar is die en wat kun je ermee.</p><svg class="glyph big-ghost" aria-hidden="true"><use href="#g-database"/></svg></article>
+        <article class="card card--accent card--lift" data-reveal data-delay="1"><span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-shield-lock"/></svg></span><h3 class="t-card">Risicobeheersing</h3><p>Controls en risico's doorlopend in beeld, in plaats van per kwartaal.</p><svg class="glyph big-ghost" aria-hidden="true"><use href="#g-shield-lock"/></svg></article>
+        <article class="card card--accent card--lift" data-reveal><span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-route"/></svg></span><h3 class="t-card">Processen</h3><p>Waar ze afwijken, waar het stroever loopt en wat je kunt verbeteren.</p><svg class="glyph big-ghost" aria-hidden="true"><use href="#g-route"/></svg></article>
+        <article class="card card--grad card--lift" data-reveal data-delay="1"><span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-compass"/></svg></span><h3 class="t-card">Onafhankelijk van tools</h3><p>Ons advies is niet gebonden aan software. Wat het beste bij jouw situatie past, dat adviseren we.</p><svg class="glyph big-ghost" aria-hidden="true"><use href="#g-compass"/></svg></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-dark" aria-labelledby="ap-h">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 id="ap-h" class="t-headline" data-reveal>Zo pakken we het aan<span class="brand-dot">.</span></h2>
+        <p class="t-intro" data-reveal data-delay="1">Van vraagstuk naar advies waar je mee verder kunt.</p>
+      </div>
+      <ol class="approach" data-reveal>
+        <li><h3>Samen verkennen</h3><p>We luisteren naar je vraagstuk en spreken af wat succes is.</p></li>
+        <li><h3>In kaart brengen</h3><p>We kijken naar jouw data en processen en zien waar het schuurt.</p></li>
+        <li><h3>Adviseren</h3><p>Je krijgt aanbevelingen die passen bij jouw organisatie.</p></li>
+        <li><h3>Laten landen</h3><p>We delen onze kennis, zodat jouw team er zelf mee verder kan.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -49,34 +68,26 @@ crumbs: Diensten=services.html > Advies
         <h2 id="uc-h" class="t-headline" data-reveal>Voorbeelden van advies<span class="brand-dot">.</span></h2>
         <p class="t-intro" data-reveal data-delay="1">Zo hebben we organisaties geholpen.</p>
       </div>
-      <div class="photogrid">
-        <a class="photocard photocard--text" href="audit-management.html" data-reveal>
-          <span class="photocard__body">
-            <span class="photocard__eyebrow">Advies</span>
-            <h3>Audit Management</h3>
-            <span class="photocard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span>
-          </span>
+      <div class="ucards">
+        <a class="ucard" href="audit-management.html" data-reveal>
+          <span class="ucard__head ucard__head--red"><svg class="glyph" aria-hidden="true"><use href="#g-audit"/></svg></span>
+          <span class="ucard__body"><span class="ucard__eyebrow">Advies</span><h3>Audit Management</h3>
+            <span class="ucard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span></span>
         </a>
-        <a class="photocard photocard--text" href="control-risk-monitoring.html" data-reveal>
-          <span class="photocard__body">
-            <span class="photocard__eyebrow">Advies</span>
-            <h3>Control &amp; Risk Monitoring</h3>
-            <span class="photocard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span>
-          </span>
+        <a class="ucard" href="control-risk-monitoring.html" data-reveal>
+          <span class="ucard__head ucard__head--navy"><svg class="glyph" aria-hidden="true"><use href="#g-gauge"/></svg></span>
+          <span class="ucard__body"><span class="ucard__eyebrow">Advies</span><h3>Control &amp; Risk Monitoring</h3>
+            <span class="ucard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span></span>
         </a>
-        <a class="photocard photocard--text" href="control-monitoring-met-process-mining.html" data-reveal>
-          <span class="photocard__body">
-            <span class="photocard__eyebrow">Advies · process mining</span>
-            <h3>Control Monitoring met Process Mining</h3>
-            <span class="photocard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span>
-          </span>
+        <a class="ucard" href="control-monitoring-met-process-mining.html" data-reveal>
+          <span class="ucard__head ucard__head--purple"><svg class="glyph" aria-hidden="true"><use href="#g-process"/></svg></span>
+          <span class="ucard__body"><span class="ucard__eyebrow">Advies · process mining</span><h3>Control Monitoring met Process Mining</h3>
+            <span class="ucard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span></span>
         </a>
-        <a class="photocard photocard--text" href="procesverbetering.html" data-reveal>
-          <span class="photocard__body">
-            <span class="photocard__eyebrow">Advies · process mining</span>
-            <h3>Procesverbetering met Process Mining</h3>
-            <span class="photocard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span>
-          </span>
+        <a class="ucard" href="procesverbetering.html" data-reveal>
+          <span class="ucard__head ucard__head--orange"><svg class="glyph" aria-hidden="true"><use href="#g-route"/></svg></span>
+          <span class="ucard__body"><span class="ucard__eyebrow">Advies · process mining</span><h3>Procesverbetering met Process Mining</h3>
+            <span class="ucard__more">Lees meer <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></span></span>
         </a>
       </div>
     </div>

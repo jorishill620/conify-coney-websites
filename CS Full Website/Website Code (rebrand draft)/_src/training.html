@@ -7,17 +7,21 @@ body:   page
 crumbs: Diensten=services.html > Training
 -->
 
-<main id="main">
+<main id="main" class="s-academy">
 
-  <section class="phero theme-light" aria-labelledby="hero-h">
+  <section class="vhero theme-navy" aria-labelledby="hero-h">
+    <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap">
-      <p class="phero__name grad-text" data-reveal>Diensten</p>
-      <h1 id="hero-h" class="phero__title" data-reveal data-delay="1">Training</h1>
-      <p class="phero__lead t-intro" data-reveal data-delay="2">We leren jouw mensen te doen wat wij doen, zodat je na ons traject zelf verder kunt. Dat doen we met workshops, trainingen op maat en training-on-the-job.</p>
-      <div class="btn-row" data-reveal data-delay="3">
+      <div>
+        <p class="vhero__name" data-reveal>Diensten</p>
+        <h1 id="hero-h" class="vhero__title" data-reveal data-delay="1">Training</h1>
+        <p class="vhero__lead t-intro" data-reveal data-delay="2">We leren jouw mensen te doen wat wij doen, zodat je na ons traject zelf verder kunt. Dat doen we met workshops, trainingen op maat en training-on-the-job.</p>
+        <div class="btn-row" data-reveal data-delay="3">
         <a class="btn" href="contact.html">Neem contact op</a>
         <a class="more" href="#aanbod">Welke trainingen bieden wij aan?</a>
       </div>
+      </div>
+      <div class="vhero__art" data-reveal data-delay="2"><!--#include art/training.html--></div>
     </div>
   </section>
 
@@ -34,16 +38,16 @@ crumbs: Diensten=services.html > Training
 
   <section class="section theme-grey" aria-label="Kenmerken">
     <div class="wrap">
-      <ul class="checks" data-reveal>
-        <li><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Wij bieden trainingen aan voor zowel beginners als gevorderden</li>
-        <li><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Wij verzorgen zowel onsite als incompany trainingen</li>
-        <li><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Coney Solutions verzorgt ook workshops en colleges voor het HBO en universiteiten</li>
-      </ul>
+      <div class="cards-3">
+        <article class="card card--accent card--lift" data-reveal><span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-user-check"/></svg></span><h3 class="t-card">Beginners en gevorderden</h3><p>Wij bieden trainingen aan voor zowel beginners als gevorderden.</p><svg class="glyph big-ghost" aria-hidden="true"><use href="#g-user-check"/></svg></article>
+        <article class="card card--grad card--lift" data-reveal data-delay="1"><span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-building"/></svg></span><h3 class="t-card">Onsite en incompany</h3><p>Wij verzorgen zowel onsite als incompany trainingen.</p><svg class="glyph big-ghost" aria-hidden="true"><use href="#g-building"/></svg></article>
+        <article class="card theme-navy card--lift" data-reveal data-delay="2"><span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-academy"/></svg></span><h3 class="t-card">HBO en universiteit</h3><p>Coney Solutions verzorgt ook workshops en colleges voor het HBO en universiteiten.</p><svg class="glyph big-ghost" aria-hidden="true"><use href="#g-academy"/></svg></article>
+      </div>
     </div>
   </section>
 
   <!-- WAT BIEDEN WIJ OP HOOFDLIJN ========================================== -->
-  <section class="section theme-light" aria-labelledby="wb-h">
+  <section class="section theme-tint" aria-labelledby="wb-h">
     <div class="wrap-text">
       <h2 id="wb-h" class="t-sub" data-reveal>Wat bieden wij op hoofdlijn?</h2>
       <div class="mt-2">
@@ -83,11 +87,13 @@ crumbs: Diensten=services.html > Training
         <p class="t-intro" data-reveal data-delay="1">We ontwikkelen de Assurance &amp; Monitoring mindset met eendaagse workshops:</p>
       </div>
       <div class="cards-2">
-        <article class="card" data-reveal>
+        <article class="card card--accent card--lift" data-reveal>
+          <span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-analytics"/></svg></span>
           <h3 class="t-card">Data-analyse &amp; Process Mining</h3>
           <p>Leer en ervaar tijdens deze eendaagse workshop de mogelijkheden om met data-analyse en process mining aan de slag te gaan op het gebied van interne beheersing, risico management, assurance en process improvement.</p>
         </article>
-        <article class="card" data-reveal data-delay="1">
+        <article class="card card--accent card--lift" data-reveal data-delay="1">
+          <span class="ichip"><svg class="glyph" aria-hidden="true"><use href="#g-route"/></svg></span>
           <h3 class="t-card">Procesinzichten voor Finance &amp; Operational Excellence</h3>
           <p>Procesinzichten vormen een sleutel voor het realiseren van verbeteringen voor Finance en Operational Excellence. Leer en ervaar tijdens deze eendaagse workshop de mogelijkheden om met process mining aan de slag te gaan op het gebied van Finance en Operational Excellence.</p>
         </article>
