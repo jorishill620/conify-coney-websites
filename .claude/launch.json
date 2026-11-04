@@ -36,6 +36,18 @@
         "PM.nu Full Website/Hero Intro"
       ],
       "port": 4323
+    },
+    {
+      "name": "coney-rebrand-draft",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4324",
+        "--directory",
+        "CS Full Website/Website Code (rebrand draft)"
+      ],
+      "port": 4324
     }
   ]
 }

@@ -1,0 +1,30 @@
+<!-- Periodieke toets vs continuous monitoring. Data and behaviour: module "monitor" in js/viz.js. -->
+<div class="viz" data-viz="monitor">
+  <div class="viz__bar">
+    <span class="viz__title"><i></i>Controlraamwerk inkoop · Q3</span>
+    <div class="viz__modes" role="group" aria-label="Manier van toetsen">
+      <button class="vbtn" type="button" data-mode="periodic" aria-pressed="true">Toets per kwartaal</button>
+      <button class="vbtn" type="button" data-mode="continuous" aria-pressed="false">Continuous monitoring</button>
+    </div>
+    <button class="vbtn vbtn--primary" type="button" data-act="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Speel het kwartaal af</button>
+  </div>
+  <div class="viz__kpis">
+    <div><b data-k="found">0 / 6</b><span>incidenten gevonden</span></div>
+    <div><b data-k="lag">–</b><span>gem. tijd tot signaal</span></div>
+    <div><b data-k="risk">€ 0</b><span>onopgemerkt risico</span></div>
+    <div><b data-k="day">1 jul</b><span>datum</span></div>
+  </div>
+  <div class="viz__body">
+    <div class="viz__stage">
+      <div class="viz__scroll" style="--min:660px">
+        <svg class="mon__svg" viewBox="0 0 720 330" role="img" aria-label="Tijdlijn van een kwartaal met zes incidenten in vier controls en het moment waarop ze worden gesignaleerd"></svg>
+      </div>
+      <p class="viz__swipe" aria-hidden="true">Veeg om het hele kwartaal te zien</p>
+    </div>
+    <aside class="viz__side">
+      <h3>Signalen</h3>
+      <div class="mon__feed" data-k="feed" aria-live="polite"><p class="mon__empty">Nog geen signalen.</p></div>
+    </aside>
+  </div>
+</div>
+<p class="viz__note">Interactief voorbeeld met fictieve data.</p>

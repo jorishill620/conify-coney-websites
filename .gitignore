@@ -21,3 +21,7 @@ CS Full Website/WordPress/coney-site/
 
 # The parked "new content" version of the Coney site (branch coney-nieuwe-content, tag coney-1.0.20261016.1657)
 CS Full Website/Website Code (nieuwe content)/
+
+# Rebrand draft of the Coney site: build output
+CS Full Website/Website Code (rebrand draft)/*.html
+CS Full Website/Website Code (rebrand draft)/_standalone/

@@ -1,0 +1,41 @@
+# Cloudflare Pages / Netlify redirects. 301 = permanent.
+# Left: an old coneysolutions.nl (WordPress) path. Right: its new home.
+# Check this list against the real URL list in Google Search Console before
+# switching DNS; add any old path that still gets traffic.
+
+# Diensten
+/diensten/                                   /diensten                              301
+/diensten/services/                          /diensten                              301
+/services/                                   /diensten                              301
+/diensten/software/                          https://www.conify.nl/technologie/     301
+/software/                                   https://www.conify.nl/technologie/     301
+/implementatie-ondersteuning/                https://www.conify.nl/implementatie/   301
+/diensten/academy/                           /academy                               301
+/advanced-analytics/                         /data-analyse                          301
+/process-mining/                             /process-mining                        301
+/data-driven-grc/                            /data-driven-grc                       301
+
+# Use cases → Cases (the #anchor opens the right sheet)
+/audit-management/                           /cases#audit-management                301
+/control-monitoring-met-process-mining/      /cases#control-monitoring              301
+/control-risk-monitoring/                    /cases#control-risk-monitoring         301
+/migration-analytics/                        /cases#migration-analytics             301
+/procesverbetering/                          /cases#procesverbetering               301
+/transfer-pricing-analytics/                 /cases#transfer-pricing-analytics      301
+
+# Over ons, werken bij, contact
+/over-ons/                                   /over-ons                              301
+/hoe-wij-werken/                             /aanpak                                301
+/vacatures/                                  /werken-bij                            301
+/vacature-consultant-data-analyse/           /werken-bij#vacature-consultant-data-analyse  301
+/vacature-grc-consultant/                    /werken-bij#vacature-grc-consultant    301
+/contact/                                    /contact                               301
+/maak-een-afspraak/                          /contact                               301
+/routebeschrijving/                          /contact                               301
+/nieuwsbrief/                                /contact#nieuwsbrief                   301
+/privacy-policy/                             /privacy                               301
+/privacyverklaring/                          /privacy                               301
+
+# Blog and news were switched off on the old site
+/blog/*                                      /                                      301
+/nieuws/*                                    /                                      301

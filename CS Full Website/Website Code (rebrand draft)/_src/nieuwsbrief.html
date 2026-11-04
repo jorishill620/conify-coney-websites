@@ -1,0 +1,41 @@
+<!--meta
+title:  Nieuwsbrief - Coney Solutions
+desc:   Blijf op de hoogte van het nieuws rondom onze ondersteuning, software en trainingen op het gebied van advanced analytics.
+slug:   nieuwsbrief
+nav:    contact
+body:   page
+crumbs: Nieuwsbrief
+-->
+
+<main id="main">
+
+  <section class="section theme-light" aria-labelledby="hero-h" style="padding-bottom:clamp(32px,4vw,52px)">
+    <div class="wrap center">
+      <p class="t-eyebrow" data-reveal>Nieuwsbrief</p>
+      <h1 id="hero-h" class="t-hero" data-reveal data-delay="1">Schrijf je in voor de Coney Solutions nieuwsbrief</h1>
+      <p class="t-intro mt-2" style="max-width:40em;margin-inline:auto" data-reveal data-delay="2">Op de hoogte blijven van de ontwikkelingen van Coney Solutions? Meld je dan aan voor onze nieuwsbrief. Zo blijf je op de hoogte van al het nieuws rondom onze ondersteuning, software en trainingen op het gebied van advanced analytics, en vele andere interessante onderwerpen!</p>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-label="Aanmelden" style="padding-top:0">
+    <div class="wrap-text">
+      <div class="card" style="background:var(--grey)" data-reveal>
+        <!--wp:form newsletter-->
+        <form class="form" data-form action="https://formspree.io/f/REPLACE-WITH-REAL-FORM-ID" method="POST">
+          <div class="field full"><input id="n-company" name="bedrijfsnaam" type="text" placeholder=" " autocomplete="organization"><label for="n-company">Bedrijfsnaam</label></div>
+          <div class="field"><input id="n-first" name="voornaam" type="text" placeholder=" " autocomplete="given-name" required><label for="n-first">Voornaam</label></div>
+          <div class="field"><input id="n-last" name="achternaam" type="text" placeholder=" " autocomplete="family-name" required><label for="n-last">Achternaam</label></div>
+          <div class="field full"><input id="n-mail" name="email" type="email" placeholder=" " autocomplete="email" required><label for="n-mail">E-mailadres</label></div>
+          <div class="field full"><input id="n-tel" name="telefoon" type="tel" placeholder=" " autocomplete="tel"><label for="n-tel">Telefoonnummer</label></div>
+          <div class="field full"><textarea id="n-msg" name="bericht" placeholder=" "></textarea><label for="n-msg">Bericht (optioneel)</label></div>
+          <button class="btn full" type="submit" style="justify-self:start">Inschrijven</button>
+          <p class="form-note form-status full" role="status"></p>
+        </form>
+        <!--/wp:form-->
+      </div>
+    </div>
+  </section>
+
+  <!--#include cta.html-->
+
+</main>
