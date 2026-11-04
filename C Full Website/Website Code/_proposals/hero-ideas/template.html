@@ -374,6 +374,28 @@ body{background:#e9ebf1}
 .zw:not(.go) .zx__eyebrow,.zw:not(.go) .zw__head{opacity:0}
 .zw:not(.go) .zw__log li{pointer-events:none}
 .zw .zx__eyebrow,.zw__head{transition:opacity .8s}
+.zw.zw--light{background:radial-gradient(900px 620px at 50% 38%,#fff 0,#eceff7 76%);color:#171f42;box-shadow:inset 0 0 0 1px rgba(23,31,66,.1)}
+.zw--light .zx__eyebrow{color:#4a5380}
+.zw--light .zw__roles,.zw--light .zw__head{color:rgba(23,31,66,.62)}
+.zw--light .zw__roles button{color:#171f42;background:rgba(23,31,66,.05);box-shadow:inset 0 0 0 1px rgba(23,31,66,.22)}
+.zw--light .zw__roles button:hover{background:rgba(23,31,66,.11)}
+.zw--light .zw__roles button[aria-pressed=true]{background:var(--yellow);color:#171f42;box-shadow:none}
+.zw--light .zw__roles button:focus-visible,.zw--light .zw__log a:focus-visible{outline-color:#171f42}
+.zw--light .zw__head em{color:#171f42;background:rgba(252,192,10,.22);box-shadow:inset 0 0 0 1px rgba(200,150,0,.7)}
+.zw--light .zw__log a{color:#171f42}
+.zw--light .zw__log time{color:rgba(23,31,66,.6)}
+.zw--light .zw__n circle{stroke:rgba(23,31,66,.28)}
+.zw--light .zw__log li.ok .zw__n circle{stroke:#d8a400}
+.zw--light .zw__n path{stroke:#171f42}
+.zw--light .zw__tag{color:#171f42;background:#fff}
+.zw--light .zw__log a:hover .zw__tag,.zw--light .zw__log a:focus-visible .zw__tag{color:#171f42;background:color-mix(in srgb,var(--c) 28%,#fff)}
+.zw--light .zw__h{color:#171f42}
+.zw--light .zbig__sub,.zw--light .zw__sub{color:rgba(23,31,66,.78)}
+.zw--light .zw__stop{outline:1.5px solid rgba(23,31,66,.45)}
+.zw--light .zw__tip{background:rgba(255,255,255,.88);box-shadow:0 8px 28px rgba(23,31,66,.14),inset 0 0 0 1px rgba(23,31,66,.1)}
+.zw--light .zw__tip span{color:rgba(23,31,66,.75)}.zw--light .zw__tip em{color:#8a6500}
+.zw--light .zskip{background:rgba(255,255,255,.8);color:#171f42;box-shadow:inset 0 0 0 1px rgba(23,31,66,.25)}
+.zw--light .typing .zw__tx::after{background:#171f42}
 .zw__roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.64)}
 .zw__roles button{font:600 .76rem var(--font-body,inherit);letter-spacing:0;text-transform:none;color:#fff;padding:6px 13px;border-radius:980px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
 .zw__roles button:hover{background:rgba(255,255,255,.16)}
@@ -753,7 +775,7 @@ body{background:#e9ebf1}
 <div class="rv-note"><div><b>Wat je ziet</b>Een gloeiende wolk van 16.000 punten stroomt het beeld in, met rode uitschieters ertussen. Een scanvlak veegt erdoorheen: uitschieters worden weggeschoten en de rest trekt strak. Dan splitst de wolk in zes kleurclusters, die zich één voor één rond een kern vouwen tot een draaiend kristal. De tellers in het paneel zijn de echte aantallen in de scène.</div><div><b>Waarom het past</b>Het is het scherpste beeld van &ldquo;analyseren&rdquo;: orde uit ruis. De zes kristallen zijn de zes producten. Af en toe loopt een lichtvlak over alles heen, als een gezondheidscheck.</div><div><b>Let op</b>WebGL; zonder WebGL blijft alleen de tekst en staan de platformen als links onder het beeld. Zestienduizend punten is voor elke recente laptop geen probleem, op een telefoon gebruiken we er acht duizend.</div></div>
 
 <!-- W ============================================================ -->
-<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="7" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="replayW">Opnieuw afspelen</button></div>
+<div class="rv-bar" id="w"><b>W · De punt en het logboek</b><span>Losse datapunten trekken samen tot één gele punt: de punt waarmee elke Conify-kop eindigt. Die punt schrijft een logboek, regel voor regel, en landt als de punt achter &ldquo;Aantoonbaar in control.&rdquo; Daarna is het logboek je navigatie: elke regel is een product.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="7" step="0.05" value="0" data-for="W" aria-label="Opening doorlopen"></label><button type="button" id="themeW" aria-pressed="false">Licht / donker</button><button type="button" id="replayW">Opnieuw afspelen</button></div>
 <div class="rv-wrap"><section class="zw zbig theme-navy" id="heroW" aria-label="Hero W">
   <button type="button" class="zskip">Overslaan</button>
   <canvas class="zw__cv" aria-hidden="true"></canvas>
@@ -892,7 +914,7 @@ body{background:#e9ebf1}
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     var tk=ticks.map(centre),st=centre(stop),c={x:W/2,y:H*.42},q=ease((T-C0)/CD);
     // connectors (hash chain)
-    ctx.lineWidth=1.5;ctx.strokeStyle='rgba(252,192,10,.38)';ctx.lineCap='round';
+    ctx.lineWidth=1.5;ctx.strokeStyle=LT?'rgba(23,31,66,.3)':'rgba(252,192,10,.38)';ctx.lineCap='round';
     for(i=0;i<tk.length-1;i++){
       var u=cl((T-(S0+i*STEP+.3))/.25);
       if(u>0){ctx.beginPath();ctx.moveTo(tk[i].x,tk[i].y+11);ctx.lineTo(tk[i].x,lerp(tk[i].y+11,tk[i+1].y-11,u));ctx.stroke();}
@@ -906,7 +928,7 @@ body{background:#e9ebf1}
       var vx=dx-c.x,vy=dy-c.y,k=1-qq,ca=Math.cos(ang),sa=Math.sin(ang);
       var x=c.x+(vx*ca-vy*sa)*k,y=c.y+(vx*sa+vy*ca)*k;
       ctx.globalAlpha=p.a*(1-qq*.4);
-      ctx.fillStyle=qq>.7?'#fcc00a':'#b9c0d9';
+      ctx.fillStyle=qq>.7?'#fcc00a':(LT?'#8a93b3':'#b9c0d9');
       ctx.beginPath();ctx.arc(x,y,p.r*(1+qq*.6),0,6.2832);ctx.fill();
     }
     ctx.globalAlpha=1;
@@ -916,17 +938,17 @@ body{background:#e9ebf1}
       if(T<C0+CD)r=9*q*q;else if(T<C0+CD+.3)r=9+2*Math.sin((T-C0-CD)*14);else if(T<S0+.2)r=lerp(9,5.5,ease((T-C0-CD-.3)/.4));else r=5.5+.6*Math.sin(T*6);
       if(T>H0)r=lerp(5.5,sr,ease((T-H0)/(GO2-H0)));
       var g=ctx.createRadialGradient(pos.x,pos.y,0,pos.x,pos.y,r*4);
-      g.addColorStop(0,'rgba(252,192,10,.42)');g.addColorStop(1,'rgba(252,192,10,0)');
+      g.addColorStop(0,LT?'rgba(252,192,10,.55)':'rgba(252,192,10,.42)');g.addColorStop(1,'rgba(252,192,10,0)');
       ctx.fillStyle=g;ctx.beginPath();ctx.arc(pos.x,pos.y,r*4,0,6.2832);ctx.fill();
-      ctx.fillStyle='#fcc00a';ctx.beginPath();ctx.arc(pos.x,pos.y,Math.max(r,0),0,6.2832);ctx.fill();
+      ctx.fillStyle='#fcc00a';ctx.beginPath();ctx.arc(pos.x,pos.y,Math.max(r,0),0,6.2832);ctx.fill();if(LT){ctx.strokeStyle='rgba(23,31,66,.5)';ctx.lineWidth=1.3;ctx.stroke();}
     }
     // hover: the dot leaves the full stop and visits the line you point at
     if(T>=END&&hi>=0&&hp>.002){
       var tq=tk[hi],hx=lerp(st.x,tq.x,ease(hp)),hy=lerp(st.y,tq.y,ease(hp)),hr=lerp(Math.max(3,st.w/2),6.5,ease(hp));
       var g2=ctx.createRadialGradient(hx,hy,0,hx,hy,hr*4);g2.addColorStop(0,'rgba(252,192,10,.45)');g2.addColorStop(1,'rgba(252,192,10,0)');
-      ctx.strokeStyle='rgba(252,192,10,'+(.35*hp)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(st.x,st.y);ctx.lineTo(hx,hy);ctx.stroke();
+      ctx.strokeStyle=LT?'rgba(23,31,66,'+(.3*hp)+')':'rgba(252,192,10,'+(.35*hp)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(st.x,st.y);ctx.lineTo(hx,hy);ctx.stroke();
       ctx.fillStyle=g2;ctx.beginPath();ctx.arc(hx,hy,hr*4,0,6.2832);ctx.fill();
-      ctx.fillStyle='#fcc00a';ctx.beginPath();ctx.arc(hx,hy,hr,0,6.2832);ctx.fill();
+      ctx.fillStyle='#fcc00a';ctx.beginPath();ctx.arc(hx,hy,hr,0,6.2832);ctx.fill();if(LT){ctx.strokeStyle='rgba(23,31,66,.5)';ctx.lineWidth=1.3;ctx.stroke();}
     }
     stop.style.opacity=T>=END&&hp>.002?String(1-.8*ease(hp)):'';
     dirty=false;
@@ -944,6 +966,10 @@ body{background:#e9ebf1}
   if('ResizeObserver' in window)new ResizeObserver(function(){size();render();}).observe(sec);else window.addEventListener('resize',function(){size();render();});
   size();render();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){render();});
+  var LT=false,tb=document.getElementById('themeW');
+  function setLight(on){LT=on;sec.classList.toggle('zw--light',on);sec.classList.toggle('theme-light',on);sec.classList.toggle('theme-navy',!on);tb.setAttribute('aria-pressed',on?'true':'false');dirty=true;render();}
+  tb.addEventListener('click',function(){setLight(!LT);});
+  if(Q.has('light'))setLight(true);
   var rbs=[].slice.call(sec.querySelectorAll('.zw__roles button'));
   rbs.forEach(function(b){b.addEventListener('click',function(e){
     e.stopPropagation();
