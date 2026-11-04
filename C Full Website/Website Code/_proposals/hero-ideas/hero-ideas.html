@@ -422,6 +422,67 @@ body{background:#e9ebf1}
 .zt2__stat b{color:#fff;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.zt2__stat b.r{color:#ff6a5e}
 .zt2__scanhint{position:absolute}
 @media (max-width:900px){.zt2__stage{position:relative;width:100%;height:560px}.zt2__lab a{font-size:.74rem;padding:6px 10px}}
+/* ===== X: draai de controle zelf (working ACL-style demo) ===== */
+.zx{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);align-items:center;column-gap:clamp(8px,2vw,32px);background:radial-gradient(900px 600px at 70% 55%,#34438a 0,#171f42 72%)}
+.zx .zbig__copy{max-width:none;padding-right:0;padding-left:clamp(24px,4vw,72px)}.zx .zbig__h{font-size:clamp(1.9rem,3.1vw,3.2rem);overflow-wrap:anywhere}
+.zx__win{position:relative;z-index:2;margin:clamp(24px,4vw,56px) clamp(20px,3.5vw,56px) clamp(24px,4vw,56px) 0;min-width:0;border-radius:14px;background:#fff;color:#1f2535;overflow:hidden;box-shadow:0 30px 80px rgba(8,12,34,.55),0 0 0 1px rgba(255,255,255,.14);font-size:.82rem;line-height:1.35}
+.zx__win button{font:inherit;color:inherit;cursor:pointer}
+.zx__top{display:flex;align-items:center;gap:12px;padding:0 14px;height:36px;background:#f5f6f8;border-bottom:1px solid #e2e5eb;box-shadow:inset 0 -3px 0 #f37837;font-size:.76rem}
+.zx__dots{display:flex;gap:6px}.zx__dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.zx__dots i:nth-child(2){background:#febc2e}.zx__dots i:nth-child(3){background:#28c840}
+.zx__top b{font-family:var(--font-head);font-size:.8rem;white-space:nowrap}
+.zx__file{color:#646d82;font-family:var(--font-mono);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zx__tag{margin-left:auto;padding:3px 9px;border-radius:980px;background:#fff3ea;color:#b4501a;font-weight:600;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.zx__body{display:grid;grid-template-columns:minmax(190px,32%) minmax(0,1fr)}
+.zx__nav{background:#f5f6f8;border-right:1px solid #e2e5eb;padding:14px 12px}
+.zx__navh{font:600 .68rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#646d82;margin:0 0 10px 4px}
+.zx__qs{display:grid;gap:8px}
+.zx__q{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 11px;border-radius:9px;background:#fff;border:1px solid #e2e5eb;transition:border-color .2s,box-shadow .2s,background .2s}
+.zx__q em{flex:none;width:20px;height:20px;border-radius:50%;background:#eceef4;color:#4a4580;font:600 .7rem/20px var(--font-mono);text-align:center;font-style:normal}
+.zx__q span{font-weight:500;font-size:.8rem}
+.zx__q:hover,.zx__q.hov{border-color:#f37837}
+.zx__q.on{border-color:#f37837;box-shadow:inset 3px 0 0 #f37837,0 4px 14px rgba(243,120,55,.18)}
+.zx__q.on em{background:#f37837;color:#fff}
+.zx__q:focus-visible,.zx__pub:focus-visible,.zx__more:focus-visible,.zx__cta:focus-visible{outline:3px solid #2347c5;outline-offset:2px}
+.zx__main{padding:12px 16px 14px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.zx__cmdrow{display:flex;gap:10px;align-items:center;min-height:30px;padding:5px 10px;border-radius:7px;background:#f5f6f8;border:1px solid #e2e5eb}
+.zx__cmd{flex:1;min-width:0;font:500 .74rem var(--font-mono);color:#1f2535;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zx__cmd .k{color:#2347c5;font-weight:600}.zx__cmd .s{color:#2d8a45}.zx__cmd .ph{color:#646d82;font-family:var(--font-body)}
+.zx__st{flex:none;font-size:.68rem;font-weight:600;color:#646d82;text-transform:uppercase;letter-spacing:.05em}
+.zx__prog{height:6px;border-radius:3px;background:#e9ebf0;overflow:hidden}.zx__prog i{display:block;height:100%;width:0;background:#f37837}.zx__prog.fin i{background:#2d8a45}
+.zx__meta{display:flex;justify-content:space-between;gap:10px;font:500 .72rem var(--font-mono);color:#646d82;font-variant-numeric:tabular-nums}
+.zx__exc.has{color:#c2410c;font-weight:600}
+.zx__tbl{border:1px solid #e2e5eb;border-radius:8px;overflow:hidden}
+.zx__tbl table{width:100%;border-collapse:collapse;table-layout:fixed;font:500 .74rem var(--font-mono);font-variant-numeric:tabular-nums}
+.zx__tbl th{background:#4a4580;color:#fff;font-weight:600;text-align:left;padding:5px 8px;height:26px;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zx__tbl td{padding:0 8px;height:27px;border-top:1px solid #eef0f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zx__tbl .r{text-align:right}
+.zx__tbl tr.cur td{background:#eef2fd}
+.zx__tbl tr.ex td{background:#fde9dc;color:#7c2d0a;font-weight:600}
+.zx__tbl tr.ex td:first-child{box-shadow:inset 3px 0 0 #f37837}
+.zx__res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 16px;padding:12px 14px;border-radius:10px;background:#fff8f3;border:1px solid #f9c9a8;opacity:0;visibility:hidden;transform:translateY(8px)}
+.zx__big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0}
+.zx__n{font:700 2rem/1 var(--font-head);color:#c2410c}.zx__nl{font-weight:600;font-size:.86rem}
+.zx__amt{margin:4px 0 0;font:600 .8rem var(--font-mono);color:#1f2535}
+.zx__sent{margin:6px 0 0;color:#3b4256;font-size:.78rem}
+.zx__rp{display:grid;gap:6px;align-content:start;padding:9px 11px;border-radius:8px;background:#fff;border:1px solid #e2e5eb}
+.zx__rph{display:flex;align-items:center;gap:6px;margin:0;font:600 .68rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#4a4580}
+.zx__slot{position:relative;min-height:58px}
+.zx__empty{margin:0;padding:8px 0;color:#8a92a6;font-size:.76rem}
+.zx__prow{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-content:center;padding:5px 9px;border-radius:7px;background:#eef2fd;box-shadow:inset 3px 0 0 #2347c5;opacity:0}
+.zx__pt{font-size:.76rem}.zx__po{grid-column:1;color:#646d82;font-size:.7rem}.zx__ps{grid-row:1/3;grid-column:2;align-self:center;padding:2px 8px;border-radius:980px;background:#fff3d6;color:#8a5a00;font-weight:600;font-size:.68rem}
+.zx__ps.as{background:#dcf3e3;color:#1f6b36}
+.zx__pub{padding:6px 10px;border-radius:7px;border:1px solid #2347c5;background:#fff;color:#2347c5;font-weight:600;font-size:.74rem}
+.zx__pub:hover:not(:disabled){background:#2347c5;color:#fff}.zx__pub:disabled{border-color:#d3d7e0;color:#8a92a6;cursor:default}
+.zx__act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.zx__win .btn.zx__cta{padding:9px 18px;font-size:.84rem;min-height:0}
+.zx__more{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.8rem;color:#2347c5}.zx__more:hover{text-decoration:underline}
+.zx__foot{margin:0;padding:7px 14px;border-top:1px solid #e2e5eb;background:#f5f6f8;color:#646d82;font-size:.68rem}
+.zx__chip{position:absolute;left:0;top:0;z-index:5;padding:4px 10px;border-radius:980px;background:#f37837;color:#fff;font-weight:600;font-size:.72rem;white-space:nowrap;box-shadow:0 6px 18px rgba(243,120,55,.5);opacity:0;pointer-events:none}
+.zx__cur{position:absolute;left:0;top:0;z-index:6;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.zx__live{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1280px){.zx__res{grid-template-columns:1fr}.zx__body{grid-template-columns:minmax(170px,28%) minmax(0,1fr)}}
+@media (max-width:900px){.zx{grid-template-columns:1fr;min-height:0}.zx__win{margin:0 16px 24px}.zx__body{grid-template-columns:1fr}.zx__nav{border-right:0;border-bottom:1px solid #e2e5eb}.zx__res{grid-template-columns:1fr}.zx__file{display:none}}
+@media (max-width:520px){.zx__tbl th,.zx__tbl td{padding:0 5px}.zx__tbl table,.zx__tbl th{font-size:.62rem}.zx__main{padding:10px 10px 12px}.zx__tag{font-size:.6rem}}
 </style>
 </head>
 <body>
@@ -650,6 +711,40 @@ body{background:#e9ebf1}
   <div class="zscene"><div class="zv__box"><div class="zv__cube"></div></div></div><div class="zdock"><ol class="zph"><li>Data verzamelen</li><li>Opschonen</li><li>Analyseren</li><li>Klaar</li></ol><div class="ztip" aria-live="polite"><b>Zes platformen, één partner.</b><span>Klik op een platform voor meer.</span></div></div>
 </section></div>
 <div class="rv-note"><div><b>Wat je ziet</b>27 blokjes met cijfers en letters vliegen uit alle hoeken naar elkaar. De kubus staat door elkaar; dan draaien lagen om en om tot elke zijde één kleur heeft. Daarna zweeft hij rustig en kun je elke zijde aanklikken.</div><div><b>Waarom het past</b>Iedereen herkent het: uit de chaos komt orde. De zes kleuren zijn de zes producten. Het is meteen de meest speelse van de vier.</div><div><b>Let op</b>De oplossing is geen echte zoekmachine: de kubus wordt eerst door elkaar gehusseld en dan omgekeerd teruggedraaid. De opening duurt ongeveer tien seconden.</div></div>
+
+<!-- X ============================================================ -->
+<div class="rv-bar" id="x"><b>X · Draai de controle zelf</b><span>Een werkend demo-scherm in de stijl van ACL Analytics. Vraag 1 draait vanzelf op voorbeelddata; daarna is de besturing aan de bezoeker: kies een van de vier auditorvragen en de controle draait, afwijking voor afwijking.</span><label class="rv-scrub">Tijd <input type="range" min="0" max="10.5" step="0.05" value="0" data-for="X" aria-label="Opening doorlopen"></label><button type="button" id="replayX">Opnieuw afspelen</button></div>
+<div class="rv-wrap"><section class="zx zbig theme-navy" id="heroX" aria-label="Hero X">
+  <button type="button" class="zskip">Overslaan</button>
+  <div class="zbig__copy"><p class="zx__eyebrow">operate &middot; comply &middot; innovate</p><h2 class="zbig__h">Aantoonbaar in control. Met je eigen data<span class="yellow-dot">.</span></h2><p class="zbig__sub">Kies een vraag die een auditor stelt en zie hoe de controle op een volledige populatie draait.</p><div class="btn-row"><a class="btn" href="../../maak-een-afspraak.html">Maak een afspraak</a><a class="btn btn--ghost" href="../../technologie.html">Bekijk de technologie</a></div></div>
+  <div class="zx__win" role="group" aria-label="Demo in de stijl van ACL Analytics, met fictieve voorbeelddata">
+    <div class="zx__top"><span class="zx__dots" aria-hidden="true"><i></i><i></i><i></i></span><b>ACL Analytics</b><span class="zx__file">Voorbeeld_Inkoop.acl</span><span class="zx__tag">Voorbeeld, fictieve data</span></div>
+    <div class="zx__body">
+      <div class="zx__nav"><p class="zx__navh" id="zxNavH">Kies een vraag</p><div class="zx__qs" role="group" aria-labelledby="zxNavH">
+        <button type="button" class="zx__q" aria-pressed="false"><em>1</em><span>Zijn er facturen twee keer betaald?</span></button>
+        <button type="button" class="zx__q" aria-pressed="false"><em>2</em><span>Is de functiescheiding in het inkoopproces doorbroken?</span></button>
+        <button type="button" class="zx__q" aria-pressed="false"><em>3</em><span>Blijven betalingen stelselmatig net onder de fiatteringsgrens?</span></button>
+        <button type="button" class="zx__q" aria-pressed="false"><em>4</em><span>Sluit de subadministratie aan op het grootboek?</span></button>
+      </div></div>
+      <div class="zx__main">
+        <div class="zx__cmdrow"><code class="zx__cmd"></code><span class="zx__st">Wacht op commando</span></div>
+        <div class="zx__prog" aria-hidden="true"><i></i></div>
+        <div class="zx__meta"><span class="zx__rec">0 records</span><span class="zx__exc">Afwijkingen: 0</span></div>
+        <div class="zx__tbl"><table><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody></tbody></table></div>
+        <div class="zx__res">
+          <div class="zx__sum"><p class="zx__big"><b class="zx__n">0</b><span class="zx__nl"></span></p><p class="zx__amt"></p><p class="zx__sent"></p></div>
+          <div class="zx__rp"><p class="zx__rph"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Results</p><div class="zx__slot"><p class="zx__empty">Nog niets gepubliceerd</p><div class="zx__prow"><b class="zx__pt"></b><span class="zx__po"></span><span class="zx__ps">Open</span></div></div><button type="button" class="zx__pub">Publiceer naar Results</button></div>
+          <div class="zx__act"><a class="btn zx__cta" href="../../maak-een-afspraak.html">Zo werkt het met jouw data</a><a class="zx__more" href="../../acl-analytics.html">Meer over ACL Analytics<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+    <p class="zx__foot">Voorbeeld, fictieve data. Alle bedragen, nummers en records op dit scherm zijn gegenereerd en zeggen niets over een echte organisatie.</p>
+    <span class="zx__chip" aria-hidden="true"></span>
+    <svg class="zx__cur" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#fff" stroke="#212c56" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <p class="zx__live" role="status" aria-live="polite"></p>
+  </div>
+</section></div>
+<div class="rv-note"><div><b>Wat je ziet</b>Een app-venster in de look van ACL Analytics. Een cursor kiest vraag 1: het commando verschijnt, een voortgangsbalk loopt, records stromen door de tabel en de afwijkingen lichten oranje op. Dan een resultaatkaart met aantal, bedrag en de zin die ook op de ACL-pagina staat, en een korte stap waarin de afwijking naar een Results-lijst gaat met eigenaar en status. Na zo&rsquo;n acht seconden is de besturing aan de bezoeker: klik of hover op een van de vier vragen en die controle draait.</div><div><b>Waarom het past</b>Het laat &ldquo;aantoonbaar in control&rdquo; zien in plaats van het te beweren: de bezoeker draait zelf een controle en ziet wat een auditor ziet. Het sluit direct aan op de vier vragen van de ACL-pagina en de knop &ldquo;Zo werkt het met jouw data&rdquo; is de natuurlijke stap daarna.</div><div><b>Let op</b>Alles is gegenereerd en zo gelabeld (&ldquo;Voorbeeld, fictieve data&rdquo;). De commando&rsquo;s zijn gewone ACL-syntax, bedoeld als impressie, geen schermafdruk. De &ldquo;Results&rdquo;-stap is bewust generiek en belooft geen specifieke productfunctie. Alleen ACL komt in beeld; de andere platformen staan op de technologiepagina.</div></div>
 
 <p class="rv-foot">Alle opties respecteren <code>?qa</code> (eindbeeld, geen animatie) en <code>prefers-reduced-motion</code>. Op een telefoon stapelen alle opties onder elkaar.</p>
 
@@ -1390,6 +1485,162 @@ body{background:#e9ebf1}
     var __sv=setInterval(function(){if(__once&&T>=END){try{sessionStorage.setItem(__k,1)}catch(e){}clearInterval(__sv)}},1000);
     runner(s,frame);
   })();
+})();
+</script>
+<script>
+/* X: draai de controle zelf. Time-driven demo (T seconds) that hands over to a user-driven clock (rt/pt). */
+(function(){
+  var s=document.getElementById('heroX'); if(!s)return;
+  var qa=/[?&]qa\b/.test(location.search), still=qa||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var tq=(location.search.match(/[?&]t=([\d.]+)/)||[])[1], frz=tq!==undefined;
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  var sm=function(x){x=clamp(x,0,1);return x*x*(3-2*x)};
+  var mix=function(a,b,t){return a+(b-a)*t};
+  var eo=function(t){t=clamp(t,0,1);return 1-Math.pow(1-t,3)};
+  function vis(el,cb){if('IntersectionObserver' in window)new IntersectionObserver(function(es){cb(es[0].isIntersecting)},{threshold:.12}).observe(el);else cb(true)}
+  function runner(el,fn){var on=false,last=0;function frame(ts){if(!on)return;var dt=Math.min(.05,(ts-last)/1000||0);last=ts;fn(dt);requestAnimationFrame(frame)}
+    vis(el,function(v){if(v&&!on){on=true;last=performance.now();requestAnimationFrame(frame)}else if(!v)on=false})}
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function pad2(n){return (n<10?'0':'')+n}
+  function num(v,d){var a=Math.abs(v).toFixed(d).split('.');a[0]=a[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (v<0?'-':'')+a.join(',')}
+  function eur(v){return '€ '+num(v,2)}
+  function date(d,m){return pad2(d)+'-'+pad2(m)+'-2026'}
+  var LEN=34, SHOW=8;
+
+  /* ---- the four auditor questions: all data is generated, nothing is real ---- */
+  function gen0(){var r=rng(11),rows=[],second=false,pairs={7:1,18:1,29:1};
+    for(var i=0;i<LEN;i++){
+      if(second){var p=rows[i-1];rows.push({c:[p.c[0],p.c[1],date(p.d+3,p.m),num(p.a,2)],f:2,a:p.a});second=false;continue}
+      var lev='LEV-'+(1000+i*23+Math.floor(r()*18)),inv='F-'+(20000+Math.floor(r()*9000)),d=1+Math.floor(r()*24),m=1+Math.floor(r()*9),a=300+Math.round(r()*17000*100)/100;
+      if(pairs[i]){rows.push({c:[lev,inv,date(d,m),num(a,2)],f:1,a:a,d:d,m:m});second=true}
+      else rows.push({c:[lev,inv,date(d,m),num(a,2)],f:0,a:a})}
+    return rows}
+  function gen1(){var r=rng(23),rows=[],fl={6:['Inkoper + Betaler'],15:['Leverancier + Betaler'],23:['Inkoper + Betaler'],31:['Aanvrager + Fiatteur']},R=['Inkoper','Aanvrager','Fiatteur','Betaler','Ontvanger'];
+    for(var i=0;i<LEN;i++){var u='USR-'+pad2(1+Math.floor(r()*40)),o='PO-'+(40000+Math.floor(r()*9000)),a=200+Math.round(r()*9000*100)/100,f=0,role=R[Math.floor(r()*R.length)];
+      if(fl[i]){f=2;role=fl[i][0];a=2000+Math.round(r()*26000*100)/100}
+      rows.push({c:[u,o,role,num(a,2)],f:f,a:a})}
+    return rows}
+  function gen2(){var r=rng(37),rows=[],fl={5:'LEV-2204',9:'LEV-2204',13:'LEV-3317',18:'LEV-2204',22:'LEV-4120',26:'LEV-3317',31:'LEV-4120'};
+    for(var i=0;i<LEN;i++){var lev='LEV-'+(1100+Math.floor(r()*3300)),d=1+Math.floor(r()*28),m=1+Math.floor(r()*9),a=r()<.5?200+r()*4000:5200+r()*4000,f=0;
+      a=Math.round(a*100)/100;
+      if(fl[i]){f=2;lev=fl[i];a=4820+Math.round(r()*175*100)/100}
+      rows.push({c:[lev,date(d,m),num(a,2),(a-5000<0?'-':'+')+num(Math.abs(a-5000),2)],f:f,a:a})}
+    return rows}
+  function gen3(){var r=rng(53),rows=[],fl={9:1,20:1,30:1};
+    for(var i=0;i<LEN;i++){var sub=20000+Math.round(r()*380000*100)/100,df=0,f=0;
+      if(fl[i]){f=2;df=1250+Math.round(r()*17000*100)/100}
+      rows.push({c:['Post '+(3000+i*10),num(sub,2),num(sub-df,2),df?num(-df,2):'0,00'],f:f,a:df})}
+    return rows}
+  var Q=[
+    {cmd:'DUPLICATES ON Lev_Nr Factuur_Nr Bedrag OTHER Factuur_Dat PRESORT TO "Dubbele_betalingen"',h:['Lev_Nr','Factuur_Nr','Factuur_Dat','Bedrag'],al:['','','','r'],tot:48210,gen:gen0,
+      sent:'De betalingsparen om te onderzoeken, met het bedrag dat ermee gemoeid is.',nl:function(n){return 'mogelijke dubbele betalingen'},amt:function(n,a){return eur(a)+' gemoeid'},ptitle:'Mogelijke dubbele betaling',owner:'Crediteurenadministratie'},
+    {cmd:'JOIN PKEY Gebruiker FKEY Gebruiker FIELDS Gebruiker Order Rol Bedrag TO "Rolconflicten"',h:['Gebruiker','Order','Rollen','Bedrag'],al:['','','','r'],tot:12903,gen:gen1,
+      sent:'De gevallen waarin één gebruiker meerdere rollen uitvoerde, met datum en bedrag.',nl:function(n){return 'gevallen van doorbroken functiescheiding'},amt:function(n,a){return eur(a)+' aan betalingen betrokken'},ptitle:'Functiescheiding doorbroken',owner:'Interne controle'},
+    {cmd:'STRATIFY ON Bedrag MINIMUM 4500 MAXIMUM 5000 INTERVALS 5 TO "Net_onder_grens"',h:['Lev_Nr','Datum','Bedrag','T.o.v. grens'],al:['','','r','r'],tot:31877,gen:gen2,
+      sent:'De leveranciers en perioden waarin het patroon zich voordoet.',nl:function(n){return 'betalingen net onder de fiatteringsgrens'},amt:function(n,a,rows){var set={};rows.forEach(function(x){if(x.f===2)set[x.c[0]]=1});return eur(a)+' bij '+Object.keys(set).length+' leveranciers'},ptitle:'Betalingen net onder de grens',owner:'Interne audit'},
+    {cmd:'SUMMARIZE ON Post SUBTOTAL Subadministratie Grootboek TO "Verschillen_per_post"',h:['Post','Subadm.','Grootboek','Verschil'],al:['','r','r','r'],tot:6420,gen:gen3,
+      sent:'Het verschil, uitgesplitst naar de posten die het veroorzaken.',nl:function(n){return 'posten met een verschil'},amt:function(n,a){return eur(a)+' verschil in totaal'},ptitle:'Verschil subadministratie',owner:'Financiële administratie'}
+  ];
+  Q.forEach(function(q){q.rows=q.gen();var ex=q.rows.filter(function(x){return x.f===2});q.n=ex.length;q.a=ex.reduce(function(t,x){return t+x.a},0)});
+
+  /* ---- DOM ---- */
+  var win=s.querySelector('.zx__win'), cards=[].slice.call(s.querySelectorAll('.zx__q')), cmdEl=s.querySelector('.zx__cmd'), stEl=s.querySelector('.zx__st'),
+      prog=s.querySelector('.zx__prog'), bar=prog.firstElementChild, recEl=s.querySelector('.zx__rec'), excEl=s.querySelector('.zx__exc'),
+      thEls=[].slice.call(s.querySelectorAll('.zx__tbl th')), body=s.querySelector('.zx__tbl tbody'), tbl=s.querySelector('.zx__tbl'),
+      res=s.querySelector('.zx__res'), nEl=s.querySelector('.zx__n'), nlEl=s.querySelector('.zx__nl'), amtEl=s.querySelector('.zx__amt'), sentEl=s.querySelector('.zx__sent'),
+      slot=s.querySelector('.zx__slot'), empty=s.querySelector('.zx__empty'), prow=s.querySelector('.zx__prow'), pt=s.querySelector('.zx__pt'), po=s.querySelector('.zx__po'), ps=s.querySelector('.zx__ps'),
+      pub=s.querySelector('.zx__pub'), chip=s.querySelector('.zx__chip'), cur=s.querySelector('.zx__cur'), live=s.querySelector('.zx__live');
+
+  var END=10.5, T=frz?+tq:(still?99:0), fz=frz, mode='demo', uq=0, urt=0, upt=-1;
+  var cache={aq:-2,cmd:null,rows:null,rec:null,exc:null,st:null,fin:null,fill:-1,lv:-1,hdr:-1,ps:null,pb:null};
+
+  function cmdHtml(txt,n){var shown=txt.slice(0,n),i=txt.indexOf(' '),kw=shown.slice(0,i<0?shown.length:i),rest=shown.slice(kw.length);
+    rest=rest.replace(/"[^"]*"?/g,function(m){return '<span class="s">'+m+'</span>'});return '<span class="k">'+kw+'</span>'+rest}
+  function rowsHtml(q,n,p){var h='',from=Math.max(0,n-SHOW),k;
+    for(k=0;k<SHOW;k++){var i=from+k;
+      if(i>=n){h+='<tr><td colspan="4">&nbsp;</td></tr>';continue}
+      var rw=Q[q].rows[i],cls=rw.f?'ex':(i===n-1&&p<1?'cur':'');
+      h+='<tr'+(cls?' class="'+cls+'"':'')+'>'+rw.c.map(function(c,j){return '<td'+(Q[q].al[j]?' class="r"':'')+'>'+c+'</td>'}).join('')+'</tr>'}
+    return h}
+  function fill(q){var d=Q[q];nEl.textContent=d.n;nlEl.textContent=d.nl(d.n);amtEl.textContent=d.amt(d.n,d.a,d.rows);sentEl.innerHTML='<b>Resultaat:</b> '+d.sent;pt.textContent=d.ptitle;po.textContent='Eigenaar: '+d.owner+' · CASE-'+pad2(q+1)+'01'}
+
+  function render(){
+    var aq,r,pp;
+    if(mode==='demo'){aq=T>=1.35?0:-1;r=T-1.5;pp=T-8.0}else{aq=uq;r=urt;pp=upt}
+    s.classList.toggle('go',T>=.3||mode==='user');
+    s.classList.toggle('done',T>=END||mode==='user');
+    /* question cards */
+    if(cache.aq!==aq){cards.forEach(function(c,i){c.classList.toggle('on',i===aq);c.setAttribute('aria-pressed',i===aq?'true':'false')});cache.aq=aq}
+    var qi=Math.max(aq,0), d=Q[qi], run=aq>=0&&r>=0;
+    if(cache.hdr!==qi){thEls.forEach(function(th,j){th.textContent=d.h[j];th.className=d.al[j]?'r':''});cache.hdr=qi}
+    var nch=run?Math.floor(clamp(r/.5,0,1)*d.cmd.length):0, ck=qi+':'+nch+':'+run;
+    if(cache.cmd!==ck){cmdEl.innerHTML=run?cmdHtml(d.cmd,nch):'<span class="ph">Kies een vraag om een controle te draaien</span>';cache.cmd=ck}
+    var p=run?clamp((r-.5)/4.6,0,1):0, n=Math.floor(p*LEN+1e-6);
+    if(p>=.999)n=LEN;
+    var rk=qi+':'+n+':'+(p<1?1:0);
+    if(cache.rows!==rk){body.innerHTML=rowsHtml(qi,n,p);cache.rows=rk}
+    bar.style.width=(p*100)+'%';
+    var fin=run&&p>=1; if(cache.fin!==fin){prog.classList.toggle('fin',fin);cache.fin=fin}
+    var rec=num(Math.floor(p*d.tot),0)+' / '+num(d.tot,0)+' records';
+    if(cache.rec!==rec){recEl.textContent=rec;cache.rec=rec}
+    var exn=0;for(var i=0;i<n;i++)if(d.rows[i].f===2)exn++;
+    var ek='Afwijkingen: '+exn; if(cache.exc!==ek){excEl.textContent=ek;excEl.classList.toggle('has',exn>0);cache.exc=ek}
+    var st=!run?'Wacht op commando':(fin?'Voltooid':'Wordt uitgevoerd'); if(cache.st!==st){stEl.textContent=st;cache.st=st}
+    /* result card */
+    var show=run&&r>=5.4, op=show?sm((r-5.4)/.5):0;
+    if(show&&cache.fill!==qi){fill(qi);cache.fill=qi}
+    res.style.opacity=op;res.style.visibility=show?'visible':'hidden';res.style.transform='translateY('+((1-op)*8)+'px)';
+    var lv=show?qi:-1;
+    if(cache.lv!==lv){live.textContent=show?(d.n+' '+d.nl(d.n)+'. '+d.amt(d.n,d.a,d.rows)+'. Resultaat: '+d.sent):'';cache.lv=lv}
+    /* publish to Results */
+    var pubOn=show&&pp>=0;
+    var pbDis=!show||pp>=0||mode==='demo';
+    if(cache.pb!==pbDis+':'+pubOn){pub.disabled=pbDis;pub.textContent=pubOn?'Gepubliceerd':'Publiceer naar Results';cache.pb=pbDis+':'+pubOn}
+    var pr=pubOn?sm((pp-1)/.4):0;
+    prow.style.opacity=pr;empty.style.opacity=pubOn&&pp>=1?0:1;
+    var as=pubOn&&pp>=1.9; if(cache.ps!==as){ps.textContent=as?'Toegewezen':'Open';ps.classList.toggle('as',as);cache.ps=as}
+    if(pubOn&&pp<1.05){
+      var wr=win.getBoundingClientRect(),src=body.querySelector('tr.ex')||body.rows[0],sr=src.getBoundingClientRect(),dr=prow.getBoundingClientRect(),e=eo(pp/1),
+          sx=sr.left-wr.left+sr.width*.55,sy=sr.top-wr.top+sr.height/2,dx=dr.left-wr.left+dr.width*.3,dy=dr.top-wr.top+dr.height/2;
+      chip.textContent=d.n+' afwijking'+(d.n===1?'':'en');
+      chip.style.opacity=Math.min(1,pp*8)*(1-sm((pp-.9)/.15));
+      chip.style.transform='translate('+(mix(sx,dx,e)-30)+'px,'+(mix(sy,dy,e)-Math.sin(e*Math.PI)*34-10)+'px)';
+    }else chip.style.opacity=0;
+    /* the demo cursor */
+    if(mode==='demo'&&T<2.2&&T>=0){
+      var w2=win.getBoundingClientRect(),c0=cards[0].getBoundingClientRect(),u=sm((T-.2)/1.1),
+          x0=w2.width*.82,y0=w2.height*.78,x1=c0.left-w2.left+c0.width*.72,y1=c0.top-w2.top+c0.height*.55;
+      var press=T>1.3&&T<1.5?.82:1;
+      cur.style.opacity=sm(T/.2)*(1-sm((T-1.9)/.3));
+      cur.style.transform='translate('+mix(x0,x1,u)+'px,'+mix(y0,y1,u)+'px) scale('+press+')';
+      cards[0].classList.toggle('hov',u>.85&&T<1.35);
+    }else{cur.style.opacity=0;cards[0].classList.remove('hov')}
+  }
+
+  function frame(dt){
+    if(mode==='demo'){if(!fz&&T<END)T=Math.min(END,T+dt)}
+    else{urt+=dt;if(upt>=0)upt+=dt}
+    render();
+  }
+
+  /* ---- interaction: handing over control ---- */
+  function runQ(k){mode='user';if(T<END)T=END;uq=k;urt=still?99:0;upt=-1;cache.fill=-1;render()}
+  var ht=0;
+  cards.forEach(function(c,k){
+    c.addEventListener('click',function(){clearTimeout(ht);runQ(k)});
+    c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(ht);ht=setTimeout(function(){if(mode==='user'&&uq===k)return;if(mode==='demo'&&T<END)return;runQ(k)},260)});
+    c.addEventListener('pointerleave',function(){clearTimeout(ht)});
+  });
+  pub.addEventListener('click',function(){if(mode==='user'&&upt<0)upt=still?99:0;render()});
+  win.addEventListener('click',function(e){if(e.target.closest('a,button'))return;if(mode==='demo'&&T<END)T=END;render()});
+  document.getElementById('replayX').addEventListener('click',function(){if(still)return;fz=false;T=0;mode='demo';uq=0;upt=-1;cache.fill=-1;render()});
+
+  var __k='hero-seen-X',__once=/[?&]once\b/.test(location.search);if(__once&&!still&&!frz){try{if(sessionStorage.getItem(__k))T=99}catch(e){}}
+  var __sk=s.querySelector('.zskip');__sk&&__sk.addEventListener('click',function(){if(T<END)T=END;render()});
+  (window.__hero=window.__hero||{}).X={seek:function(v){fz=true;T=v;mode='demo';uq=0;upt=-1;cache.fill=-1;render()},end:END};
+  var __sv=setInterval(function(){if(__once&&T>=END){try{sessionStorage.setItem(__k,1)}catch(e){}clearInterval(__sv)}},1000);
+  render();
+  runner(s,frame);
 })();
 </script>
 <script>
