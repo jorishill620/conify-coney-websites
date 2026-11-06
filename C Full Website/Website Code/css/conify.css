@@ -417,7 +417,7 @@ strong,b{font-weight:600}
 }
 
 /* 09 HOMEPAGE TILES ------------------------------------------ */
-.tiles{display:grid;gap:12px;padding:12px 0;max-width:2000px;margin-inline:auto}
+.tiles{display:grid;gap:12px;padding:0 0 12px;max-width:2000px;margin-inline:auto}
 .tile{
   position:relative;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;text-align:center;
