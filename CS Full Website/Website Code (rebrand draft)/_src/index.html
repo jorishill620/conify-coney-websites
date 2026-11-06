@@ -11,7 +11,7 @@ body:  page home
 
     <!-- HERO. Same shape as the Conify homepage hero: tagline, headline, one
          paragraph, one button, centred in the tile. Nothing under it. -->
-    <section class="tile tile--hero theme-navy" aria-labelledby="hero-h">
+    <section class="tile tile--hero has-logos theme-navy" aria-labelledby="hero-h">
       <!-- Slow drifting light behind the hero. Decorative; frozen under ?qa and
            prefers-reduced-motion. -->
       <div class="aura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -21,16 +21,25 @@ body:  page home
       <div class="btn-row">
         <a class="btn" href="#start">Ontdek wat wij doen</a>
       </div>
+      <!--#include clients-hero.html-->
     </section>
   </div>
 
-  <!--#include clients.html-->
+  <section class="statband" aria-label="In het kort">
+    <div class="wrap">
+      <div class="statband__grid" data-reveal>
+        <div><p class="statband__num">20+</p><p class="statband__label">jaar ervaring met data en control</p></div>
+        <div><p class="statband__num">3</p><p class="statband__label">manieren van werken: advies, realisatie en training</p></div>
+        <div><p class="statband__num">1</p><p class="statband__label">doel: dat jouw team het daarna zelf kan</p></div>
+      </div>
+    </div>
+  </section>
 
   <!-- BELOFTE ============================================================== -->
   <section class="section theme-light" aria-labelledby="bel-h">
     <div class="wrap-text center">
       <p class="t-eyebrow" data-reveal>Onze belofte</p>
-      <h2 id="bel-h" class="t-headline" data-reveal data-delay="1">Wij brengen de kennis die je niet in huis hebt, en laten die bij je achter<span class="brand-dot">.</span></h2>
+      <h2 id="bel-h" class="t-headline" data-reveal data-delay="1"><span class="grad-text">De juiste expertise</span>, op het moment dat je die nodig hebt<span class="brand-dot">.</span></h2>
       <p class="t-intro mt-2" data-reveal data-delay="2">Organisaties grip geven op hun processen en risico's met data, en hun mensen dat zelf leren. Dat is waar we voor werken.</p>
     </div>
   </section>
@@ -70,12 +79,32 @@ body:  page home
     </section>
   </div>
 
-  <section class="statband" aria-label="In het kort">
+  <!-- AANTOONBAAR ========================================================== -->
+  <section class="section theme-light" aria-labelledby="cs-h">
     <div class="wrap">
-      <div class="statband__grid" data-reveal>
-        <div><p class="statband__num">20+</p><p class="statband__label">jaar ervaring met data en control</p></div>
-        <div><p class="statband__num">3</p><p class="statband__label">manieren van werken: advies, realisatie en training</p></div>
-        <div><p class="statband__num">1</p><p class="statband__label">doel: dat jouw team het daarna zelf kan</p></div>
+      <div class="sechead">
+        <h2 id="cs-h" class="t-headline" data-reveal>Welke problemen lossen wij op<span class="brand-dot">?</span></h2>
+        <p class="t-intro" data-reveal data-delay="1">Concrete resultaten uit onze projecten.</p>
+      </div>
+      <div class="ucards">
+        <article class="ucard" data-reveal data-delay="0">
+          <div class="ucard__head ucard__head--orange"><svg class="glyph" aria-hidden="true"><use href="#g-merge"/></svg></div>
+          <div class="ucard__body"><span class="ucard__eyebrow">Use case</span><h3>Migration Analytics</h3>
+            <p><span class="todo">Resultaat nog aan te leveren: bijv. afwijkingen gevonden</span></p>
+            <a class="ucard__more" href="migration-analytics.html">Lees de use case <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></div>
+        </article>
+        <article class="ucard" data-reveal data-delay="1">
+          <div class="ucard__head ucard__head--navy"><svg class="glyph" aria-hidden="true"><use href="#g-gauge"/></svg></div>
+          <div class="ucard__body"><span class="ucard__eyebrow">Use case</span><h3>Control &amp; Risk Monitoring</h3>
+            <p><span class="todo">Resultaat nog aan te leveren: bijv. doorlooptijd tot signaal</span></p>
+            <a class="ucard__more" href="control-risk-monitoring.html">Lees de use case <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></div>
+        </article>
+        <article class="ucard" data-reveal data-delay="2">
+          <div class="ucard__head ucard__head--red"><svg class="glyph" aria-hidden="true"><use href="#g-route"/></svg></div>
+          <div class="ucard__body"><span class="ucard__eyebrow">Use case</span><h3>Procesverbetering</h3>
+            <p><span class="todo">Resultaat nog aan te leveren: bijv. bespaarde uren</span></p>
+            <a class="ucard__more" href="procesverbetering.html">Lees de use case <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></div>
+        </article>
       </div>
     </div>
   </section>
@@ -131,39 +160,7 @@ body:  page home
     </div>
   </section>
 
-  <!-- AANTOONBAAR ========================================================== -->
-  <section class="section theme-light" aria-labelledby="cs-h">
-    <div class="wrap">
-      <div class="sechead">
-        <h2 id="cs-h" class="t-headline" data-reveal>Wat het oplevert<span class="brand-dot">.</span></h2>
-        <p class="t-intro" data-reveal data-delay="1">Concrete resultaten uit onze projecten.</p>
-      </div>
-      <div class="ucards">
-        <article class="ucard" data-reveal data-delay="0">
-          <div class="ucard__head ucard__head--orange"><svg class="glyph" aria-hidden="true"><use href="#g-merge"/></svg></div>
-          <div class="ucard__body"><span class="ucard__eyebrow">Use case</span><h3>Migration Analytics</h3>
-            <p><span class="todo">Resultaat nog aan te leveren: bijv. afwijkingen gevonden</span></p>
-            <a class="ucard__more" href="migration-analytics.html">Lees de use case <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></div>
-        </article>
-        <article class="ucard" data-reveal data-delay="1">
-          <div class="ucard__head ucard__head--navy"><svg class="glyph" aria-hidden="true"><use href="#g-gauge"/></svg></div>
-          <div class="ucard__body"><span class="ucard__eyebrow">Use case</span><h3>Control &amp; Risk Monitoring</h3>
-            <p><span class="todo">Resultaat nog aan te leveren: bijv. doorlooptijd tot signaal</span></p>
-            <a class="ucard__more" href="control-risk-monitoring.html">Lees de use case <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></div>
-        </article>
-        <article class="ucard" data-reveal data-delay="2">
-          <div class="ucard__head ucard__head--red"><svg class="glyph" aria-hidden="true"><use href="#g-route"/></svg></div>
-          <div class="ucard__body"><span class="ucard__eyebrow">Use case</span><h3>Procesverbetering</h3>
-            <p><span class="todo">Resultaat nog aan te leveren: bijv. bespaarde uren</span></p>
-            <a class="ucard__more" href="procesverbetering.html">Lees de use case <svg class="glyph" aria-hidden="true"><use href="#g-chevron-right"/></svg></a></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!--#include quote.html-->
-
-  <!--#include conify.html heading="Onafhankelijk advies. Software via ons zusterbedrijf Conify." text="Ons advies is niet gebonden aan een tool. Software, licenties en tooltraining verzorgt Conify, ons zusterbedrijf. Werk je al met die tools? Dan ondersteunen wij je ook bij het gebruik ervan." url="https://www.conify.nl/"-->
 
   <!--#include cta.html-->
 

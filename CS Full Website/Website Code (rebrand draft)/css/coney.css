@@ -437,7 +437,7 @@ strong,b{font-weight:600}
 /* 09 HOMEPAGE TILES ------------------------------------------ */
 .tiles{display:grid;gap:12px;padding:12px 0;max-width:2000px;margin-inline:auto}
 /* No strip between the nav and the homepage hero. */
-main > .tiles:first-child{padding-top:0}
+main > .tiles:first-child{padding-top:0;padding-bottom:0}
 .tile{
   position:relative;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;text-align:center;
@@ -1690,3 +1690,18 @@ main.s-analytics,main.s-process,main.s-academy{--c:var(--p)}
 .theme-tint{--bg:#fff4ee;--card:#fff;--card-2:#fff4ee;--fg:var(--ink);--fg-2:var(--ink-2);--fg-3:var(--ink-3);--line-c:#f1d9cc;--p:var(--p-lt);--link:var(--red);--btn-bg:var(--red);--btn-fg:#fff;--btn-bg-h:var(--red-2);--ghost:var(--navy);background:var(--bg);color:var(--fg)}
 .sec-art{display:block;width:100%;height:auto}
 .card--grad,.card.theme-navy,.card--accent{position:relative;overflow:hidden}
+
+/* Hero logo stream */
+.tile--hero.has-logos{padding-bottom:clamp(150px,13vw,190px)}
+.hlogos{position:absolute!important;left:0;right:0;bottom:clamp(18px,2.4vw,34px);z-index:2}
+.hlogos__label{text-align:center;font-size:.8125rem;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.62);margin-bottom:clamp(12px,1.6vw,18px)}
+.hlogos__viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.hlogos__track{display:flex;width:max-content;margin-inline:auto}
+.hlogos ul{display:flex;align-items:center;gap:clamp(28px,3.4vw,48px);padding-right:clamp(28px,3.4vw,48px)}
+.hlogos li{flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:10px 20px;height:clamp(46px,4.6vw,58px);box-shadow:0 6px 18px -10px rgba(0,0,0,.5)}
+.hlogos img{height:100%;width:auto;max-height:clamp(24px,2.6vw,32px);display:block;opacity:.9}
+.js .hlogos--run .hlogos__track{margin-inline:0;animation:hlogos 48s linear infinite}
+.hlogos--run:hover .hlogos__track{animation-play-state:paused}
+@keyframes hlogos{to{transform:translateX(-50%)}}
+.qa .hlogos__track{animation:none!important}
+@media (prefers-reduced-motion:reduce){.js .hlogos--run .hlogos__track{animation:none}}

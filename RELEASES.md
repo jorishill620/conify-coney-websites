@@ -38,6 +38,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 
 | Version | Date | Site | What changed | Uploaded to |
 |---|---|---|---|---|
+| 1.0.20261106.1329 | 6 Nov 2026 | Coney | Rebrand draft, homepage: client logos as a moving stream inside the hero, stat band directly under the hero, new "Onze belofte" title, use cases ("Welke problemen lossen wij op?") moved under the Training tile, Conify band removed from the homepage | not yet uploaded |
 | 1.0.20261104.1634 | 4 Nov 2026 | Coney | **Rebrand draft** (built on the live-content site): Diensten = Advies, Realisatie, Training, processmining.nu; software and Implementatie pages removed, old addresses redirect to conify.nl; illustrated heroes, per-page accents, coloured cards, stat band. Needs "Verbind alle pagina's opnieuw". Placeholders (.todo) still on the homepage | not yet uploaded |
 | 1.0.20261030.1607 | 30 Oct 2026 | Coney | Control & Risk Monitoring visual: date counts in whole days | not yet uploaded |
 | 1.0.20261030.1546 | 30 Oct 2026 | Coney | Homepage subtitle reworded; one accent on the three homepage panels; Conify named as sister company (no more "new brand"); no strip above the hero | not yet uploaded |

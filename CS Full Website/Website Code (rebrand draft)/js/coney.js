@@ -521,6 +521,19 @@
     try { sessionStorage.removeItem('coney-scan'); } catch (e) { /* ignore */ }
   })();
 
+  // Logo stream in the hero: repeat the list until it fills the screen, then
+  // double it so the loop is seamless. Without script the logos just sit in a row.
+  $$('[data-marquee]').forEach(function (m) {
+    var track = $('.hlogos__track', m), ul = track && $('ul', m);
+    if (!ul) return;
+    var items = Array.prototype.slice.call(ul.children), guard = 0;
+    while (ul.scrollWidth < window.innerWidth * 1.1 && guard++ < 12) {
+      items.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c); });
+    }
+    var twin = ul.cloneNode(true); twin.setAttribute('aria-hidden', 'true'); track.appendChild(twin);
+    m.classList.add('hlogos--run');
+  });
+
   $$('form[data-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       if (form.action.indexOf('REPLACE-WITH') === -1) return;
