@@ -40,12 +40,7 @@ LANGUAGES = {"nl": ""}          # language → folder of built pages inside Webs
 PAGES = {
     "index": ("Coney – Homepage", "home", "Home", [], []),
     "services": ("Coney – Services", "services", "Services", [], []),
-    "audit-management": ("Coney – Audit Management", "audit-management", "Audit management", [], []),
-    "control-monitoring-met-process-mining": ("Coney – Control Monitoring met Process Mining", "control-monitoring-met-process-mining", "Control monitoring met process mining", [], []),
-    "control-risk-monitoring": ("Coney – Control & Risk Monitoring", "control-risk-monitoring", "Control & Risk Monitoring", [], []),
-    "migration-analytics": ("Coney – Migration Analytics", "migration-analytics", "Migration Analytics", [], []),
-    "procesverbetering": ("Coney – Procesverbetering", "procesverbetering", "Procesverbetering met process mining", [], []),
-    "transfer-pricing-analytics": ("Coney – Transfer Pricing Analytics", "transfer-pricing-analytics", "Transfer Pricing Analytics", [], []),
+    "use-cases": ("Coney – Use cases", "use-cases", "Use cases", [], []),
     "advies": ("Coney – Advies", "advies", "Advies", [], []),
     "realisatie": ("Coney – Realisatie", "realisatie", "Realisatie", [], []),
     "training": ("Coney – Training", "training", "Training", [], []),
@@ -62,8 +57,15 @@ PAGES = {
 }
 
 # Old pages that were merged into another page: old slug → (page, #anchor).
-# Empty in this version: the page structure is the live one, so nothing moved.
-REDIRECTS = {}
+# The six separate use-case pages were folded into the Use cases page.
+REDIRECTS = {
+    "audit-management": ("use-cases", "#auditafdeling"),
+    "control-monitoring-met-process-mining": ("use-cases", "#continuous-monitoring"),
+    "control-risk-monitoring": ("use-cases", "#continuous-monitoring"),
+    "migration-analytics": ("use-cases", "#datavalidatie-livegang"),
+    "procesverbetering": ("use-cases", "#procesverbetering"),
+    "transfer-pricing-analytics": ("use-cases", "#transfer-pricing"),
+}
 
 # Links to a page WordPress keeps under another slug: key → slugs to try.
 ALIASES = {}

@@ -534,6 +534,33 @@
     m.classList.add('hlogos--run');
   });
 
+  // Use cases: open-a-card list. Filter chips (also ?dienst=advies) and deep links
+  // (use-cases.html#dubbele-betalingen opens that card, whatever filter is active).
+  (function useCases() {
+    var bar = $('[data-ucf]'), cards = $$('.uc');
+    if (!cards.length) return;
+    var btns = bar ? $$('button', bar) : [], cats = $$('[data-ucat]'), none = $('.ucf__none');
+    function filter(f) {
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = !(f === 'alle' || (c.dataset.svc || '').split(' ').indexOf(f) > -1); });
+      var any = false;
+      cats.forEach(function (s) { var v = $$('.uc:not([hidden])', s).length > 0; s.hidden = !v; any = any || v; });
+      if (none) none.hidden = any;
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { filter(b.dataset.f); }); });
+    function fromHash() {
+      var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+      if (!el || !el.classList.contains('uc')) return;
+      if (el.hidden && btns.length) filter('alle');
+      el.open = true;
+      el.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+    var q = /[?&]dienst=(advies|realisatie|training|pm)\b/.exec(location.search);
+    if (bar) filter(q ? q[1] : 'alle');
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  })();
+
   $$('form[data-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       if (form.action.indexOf('REPLACE-WITH') === -1) return;

@@ -16,7 +16,7 @@
 /acl-robotics-live-demo-aanvraag/;page;ACL Robotics live demo aanvraag;no change;;/acl-robotics-live-demo-aanvraag/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /algemene-voorwaarden/;page;Algemene voorwaarden;new design;algemene-voorwaarden;/algemene-voorwaarden/;Zelfde pagina, zelfde adres, nieuw ontwerp
 /analytics-in-python-voor-internal-auditors/;page;Analytics in Python voor internal auditors;no change;;/analytics-in-python-voor-internal-auditors/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
-/audit-management/;page;Audit management;new design;audit-management;/audit-management/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/audit-management/;page;Audit management;redirect;use-cases#auditafdeling;/use-cases/#auditafdeling;Samengevoegd in de pagina Use cases
 /bedankt-intekenlijst-classroomtraining/;page;Bedankt intekenlijst classroomtraining;no change;;/bedankt-intekenlijst-classroomtraining/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /bedankt-voor-in-inschrijving-webinar/;page;Bedankt voor je inschrijving webinar;no change;;/bedankt-voor-in-inschrijving-webinar/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /bedankt-voor-je-aanvraag-brochure/;page;Bedankt voor je aanvraag brochure;no change;;/bedankt-voor-je-aanvraag-brochure/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
@@ -31,8 +31,8 @@
 /bedankt-voor-je-inzending/;page;Bedankt voor je inzending;no change;;/bedankt-voor-je-inzending/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /contact/;page;Contact;new design;contact;/contact/;Zelfde pagina, zelfde adres, nieuw ontwerp
 /control-automation-continuous-monitoring/;page;Control Automation & Continuous Monitoring;no change;;/control-automation-continuous-monitoring/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
-/control-monitoring-met-process-mining/;page;Control monitoring met process mining;new design;control-monitoring-met-process-mining;/control-monitoring-met-process-mining/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/control-risk-monitoring/;page;Control & Risk Monitoring;new design;control-risk-monitoring;/control-risk-monitoring/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/control-monitoring-met-process-mining/;page;Control monitoring met process mining;redirect;use-cases#continuous-monitoring;/use-cases/#continuous-monitoring;Samengevoegd in de pagina Use cases
+/control-risk-monitoring/;page;Control & Risk Monitoring;redirect;use-cases#continuous-monitoring;/use-cases/#continuous-monitoring;Samengevoegd in de pagina Use cases
 /data-analyse-process-mining/;page;Data-Analyse & Process Mining;no change;;/data-analyse-process-mining/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /data-analytics-met-data360-analyze/;page;Data-Analytics met Data360™ Analyze;no change;;/data-analytics-met-data360-analyze/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /download-code-snippet/;page;Download code snippet;no change;;/download-code-snippet/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
@@ -56,7 +56,7 @@
 /inschrijving-webinar/;page;Inschrijving webinar;no change;;/inschrijving-webinar/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /intekenen-classroom-trainingen/;page;Intekenen classroom trainingen;no change;;/intekenen-classroom-trainingen/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /maak-een-afspraak/;page;Maak een afspraak;new design;maak-een-afspraak;/maak-een-afspraak/;Zelfde pagina, zelfde adres, nieuw ontwerp
-/migration-analytics/;page;Migration Analytics;new design;migration-analytics;/migration-analytics/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/migration-analytics/;page;Migration Analytics;redirect;use-cases#datavalidatie-livegang;/use-cases/#datavalidatie-livegang;Samengevoegd in de pagina Use cases
 /nieuwsbrief/;page;Nieuwsbrief;new design;nieuwsbrief;/nieuwsbrief/;Zelfde pagina, zelfde adres, nieuw ontwerp
 /offerteaanvraag-acl-robotics-advanced/;page;Offerteaanvraag ACL Robotics Advanced;no change;;/offerteaanvraag-acl-robotics-advanced/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /offerteaanvraag-acl-robotics-basics/;page;Offerteaanvraag ACL Robotics Basics;no change;;/offerteaanvraag-acl-robotics-basics/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
@@ -73,7 +73,7 @@
 /power-automate-process-mining/;page;Power Automate Process Mining;no change;;/power-automate-process-mining/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /privacy-policy/;page;Privacy Policy;new design;privacy-policy;/privacy-policy/;Zelfde pagina, zelfde adres, nieuw ontwerp
 /procesinzichten-voor-finance-en-operational-excellence/;page;Procesinzichten voor finance en operational excellence;no change;;/procesinzichten-voor-finance-en-operational-excellence/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
-/procesverbetering/;page;Procesverbetering met process mining;new design;procesverbetering;/procesverbetering/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/procesverbetering/;page;Procesverbetering met process mining;redirect;use-cases#procesverbetering;/use-cases/#procesverbetering;Samengevoegd in de pagina Use cases
 /python-inspiratiesessie/;page;Python Inspiratiesessie;no change;;/python-inspiratiesessie/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /resources/;page;Resources;new design;resources;/resources/;Zelfde pagina, zelfde adres, nieuw ontwerp
 /services/;page;Services;new design;services;/services/;Zelfde pagina, zelfde adres, nieuw ontwerp
@@ -88,7 +88,7 @@
 /software/process-science/;page;Process Science;redirect;https://www.conify.nl/process-science/;https://www.conify.nl/process-science/;Software en tooltraining verhuisd naar zusterbedrijf Conify
 /solliciteer-nu/;page;Solliciteer nu;no change;;/solliciteer-nu/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /test/;page;Test;no change;;/test/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
-/transfer-pricing-analytics/;page;Transfer Pricing Analytics;new design;transfer-pricing-analytics;/transfer-pricing-analytics/;Zelfde pagina, zelfde adres, nieuw ontwerp
+/transfer-pricing-analytics/;page;Transfer Pricing Analytics;redirect;use-cases#transfer-pricing;/use-cases/#transfer-pricing;Samengevoegd in de pagina Use cases
 /vacature-consultant-data-analyse/;page;Vacature Consultant Data-Analyse;no change;;/vacature-consultant-data-analyse/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /vacature-grc-consultant/;page;Vacature GRC consultant;no change;;/vacature-grc-consultant/;Blijft op het huidige thema (blog, nieuws, bedankt-, download- en aanvraagpagina's)
 /vacatures/;page;Vacatures;new design;vacatures;/vacatures/;Zelfde pagina, zelfde adres, nieuw ontwerp
