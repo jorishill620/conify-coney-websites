@@ -37,10 +37,14 @@ cost time. Invoke it with `/conify-website` or just start working on the site.
 - Private GitHub repository: `https://github.com/jorishill620/conify-coney-websites` (off-site backup + access for colleagues). Clone it and work in the clone; push after every batch of changes.
 - The large archive folders (old-site backup, image library, screenshots) are deliberately not in it; see `.gitignore`.
 
-## Deploying to WordPress (rule, Sept 2026)
+## Deploying to WordPress (rule, updated Nov 2026)
 - **Claude does not log in to WordPress.** No wp-admin, not on staging, not on live.
-- Claude builds and tests the plugin `.zip`, then asks Joris to upload it and says what to check. Checking afterwards by reading the public staging pages is fine.
-- Every upload gets a commit + tag in the git repository in this folder and a row in `RELEASES.md`, which also holds the upload steps and how to roll back.
+- **Every change goes through a pull request.** Work on a branch, build, run the checks, push, open a pull request that says what changed, which pages to check and whether a page was added or removed. Never push to `main`.
+- After a merge, GitHub (`.github/workflows/sites.yml`) builds, tests and publishes a release per changed site; WordPress shows it as an update. Do not hand over `.zip` files any more unless asked: the release is the hand-over.
+- Several people now ask for changes, not only Joris. The rules here and in the `conify-website` skill hold for everyone: no invented claims, Coney/Conify positioning, staging first. Changes to positioning or to open CEO decisions in `BACKLOG.md` need Joris or the CEO; say so in the pull request rather than deciding.
+- Shared plugin code (GitHub updates, notice bar, staging noindex) lives in `_shared/wordpress/`; it is copied into all three plugins. Its real-WordPress test: `bash _shared/tests/run-wordpress-test.sh` after the three builds.
+- Version ranges: Conify `1.3.*`, Coney live `1.0.*`, Coney rebrand draft `1.1.*`. Keep them; the updaters depend on them.
+- Team guide: `HOW-TO-CHANGE-THE-WEBSITE.md`. Release history: GitHub Releases (`RELEASES.md` holds the history before Nov 2026).
 
 ## Working preferences
 - **No emojis as icons.** Use inline line-style SVG icons (Feather/Lucide style: 2px rounded strokes).

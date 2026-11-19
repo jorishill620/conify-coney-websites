@@ -1,0 +1,107 @@
+# Builds and tests the three site plugins on every pull request, and publishes a GitHub
+# Release for each site that changed once a pull request is merged into main.
+# WordPress picks the release up as a normal plugin update (see _shared/wordpress/site-tools.php).
+# How the team uses this: HOW-TO-CHANGE-THE-WEBSITE.md
+
+name: Sites
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_all:
+        description: "Publish a release for every site, changed or not"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sites-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  TZ: Europe/Amsterdam          # version numbers carry the date and time; keep them in Dutch time
+  REQUIRE_PHP: "1"             # a build without PHP would ship untested: stop instead
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, zip, mbstring
+          coverage: none
+
+      - name: Build Conify plugin (110 checks)
+        working-directory: C Full Website/Website Code
+        run: python3 _partials/wordpress.py
+
+      - name: Build Coney plugin, live (170 checks)
+        working-directory: CS Full Website/Website Code
+        run: python3 _partials/wordpress.py
+
+      - name: Build Coney plugin, rebrand draft (114 checks)
+        working-directory: CS Full Website/Website Code (rebrand draft)
+        run: python3 _partials/wordpress.py
+
+      - name: Test the plugins in a real WordPress (updates, notice bar, staging)
+        run: bash _shared/tests/run-wordpress-test.sh
+
+      - name: Keep the built plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          retention-days: 30
+          path: |
+            C Full Website/WordPress/conify-site.zip
+            CS Full Website/WordPress/coney-site.zip
+            CS Full Website/WordPress (rebrand draft)/coney-site.zip
+
+  release:
+    name: Publish releases
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: sites-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, zip, mbstring
+          coverage: none
+
+      # Built again here, not downloaded, so the release's version number matches this run.
+      - name: Build the three plugins
+        run: |
+          (cd "C Full Website/Website Code" && python3 _partials/wordpress.py)
+          (cd "CS Full Website/Website Code" && python3 _partials/wordpress.py)
+          (cd "CS Full Website/Website Code (rebrand draft)" && python3 _partials/wordpress.py)
+
+      - name: Publish a release per changed site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ inputs.release_all }}" = "true" ]; then
+            python3 _shared/ci/release.py --all --after "${{ github.sha }}"
+          else
+            python3 _shared/ci/release.py --before "${{ github.event.before }}" --after "${{ github.sha }}"
+          fi
