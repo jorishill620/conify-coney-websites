@@ -1,0 +1,61 @@
+<!-- 3rdRisk explainer video: the map "flows" into it. Autoplays muted when in view
+     (browsers block autoplay with sound). Video: assets/video/3rdrisk-explainer.mp4 -->
+<style>
+.rrv.theme-dark{position:relative;margin-top:-1px;background:#0f1533;padding:0 0 clamp(56px,8vw,112px);overflow:hidden}
+.rrv__flow{position:relative;width:2px;height:clamp(56px,8vw,104px);margin:0 auto}
+.rrv__flow i{position:absolute;inset:0;background:linear-gradient(rgba(157,123,255,0),#9d7bff 40%,#fff);transform-origin:top;transform:scaleY(var(--line,1))}
+.rrv__flow b{position:absolute;left:-6px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(157,123,255,.45),0 0 34px 10px rgba(157,123,255,.55);transform:scale(var(--dot,1))}
+.rrv__frame{position:relative;width:min(1240px,calc(100% - 32px),calc((100vh - 130px) * 16 / 9));margin:0 auto;transform-origin:50% 0;transform:scale(var(--s,1))}
+.rrv__glow{position:absolute;inset:-4% -3%;border-radius:40px;background:radial-gradient(closest-side,rgba(157,123,255,.55),rgba(157,123,255,0));filter:blur(30px);opacity:var(--glow,1)}
+.rrv__clip{position:relative;aspect-ratio:16/9;border-radius:clamp(12px,1.8vw,24px);overflow:hidden;background:#171f42;box-shadow:0 0 0 1px rgba(185,162,255,.5),0 50px 90px -40px #000;clip-path:var(--clip,none)}
+.rrv video{display:block;width:100%;height:100%;object-fit:cover}
+.rrv__sound{position:absolute;bottom:64px;right:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:30px;background:var(--yellow);color:#171f42;font:600 .9375rem var(--font-body);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.rrv__sound[hidden]{display:none}
+.rrv__sound svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.rrv__frame{width:calc(100% - 20px)}.rrv__sound{top:8px;bottom:auto;right:8px;min-height:34px;padding:0 12px;font-size:.8125rem}}
+</style>
+<section class="rrv theme-dark" aria-label="Uitlegvideo over 3rdRisk">
+  <div class="rrv__flow" aria-hidden="true"><i></i><b></b></div>
+  <div class="rrv__frame">
+    <div class="rrv__glow" aria-hidden="true"></div>
+    <div class="rrv__clip">
+      <video src="assets/video/3rdrisk-explainer.mp4" poster="assets/video/3rdrisk-explainer.jpg" muted playsinline controls preload="metadata" width="1920" height="1080"></video>
+      <button type="button" class="rrv__sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Zet geluid aan</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.rrv'); if(!sec) return;
+  var v=sec.querySelector('video'), btn=sec.querySelector('.rrv__sound'), frame=sec.querySelector('.rrv__frame');
+  var still=/[?&]qa/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  v.muted=true;
+  /* sound: start again from the beginning, so the story is heard in full */
+  btn.addEventListener('click',function(){v.currentTime=0;v.muted=false;v.play();btn.hidden=true});
+  v.addEventListener('volumechange',function(){btn.hidden=!v.muted&&v.volume>0});
+  if(still) return;
+  function clamp(x){return Math.max(0,Math.min(1,x))}
+  /* transition: line draws down from the map, dot lights up, video opens out of it */
+  function draw(){
+    var r=sec.getBoundingClientRect(), h=innerHeight;
+    var p=clamp((h-r.top)/(h*.75));
+    var line=clamp(p/.3), open=clamp((p-.22)/.78), e=1-Math.pow(1-open,3);
+    sec.style.setProperty('--line',line);
+    sec.style.setProperty('--dot',clamp((p-.2)/.12));
+    sec.style.setProperty('--s',.62+.38*e);
+    sec.style.setProperty('--glow',e);
+    sec.style.setProperty('--clip',open>=1?'none':'circle('+(e*125)+'% at 50% 0%)');
+  }
+  addEventListener('scroll',draw,{passive:true}); addEventListener('resize',draw); draw();
+  /* autoplay when mostly in view, pause when away; a manual pause is respected */
+  if(!('IntersectionObserver' in window)) return;
+  var auto=false, userPaused=false;
+  v.addEventListener('pause',function(){if(!auto&&!v.ended)userPaused=true});
+  v.addEventListener('play',function(){userPaused=false});
+  new IntersectionObserver(function(es){
+    var on=es[0].intersectionRatio>=.5;
+    if(on&&!userPaused&&!v.ended){var q=v.play(); if(q)q.catch(function(){})}
+    else if(!on&&!v.paused){auto=true;v.pause();setTimeout(function(){auto=false},50)}
+  },{threshold:[0,.5]}).observe(frame);
+})();
+</script>

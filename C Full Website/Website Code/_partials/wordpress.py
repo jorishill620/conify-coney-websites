@@ -325,7 +325,7 @@ def main():
         shutil.copy(os.path.join(SITE, "css", css), os.path.join(OUT, "assets", "css", css))
     for js in ("conify.js", "viz.js"):
         shutil.copy(os.path.join(SITE, "js", js), os.path.join(OUT, "assets", "js", js))
-    for sub in ("logos", "icons", "viz", "fonts", "renders"):
+    for sub in ("logos", "icons", "viz", "fonts", "renders", "video"):
         shutil.copytree(os.path.join(SITE, "assets", sub), os.path.join(OUT, "assets", sub))
 
     zpath = os.path.join(OUT_ROOT, PLUGIN + ".zip")
