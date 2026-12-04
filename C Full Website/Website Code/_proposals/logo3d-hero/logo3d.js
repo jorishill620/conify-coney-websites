@@ -14,10 +14,9 @@
   'float ring(vec3 p,float ri,float ro,float h,float r){',
   ' vec2 q=vec2(length(p.xy)-(ri+ro)*.5,p.z);vec2 d=abs(q)-vec2((ro-ri)*.5,h)+r;',
   ' return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}',
-  // proportions measured from the logo file: 1 : .552 : .288
+  // proportions measured from the logo file: 1 : .552 : .288 (the white ring is left open)
   'vec2 map(vec3 p){',
   ' vec2 a=vec2(ring(p,.553,1.,.17,.085),1.);',
-  ' float w=ring(p+vec3(0,0,.03),.284,.556,.12,.045);if(w<a.x)a=vec2(w,2.);',
   ' float y=ring(p-vec3(0,0,.035),-.287,.287,.17,.12);if(y<a.x)a=vec2(y,3.);',
   ' return a;}',
   'vec3 normal(vec3 p){vec2 e=vec2(.002,-.002);return normalize(',
@@ -48,8 +47,8 @@
   ' n=normalize(n+vec3(p.xy*.42,0.)*abs(n.z));',
   ' vec3 N=R*n,V=-wd,L=normalize(vec3(m.x*1.5,-m.y*1.5+.45,1.));',
   ' float nv=clamp(dot(N,V),0.,1.),diff=clamp(dot(N,L),0.,1.),fr=pow(1.-nv,3.);',
-  ' vec3 base=id<1.5?vec3(.135,.180,.350):id<2.5?vec3(.93,.94,.97):vec3(.988,.753,.039);',
-  ' float gloss=id<1.5?1.:id<2.5?.28:.30;',
+  ' vec3 base=id<1.5?vec3(.135,.180,.350):vec3(.988,.753,.039);',
+  ' float gloss=id<1.5?1.:.30;',
   ' vec3 col=base*(id<1.5?.55+.65*diff:.62+.40*diff);',
   ' vec3 rf=reflect(-V,N);',
   ' col+=env(rf)*(.20+.8*fr)*gloss;',

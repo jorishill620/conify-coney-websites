@@ -10,7 +10,7 @@ stamp=lambda f:int(os.path.getmtime(os.path.join(HERE,f)))
 s=s.replace("</head>",'<link rel="stylesheet" href="logo3d.css?v=%d">\n</head>'%stamp("logo3d.css"),1)
 # decorative: the logo is already named in the navigation, so no new text
 art=('<div class="l3d" aria-hidden="true"><canvas></canvas>'
-     '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#212c56"/><circle cx="50" cy="50" r="27.6" fill="#fff"/>'
+     '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38.8" fill="none" stroke="#212c56" stroke-width="22.4"/>'
      '<circle cx="50" cy="50" r="14.4" fill="#fcc00a"/></svg></div>')
 s,n=re.subn(r'(<section class="tile tile--hero[^>]*>)',lambda m:m.group(1)+art,s,count=1)
 assert n==1,"hero not found"
