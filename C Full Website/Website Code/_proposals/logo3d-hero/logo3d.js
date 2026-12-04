@@ -70,11 +70,16 @@
   '  float band=exp(-pow((k-.16)/.26,2.));',
   '  vec3 warm=mix(vec3(.99,.75,.04),vec3(.95,.40,.18),smoothstep(-.7,.8,dir.x*.8-dir.y*.6));',
   '  col=mix(vec3(.050,.058,.105),vec3(.012,.014,.026),k);',
-  '  col+=warm*face*band*.75+vec3(.30,.34,.85)*back*band*.5;',
+  '  col+=warm*face*band*1.05+vec3(.30,.34,.85)*back*band*.3;',
   '  col+=env(rf)*(.05+.5*fr)*.45+vec3(1.)*pow(rl,40.)*.22;',
   '  col+=(hash(gl_FragCoord.xy)-.5)*.07*(face+back*.5+.15);',          // grain
   '  a*=(1.-smoothstep(.45,1.,k))*mix(.62,1.,face);',                   // dissolves outwards
   ' }',
+  // two sides: away from the pointer falls into black, towards it lights up
+  '  vec2 sd=normalize(vec2(m.x,-m.y)+vec2(-.28,.34));',
+  '  float side=smoothstep(-1.05,1.05,dot(P.xy,sd));',
+  '  col*=mix(id>2.5&&id<3.5?.75:.10,1.55,side*side*(1.6-.6*side));',
+  '  col+=(id<1.5?vec3(.16,.22,.46):id<2.5?vec3(0.):id<3.5?vec3(.20,.15,.02):vec3(0.))*pow(side,3.)*diff;',
   ' col=clamp(col,0.,1.);',
   ' gl_FragColor=vec4(col*a,a);}'].join('\n');
 
