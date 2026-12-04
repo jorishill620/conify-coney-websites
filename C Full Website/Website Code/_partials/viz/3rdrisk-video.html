@@ -15,7 +15,9 @@
 .rrv__sound::before,.rrv__sound::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid var(--yellow);opacity:0;pointer-events:none;animation:rrv-ring 1.8s ease-out .6s infinite}
 .rrv__sound::after{animation-delay:1.5s}
 .rrv__sound.is-in{animation:rrv-pop .7s cubic-bezier(.3,1.7,.5,1) both}
-.rrv__sound.is-out{opacity:0;transform:scale(.7);pointer-events:none;animation:none;transition:opacity .4s,transform .4s}
+/* a keyframe, not a transition: the pop-in animation would otherwise be dropped and the button would just vanish */
+.rrv__sound.is-out{pointer-events:none;animation:rrv-leave 1.6s ease-in-out both}
+@keyframes rrv-leave{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(8px) scale(.96)}}
 @keyframes rrv-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @keyframes rrv-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.28,1.7)}}
 @keyframes rrv-wiggle{0%,40%,100%{transform:rotate(0) scale(1)}10%{transform:rotate(-12deg) scale(1.2)}20%{transform:rotate(10deg) scale(1.2)}30%{transform:rotate(-6deg) scale(1.1)}}
@@ -43,7 +45,7 @@
   v.addEventListener('volumechange',function(){if(!v.muted&&v.volume>0)dismiss()});
   /* the button pops in when the video starts and leaves after 8 seconds of playing */
   var left=8000, since=0, timer=0, gone=false;
-  function dismiss(){if(gone)return; gone=true; clearTimeout(timer); btn.classList.add('is-out'); setTimeout(function(){btn.hidden=true},450)}
+  function dismiss(){if(gone)return; gone=true; clearTimeout(timer); btn.classList.add('is-out'); setTimeout(function(){btn.hidden=true},1650)}
   v.addEventListener('playing',function(){if(gone||!v.muted)return; if(btn.hidden){btn.hidden=false; btn.classList.add('is-in')} clearTimeout(timer); since=Date.now(); timer=setTimeout(dismiss,left)});
   v.addEventListener('pause',function(){if(since){clearTimeout(timer); left=Math.max(0,left-(Date.now()-since)); since=0}});
   if(still) return;
