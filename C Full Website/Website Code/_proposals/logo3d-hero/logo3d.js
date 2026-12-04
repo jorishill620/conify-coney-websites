@@ -1,7 +1,9 @@
-/* The Conify icon as a solid object inside a dark gradient ring, drawn by one small WebGL shader
-   (no libraries). The object stands still; the pointer only moves the lights across it. */
-(function(){
-  var box=document.querySelector('.l3d');if(!box)return;
+/* The Conify icon as a solid object, drawn by one small WebGL shader (no libraries). It stands
+   still; the pointer only moves the lights across it. Runs on every .l3d on the page;
+   data-ring="0" leaves out the dark gradient ring around it. */
+[].forEach.call(document.querySelectorAll('.l3d'),function(box){
+  var ringOn=box.getAttribute('data-ring')!=='0';
+  var view=ringOn?2.06:1.26,maxPx=ringOn?1000:960;
   var cv=box.querySelector('canvas');
   var gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
   function fail(){box.classList.add('no-gl')}
@@ -9,7 +11,7 @@
 
   var vs='attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}';
   var fs=[
-  'precision highp float;varying vec2 v;uniform vec2 m;uniform float px;',
+  'precision highp float;varying vec2 v;uniform vec2 m;uniform float px;uniform float outer;',
   // one ring: radii ri..ro, half depth h, edge rounding r
   'float ring(vec3 p,float ri,float ro,float h,float r){',
   ' vec2 q=vec2(length(p.xy)-(ri+ro)*.5,p.z);vec2 d=abs(q)-vec2((ro-ri)*.5,h)+r;',
@@ -18,7 +20,7 @@
   'vec2 map(vec3 p){',
   ' vec2 a=vec2(ring(p,.553,1.,.17,.085),1.);',
   ' float y=ring(p-vec3(0,0,.035),-.287,.287,.17,.12);if(y<a.x)a=vec2(y,3.);',
-  ' float o=ring(p+vec3(0,0,.2),1.27,1.86,.1,.1);if(o<a.x)a=vec2(o,4.);',   // the dark ring around it
+  ' if(outer>.5){float o=ring(p+vec3(0,0,.2),1.27,1.86,.1,.1);if(o<a.x)a=vec2(o,4.);}',   // the dark ring around it
   ' return a;}',
   'vec3 normal(vec3 p){vec2 e=vec2(.002,-.002);return normalize(',
   ' e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}',
@@ -37,9 +39,9 @@
   'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
   'void main(){',
   ' mat3 R=rot(vec2(.17,-.09));',                       // fixed angle: the object never moves
-  ' vec3 wo=vec3(0,0,4.2),wd=normalize(vec3(v*2.06,-4.2));',
+  ' vec3 wo=vec3(0,0,4.2),wd=normalize(vec3(v*(outer>.5?2.06:1.26),-4.2));',
   ' vec3 ro=wo*R,rd=wd*R;',                             // world -> object
-  ' float b=dot(ro,rd),h=b*b-dot(ro,ro)+3.7;if(h<0.){gl_FragColor=vec4(0);return;}',
+  ' float b=dot(ro,rd),h=b*b-dot(ro,ro)+(outer>.5?3.7:1.1);if(h<0.){gl_FragColor=vec4(0);return;}',
   ' float t=-b-sqrt(h),end=-b+sqrt(h),best=1e3,bt=t;bool hit=false;',
   ' for(int i=0;i<90;i++){float d=map(ro+rd*t).x;if(d/t<best){best=d/t;bt=t;}',
   '  if(d<.0006){hit=true;bt=t;break;}t+=d;if(t>end)break;}',
@@ -93,17 +95,18 @@
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
   var um=gl.getUniformLocation(pr,'m'),up=gl.getUniformLocation(pr,'px');
+  gl.uniform1f(gl.getUniformLocation(pr,'outer'),ringOn?1:0);
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();fail()});
 
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]qa\b/.test(location.search);
   var drift=matchMedia('(hover: none)').matches;      // no mouse: the light wanders slowly by itself
   var target={x:-.35,y:-.45},now={x:-.35,y:-.45},visible=true,raf=0;
-  function size(){var d=Math.min(window.devicePixelRatio||1,1.6),w=Math.round(cv.clientWidth*d);
+  function size(){var d=Math.min(window.devicePixelRatio||1,1.6),w=Math.min(maxPx,Math.round(cv.clientWidth*d));
     if(w&&cv.width!==w){cv.width=cv.height=w;gl.viewport(0,0,w,w)}}
   function draw(){
     size();if(!cv.width)return;
     gl.uniform2f(um,now.x,now.y);
-    gl.uniform1f(up,1.03/cv.width);
+    gl.uniform1f(up,view*.5/cv.width);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
   function frame(ms){
@@ -129,4 +132,4 @@
   document.addEventListener('visibilitychange',run);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;run()}).observe(box);
   run();
-})();
+});

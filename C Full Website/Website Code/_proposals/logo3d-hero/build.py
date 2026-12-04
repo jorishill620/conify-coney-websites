@@ -14,6 +14,10 @@ art=('<div class="l3d" aria-hidden="true"><canvas></canvas>'
      '<circle cx="50" cy="50" r="14.4" fill="#fcc00a"/></svg></div>')
 s,n=re.subn(r'(<section class="tile tile--hero[^>]*>)',lambda m:m.group(1)+art,s,count=1)
 assert n==1,"hero not found"
+# the closing "Take control." block: the same object, big and without the outer ring
+big=art.replace('class="l3d"','class="l3d l3d--big" data-ring="0"')
+s,n=re.subn(r'(<section class="final[^>]*>)',lambda m:m.group(1)+big,s,count=1)
+assert n==1,"closing section not found"
 s=s.replace("</body>",'<script src="logo3d.js?v=%d"></script>\n</body>'%stamp("logo3d.js"),1)
 open(os.path.join(HERE,"index.html"),"w",encoding="utf-8").write(s)
 print("ok")

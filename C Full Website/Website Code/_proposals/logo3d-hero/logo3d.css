@@ -8,3 +8,10 @@
 .rc .rc-dock{margin-top:clamp(22px,3.5vh,40px)}
 @media (max-width:640px){.l3d{--s:min(62vw,250px)}}
 .rc .tile--hero .rc-beams{opacity:.28}
+
+/* closing section: big, no outer ring, sitting above "Take control." */
+.rc .final .l3d--big{--s:min(92vw,62vh,660px);position:relative;z-index:1;margin:0 auto calc(var(--s) * -.08)}
+.l3d--big canvas{left:0;top:0;width:100%;height:100%}
+.l3d--big svg{inset:10.5%;width:79%;height:79%}
+.rc .final{padding-block:clamp(30px,3vw,48px) clamp(70px,8vw,120px)}
+.rc .final .rc-beams{opacity:.22}
