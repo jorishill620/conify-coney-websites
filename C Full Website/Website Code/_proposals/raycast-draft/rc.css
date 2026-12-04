@@ -103,3 +103,74 @@ body.rc{--ink-bg:#07080b;--bd:rgba(255,255,255,.09);--mute:#9a9eab;background:va
   .rc-dock{gap:5px;padding:6px}.rc-dock a{width:38px;height:38px;border-radius:10px}.rc-dock svg{width:19px;height:19px}
 }
 @media (prefers-reduced-motion:reduce){.rc-beams i{animation:none}}
+
+/* ---------------- product page (3rdRisk) ---------------- */
+.rc .rc-spot{position:relative}
+.rc .rc-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(360px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--p,var(--yellow)) 15%,transparent),transparent 70%)}
+
+/* glass local nav (top bar on small screens, rail from 1101px) */
+.rc .ln__bg,.rc .ln.is-dark .ln__bg{background:rgba(16,18,26,.76);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.14),inset 0 0 0 1px var(--bd)}
+.rc .ln__title a,.rc .ln__menu a,.rc .ln__parent,.rc .ln__toggle{color:#fff}
+.rc .ln__menu a{color:var(--mute)}.rc .ln__menu a:hover,.rc .ln__menu a.is-current{color:#fff}
+@media (max-width:1099px){.rc .ln__menu{background:#0c0e15}.rc .ln{top:0}}
+.rc .ln__cta .btn{background:#e8e8ea;color:#23242a}
+
+/* hero and video on the same near-black */
+.rc .rrh.theme-dark{background:linear-gradient(rgba(7,8,11,0) calc(100% - 220px),#07080b),radial-gradient(70% 55% at 50% 62%,color-mix(in srgb,var(--p-3rdrisk) 24%,#0b0c12) 0%,#0a0b10 55%,#07080b 100%);padding-top:calc(var(--gn-h) + var(--ln-h) + 40px)}
+.rc .rrv.theme-dark{background:#07080b}
+.rc .rrh-panel{background:rgba(17,18,24,.82);border-color:var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 50px -28px #000}
+.rc .rrh .btn,.rc .rrv__sound{border-radius:9px}
+.rc .rrh .btn{background:#e8e8ea;color:#23242a}
+.rc .rrh-modes{width:fit-content;max-width:calc(100% - 24px);margin-inline:auto;padding:7px;gap:4px;border-radius:16px;background:rgba(18,20,28,.8);border:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.rc .rrh-modes button{border-radius:10px;border-color:transparent;background:transparent}
+.rc .rrh-modes button[aria-pressed=true]{background:linear-gradient(#2a2d3a,#1b1d27);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.45)}
+.rc .rrv__clip{box-shadow:0 0 0 1px var(--bd),0 0 80px -10px color-mix(in srgb,var(--p-3rdrisk) 45%,transparent)}
+
+/* sections: one dark page, divided by hairlines */
+.rc.p-3rdrisk .section,.rc.p-3rdrisk .phero{background:var(--ink-bg)}
+.rc.p-3rdrisk main .section{border-top:1px solid rgba(255,255,255,.05)}
+.rc.p-3rdrisk .t-headline{font-weight:600;letter-spacing:-.022em}
+
+/* icon row: four keycap cards */
+.rc .iconrow{gap:16px}
+.rc .iconrow li{padding:30px 18px;border-radius:19px;border:1px solid var(--bd);background:radial-gradient(85% 55% at 50% 0%,color-mix(in srgb,var(--p) 16%,transparent),rgba(222,226,255,.04) 55%,transparent),#0a0b10;box-shadow:inset 0 .5px 0 rgba(255,255,255,.25)}
+.rc .iconrow .glyph{box-sizing:content-box;padding:14px;border-radius:14px;background:linear-gradient(#20222d,#12131a);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.5)}
+.rc .stats > div,.rc .bento__card,.rc .step,.rc .card,.rc .gallery__item,.rc .lineup__item{border-radius:19px;border:1px solid var(--bd);background:radial-gradient(85% 50% at 50% 0%,color-mix(in srgb,var(--p) 14%,transparent),rgba(222,226,255,.045) 55%,rgba(241,242,255,.012)),#0a0b10;box-shadow:inset 0 .5px 0 rgba(255,255,255,.26)}
+.rc .stats > div{padding:28px 26px}
+.rc .gallery__item{overflow:hidden}
+.rc .gallery__visual{background:transparent}
+.rc .lineup__item{padding:20px}
+.rc .miniui,.rc .morph__item,.rc .orbit__chip{background:#14161f;color:#fff;border:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 22px -12px #000}
+.rc .miniui__head,.rc .miniui__row{color:#fff;border-color:var(--bd)}
+.rc .miniui small,.rc .miniui__head span{color:var(--mute)}
+.rc .morph__item--on{background:color-mix(in srgb,var(--p) 22%,#14161f);border-color:color-mix(in srgb,var(--p) 55%,transparent)}
+.rc .orbit__core{box-shadow:0 0 50px -6px var(--p)}
+
+/* interactive supply chain in a framed window */
+.rc #keten .viz-embed{padding:12px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 90px -20px color-mix(in srgb,var(--p) 50%,transparent)}
+
+/* tabs as a segmented key row */
+.rc .seg{background:#12141c;border:1px solid var(--bd);border-radius:14px;padding:5px}
+.rc .seg button{color:var(--mute);border-radius:10px}
+.rc .seg button[aria-selected=true]{color:#fff}
+.rc .seg__thumb{background:linear-gradient(#2a2d3a,#1b1d27);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* implementation panel */
+.rc .included__panel{background:radial-gradient(70% 70% at 15% 0%,color-mix(in srgb,var(--p) 18%,transparent),transparent 60%),#0a0b10;border:1px solid var(--bd);border-radius:24px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.26)}
+.rc .included__training{background:rgba(255,255,255,.045);border:1px solid var(--bd)}
+
+/* fixes: figures fit their card; cards that stayed white */
+.rc .stats .stat__num{font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.1}
+.rc.p-3rdrisk .step.theme-light,.rc.p-3rdrisk a.card.tile-card.theme-light{background:radial-gradient(85% 50% at 50% 0%,color-mix(in srgb,var(--p) 14%,transparent),rgba(222,226,255,.045) 55%,rgba(241,242,255,.012)),#0a0b10 !important;color:#fff;border:1px solid var(--bd);box-shadow:inset 0 .5px 0 rgba(255,255,255,.26)}
+.rc.p-3rdrisk .step.theme-light :is(h3,h4,strong,b),.rc.p-3rdrisk a.tile-card.theme-light :is(h3,h4,strong,b){color:#fff}
+.rc.p-3rdrisk .tabpanel .audience{background:radial-gradient(70% 90% at 80% 0%,color-mix(in srgb,var(--p) 18%,transparent),transparent 65%),#0a0b10;border:1px solid var(--bd);border-radius:24px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.26)}
+
+/* below the rail: local bar sits under the floating nav, not behind it */
+@media (max-width:1100px){
+  .rc.has-ln .gn{margin-bottom:10px}
+  .rc.p-3rdrisk .rrh.theme-dark{padding-top:calc(var(--ln-h) + 28px)}
+}
+@media (max-width:560px){
+  .rc .iconrow{grid-template-columns:1fr 1fr;gap:10px}
+  .rc .iconrow li{padding:22px 10px}
+}

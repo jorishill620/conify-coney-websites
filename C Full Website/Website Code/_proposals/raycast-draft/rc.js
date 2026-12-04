@@ -16,6 +16,11 @@
       a.innerHTML='<svg class="glyph" aria-hidden="true"><use href="#g-'+p[0]+'"/></svg><span>'+p[1]+'</span>';dock.appendChild(a)});
     hero.appendChild(dock)}
   if(fin){fin.style.position='relative';beams(fin)}
+  // product page: spotlight on its cards too
+  [].forEach.call(document.querySelectorAll('.bento__card,.gallery__item,.step,.card,.included__panel,.lineup__item'),function(t){
+    t.classList.add('rc-spot');
+    t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
+    t.addEventListener('pointerleave',function(){t.style.removeProperty('--mx')})});
   // cursor spotlight on the cards
   [].forEach.call(document.querySelectorAll('.tile:not(.tile--hero)'),function(t){
     t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
