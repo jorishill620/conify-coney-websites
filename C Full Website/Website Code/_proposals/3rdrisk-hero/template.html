@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Voorstel: 3rdRisk hero</title>
+<link rel="stylesheet" href="../../css/conify.css">
+<style>
+body{margin:0;background:#0f1533}
+.h3{--v:#9d7bff;--hi:#ff5d6c;--mid:#fcc00a;--lo:#4fd1a5;position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,64px);background:radial-gradient(90% 70% at 50% 62%,#262a66 0%,#171f42 48%,#0f1533 100%)}
+.h3__copy{position:relative;z-index:3;padding:0 20px;pointer-events:none}
+.h3__copy a{pointer-events:auto}
+.h3__name{font-family:var(--font-head);font-weight:600;font-size:1.35rem;color:rgba(255,255,255,.7);margin:0 0 .4rem}
+.h3 h1{margin:0 auto;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.028em;color:#fff;max-width:18em;text-wrap:balance}
+.h3 h1 span{color:#b9a2ff}
+.h3__lead{margin:1.1rem auto 0;max-width:36em;color:rgba(255,255,255,.8);font-size:1.15rem;line-height:1.45}
+.h3__btns{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;align-items:center;margin-top:1.6rem}
+.h3 .btn{--btn-bg:var(--yellow);--btn-fg:#171f42;--btn-bg-h:#ffcd3a}
+.h3__btns .more{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.h3__stagewrap{position:relative;max-width:1400px;margin:-8px auto 0}
+.h3__view{overflow:hidden}
+.h3__stage{position:relative;width:100%;aspect-ratio:1320/600}
+.h3__stage svg.map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dots{stroke:#8f93d6;stroke-width:4.2;stroke-linecap:round;fill:none;opacity:.36}
+.arc{fill:none;stroke:rgba(185,162,255,.55);stroke-width:1.4}
+.arc.flow{stroke-dasharray:5 7;animation:flow 1.6s linear infinite}
+.arc.sub{opacity:0;stroke:#fff;stroke-dasharray:3 5}
+.arc.on{opacity:1;stroke:#fff;stroke-width:2}
+.arc.hit{opacity:1;stroke:var(--hi);stroke-width:2.4;stroke-dasharray:7 6;animation:flow .7s linear infinite}
+.arc.conc{opacity:1;stroke:var(--mid);stroke-width:2.2}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.pin{--c:var(--lo);position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.pin::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 28%,transparent);transition:transform .25s}
+.pin[data-l=mid]{--c:var(--mid)}.pin[data-l=high]{--c:var(--hi)}
+.pin[data-l=org]{--c:#fff}.pin[data-l=org]::before{width:18px;height:18px;margin:-9px;box-shadow:0 0 0 6px rgba(157,123,255,.55)}
+.pin:hover::before,.pin.on::before{transform:scale(1.45)}
+.pin:focus-visible{outline:2px solid #fff;border-radius:50%}
+.pin span{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);white-space:nowrap;font:500 12px/1 var(--font-body);color:#fff;background:#0f1533e6;border:1px solid #ffffff2e;border-radius:8px;padding:6px 8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.pin:hover span,.pin.on span,.pin.alert span,.pin[data-l=org] span{opacity:1}
+.pin[data-l=org] span{bottom:auto;top:calc(100% - 2px)}
+.pin[data-k=kas] span{bottom:auto;top:calc(100% - 4px)}
+.pin.dim{opacity:.18}
+.pin.alert::after{content:"";position:absolute;inset:2px;border-radius:50%;border:2px solid var(--hi);animation:ping 1.2s ease-out infinite}
+.pin.alert{--c:var(--hi)}
+.pin.conc{--c:var(--mid)}.pin.conc::before{transform:scale(1.5)}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(2.1);opacity:0}}
+.panel{position:absolute;z-index:4;bottom:72px;width:290px;text-align:left;background:rgba(20,26,56,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff24;border-radius:18px;padding:16px 18px;box-shadow:0 24px 50px -28px #000;font-size:.875rem;line-height:1.4}
+.card{left:20px}.feed{right:20px}
+.panel h2{margin:0;font-size:1.05rem;color:#fff;letter-spacing:-.01em}
+.panel br{display:none}.panel small{display:block;color:rgba(255,255,255,.62)}
+.h3 .lvl{display:inline-block;width:fit-content;justify-self:start;align-self:flex-start;margin:10px 0 0;padding:4px 10px;border-radius:20px;font-size:.75rem;font-weight:600;background:var(--lo);color:#0f1533}
+.h3 .lvl.mid{background:var(--mid)}.h3 .lvl.high{background:var(--hi)}.h3 .lvl.org{background:#fff}
+.panel p{margin:10px 0 0;color:rgba(255,255,255,.86)}
+.feed ul{list-style:none;margin:10px 0 0;padding:0}
+.feed li{display:grid;grid-template-columns:10px 1fr;gap:10px;padding:8px 0;border-top:1px solid #ffffff1a}
+.feed li i{width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--mid)}
+.feed li.hi i{background:var(--hi)}.feed li.lo i{background:var(--lo)}
+.feed li.new{animation:in .5s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.modes{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0 0;padding:0 16px}
+.modes button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:30px;border:1px solid #ffffff3d;background:#ffffff0d;color:#fff;font:500 .9375rem var(--font-body);cursor:pointer}
+.modes button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modes button[aria-pressed=true]{background:#fff;color:#171f42;border-color:#fff}
+.h3__note{margin:14px 16px 0;font-size:.8125rem;color:rgba(255,255,255,.55)}
+@media (max-width:1100px){
+  .h3__panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 20px 0;max-width:760px;margin:0 auto}
+  .panel{position:static;width:auto}
+}
+@media (max-width:700px){
+  .h3__stagewrap{margin-top:24px}
+  .h3__view{overflow-x:auto;scrollbar-width:none}
+  .h3__view::-webkit-scrollbar{display:none}
+  .h3__stage{width:330%}
+  .h3__panels{grid-template-columns:1fr}
+  .modes{display:grid;grid-template-columns:1fr 1fr;margin-top:4px}
+  .modes button{justify-content:center;padding:0 10px;font-size:.875rem}
+}
+@media (prefers-reduced-motion:reduce){.arc,.pin.alert::after,.feed li.new{animation:none!important}}
+</style>
+</head>
+<body>
+<section class="h3" aria-labelledby="h">
+  <div class="h3__copy">
+    <p class="h3__name">Diligent</p>
+    <h1 id="h"><span>3rdRisk</span>: Grip op elke derde partij.</h1>
+    <p class="h3__lead">AI-native third-party risk management. Leveranciers, uitbesteding en de hele keten in <strong>één platform</strong>, van onboarding tot monitoring.</p>
+    <div class="h3__btns"><a class="btn" href="../../maak-een-afspraak.html">Plan een demo</a><a class="more" href="../../3rdrisk.html#regelgeving">Klaar voor DORA en NIS2</a></div>
+  </div>
+
+  <div class="h3__stagewrap">
+    <div class="h3__view">
+      <div class="h3__stage" id="stage">
+        <svg class="map" viewBox="0 0 1320 600" aria-hidden="true"><path class="dots" d="__DOTS__"/><g id="arcs"></g></svg>
+      </div>
+    </div>
+    <div class="modes" role="group" aria-label="Kaartweergave">
+    <button type="button" data-mode="all" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Hele keten</button>
+    <button type="button" data-mode="conc" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Concentratierisico</button>
+    <button type="button" data-mode="inc" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3zM12 9v4M12 17h.01"/></svg>Simuleer incident</button>
+    <button type="button" data-mode="dora" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>DORA</button>
+  </div>
+    <div class="h3__panels">
+      <div class="panel card" id="card" aria-live="polite"></div>
+      <div class="panel feed"><h2>Meldingen</h2><ul id="feed"></ul></div>
+    </div>
+  </div>
+
+  <p class="h3__note">Klik op een leverancier op de kaart. Voorbeelddata ter illustratie.</p>
+</section>
+
+<script>
+(function(){
+var P=__DATA__,NS='http://www.w3.org/2000/svg';
+var stage=document.getElementById('stage'),arcs=document.getElementById('arcs'),card=document.getElementById('card'),feed=document.getElementById('feed');
+var LV={low:'Laag risico',mid:'Aandacht nodig',high:'Hoog risico',org:'Jouw overzicht'};
+var direct=['nim','log','kas','cla','wol','rml','cod'],pins={},A={},mode='all',touched=false;
+function arc(a,b,cls){var p=P[a],q=P[b],mx=(p.x+q.x)/2,my=(p.y+q.y)/2-Math.hypot(q.x-p.x,q.y-p.y)*.22;
+  var e=document.createElementNS(NS,'path');e.setAttribute('d','M'+p.x+' '+p.y+'Q'+mx+' '+my+' '+q.x+' '+q.y);e.setAttribute('class','arc '+cls);arcs.appendChild(e);A[a+'-'+b]={el:e,base:'arc '+cls}}
+direct.forEach(function(k){arc('org',k,'flow')});
+Object.keys(P).forEach(function(k){P[k].subs.forEach(function(s){arc(k,s,'sub')})});
+Object.keys(P).forEach(function(k){var p=P[k],b=document.createElement('button');b.type='button';b.className='pin';b.dataset.l=p.l;b.dataset.k=k;
+  b.style.left=(p.x/13.2)+'%';b.style.top=(p.y/6)+'%';b.setAttribute('aria-label',p.n+', '+p.p);
+  var s=document.createElement('span');s.textContent=p.n;b.appendChild(s);b.onclick=function(){touched=true;select(k)};stage.appendChild(b);pins[k]=b});
+function show(title,sub,level,label,text){card.innerHTML='<h2></h2><small></small><br><span class="lvl '+level+'"></span><p></p>';
+  card.querySelector('h2').textContent=title;card.querySelector('small').textContent=sub;card.querySelector('.lvl').textContent=label;card.querySelector('p').textContent=text}
+function reset(){Object.keys(A).forEach(function(k){A[k].el.setAttribute('class',A[k].base)});Object.keys(pins).forEach(function(k){pins[k].className='pin'})}
+function press(m){mode=m;[].forEach.call(document.querySelectorAll('.modes button'),function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)})}
+function on(key,cls){if(A[key])A[key].el.setAttribute('class','arc '+cls)}
+function select(k){reset();press('all');var p=P[k];pins[k].classList.add('on');
+  if(k!=='org'){on('org-'+k,'on');
+    p.subs.forEach(function(s){on(k+'-'+s,'on');pins[s].classList.add('on');P[s].subs.forEach(function(t){on(s+'-'+t,'on')})});
+    Object.keys(P).forEach(function(o){if(P[o].subs.indexOf(k)>-1){on(o+'-'+k,'on');on('org-'+o,'on')}})}
+  if(k==='org')show(p.n,'Alle derde partijen in één register','org',LV.org,'Directe leveranciers en hun subverwerkers op één kaart.');
+  else show(p.n,p.c+' · '+p.p,p.l,LV[p.l],p.note)}
+function setMode(m){reset();press(m);
+  if(m==='all'){select('nim');return}
+  if(m==='conc'){['nim-dv','kas-dv','cla-dv'].forEach(function(a){on(a,'conc')});['dv','nim','kas','cla'].forEach(function(k){pins[k].classList.add('conc')});
+    ['log','wol','rml','cod','rek'].forEach(function(k){pins[k].classList.add('dim')});pins.dv.classList.add('on');
+    show('DataVault GmbH','Subverwerker · Warschau','mid','Concentratierisico','Drie directe leveranciers leunen op dezelfde subverwerker.')}
+  if(m==='inc'){['nim-dv','kas-dv','cla-dv','org-nim','org-kas','org-cla'].forEach(function(a){on(a,'hit')});['dv','nim','kas','cla'].forEach(function(k){pins[k].classList.add('alert')});
+    ['log','wol','rml','cod','rek'].forEach(function(k){pins[k].classList.add('dim')});
+    show('Datalek bij DataVault','Gesimuleerd incident','high','3 leveranciers geraakt','Nimbus Cloud, Kasstroom en Claimdesk gebruiken deze subverwerker. Je ziet direct wie je moet bellen.');
+    add('hi','Datalek gemeld bij subverwerker','zojuist')}
+  if(m==='dora'){Object.keys(P).forEach(function(k){if(k!=='org'&&!P[k].dora){pins[k].classList.add('dim');if(A['org-'+k])A['org-'+k].el.style.opacity=.12}else if(k!=='org')pins[k].classList.add('on')});
+    var n=Object.keys(P).filter(function(k){return P[k].dora}).length;
+    show('ICT-derde partijen','Filter: DORA','org',n+' in beeld','DORA vraagt grip op je ICT-leveranciers, ook op de partijen achter je leveranciers.');
+    ['nim-dv','kas-dv','dv-rek'].forEach(function(a){on(a,'on')})}}
+function add(cls,title,when){var li=document.createElement('li');li.className=cls+' new';li.innerHTML='<i></i><div><span></span><br><small></small></div>';
+  li.querySelector('span').textContent=title;li.querySelector('small').textContent=when;feed.insertBefore(li,feed.firstChild);while(feed.children.length>3)feed.removeChild(feed.lastChild)}
+[].forEach.call(document.querySelectorAll('.modes button'),function(b){b.onclick=function(){touched=true;[].forEach.call(arcs.children,function(e){e.style.opacity=''});setMode(b.dataset.mode)}});
+Object.keys(pins).forEach(function(k){pins[k].addEventListener('click',function(){[].forEach.call(arcs.children,function(e){e.style.opacity=''});select(k)})});
+add('lo','Assessment afgerond','Logistiek Noord');add('','Landenrisico gewijzigd','3 leveranciers');add('','ISO 27001-certificaat verlopen','Rekenlab ML');
+select('nim');
+var view=document.querySelector('.h3__view');
+function centre(){view.scrollLeft=P.org.x/1320*stage.offsetWidth-view.clientWidth/2}
+centre();addEventListener('resize',centre);
+// quiet tour until the visitor touches something
+var tour=['dv','cla','rml','wol','nim'],i=0,q=location.search;
+var m=/mode=(\w+)/.exec(q);if(m){touched=true;setMode(m[1])}
+if(!/qa/.test(q)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(!touched&&!document.hidden){select(tour[i++%tour.length])}},4000);
+})();
+</script>
+</body>
+</html>
