@@ -74,10 +74,12 @@ a switch:
   time to value, no ROI. The page therefore carries no statistics block where
   the other product pages carry three. If Diligent supplies figures, there is
   room for them.
-- **"12 dagen van eerste gesprek tot livegang"** on the 3rdRisk page — the
-  October review corrected the number from 10 to 12, which is now live. It is
-  the same delivery promise that was taken off the hero and the homepage on
-  2 October because it could not be guaranteed. Keep or drop, in one edit.
+- **"10 dagen van eerste gesprek tot livegang"** on the 3rdRisk page — the
+  October review corrected 10 to 12; on 4 December 2026 Joris set it back to 10
+  to match the explainer video on that page (which says 10 days). It is the same
+  delivery promise that was taken off the hero and the homepage on 2 October
+  because it could not be guaranteed. Confirm the figure, or drop it from both
+  page and video.
 
 Settled since:
 
