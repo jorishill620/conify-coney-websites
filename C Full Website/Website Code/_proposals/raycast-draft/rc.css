@@ -174,3 +174,8 @@ body.rc{--ink-bg:#07080b;--bd:rgba(255,255,255,.09);--mute:#9a9eab;background:va
   .rc .iconrow{grid-template-columns:1fr 1fr;gap:10px}
   .rc .iconrow li{padding:22px 10px}
 }
+
+/* 3rdRisk accent: teal (matches the live page) and the dark logo on the always-dark glass nav */
+.rc.p-3rdrisk{--p-3rdrisk:#21cbb4}
+.rc .ln__logo--dark{display:block}
+.rc .ln__logo--light{display:none}
