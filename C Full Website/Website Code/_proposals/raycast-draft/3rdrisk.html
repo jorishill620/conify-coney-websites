@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/conify.css?v=1795440152">
+<link rel="stylesheet" href="../../css/conify.css?v=1796577336">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <link rel="stylesheet" href="rc.css?v=1796394148">
 </head>
@@ -243,7 +243,7 @@
 <nav class="ln" aria-label="3rdRisk">
   <div class="ln__bg"></div>
   <div class="ln__inner">
-    <div class="ln__title"><a href="#main">3rdRisk</a><a class="ln__parent hide-sm" href="../../diligent.html">Diligent</a></div>
+    <div class="ln__title"><a href="#main" aria-label="3rdRisk"><img class="ln__logo ln__logo--light" src="../../assets/logos/3rdrisk-logo-light.webp" alt="" width="1100" height="220"><img class="ln__logo ln__logo--dark" src="../../assets/logos/3rdrisk-logo-dark.webp" alt="" width="1100" height="220"></a><a class="ln__parent hide-sm" href="../../diligent.html">Diligent</a></div>
     <button class="ln__toggle" type="button" aria-expanded="false" aria-label="Paginamenu"><svg class="glyph"><use href="#g-chevron-down"/></svg></button>
     <div class="ln__menu">
       <a href="#keten">Keten</a>
@@ -264,12 +264,13 @@
   <!-- 3rdRisk hero: dotted world map with example suppliers (fictional). Self-contained.
      Drafted in _proposals/3rdrisk-hero; edit this file for the live page. -->
 <style>
-.rrh.theme-dark{--v:#9d7bff;--hi:#ff5d6c;--mid:#fcc00a;--lo:#4fd1a5;position:relative;overflow:hidden;color:#fff;text-align:center;padding:calc(var(--ln-h) + clamp(40px,5vw,72px)) 0 clamp(40px,5vw,64px);background:radial-gradient(90% 70% at 50% 62%,#262a66 0%,#171f42 48%,#0f1533 100%)}
+.rrh.theme-dark{--v:#2fe0c3;--hi:#ff5d6c;--mid:#fcc00a;--lo:#4fd1a5;position:relative;overflow:hidden;color:#fff;text-align:center;padding:calc(var(--ln-h) + clamp(40px,5vw,72px)) 0 clamp(40px,5vw,64px);background:radial-gradient(90% 70% at 50% 62%,#10405f 0%,#102552 48%,#0f1533 100%)}
 .rrh__copy{position:relative;z-index:3;padding:0 20px;pointer-events:none}
 .rrh__copy a{pointer-events:auto}
+.rrh__logo{display:block;margin:0 auto 6px;height:clamp(56px,7vw,92px);width:auto;max-width:92%;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
 .rrh__name{font-family:var(--font-head);font-weight:600;font-size:1.35rem;color:rgba(255,255,255,.7);margin:0 0 .4rem}
 .rrh h1{margin:0 auto;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.028em;color:#fff;max-width:18em;text-wrap:balance}
-.rrh h1 span{color:#b9a2ff}
+.rrh h1 span{background:linear-gradient(100deg,#3fe29a,#33d6ec);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rrh__lead{margin:1.1rem auto 0;max-width:36em;color:rgba(255,255,255,.8);font-size:1.15rem;line-height:1.45}
 .rrh__btns{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;align-items:center;margin-top:1.6rem}
 .rrh .btn{--btn-bg:var(--yellow);--btn-fg:#171f42;--btn-bg-h:#ffcd3a}
@@ -344,10 +345,11 @@
 .rrh-pin[data-k=dv] span{left:calc(100% - 6px);bottom:50%;transform:translateY(50%)}
 .rrh .rrh-pin[data-k=org] span{top:auto;bottom:calc(100% - 2px);transform:translateX(-66%)}
 /* fade into the video section below */
-.rrh.theme-dark{background:linear-gradient(rgba(15,21,51,0) calc(100% - 220px),#0f1533),radial-gradient(90% 70% at 50% 62%,#262a66 0%,#171f42 48%,#0f1533 100%)}
+.rrh.theme-dark{background:linear-gradient(rgba(15,21,51,0) calc(100% - 220px),#0f1533),radial-gradient(90% 70% at 50% 62%,#10405f 0%,#102552 48%,#0f1533 100%)}
 </style>
 <section class="rrh theme-dark" aria-labelledby="hero-h">
   <div class="rrh__copy">
+    <img class="rrh__logo" src="../../assets/logos/3rdrisk-logo-dark.webp" alt="3rdRisk" width="1100" height="220">
     <p class="rrh__name">Diligent</p>
     <h1 id="hero-h"><span>3rdRisk</span>: Grip op elke derde partij.</h1>
     <p class="rrh__lead">AI-native third-party risk management. Leveranciers, uitbesteding en de hele keten in <strong>één platform</strong>, van onboarding tot monitoring.</p>
@@ -431,10 +433,10 @@ if(!/qa/.test(q)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInte
 <style>
 .rrv.theme-dark{position:relative;margin-top:-1px;background:#0f1533;padding:0 0 clamp(56px,8vw,112px);overflow:hidden}
 .rrv__flow{position:relative;width:2px;height:clamp(56px,8vw,104px);margin:0 auto}
-.rrv__flow i{position:absolute;inset:0;background:linear-gradient(rgba(157,123,255,0),#9d7bff 40%,#fff);transform-origin:top;transform:scaleY(var(--line,1))}
-.rrv__flow b{position:absolute;left:-6px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(157,123,255,.45),0 0 34px 10px rgba(157,123,255,.55);transform:scale(var(--dot,1))}
+.rrv__flow i{position:absolute;inset:0;background:linear-gradient(rgba(47,224,195,0),#2fe0c3 40%,#fff);transform-origin:top;transform:scaleY(var(--line,1))}
+.rrv__flow b{position:absolute;left:-6px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(47,224,195,.45),0 0 34px 10px rgba(47,224,195,.55);transform:scale(var(--dot,1))}
 .rrv__frame{position:relative;width:min(1240px,calc(100% - 32px),calc((100vh - 130px) * 16 / 9));margin:0 auto;transform-origin:50% 0;transform:scale(var(--s,1))}
-.rrv__glow{position:absolute;inset:-4% -3%;border-radius:40px;background:radial-gradient(closest-side,rgba(157,123,255,.55),rgba(157,123,255,0));filter:blur(30px);opacity:var(--glow,1)}
+.rrv__glow{position:absolute;inset:-4% -3%;border-radius:40px;background:radial-gradient(closest-side,rgba(47,224,195,.55),rgba(47,224,195,0));filter:blur(30px);opacity:var(--glow,1)}
 .rrv__clip{position:relative;aspect-ratio:16/9;border-radius:clamp(12px,1.8vw,24px);overflow:hidden;background:#171f42;box-shadow:0 0 0 1px rgba(185,162,255,.5),0 50px 90px -40px #000;clip-path:var(--clip,none)}
 .rrv video{display:block;width:100%;height:100%;object-fit:cover}
 .rrv__sound{position:absolute;bottom:72px;right:24px;z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 30px;border:0;border-radius:40px;background:var(--yellow);color:#171f42;font:600 1.2rem var(--font-head);cursor:pointer;box-shadow:0 18px 36px -12px rgba(0,0,0,.55),0 0 0 3px #fff}
@@ -581,7 +583,7 @@ if(!/qa/.test(q)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInte
   </div>
 </div>
 <style>
-.cfe{--cfe-red:#7a5af5;--cfe-brand:#5b3fd6;--cfe-navy:#282D37;--cfe-ink:#111827;--cfe-text:#374151;--cfe-muted:#6B7280;
+.cfe{--cfe-red:#14b8a6;--cfe-brand:#0a8f84;--cfe-navy:#282D37;--cfe-ink:#111827;--cfe-text:#374151;--cfe-muted:#6B7280;
   --cfe-low:#1A9474;--cfe-mid:#E08D1F;--cfe-high:#8F0F18;--cfe-hit:#B3121D;
   font-family:inherit;color:var(--cfe-ink);line-height:1.4;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .cfe *,.cfe *::before,.cfe *::after{box-sizing:border-box}
@@ -2898,8 +2900,8 @@ if(!/qa/.test(q)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInte
   </div>
 </footer>
 
-<script src="../../js/conify.js?v=1795440152"></script>
-<script src="../../js/viz.js?v=1795440152"></script>
+<script src="../../js/conify.js?v=1796577336"></script>
+<script src="../../js/viz.js?v=1796577336"></script>
 <script src="rc.js?v=1796394011"></script>
 </body>
 </html>
