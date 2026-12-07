@@ -572,10 +572,14 @@ strong,b{font-weight:600}
   gap:clamp(24px,4vw,64px);text-align:center;
   min-height:clamp(460px,38vw,560px);padding:clamp(44px,5vw,80px) 0 0 clamp(28px,5.5vw,96px);
 }
-.tile--featured::before{
-  content:"";position:absolute;right:-10%;top:50%;width:70%;aspect-ratio:1;transform:translateY(-50%);pointer-events:none;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--p) 26%,transparent),transparent 70%);
-}
+/* Same drifting lights as the hero (.aura), tinted with the featured product's accent. */
+.tile--featured{isolation:isolate}
+.tile--featured > :not(.aura){position:relative;z-index:1}
+.aura--p::before,.aura--p::after{content:none}
+.aura--p i:nth-child(1){left:-12vw;top:-18vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 34%,transparent),transparent 68%)}
+.aura--p i:nth-child(2){right:-14vw;top:-22vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 40%,transparent),transparent 68%)}
+.aura--p i:nth-child(3){left:20vw;bottom:-22vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 34%,transparent),transparent 70%)}
+.aura--p i:nth-child(4){right:6vw;bottom:-16vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 28%,transparent),transparent 70%)}
 .feat__copy{position:relative;padding-bottom:clamp(44px,5vw,80px);align-self:center}
 /* "Uitgelicht" reads as a kicker, not as a chip: the site's own label idiom
    (see .t-label) preceded by a short accent rule. Quiet enough to sit above
@@ -610,7 +614,7 @@ strong,b{font-weight:600}
   .tile--featured{grid-template-columns:1fr;padding:clamp(40px,8vw,64px) var(--gutter) 0}
   .feat__copy{padding-bottom:0}
   .feat__art{width:108%;margin-left:4%;margin-bottom:clamp(26px,5vw,40px)}
-  .tile--featured::before{right:-30%;top:auto;bottom:-10%;width:120%;transform:none}
+  .aura--p i{scale:1.7}
 }
 
 /* Lineup of renders used in the homepage hero tile. */
