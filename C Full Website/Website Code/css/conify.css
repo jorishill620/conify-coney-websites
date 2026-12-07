@@ -576,10 +576,10 @@ strong,b{font-weight:600}
 .tile--featured{isolation:isolate}
 .tile--featured > :not(.aura){position:relative;z-index:1}
 .aura--p::before,.aura--p::after{content:none}
-.aura--p i:nth-child(1){left:-12vw;top:-18vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 34%,transparent),transparent 68%)}
-.aura--p i:nth-child(2){right:-14vw;top:-22vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 40%,transparent),transparent 68%)}
-.aura--p i:nth-child(3){left:20vw;bottom:-22vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 34%,transparent),transparent 70%)}
-.aura--p i:nth-child(4){right:6vw;bottom:-16vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 28%,transparent),transparent 70%)}
+.aura--p i:nth-child(1){left:-12vw;top:-18vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 18%,transparent),transparent 68%)}
+.aura--p i:nth-child(2){right:-14vw;top:-22vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 22%,transparent),transparent 68%)}
+.aura--p i:nth-child(3){left:20vw;bottom:-22vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 18%,transparent),transparent 70%)}
+.aura--p i:nth-child(4){right:6vw;bottom:-16vw;background:radial-gradient(circle,color-mix(in srgb,var(--p) 14%,transparent),transparent 70%)}
 .feat__copy{position:relative;padding-bottom:clamp(44px,5vw,80px);align-self:center}
 /* "Uitgelicht" reads as a kicker, not as a chip: the site's own label idiom
    (see .t-label) preceded by a short accent rule. Quiet enough to sit above
@@ -593,6 +593,7 @@ strong,b{font-weight:600}
 }
 .feat__badge i{width:clamp(20px,2.4vw,34px);height:2px;flex:none;border-radius:2px;background:var(--p)}
 .tile--featured .tile__eyebrow{margin-bottom:.15rem}
+.tile--featured.theme-dark .tile__eyebrow{color:#fff}
 .tile--featured .tile__name{font-size:clamp(2.6rem,5.2vw,4.4rem);margin-top:0}
 .tile--featured .tile__sub{margin-top:.7rem;margin-inline:auto;color:var(--fg-2);font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.4;max-width:30em}
 .feat__points{display:grid;gap:10px;margin-top:1.5rem}
