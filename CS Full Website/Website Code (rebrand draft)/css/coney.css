@@ -456,6 +456,30 @@ main > .tiles:first-child{padding-top:0;padding-bottom:0}
 .tile__art{margin-top:auto;width:min(78%,760px);padding:clamp(24px,3vw,40px) 0 clamp(30px,3.6vw,48px)}
 /* The hero carries copy only, so it is shorter than a tile with a render in
    it and the copy sits in the middle. Same proportions as conify.nl. */
+/* Service tiles (Advies, Realisatie, Training): a glow behind the screen, the
+   screen runs off the bottom edge, two floating labels, eyebrow as a pill. */
+.tile--svc{isolation:isolate}
+.tile--advies{--svc:#e0452b;--glow:rgba(224,69,43,.55)}
+.tile--realisatie{--svc:#f37837;--glow:rgba(243,120,55,.45)}
+.tile--training{--svc:#f37837;--glow:rgba(243,120,55,.5)}
+.tile--svc .tile__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--svc) 14%,transparent)}
+.tile--svc .tile__eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--svc)}
+.tile--svc .tile__art{position:relative;width:min(84%,820px);padding-bottom:0;margin-bottom:-2px}
+.tile--svc .tile__art::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:4%;bottom:-20%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(24px)}
+.tile--svc .device{max-height:clamp(300px,36vw,500px);overflow:hidden;border-radius:max(6px,1.25cqi) max(6px,1.25cqi) 0 0}
+.tile--svc .device__screen{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.tchip{display:inline-flex;align-items:center;gap:10px;position:absolute;z-index:3;background:#fff;color:#141a33;font-family:var(--font-head);font-weight:600;font-size:clamp(.8125rem,1.1vw,.95rem);padding:10px 16px 10px 10px;border-radius:14px;box-shadow:0 18px 40px -16px rgba(11,15,34,.45),0 0 0 1px rgba(11,15,34,.06);white-space:nowrap}
+.tchip .glyph{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--grad);color:#fff;stroke-width:2.2}
+.tchip--1{left:-4%;top:30%}
+.tchip--2{right:-4%;top:58%}
+@media (max-width:700px){
+  .tile--svc .tile__art{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
+  .tile--svc .tile__art .device{order:-1;flex-basis:100%;margin-bottom:12px}
+  .tchip{position:static;margin:6px 4px 18px;padding:6px 12px 6px 6px;gap:8px;font-size:.75rem}
+  .tchip .glyph{width:24px;height:24px;padding:5px}
+  .tile--svc .device{border-radius:max(6px,1.25cqi)}
+  .tile--svc .device__screen{border-radius:inherit}
+}
 .tile--hero{justify-content:center;min-height:clamp(460px,44vw,600px);padding-bottom:clamp(44px,5vw,64px)}
 /* Hero aura: four soft lights drifting behind the hero, plus a wide sheen that
    sweeps across it. Very low contrast, 45-70s loops, transform-only so it stays cheap. */
