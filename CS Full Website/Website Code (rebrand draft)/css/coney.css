@@ -1798,13 +1798,26 @@ main.s-analytics,main.s-process,main.s-academy{--c:var(--p)}
 @media (max-width:900px){.urow{grid-template-columns:1fr}.urow:nth-of-type(even) .urow__vis{order:0}}
 
 /* Proof strip + processmining.nu band label */
-.uproof{margin-top:clamp(32px,4vw,56px);display:grid;gap:.5rem;justify-items:start;background:var(--navy);color:#fff;border-radius:var(--radius);padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
-.uproof::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(243,120,55,.35),transparent 70%)}
+.uproof{margin-top:clamp(32px,4vw,56px);position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;background:var(--navy);color:#fff;border-radius:32px;padding:clamp(28px,5vw,72px)}
+.uproof::before,.uproof::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.uproof::before{width:620px;height:620px;right:-160px;top:-240px;background:radial-gradient(circle,rgba(243,120,55,.42),transparent 65%)}
+.uproof::after{width:520px;height:520px;left:-200px;bottom:-300px;background:radial-gradient(circle,rgba(184,19,26,.5),transparent 65%)}
+.uproof__story{display:grid;gap:14px;justify-items:start}
+.uproof__logo{height:clamp(30px,3vw,40px);width:auto;opacity:.95;margin-bottom:6px}
 .uproof__lab{font-family:var(--font-head);font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
-.uproof__line{font-family:var(--font-head);font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:600;letter-spacing:-.015em;max-width:26em}
-.uproof__quote{font-style:italic;color:#d4d8ea;max-width:40em}
-.uproof__quote span{font-style:normal;color:#9ea6c8;font-size:.875rem;display:block}
-.uproof .more{color:#fff;position:relative;z-index:1}
+.uproof__line{font-family:var(--font-head);font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;max-width:18em;text-wrap:balance}
+.uproof__text{color:#c9cee3;max-width:34em}
+.uproof__steps{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.uproof__steps li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-family:var(--font-head);font-weight:600;font-size:.875rem}
+.uproof__steps span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--grad);font-size:.75rem}
+.uproof .more{color:#fff;margin-top:4px}
+.uproof__card{position:relative;background:#fff;color:var(--ink,#141a33);border-radius:24px;padding:clamp(28px,3.6vw,48px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+.uproof__mark{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);color:#e0452b;margin-bottom:14px}
+.uproof__card blockquote{font-family:var(--font-head);font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:600;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
+.uproof__card figcaption{display:flex;align-items:center;gap:12px;margin-top:clamp(20px,2.6vw,32px);padding-top:clamp(16px,2vw,24px);border-top:1px solid var(--line);font-size:.875rem;color:var(--fg-2,#5a6080)}
+.uproof__card figcaption b{display:block;color:#141a33;font-family:var(--font-head);font-size:1rem}
+.uproof__av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-family:var(--font-head);font-weight:700;font-size:.875rem}
+@media (max-width:900px){.uproof{grid-template-columns:minmax(0,1fr)}.uproof__card{transform:none}}
 .pmband__lab{font-family:var(--font-head);font-size:.8125rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pm-lt)}
 
 /* The three visuals (schematic; amounts, names and numbers are fictional) */
