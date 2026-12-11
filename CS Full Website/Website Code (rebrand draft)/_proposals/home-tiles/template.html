@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voorstel: homepage tegels</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/coney.css">
+<style>
+/* ---------- proposal chrome ---------- */
+.pbar{position:sticky;top:0;z-index:50;background:#141b3a;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.875rem}
+.pbar b{font-family:var(--font-head)}
+.pbar nav{display:flex;flex-wrap:wrap;gap:6px}
+.pbar button{font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.pbar button[aria-pressed=true]{background:#fff;color:#212c56}
+.pbar p{flex-basis:100%;color:#c9cee3;margin:0;max-width:70em}
+.pnote{display:none}
+.v-now .pnote[data-v=now],.v-a .pnote[data-v=a],.v-b .pnote[data-v=b],.v-c .pnote[data-v=c]{display:block}
+
+/* ---------- hidden in the current version ---------- */
+.pchip,.pword{display:none}
+.ptile--advies{--svc:#e0452b;--glow:rgba(224,69,43,.55)}
+.ptile--realisatie{--svc:#f37837;--glow:rgba(243,120,55,.45)}
+.ptile--training{--svc:#f37837;--glow:rgba(243,120,55,.5)}
+
+/* ---------- shared by A, B, C: glow behind the screen + floating labels ---------- */
+body:not(.v-now) .ptile{isolation:isolate}
+body:not(.v-now) .ptile .tile__art{position:relative;width:min(84%,820px)}
+body:not(.v-now) .ptile .tile__art::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:4%;bottom:-20%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(24px)}
+body:not(.v-now) .pchip{display:inline-flex;align-items:center;gap:10px;position:absolute;z-index:3;background:#fff;color:#141a33;font-family:var(--font-head);font-weight:600;font-size:clamp(.8125rem,1.1vw,.95rem);padding:10px 16px 10px 10px;border-radius:14px;box-shadow:0 18px 40px -16px rgba(11,15,34,.45),0 0 0 1px rgba(11,15,34,.06);white-space:nowrap}
+body:not(.v-now) .pchip .glyph{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--grad);color:#fff;stroke-width:2.2}
+body:not(.v-now) .pchip--1{left:-4%;top:30%}
+body:not(.v-now) .pchip--2{right:-4%;top:58%}
+body:not(.v-now) .tile__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--svc) 14%,transparent)}
+body:not(.v-now) .tile__eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--svc)}
+
+/* ---------- A. Gloed & uitsnede: the screen runs off the bottom edge ---------- */
+.v-a .ptile .tile__art,.v-c .ptile .tile__art{padding-bottom:0;margin-bottom:-2px}
+.v-a .ptile .device__screen,.v-c .ptile .device__screen{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.v-a .ptile .tile__art .device,.v-c .ptile .tile__art .device{max-height:clamp(300px,36vw,500px);overflow:hidden;border-radius:max(6px,1.25cqi) max(6px,1.25cqi) 0 0}
+
+/* ---------- B. Achtergrond: big word, pattern, tilted screen ---------- */
+.v-b .ptile{perspective:1600px}
+.v-b .pword{display:block;position:absolute;z-index:-1;left:50%;top:-.12em;transform:translateX(-50%);font-family:var(--font-head);font-weight:700;font-size:clamp(3.4rem,9.5vw,8.5rem);letter-spacing:-.04em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--svc) 45%,transparent);pointer-events:none}
+.v-b .ptile .tile__art .device{transform:perspective(1600px) rotateX(16deg) scale(.95);transform-origin:50% 100%;transition:transform .8s var(--ease-out)}
+.v-b .ptile:hover .tile__art .device{transform:perspective(1600px) rotateX(0) scale(1)}
+.v-b .ptile--advies{background:radial-gradient(120% 70% at 50% 110%,rgba(224,69,43,.28),transparent 60%),var(--bg)}
+.v-b .ptile--realisatie{background:
+  radial-gradient(rgba(33,44,86,.13) 1px,transparent 1.4px) 0 0/22px 22px,
+  linear-gradient(180deg,#fff 0%,#fff 45%,#fdeee4 100%)}
+.v-b .ptile--training{background:linear-gradient(180deg,#212c56 0%,#212c56 45%,#5a2340 82%,#8c2a22 100%)}
+
+/* ---------- C. In beweging: A, and the screen rises and the labels arrive as you scroll ---------- */
+.v-c .ptile{perspective:1600px}
+.v-c .ptile .tile__art .device{transform:perspective(1600px) translateY(calc((1 - var(--p,1)) * 80px)) rotateX(calc((1 - var(--p,1)) * 22deg));transform-origin:50% 100%;will-change:transform}
+.v-c .pchip{opacity:var(--c,1);transform:translateY(calc((1 - var(--c,1)) * 24px)) scale(calc(.9 + var(--c,1) * .1))}
+.v-c .pchip--2{opacity:var(--c2,1);transform:translateY(calc((1 - var(--c2,1)) * 24px)) scale(calc(.9 + var(--c2,1) * .1))}
+@media (prefers-reduced-motion:reduce){.v-c .ptile{--p:1!important;--c:1!important;--c2:1!important}}
+
+@media (max-width:700px){
+  body:not(.v-now) .pchip{position:static;margin:6px 4px 0;font-size:.8125rem}
+  body:not(.v-now) .pchip{padding:6px 12px 6px 6px;gap:8px;font-size:.75rem}
+  body:not(.v-now) .pchip .glyph{width:24px;height:24px;padding:5px}
+  body:not(.v-now) .ptile .tile__art{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
+  body:not(.v-now) .ptile .tile__art .device{order:-1;flex-basis:100%;margin-bottom:12px}
+  .v-b .pword{font-size:3.4rem}
+}
+</style>
+</head>
+<body class="v-a">
+{{sprite}}
+<div class="pbar">
+  <b>Proposal: homepage tiles</b>
+  <nav aria-label="Versie">
+    <button data-v="now">Current</button>
+    <button data-v="a">A. Glow &amp; crop</button>
+    <button data-v="b">B. Backdrop</button>
+    <button data-v="c">C. In motion</button>
+  </nav>
+  <p class="pnote" data-v="now">What is on the draft site now: three tall tiles with the same build, each ending in a flat screenshot with empty space under it.</p>
+  <p class="pnote" data-v="a">A warm glow behind each screen, and the screen runs off the bottom edge of the tile (Apple style), so the tile feels deeper and less boxed. Two white labels float over each screen and say what the work delivers. The eyebrow becomes a small pill.</p>
+  <p class="pnote" data-v="b">A, plus a backdrop for each tile: a large outlined word (Analyseren, Transformeren, Overdragen) behind the screen, a glow from below, a dot grid on the white tile, and a navy-to-red sunset on Training. The screen is tilted back and straightens on hover.</p>
+  <p class="pnote" data-v="c">A, plus motion tied to scrolling: the screen tilts up into place as the tile comes into view and the labels arrive one after the other. Still for people who turn motion off.</p>
+</div>
+<main>
+{{tiles}}
+</main>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.pbar button'), tiles=[].slice.call(document.querySelectorAll('.ptile'));
+  function set(x){document.body.className='v-'+x;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===x)});history.replaceState(null,'','?v='+x);tick()}
+  function clamp(n){return Math.max(0,Math.min(1,n))}
+  function tick(){
+    var on=document.body.classList.contains('v-c'), h=innerHeight;
+    tiles.forEach(function(t){
+      if(!on){t.style.removeProperty('--p');t.style.removeProperty('--c');t.style.removeProperty('--c2');return}
+      var art=t.querySelector('.tile__art').getBoundingClientRect();
+      var p=clamp((h-art.top)/(h*.6));
+      t.style.setProperty('--p',p.toFixed(3));
+      t.style.setProperty('--c',clamp((p-.45)/.3).toFixed(3));
+      t.style.setProperty('--c2',clamp((p-.65)/.3).toFixed(3));
+    });
+  }
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v)})});
+  set(new URLSearchParams(location.search).get('v')||'a');
+})();
+</script>
+</body>
+</html>

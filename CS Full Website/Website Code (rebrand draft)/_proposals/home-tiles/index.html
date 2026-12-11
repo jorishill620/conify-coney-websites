@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voorstel: homepage tegels</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/coney.css">
+<style>
+/* ---------- proposal chrome ---------- */
+.pbar{position:sticky;top:0;z-index:50;background:#141b3a;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.875rem}
+.pbar b{font-family:var(--font-head)}
+.pbar nav{display:flex;flex-wrap:wrap;gap:6px}
+.pbar button{font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.pbar button[aria-pressed=true]{background:#fff;color:#212c56}
+.pbar p{flex-basis:100%;color:#c9cee3;margin:0;max-width:70em}
+.pnote{display:none}
+.v-now .pnote[data-v=now],.v-a .pnote[data-v=a],.v-b .pnote[data-v=b],.v-c .pnote[data-v=c]{display:block}
+
+/* ---------- hidden in the current version ---------- */
+.pchip,.pword{display:none}
+.ptile--advies{--svc:#e0452b;--glow:rgba(224,69,43,.55)}
+.ptile--realisatie{--svc:#f37837;--glow:rgba(243,120,55,.45)}
+.ptile--training{--svc:#f37837;--glow:rgba(243,120,55,.5)}
+
+/* ---------- shared by A, B, C: glow behind the screen + floating labels ---------- */
+body:not(.v-now) .ptile{isolation:isolate}
+body:not(.v-now) .ptile .tile__art{position:relative;width:min(84%,820px)}
+body:not(.v-now) .ptile .tile__art::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:4%;bottom:-20%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(24px)}
+body:not(.v-now) .pchip{display:inline-flex;align-items:center;gap:10px;position:absolute;z-index:3;background:#fff;color:#141a33;font-family:var(--font-head);font-weight:600;font-size:clamp(.8125rem,1.1vw,.95rem);padding:10px 16px 10px 10px;border-radius:14px;box-shadow:0 18px 40px -16px rgba(11,15,34,.45),0 0 0 1px rgba(11,15,34,.06);white-space:nowrap}
+body:not(.v-now) .pchip .glyph{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--grad);color:#fff;stroke-width:2.2}
+body:not(.v-now) .pchip--1{left:-4%;top:30%}
+body:not(.v-now) .pchip--2{right:-4%;top:58%}
+body:not(.v-now) .tile__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--svc) 14%,transparent)}
+body:not(.v-now) .tile__eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--svc)}
+
+/* ---------- A. Gloed & uitsnede: the screen runs off the bottom edge ---------- */
+.v-a .ptile .tile__art,.v-c .ptile .tile__art{padding-bottom:0;margin-bottom:-2px}
+.v-a .ptile .device__screen,.v-c .ptile .device__screen{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.v-a .ptile .tile__art .device,.v-c .ptile .tile__art .device{max-height:clamp(300px,36vw,500px);overflow:hidden;border-radius:max(6px,1.25cqi) max(6px,1.25cqi) 0 0}
+
+/* ---------- B. Achtergrond: big word, pattern, tilted screen ---------- */
+.v-b .ptile{perspective:1600px}
+.v-b .pword{display:block;position:absolute;z-index:-1;left:50%;top:-.12em;transform:translateX(-50%);font-family:var(--font-head);font-weight:700;font-size:clamp(3.4rem,9.5vw,8.5rem);letter-spacing:-.04em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--svc) 45%,transparent);pointer-events:none}
+.v-b .ptile .tile__art .device{transform:perspective(1600px) rotateX(16deg) scale(.95);transform-origin:50% 100%;transition:transform .8s var(--ease-out)}
+.v-b .ptile:hover .tile__art .device{transform:perspective(1600px) rotateX(0) scale(1)}
+.v-b .ptile--advies{background:radial-gradient(120% 70% at 50% 110%,rgba(224,69,43,.28),transparent 60%),var(--bg)}
+.v-b .ptile--realisatie{background:
+  radial-gradient(rgba(33,44,86,.13) 1px,transparent 1.4px) 0 0/22px 22px,
+  linear-gradient(180deg,#fff 0%,#fff 45%,#fdeee4 100%)}
+.v-b .ptile--training{background:linear-gradient(180deg,#212c56 0%,#212c56 45%,#5a2340 82%,#8c2a22 100%)}
+
+/* ---------- C. In beweging: A, and the screen rises and the labels arrive as you scroll ---------- */
+.v-c .ptile{perspective:1600px}
+.v-c .ptile .tile__art .device{transform:perspective(1600px) translateY(calc((1 - var(--p,1)) * 80px)) rotateX(calc((1 - var(--p,1)) * 22deg));transform-origin:50% 100%;will-change:transform}
+.v-c .pchip{opacity:var(--c,1);transform:translateY(calc((1 - var(--c,1)) * 24px)) scale(calc(.9 + var(--c,1) * .1))}
+.v-c .pchip--2{opacity:var(--c2,1);transform:translateY(calc((1 - var(--c2,1)) * 24px)) scale(calc(.9 + var(--c2,1) * .1))}
+@media (prefers-reduced-motion:reduce){.v-c .ptile{--p:1!important;--c:1!important;--c2:1!important}}
+
+@media (max-width:700px){
+  body:not(.v-now) .pchip{position:static;margin:6px 4px 0;font-size:.8125rem}
+  body:not(.v-now) .pchip{padding:6px 12px 6px 6px;gap:8px;font-size:.75rem}
+  body:not(.v-now) .pchip .glyph{width:24px;height:24px;padding:5px}
+  body:not(.v-now) .ptile .tile__art{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
+  body:not(.v-now) .ptile .tile__art .device{order:-1;flex-basis:100%;margin-bottom:12px}
+  .v-b .pword{font-size:3.4rem}
+}
+</style>
+</head>
+<body class="v-a">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="g-analytics" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 3.5-3.5 3 3L19 8"/><circle cx="19" cy="8" r="1.4"/></symbol>
+  <symbol id="g-process" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6H11a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h1.5M7.5 18H11a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="g-grc" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="g-academy" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="g-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="g-transfer" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="g-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+  <symbol id="g-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></symbol>
+  <symbol id="g-shield-lock" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></symbol>
+  <symbol id="g-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="g-euro" viewBox="0 0 24 24"><path d="M4 10h12M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol>
+  <symbol id="g-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="g-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="g-presentation" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+  <symbol id="g-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="g-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+  <symbol id="g-calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+  <symbol id="g-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="g-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="g-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.47 2.5 2.5 0 1 1 3.01 3.01 1 1 0 0 0-.47 1.68l1.68 1.68a2.41 2.41 0 0 1 0 3.42l-1.68 1.68a1 1 0 0 1-1.68-.47 2.5 2.5 0 1 0-3.01 3.01 1 1 0 0 1 .47 1.68l-1.68 1.68a2.41 2.41 0 0 1-3.42 0l-1.68-1.68a1 1 0 0 0-1.68.47 2.5 2.5 0 1 1-3.01-3.01 1 1 0 0 0 .47-1.68l-1.68-1.68a2.41 2.41 0 0 1 0-3.42l1.68-1.68a1 1 0 0 1 1.68.47 2.5 2.5 0 1 0 3.01-3.01 1 1 0 0 1-.47-1.68l1.68-1.68a2.41 2.41 0 0 1 3.42 0z"/></symbol>
+  <symbol id="g-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+
+  <symbol id="g-implement" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="g-training" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="g-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="g-audit" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="g-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="g-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="g-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+
+  <symbol id="g-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="g-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="g-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="g-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="g-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="g-play" viewBox="0 0 24 24"><path d="M7 4.5v15a.8.8 0 0 0 1.2.7l12.3-7.5a.8.8 0 0 0 0-1.4L8.2 3.8A.8.8 0 0 0 7 4.5z"/></symbol>
+  <symbol id="g-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="g-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="g-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+
+  <symbol id="g-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="g-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="g-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="g-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="g-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></symbol>
+  <symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="g-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="g-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="g-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="g-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="g-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="g-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="g-trending" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="g-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="g-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="g-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="g-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+  <symbol id="g-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+  <symbol id="g-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="g-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="g-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="g-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="g-pair" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+  <symbol id="g-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+  <symbol id="g-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="g-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="g-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="g-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+  <symbol id="g-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="g-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="g-merge" viewBox="0 0 24 24"><path d="m8 6 4-4 4 4"/><path d="M12 2v10.3a4 4 0 0 1-1.17 2.87L4 22"/><path d="m20 22-5-5"/></symbol>
+  <symbol id="g-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="g-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+  <symbol id="g-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="g-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+  <symbol id="g-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></symbol>
+  <symbol id="g-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="g-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-.8a1 1 0 0 1 1.6.8v11a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol>
+  <symbol id="g-vault" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v1M12 15v1M8 12h1M15 12h1"/></symbol>
+</svg>
+
+<div class="pbar">
+  <b>Proposal: homepage tiles</b>
+  <nav aria-label="Versie">
+    <button data-v="now">Current</button>
+    <button data-v="a">A. Glow &amp; crop</button>
+    <button data-v="b">B. Backdrop</button>
+    <button data-v="c">C. In motion</button>
+  </nav>
+  <p class="pnote" data-v="now">What is on the draft site now: three tall tiles with the same build, each ending in a flat screenshot with empty space under it.</p>
+  <p class="pnote" data-v="a">A warm glow behind each screen, and the screen runs off the bottom edge of the tile (Apple style), so the tile feels deeper and less boxed. Two white labels float over each screen and say what the work delivers. The eyebrow becomes a small pill.</p>
+  <p class="pnote" data-v="b">A, plus a backdrop for each tile: a large outlined word (Analyseren, Transformeren, Overdragen) behind the screen, a glow from below, a dot grid on the white tile, and a navy-to-red sunset on Training. The screen is tilted back and straightens on hover.</p>
+  <p class="pnote" data-v="c">A, plus motion tied to scrolling: the screen tilts up into place as the tile comes into view and the labels arrive one after the other. Still for people who turn motion off.</p>
+</div>
+<main>
+<div class="tiles" id="start">
+
+    <section class="tile ptile ptile--advies theme-dark" aria-labelledby="t-adv">
+      <p class="tile__eyebrow">Analyseren</p>
+      <h2 id="t-adv" class="tile__name">Advies</h2>
+      <p class="tile__sub">We denken mee over jouw uitdagingen, brengen verbetermogelijkheden in kaart en adviseren over passende oplossingen. Over data, processen en risicobeheersing.</p>
+      <div class="btn-row"><a class="btn" href="advies.html">Lees meer over advies</a></div>
+      <div class="tile__art"><span class="pword" aria-hidden="true">ANALYSEREN</span><span class="pchip pchip--1"><svg class="glyph" aria-hidden="true"><use href="#g-search"/></svg>Knelpunt in kaart</span><span class="pchip pchip--2"><svg class="glyph" aria-hidden="true"><use href="#g-lightbulb"/></svg>Advies op maat</span>
+        <figure class="device" data-render="analytics">
+  <div class="device__screen">
+    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een crediteurenanalyse op de volledige populatie" class="r">
+      <rect width="1200" height="760" fill="#f6f7fa"/>
+
+      <rect width="1200" height="44" fill="#fff"/>
+      <circle cx="24" cy="22" r="6" fill="#d7dae3"/><circle cx="44" cy="22" r="6" fill="#d7dae3"/><circle cx="64" cy="22" r="6" fill="#d7dae3"/>
+      <text class="r-title" x="600" y="27" text-anchor="middle">Crediteurenanalyse 2025  —  volledige populatie</text>
+      <rect y="43" width="1200" height="1" fill="#e3e5ec"/>
+
+      <text class="r-h2" x="40" y="96">Crediteurenanalyse</text>
+      <text class="r-s" x="40" y="120">Boekjaar 2025  ·  alle entiteiten  ·  bron: grootboek en crediteurenadministratie</text>
+      <rect x="930" y="76" width="112" height="34" rx="17" fill="#fff" stroke="#dfe2ea"/><text class="r-t" x="986" y="98" text-anchor="middle">Filters</text>
+      <rect x="1054" y="76" width="106" height="34" rx="17" fill="#e5482f"/><text class="r-t" x="1107" y="98" text-anchor="middle" style="fill:#fff;font-weight:600">Exporteer</text>
+
+      <g>
+        <rect x="40" y="142" width="262" height="112" rx="14" fill="#fff"/>
+        <rect x="318" y="142" width="262" height="112" rx="14" fill="#fff"/>
+        <rect x="596" y="142" width="262" height="112" rx="14" fill="#fff"/>
+        <rect x="874" y="142" width="286" height="112" rx="14" fill="#fff"/>
+      </g>
+      <g class="r-s"><text x="62" y="172">Transacties geanalyseerd</text><text x="340" y="172">Uitzonderingen</text><text x="618" y="172">Dubbele betalingen</text><text x="896" y="172">Opgevolgd</text></g>
+      <g class="r-n"><text x="62" y="220">1.284.310</text><text x="340" y="220">212</text><text x="618" y="220">37</text><text x="896" y="220">71%</text></g>
+      <g style="font-size:12px;font-weight:600">
+        <text x="62" y="240" fill="#2f9e5f">100% van de populatie</text>
+        <text x="340" y="240" fill="#7a809c">0,02% van alle regels</text>
+        <text x="618" y="240" fill="#e5482f">€ 184.620 teruggevorderd</text>
+        <text x="896" y="240" fill="#7a809c">150 van 212</text>
+      </g>
+      <rect x="1004" y="206" width="132" height="10" rx="5" fill="#eef0f4"/><rect x="1004" y="206" width="94" height="10" rx="5" fill="#2f9e5f"/>
+
+      <rect x="40" y="270" width="700" height="470" rx="14" fill="#fff"/>
+      <text class="r-h" x="64" y="306">Uitzonderingen</text>
+      <rect x="560" y="288" width="156" height="28" rx="14" fill="#fdeeea"/><text x="638" y="307" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#c43a22">212 te beoordelen</text>
+      <g class="r-s" style="font-weight:600"><text x="64" y="344">TEST</text><text x="288" y="344">LEVERANCIER</text><text x="490" y="344">BEDRAG</text><text x="600" y="344">STATUS</text></g>
+      <rect x="64" y="356" width="652" height="1" fill="#eceef3"/>
+      <g class="r-t">
+        <text x="64" y="388">Dubbele betaling</text><text x="288" y="388">Q-Parts B.V.</text><text x="490" y="388">€ 18.400</text>
+        <text x="64" y="434">Bankrekening gewijzigd</text><text x="288" y="434">Nordvik Logistics</text><text x="490" y="434">€ 42.750</text>
+        <text x="64" y="480">Zonder inkooporder</text><text x="288" y="480">Delta Facilitair</text><text x="490" y="480">€ 6.120</text>
+        <text x="64" y="526">Dubbele betaling</text><text x="288" y="526">Hoekstra Techniek</text><text x="490" y="526">€ 3.980</text>
+        <text x="64" y="572">Buiten kantoortijd</text><text x="288" y="572">Brightline IT</text><text x="490" y="572">€ 12.300</text>
+        <text x="64" y="618">Zonder inkooporder</text><text x="288" y="618">Van Dijk Catering</text><text x="490" y="618">€ 2.460</text>
+        <text x="64" y="664">Functiescheiding</text><text x="288" y="664">Atlas Media</text><text x="490" y="664">€ 27.900</text>
+      </g>
+      <g fill="#eceef3"><rect x="64" y="404" width="652" height="1"/><rect x="64" y="450" width="652" height="1"/><rect x="64" y="496" width="652" height="1"/><rect x="64" y="542" width="652" height="1"/><rect x="64" y="588" width="652" height="1"/><rect x="64" y="634" width="652" height="1"/></g>
+      <g style="font-size:11.5px;font-weight:600">
+        <rect x="600" y="372" width="92" height="24" rx="12" fill="#e7f4ec"/><text x="646" y="388" text-anchor="middle" fill="#2f9e5f">Opgelost</text>
+        <rect x="600" y="418" width="92" height="24" rx="12" fill="#fdeeea"/><text x="646" y="434" text-anchor="middle" fill="#c43a22">Open</text>
+        <rect x="600" y="464" width="92" height="24" rx="12" fill="#fff4e0"/><text x="646" y="480" text-anchor="middle" fill="#b36a00">Toegelicht</text>
+        <rect x="600" y="510" width="92" height="24" rx="12" fill="#e7f4ec"/><text x="646" y="526" text-anchor="middle" fill="#2f9e5f">Opgelost</text>
+        <rect x="600" y="556" width="92" height="24" rx="12" fill="#fdeeea"/><text x="646" y="572" text-anchor="middle" fill="#c43a22">Open</text>
+        <rect x="600" y="602" width="92" height="24" rx="12" fill="#fff4e0"/><text x="646" y="618" text-anchor="middle" fill="#b36a00">Toegelicht</text>
+        <rect x="600" y="648" width="92" height="24" rx="12" fill="#fdeeea"/><text x="646" y="664" text-anchor="middle" fill="#c43a22">Open</text>
+      </g>
+      <text class="r-s" x="64" y="712">7 van 212  ·  gesorteerd op risico</text>
+
+      <rect x="756" y="270" width="404" height="252" rx="14" fill="#fff"/>
+      <text class="r-h" x="780" y="306">Uitzonderingen per test</text>
+      <g class="r-t">
+        <text x="780" y="348">Zonder inkooporder</text>
+        <text x="780" y="392">Buiten kantoortijd</text>
+        <text x="780" y="436">Dubbele betaling</text>
+        <text x="780" y="480">Bankrekening gewijzigd</text>
+      </g>
+      <g>
+        <rect x="780" y="356" width="330" height="10" rx="5" fill="#eef0f4"/><rect x="780" y="356" width="300" height="10" rx="5" fill="#e5482f"/>
+        <rect x="780" y="400" width="330" height="10" rx="5" fill="#eef0f4"/><rect x="780" y="400" width="190" height="10" rx="5" fill="#e5482f" opacity=".8"/>
+        <rect x="780" y="444" width="330" height="10" rx="5" fill="#eef0f4"/><rect x="780" y="444" width="116" height="10" rx="5" fill="#e5482f" opacity=".65"/>
+        <rect x="780" y="488" width="330" height="10" rx="5" fill="#eef0f4"/><rect x="780" y="488" width="58" height="10" rx="5" fill="#e5482f" opacity=".5"/>
+      </g>
+      <g class="r-s r-b" text-anchor="end"><text x="1136" y="366">96</text><text x="1136" y="410">61</text><text x="1136" y="454">37</text><text x="1136" y="498">18</text></g>
+
+      <rect x="756" y="538" width="404" height="202" rx="14" fill="#fff"/>
+      <text class="r-h" x="780" y="574">Nieuwe uitzonderingen per maand</text>
+      <g stroke="#eef0f4"><path d="M780 620H1136 M780 660H1136 M780 700H1136"/></g>
+      <path d="M780 626 L824 618 L868 640 L912 632 L956 664 L1000 670 L1044 686 L1088 690 L1136 700" fill="none" stroke="#e5482f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1136" cy="700" r="6" fill="#e5482f"/><circle cx="1136" cy="700" r="12" fill="#e5482f" opacity=".18" class="pulse"/>
+      <g class="r-s"><text x="780" y="726">jan</text><text x="1136" y="726" text-anchor="end">sep</text></g>
+    </svg>
+  </div>
+</figure>
+      </div>
+    </section>
+
+    <section class="tile ptile ptile--realisatie theme-light" aria-labelledby="t-uit" style="--bg:#fff">
+      <p class="tile__eyebrow">Transformeren</p>
+      <h2 id="t-uit" class="tile__name">Realisatie</h2>
+      <p class="tile__sub">Wij voeren het werk voor je uit en leveren resultaten: data ontsluiten, controleren en schonen, analyses bouwen, rapportages opleveren. In onze eigen omgeving of bij jou op locatie.</p>
+      <div class="btn-row"><a class="btn" href="realisatie.html">Lees meer over realisatie</a></div>
+      <div class="tile__art"><span class="pword" aria-hidden="true">TRANSFORMEREN</span><span class="pchip pchip--1"><svg class="glyph" aria-hidden="true"><use href="#g-database"/></svg>Data ontsloten</span><span class="pchip pchip--2"><svg class="glyph" aria-hidden="true"><use href="#g-check-circle"/></svg>Rapport opgeleverd</span>
+        <figure class="device" data-render="report">
+  <div class="device__screen">
+    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een adviesrapportage met bevindingen en aanbevelingen" class="r">
+      <rect width="1200" height="760" fill="#e9ebf1"/>
+
+      <rect width="1200" height="44" fill="#fff"/>
+      <circle cx="24" cy="22" r="6" fill="#d7dae3"/><circle cx="44" cy="22" r="6" fill="#d7dae3"/><circle cx="64" cy="22" r="6" fill="#d7dae3"/>
+      <text class="r-title" x="600" y="27" text-anchor="middle">Adviesrapportage  —  Inkoop &amp; betalingen</text>
+      <rect y="43" width="1200" height="1" fill="#e3e5ec"/>
+
+      <rect x="150" y="70" width="900" height="720" rx="10" fill="#fff"/>
+      <rect x="150" y="70" width="900" height="8" rx="4" fill="url(#rr-g)"/>
+      <defs><linearGradient id="rr-g" x1="0" x2="1"><stop offset="0" stop-color="#b8131a"/><stop offset="1" stop-color="#f37837"/></linearGradient></defs>
+      <text class="r-s" x="200" y="128" style="font-weight:600;letter-spacing:.08em">STORY OF THE AUDIT  ·  SEPTEMBER 2026</text>
+      <text x="200" y="176" style="font-family:var(--font-head);font-size:34px;font-weight:600;letter-spacing:-.02em;fill:#141a33">Inkoop en betalingen: in control?</text>
+      <text class="r-t" x="200" y="210" style="font-size:15px">Volledige populatie 2025 (1,28 mln transacties), procesanalyse en controltoetsing.</text>
+
+      <rect x="200" y="238" width="800" height="92" rx="14" fill="#f6f7fa"/>
+      <g class="r-s"><text x="226" y="270">Oordeel</text><text x="486" y="270">Bevindingen</text><text x="686" y="270">Teruggevorderd</text><text x="866" y="270">Controls effectief</text></g>
+      <g style="font-family:var(--font-head);font-size:22px;font-weight:600;fill:#141a33"><text x="226" y="306">Grotendeels in control</text><text x="486" y="306">3 hoog · 5 middel</text><text x="686" y="306">€ 184.620</text><text x="866" y="306">38 / 42</text></g>
+
+      <text class="r-h" x="200" y="378">Belangrijkste bevindingen</text>
+      <g>
+        <rect x="200" y="398" width="252" height="150" rx="14" fill="#fff" stroke="#e3e5ec"/>
+        <rect x="474" y="398" width="252" height="150" rx="14" fill="#fff" stroke="#e3e5ec"/>
+        <rect x="748" y="398" width="252" height="150" rx="14" fill="#fff" stroke="#e3e5ec"/>
+      </g>
+      <g><rect x="220" y="418" width="60" height="22" rx="11" fill="#fbe6e7"/><rect x="494" y="418" width="60" height="22" rx="11" fill="#fbe6e7"/><rect x="768" y="418" width="70" height="22" rx="11" fill="#fff1e8"/></g>
+      <g style="font-size:11px;font-weight:600" text-anchor="middle"><text x="250" y="433" fill="#b8131a">Hoog</text><text x="524" y="433" fill="#b8131a">Hoog</text><text x="803" y="433" fill="#c85514">Middel</text></g>
+      <g class="r-t" style="font-weight:600"><text x="220" y="472">Factuur vóór order</text><text x="494" y="472">Wijziging bankrekening</text><text x="768" y="472">Rework in orders</text></g>
+      <g class="r-s"><text x="220" y="496">889 cases, vooral bij twee</text><text x="220" y="514">afdelingen met eigen budget</text><text x="494" y="496">5 wijzigingen kort voor een</text><text x="494" y="514">betaling, zonder terugbelcheck</text><text x="768" y="496">9% van de orders wordt na</text><text x="768" y="514">goedkeuring nog gewijzigd</text></g>
+      <path d="M220 534h60" stroke="#b8131a" stroke-width="3" stroke-linecap="round"/><path d="M494 534h60" stroke="#b8131a" stroke-width="3" stroke-linecap="round"/><path d="M768 534h60" stroke="#f37837" stroke-width="3" stroke-linecap="round"/>
+
+      <text class="r-h" x="200" y="596">Aanbevelingen</text>
+      <g class="r-t"><text x="236" y="632">Blokkeer betaling zonder goedgekeurde order boven € 1.000</text><text x="236" y="670">Terugbelcheck en vier-ogen bij iedere wijziging van bankgegevens</text><text x="236" y="708">Control op dubbele betalingen dagelijks laten draaien</text></g>
+      <g style="font-size:12px;font-weight:600;fill:#fff" text-anchor="middle">
+        <circle cx="214" cy="628" r="11" fill="#212c56"/><text x="214" y="632">1</text>
+        <circle cx="214" cy="666" r="11" fill="#212c56"/><text x="214" y="670">2</text>
+        <circle cx="214" cy="704" r="11" fill="#212c56"/><text x="214" y="708">3</text>
+      </g>
+      <g class="r-s" text-anchor="end"><text x="1000" y="632">Eigenaar: CFO · Q4</text><text x="1000" y="670">Eigenaar: treasury · direct</text><text x="1000" y="708">Eigenaar: controller · Q4</text></g>
+    </svg>
+  </div>
+</figure>
+      </div>
+    </section>
+
+    <section class="tile ptile ptile--training theme-navy" aria-labelledby="t-tr">
+      <p class="tile__eyebrow">Overdragen</p>
+      <h2 id="t-tr" class="tile__name">Training</h2>
+      <p class="tile__sub">We leren jouw mensen te doen wat wij doen, zodat jij er na ons traject zelf mee verder kunt. Van workshop tot training-on-the-job.</p>
+      <div class="btn-row"><a class="btn" href="training.html">Lees meer over training</a></div>
+      <div class="tile__art"><span class="pword" aria-hidden="true">OVERDRAGEN</span><span class="pchip pchip--1"><svg class="glyph" aria-hidden="true"><use href="#g-users"/></svg>Op je eigen casus</span><span class="pchip pchip--2"><svg class="glyph" aria-hidden="true"><use href="#g-user-check"/></svg>Daarna zelfstandig</span>
+        <figure class="device" data-render="academy">
+  <div class="device__screen">
+    <svg viewBox="0 0 1200 760" role="img" aria-label="Voorbeeldweergave van een workshopomgeving van de Coney Academy" class="r">
+      <rect width="1200" height="760" fill="#f6f7fa"/>
+
+      <rect width="1200" height="44" fill="#fff"/>
+      <circle cx="24" cy="22" r="6" fill="#d7dae3"/><circle cx="44" cy="22" r="6" fill="#d7dae3"/><circle cx="64" cy="22" r="6" fill="#d7dae3"/>
+      <text class="r-title" x="600" y="27" text-anchor="middle">Academy  —  Workshop data-analyse &amp; process mining</text>
+      <rect y="43" width="1200" height="1" fill="#e3e5ec"/>
+
+      <rect x="30" y="64" width="300" height="676" rx="14" fill="#fff"/>
+      <text class="r-h" x="54" y="100">Programma</text>
+      <text class="r-s" x="54" y="122">Eendaagse workshop · learn &amp; apply</text>
+      <g>
+        <rect x="54" y="144" width="252" height="62" rx="12" fill="#f6f7fa"/>
+        <rect x="54" y="216" width="252" height="62" rx="12" fill="#f6f7fa"/>
+        <rect x="54" y="288" width="252" height="62" rx="12" fill="#fff4e0" stroke="#f2a33a" stroke-width="1.5"/>
+        <rect x="54" y="360" width="252" height="62" rx="12" fill="#f6f7fa"/>
+        <rect x="54" y="432" width="252" height="62" rx="12" fill="#f6f7fa"/>
+      </g>
+      <g><circle cx="80" cy="175" r="11" fill="#2f9e5f"/><circle cx="80" cy="247" r="11" fill="#2f9e5f"/><circle cx="80" cy="319" r="11" fill="#f2a33a"/><circle cx="80" cy="391" r="11" fill="none" stroke="#c9cdd9" stroke-width="2"/><circle cx="80" cy="463" r="11" fill="none" stroke="#c9cdd9" stroke-width="2"/></g>
+      <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M75 175l3.5 3.5 6-6.5"/><path d="M75 247l3.5 3.5 6-6.5"/></g>
+      <text x="80" y="324" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#fff">3</text>
+      <g class="r-t" style="font-weight:600"><text x="102" y="172">Mindset &amp; hoofdlijnen</text><text x="102" y="244">Data ontsluiten</text><text x="102" y="316">Analyse op de populatie</text><text x="102" y="388">Process mining</text><text x="102" y="460">Zelf toepassen</text></g>
+      <g class="r-s"><text x="102" y="190">09:00  ·  Assurance-mindset</text><text x="102" y="262">10:15  ·  bronnen en validatie</text><text x="102" y="334">11:30  ·  nu bezig</text><text x="102" y="406">13:30  ·  event log en proces</text><text x="102" y="478">15:00  ·  eigen casus</text></g>
+      <rect x="54" y="520" width="252" height="1" fill="#eceef3"/>
+      <text class="r-h" x="54" y="556">Trainers</text>
+      <g><circle cx="74" cy="592" r="18" fill="#212c56"/><circle cx="118" cy="592" r="18" fill="#b8131a"/></g>
+      <g style="font-size:12px;font-weight:600;fill:#fff" text-anchor="middle"><text x="74" y="596">MH</text><text x="118" y="596">VB</text></g>
+      <text class="r-s" x="146" y="596">Intro, mindset en demo</text>
+
+      <rect x="346" y="64" width="520" height="676" rx="14" fill="#fff"/>
+      <rect x="370" y="88" width="120" height="26" rx="13" fill="#fff4e0"/><text x="430" y="106" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#a86100">Opdracht 3 van 5</text>
+      <text class="r-h2" x="370" y="152">Vind de dubbele betalingen</text>
+      <text class="r-t" x="370" y="182">Test het volledige betalingsbestand van 2025. Welke betalingen</text>
+      <text class="r-t" x="370" y="202">hebben dezelfde leverancier, hetzelfde bedrag en factuurnummer?</text>
+      <rect x="370" y="226" width="472" height="220" rx="12" fill="#f6f7fa"/>
+      <g class="r-s" style="font-weight:600"><text x="390" y="256">LEVERANCIER</text><text x="570" y="256">FACTUUR</text><text x="680" y="256">BEDRAG</text><text x="770" y="256">DATUM</text></g>
+      <g class="r-t">
+        <text x="390" y="292">Q-Parts B.V.</text><text x="570" y="292">F-20931</text><text x="680" y="292">18.400</text><text x="770" y="292">03-03</text>
+        <text x="390" y="328">Q-Parts B.V.</text><text x="570" y="328">F-20931</text><text x="680" y="328">18.400</text><text x="770" y="328">17-03</text>
+        <text x="390" y="364">Delta Facilitair</text><text x="570" y="364">2025-114</text><text x="680" y="364">6.120</text><text x="770" y="364">09-04</text>
+        <text x="390" y="400">Hoekstra Techniek</text><text x="570" y="400">HT-7781</text><text x="680" y="400">3.980</text><text x="770" y="400">22-04</text>
+      </g>
+      <rect x="380" y="272" width="452" height="64" rx="8" fill="none" stroke="#e5482f" stroke-width="2"/>
+      <rect x="370" y="466" width="472" height="96" rx="12" fill="#fff4e0"/>
+      <path d="M396 494a8 8 0 0 1 16 0c0 3-1.6 4.3-2.5 5.4-.4.5-.6 1-.7 1.6h-5.6c-.1-.6-.3-1.1-.7-1.6-.9-1.1-2.5-2.4-2.5-5.4z M401 506h6" fill="none" stroke="#a86100" stroke-width="2" stroke-linecap="round"/>
+      <text class="r-t" x="424" y="498" style="font-weight:600">Tip van je trainer</text>
+      <text class="r-t" x="424" y="522">Groepeer eerst op leverancier en bedrag. Kijk daarna</text>
+      <text class="r-t" x="424" y="542">naar de afwijkingen tussen de data van de betalingen.</text>
+      <rect x="370" y="586" width="170" height="40" rx="20" fill="#212c56"/><text x="455" y="611" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#fff">Controleer antwoord</text>
+      <text class="r-s" x="560" y="611">Oefendata · geanonimiseerd</text>
+      <rect x="370" y="652" width="472" height="1" fill="#eceef3"/>
+      <text class="r-s" x="370" y="686">Na de workshop: twee weken begeleiding bij je eigen casus (training-on-the-job)</text>
+
+      <rect x="882" y="64" width="288" height="676" rx="14" fill="#fff"/>
+      <text class="r-h" x="906" y="100">Deelnemers</text>
+      <text class="r-s" x="906" y="122">Team finance · 8 personen</text>
+      <g class="r-t"><text x="906" y="166">Opdracht 1</text><text x="906" y="214">Opdracht 2</text><text x="906" y="262">Opdracht 3</text><text x="906" y="310">Opdracht 4</text></g>
+      <g>
+        <rect x="906" y="176" width="240" height="8" rx="4" fill="#eef0f4"/><rect x="906" y="176" width="240" height="8" rx="4" fill="#2f9e5f"/>
+        <rect x="906" y="224" width="240" height="8" rx="4" fill="#eef0f4"/><rect x="906" y="224" width="210" height="8" rx="4" fill="#2f9e5f"/>
+        <rect x="906" y="272" width="240" height="8" rx="4" fill="#eef0f4"/><rect x="906" y="272" width="96" height="8" rx="4" fill="#f2a33a"/>
+        <rect x="906" y="320" width="240" height="8" rx="4" fill="#eef0f4"/>
+      </g>
+      <g class="r-s r-b" text-anchor="end"><text x="1146" y="166">8/8</text><text x="1146" y="214">7/8</text><text x="1146" y="262">3/8</text><text x="1146" y="310">0/8</text></g>
+      <rect x="906" y="356" width="240" height="1" fill="#eceef3"/>
+      <text class="r-h" x="906" y="394">Learn &amp; apply</text>
+      <text class="r-s" x="906" y="418">Kennis die blijft, door direct toe te passen</text>
+      <path d="M906 560 C 960 500, 1010 470, 1060 460 S 1130 452, 1146 450" fill="none" stroke="#f2a33a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M906 560 C 950 520, 990 530, 1030 560 S 1110 600, 1146 610" fill="none" stroke="#c9cdd9" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/>
+      <g class="r-s"><circle cx="912" cy="650" r="5" fill="#f2a33a"/><text x="924" y="654">Met toepassen</text><circle cx="912" cy="676" r="5" fill="#c9cdd9"/><text x="924" y="680">Alleen theorie</text></g>
+    </svg>
+  </div>
+</figure>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.pbar button'), tiles=[].slice.call(document.querySelectorAll('.ptile'));
+  function set(x){document.body.className='v-'+x;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===x)});history.replaceState(null,'','?v='+x);tick()}
+  function clamp(n){return Math.max(0,Math.min(1,n))}
+  function tick(){
+    var on=document.body.classList.contains('v-c'), h=innerHeight;
+    tiles.forEach(function(t){
+      if(!on){t.style.removeProperty('--p');t.style.removeProperty('--c');t.style.removeProperty('--c2');return}
+      var art=t.querySelector('.tile__art').getBoundingClientRect();
+      var p=clamp((h-art.top)/(h*.6));
+      t.style.setProperty('--p',p.toFixed(3));
+      t.style.setProperty('--c',clamp((p-.45)/.3).toFixed(3));
+      t.style.setProperty('--c2',clamp((p-.65)/.3).toFixed(3));
+    });
+  }
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v)})});
+  set(new URLSearchParams(location.search).get('v')||'a');
+})();
+</script>
+</body>
+</html>
