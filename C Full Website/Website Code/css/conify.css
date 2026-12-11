@@ -151,16 +151,7 @@ strong,b{font-weight:600}
 .p-acl{--p:var(--p-acl)}
 .p-process{--p:var(--p-process)}
 .p-evidant{--p:var(--p-evidant)}
-.p-3rdrisk{--p:#21cbb4;--p-ink:#077d73}
-/* 3rdRisk's own colours, from its logo: green #1ec986 into cyan #25cde2. Light sections get a darker teal so icons and text keep their contrast. */
-.p-3rdrisk .grad-text{background:linear-gradient(100deg,#2fe39a 5%,#2ad3ee 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.p-3rdrisk .theme-light,.p-3rdrisk .theme-grey{--p:#0e9f90}
-.p-3rdrisk .theme-light .grad-text,.p-3rdrisk .theme-grey .grad-text{background:linear-gradient(100deg,#0b8f5f 0%,#0a8aa3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.p-3rdrisk .theme-light :is(.t-eyebrow,.card__label,.timeline span,.tile__eyebrow,.modal__eyebrow),.p-3rdrisk .theme-grey :is(.t-eyebrow,.card__label,.timeline span,.tile__eyebrow){color:var(--p-ink)}
-/* the 3rdRisk logo in the page's local menu: dark-background version over dark sections, light version over light ones */
-.ln__logo{display:block;height:24px;width:auto}
-.ln__logo--dark{display:none}.ln.is-dark .ln__logo--dark{display:block}.ln.is-dark .ln__logo--light{display:none}
-.ln__title a:has(.ln__logo){display:block;line-height:0}
+.p-3rdrisk{--p:var(--p-3rdrisk)}
 .p-policy{--p:var(--p-policy)}
 /* ACL AI Studio: Diligent's own three-colour red, magenta, violet gradient, as on diligent.com. --p stays the red for icons and dots; the gradient colours the product name and .grad-text. */
 .p-aistudio{--p:var(--p-diligent);--p-mid:#bd4bfa;--p-end:#8d50ff}

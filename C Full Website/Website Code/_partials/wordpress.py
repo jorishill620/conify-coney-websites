@@ -53,11 +53,12 @@ PAGES = {
     "contact": ("Conify – Contact", "contact", "Contact", [], []),
     "vind-een-match": ("Conify – Vind een match", "vind-een-match", "Vind een match voor mij", [], []),
     "maak-een-afspraak": ("Conify – Maak een afspraak", "maak-een-afspraak", "Maak een afspraak", [], []),
+    "evenement": ("Conify – Evenement", "evenement", "Evenement", [], []),
 }
 
 # Pages that are reachable by address only: no links anywhere, noindex, and kept out of the
 # WordPress sitemap. Add the key here (and drop the links) to hide a page.
-HIDDEN = ["acl-ai-studio"]
+HIDDEN = ["acl-ai-studio", "evenement"]   # evenement: filler copy, hidden until the real event is announced
 
 # Old pages the new design merged into another page: old slug → (page, #anchor).
 # Switched on with the "Redirects" checkbox on the setup screen.
