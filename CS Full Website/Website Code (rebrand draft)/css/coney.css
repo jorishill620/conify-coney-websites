@@ -468,6 +468,9 @@ main > .tiles:first-child{padding-top:0;padding-bottom:0}
 .tile--svc .tile__art::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:4%;bottom:-20%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(24px)}
 .tile--svc .device{max-height:clamp(300px,36vw,500px);overflow:hidden;border-radius:max(6px,1.25cqi) max(6px,1.25cqi) 0 0}
 .tile--svc .device__screen{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.tile--pm{--svc:#8b3dff;--glow:rgba(139,61,255,.55);--p:#b183ff;--btn-bg:#8b3dff;--btn-bg-h:#a066ff;--btn-fg:#fff}
+.tile__nu{color:#b183ff}
+.tile--pm .tchip .glyph{background:linear-gradient(135deg,#6d28d9,#a066ff)}
 .tchip{display:inline-flex;align-items:center;gap:10px;position:absolute;z-index:3;background:#fff;color:#141a33;font-family:var(--font-head);font-weight:600;font-size:clamp(.8125rem,1.1vw,.95rem);padding:10px 16px 10px 10px;border-radius:14px;box-shadow:0 18px 40px -16px rgba(11,15,34,.45),0 0 0 1px rgba(11,15,34,.06);white-space:nowrap}
 .tchip .glyph{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--grad);color:#fff;stroke-width:2.2}
 .tchip--1{left:-4%;top:30%}
