@@ -1,0 +1,208 @@
+<!--meta
+title: Conify Live 2027 · Conify
+desc:  Een middag over data-analyse, GRC en AI in de praktijk. Met keynotes, demo's en workshops. Meld je aan.
+slug:  evenement
+nav:
+body:  page
+crumbs: Evenement
+-->
+
+<!-- EVENT PAGE (design draft) =================================================
+     All copy, the date, the place, the programme and the speakers are FILLER.
+     Replace them before this page goes anywhere. The countdown reads its
+     target from data-countdown on the hero (ISO date with time zone).
+     Not in the WordPress plugin yet: add "evenement" to PAGES in
+     _partials/wordpress.py once Joris approves it. -->
+
+<main id="main" class="ev">
+
+  <!-- HERO ================================================================ -->
+  <section class="ev-hero theme-dark" aria-labelledby="ev-h" data-countdown="2027-03-18T13:00:00+01:00">
+    <div class="ev-hero__sky" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="ev-hero__floor" aria-hidden="true"></div>
+    <p class="ev-hero__ghost" aria-hidden="true">18.03</p>
+
+    <div class="wrap-wide ev-hero__grid">
+      <div class="ev-hero__copy">
+        <p class="ev-kicker" data-reveal><i aria-hidden="true"></i>Event · Amsterdam</p>
+        <h1 id="ev-h" class="ev-hero__title" data-reveal data-delay="1">Conify <span class="ev-grad">Live</span> 2027<span class="yellow-dot">.</span></h1>
+        <p class="t-intro ev-hero__intro" data-reveal data-delay="2">Eén middag over data-analyse, GRC en AI in de praktijk. Klanten laten zien wat werkt, specialisten laten zien hoe. Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+        <ul class="ev-meta" data-reveal data-delay="3">
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-calendar"/></svg>Donderdag 18 maart 2027</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-clock"/></svg>13:00 – 18:30</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-pin"/></svg>Amsterdam, locatie volgt</li>
+        </ul>
+        <div class="btn-row ev-hero__cta" data-reveal data-delay="3">
+          <a class="btn" href="#aanmelden">Meld je aan</a>
+          <a class="btn btn--ghost" href="#programma">Bekijk het programma</a>
+        </div>
+      </div>
+
+      <!-- The ticket: pure CSS, tilts a little toward the pointer (js/conify.js). -->
+      <div class="ev-ticket-stage" data-reveal data-delay="2">
+        <div class="ev-ticket" data-tilt>
+          <div class="ev-ticket__main">
+            <p class="ev-ticket__brand"><img src="assets/logos/conify-logo-white.png" alt="" width="845" height="317"></p>
+            <p class="ev-ticket__name">Live<br>2027</p>
+            <dl class="ev-ticket__facts">
+              <div><dt>Datum</dt><dd>18.03.27</dd></div>
+              <div><dt>Deuren</dt><dd>12:30</dd></div>
+              <div><dt>Stad</dt><dd>AMS</dd></div>
+            </dl>
+          </div>
+          <div class="ev-ticket__stub">
+            <span class="ev-ticket__code" aria-hidden="true"></span>
+            <span class="ev-ticket__seat">Toegang<br><b>Gratis</b></span>
+          </div>
+          <span class="ev-ticket__shine" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="wrap-wide">
+      <div class="ev-count" role="timer" aria-label="Tijd tot het evenement begint">
+        <div><b data-cd="d">00</b><span>dagen</span></div>
+        <div><b data-cd="h">00</b><span>uur</span></div>
+        <div><b data-cd="m">00</b><span>minuten</span></div>
+        <div><b data-cd="s">00</b><span>seconden</span></div>
+        <p class="ev-count__note">Nog <strong>120</strong> plekken beschikbaar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE ============================================================= -->
+  <div class="ev-marquee" aria-hidden="true">
+    <div class="ev-marquee__track">
+      <span>Data-analyse</span><i></i><span>GRC</span><i></i><span>Process mining</span><i></i><span>AI in de audit</span><i></i><span>Third-party risk</span><i></i>
+      <span>Data-analyse</span><i></i><span>GRC</span><i></i><span>Process mining</span><i></i><span>AI in de audit</span><i></i><span>Third-party risk</span><i></i>
+    </div>
+  </div>
+
+  <!-- WHY ================================================================= -->
+  <section class="section theme-light" aria-labelledby="ev-why">
+    <div class="wrap">
+      <span class="t-eyebrow" data-reveal>Waarom je erbij wilt zijn</span>
+      <h2 id="ev-why" class="t-headline" data-reveal data-delay="1">Geen sales-pitch. Wel praktijk<span class="yellow-dot">.</span></h2>
+      <div class="ev-why mt-4">
+        <article class="ev-why__card" data-reveal>
+          <span class="ev-why__n">01</span>
+          <svg class="glyph" aria-hidden="true"><use href="#g-sparkles"/></svg>
+          <h3 class="t-card">Zie wat AI nu al kan</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Live demo's op echte vraagstukken uit audit en compliance.</p>
+        </article>
+        <article class="ev-why__card" data-reveal data-delay="1">
+          <span class="ev-why__n">02</span>
+          <svg class="glyph" aria-hidden="true"><use href="#g-users"/></svg>
+          <h3 class="t-card">Leer van vakgenoten</h3>
+          <p>Sed do eiusmod tempor incididunt ut labore. Klanten vertellen hoe zij het hebben aangepakt, inclusief wat tegenviel.</p>
+        </article>
+        <article class="ev-why__card" data-reveal data-delay="2">
+          <span class="ev-why__n">03</span>
+          <svg class="glyph" aria-hidden="true"><use href="#g-target"/></svg>
+          <h3 class="t-card">Ga naar huis met een plan</h3>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation. In de workshops werk je aan je eigen situatie.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMME =========================================================== -->
+  <section class="section theme-grey" id="programma" aria-labelledby="ev-prog">
+    <div class="wrap">
+      <span class="t-eyebrow" data-reveal>Programma</span>
+      <h2 id="ev-prog" class="t-headline" data-reveal data-delay="1">De middag in vijf blokken<span class="yellow-dot">.</span></h2>
+      <ol class="ev-prog mt-4">
+        <li data-reveal>
+          <time>12:30</time>
+          <div><span class="ev-tag">Ontvangst</span><h3>Inloop en koffie</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        </li>
+        <li data-reveal>
+          <time>13:00</time>
+          <div><span class="ev-tag ev-tag--hot">Keynote</span><h3>Titel van de openingskeynote</h3><p>Naam Spreker · Functie, Organisatie</p></div>
+        </li>
+        <li data-reveal>
+          <time>14:00</time>
+          <div><span class="ev-tag">Breakouts</span><h3>Drie sessies naar keuze</h3><p>Data-analyse · GRC · Third-party risk. Sed do eiusmod tempor incididunt ut labore et dolore.</p></div>
+        </li>
+        <li data-reveal>
+          <time>15:30</time>
+          <div><span class="ev-tag">Praktijk</span><h3>Klantcase op het podium</h3><p>Naam Spreker · Functie, Organisatie</p></div>
+        </li>
+        <li data-reveal>
+          <time>16:30</time>
+          <div><span class="ev-tag">Netwerken</span><h3>Borrel en demo-plein</h3><p>Ut enim ad minim veniam. Stel je vragen direct aan de specialisten.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SPEAKERS ============================================================ -->
+  <section class="section theme-dark ev-speakers" aria-labelledby="ev-spk">
+    <div class="wrap-wide">
+      <span class="t-eyebrow" data-reveal>Sprekers</span>
+      <h2 id="ev-spk" class="t-headline" data-reveal data-delay="1">Wie je hoort<span class="yellow-dot">.</span></h2>
+      <ul class="ev-spk mt-4">
+        <li data-reveal style="--h:46"><span class="ev-spk__face" aria-hidden="true">AB</span><h3>Naam Spreker</h3><p>Functie, Organisatie</p></li>
+        <li data-reveal data-delay="1" style="--h:20"><span class="ev-spk__face" aria-hidden="true">CD</span><h3>Naam Spreker</h3><p>Functie, Organisatie</p></li>
+        <li data-reveal data-delay="2" style="--h:225"><span class="ev-spk__face" aria-hidden="true">EF</span><h3>Naam Spreker</h3><p>Functie, Organisatie</p></li>
+        <li data-reveal data-delay="3" style="--h:170"><span class="ev-spk__face" aria-hidden="true">GH</span><h3>Naam Spreker</h3><p>Functie, Organisatie</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LOCATION ============================================================ -->
+  <section class="section theme-light" aria-labelledby="ev-loc">
+    <div class="wrap ev-loc">
+      <div>
+        <span class="t-eyebrow" data-reveal>Locatie</span>
+        <h2 id="ev-loc" class="t-headline" data-reveal data-delay="1">Midden in Amsterdam<span class="yellow-dot">.</span></h2>
+        <p class="t-intro mt-2" data-reveal data-delay="2">Naam locatie, Straat 1, 1000 AA Amsterdam. Lorem ipsum dolor sit amet: tien minuten lopen vanaf Amsterdam Centraal.</p>
+        <ul class="ev-loc__list mt-3" data-reveal data-delay="3">
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-compass"/></svg>Openbaar vervoer: lorem ipsum dolor sit</li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#g-pin"/></svg>Parkeren: consectetur adipiscing elit</li>
+        </ul>
+      </div>
+      <div class="ev-map" data-reveal data-delay="1" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+          <path class="ev-map__water" d="M0 210 C80 190 120 230 200 215 S320 180 400 200 V300 H0Z"/>
+          <g class="ev-map__roads">
+            <path d="M-10 60 L410 120"/><path d="M40 -10 L120 310"/><path d="M260 -10 L210 310"/>
+            <path d="M-10 160 C100 140 300 150 410 70"/><path d="M330 -10 L380 310"/>
+          </g>
+          <g class="ev-map__canals"><path d="M60 0 C150 80 250 80 340 0"/><path d="M30 0 C140 110 260 110 370 0"/></g>
+        </svg>
+        <span class="ev-map__pin"><svg class="glyph"><use href="#g-pin"/></svg></span>
+        <span class="ev-map__label">Conify Live 2027</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGN UP ============================================================= -->
+  <section class="section ev-signup theme-dark" id="aanmelden" aria-labelledby="ev-su">
+    <div class="ev-signup__glow" aria-hidden="true"></div>
+    <div class="wrap ev-signup__inner">
+      <h2 id="ev-su" class="t-headline" data-reveal>Zet 18 maart <span class="ev-grad">in je agenda</span><span class="yellow-dot">.</span></h2>
+      <p class="t-intro mt-2" data-reveal data-delay="1">Deelname is gratis, het aantal plekken is beperkt. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <div class="btn-row mt-3" data-reveal data-delay="2">
+        <!-- Placeholder: no registration form yet. Point at the real form or a WordPress form slot. -->
+        <a class="btn" href="maak-een-afspraak.html">Meld je aan</a>
+        <a class="btn btn--ghost" href="contact.html">Stel een vraag</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ================================================================= -->
+  <section class="section theme-light" aria-labelledby="ev-faq">
+    <div class="wrap-text">
+      <h2 id="ev-faq" class="t-sub" data-reveal>Veelgestelde vragen</h2>
+      <div class="ev-faq mt-3">
+        <details><summary>Wat kost deelname?<svg class="glyph" aria-hidden="true"><use href="#g-plus"/></svg></summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p></details>
+        <details><summary>Voor wie is dit evenement bedoeld?<svg class="glyph" aria-hidden="true"><use href="#g-plus"/></svg></summary><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p></details>
+        <details><summary>Kan ik een collega meenemen?<svg class="glyph" aria-hidden="true"><use href="#g-plus"/></svg></summary><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p></details>
+        <details><summary>Komen de sessies online te staan?<svg class="glyph" aria-hidden="true"><use href="#g-plus"/></svg></summary><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>

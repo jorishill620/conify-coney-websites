@@ -657,4 +657,32 @@
       if (note) note.textContent = 'Dit formulier is nog niet gekoppeld. Mail ons zolang via info@conify.nl.';
     });
   });
+  /* Event page: countdown to data-countdown, and a ticket that tilts toward the pointer. */
+  (function eventPage() {
+    var host = $('[data-countdown]');
+    if (!host) return;
+    var target = Date.parse(host.getAttribute('data-countdown'));
+    var cells = {};
+    ['d', 'h', 'm', 's'].forEach(function (k) { cells[k] = $('[data-cd="' + k + '"]', host); });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    function tick() {
+      var left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      cells.d.textContent = Math.floor(left / 86400);
+      cells.h.textContent = pad(Math.floor(left / 3600) % 24);
+      cells.m.textContent = pad(Math.floor(left / 60) % 60);
+      cells.s.textContent = pad(left % 60);
+    }
+    tick();
+    if (!document.documentElement.classList.contains('qa')) setInterval(tick, 1000);
+
+    var ticket = $('[data-tilt]');
+    if (!ticket || !window.matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
+    host.addEventListener('pointermove', function (e) {
+      var r = host.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      ticket.style.setProperty('--ry', (-16 + x * 22).toFixed(1) + 'deg');
+      ticket.style.setProperty('--rx', (8 - y * 14).toFixed(1) + 'deg');
+    });
+    host.addEventListener('pointerleave', function () { ticket.style.removeProperty('--ry'); ticket.style.removeProperty('--rx'); });
+  })();
 })();
