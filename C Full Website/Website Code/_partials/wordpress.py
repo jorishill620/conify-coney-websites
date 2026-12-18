@@ -38,7 +38,7 @@ LANGUAGES = {"nl": ""}          # language → folder of built pages inside Webs
 PAGES = {
     "index": ("Conify – Homepage", "home", "Home", [], []),       # reuses the current front page
     "technologie": ("Conify – Technologie", "technologie", "Technologie", [], []),
-    "knime": ("Conify – KNIME", "knime", "KNIME", [], []),
+    "knime": ("Conify – Knime", "knime", "Knime", [], []),
     "diligent": ("Conify – Diligent One", "diligent-one-grc", "Diligent One", ["diligent"], []),
     "acl-analytics": ("Conify – ACL Analytics", "acl-analytics", "ACL Analytics", [], []),
     "process-science": ("Conify – Process Science", "process-science", "Process Science", [], []),

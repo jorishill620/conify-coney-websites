@@ -216,7 +216,7 @@ check( array( 'gforms_css', 'conify-site' ) === $STYLES->queue, 'only theme/buil
 
 /* 5. SEO: our title unless Yoast has one */
 $Q = array( 'id' => 102 );
-check( strpos( apply_filters( 'wpseo_title', 'Yoast default' ), 'KNIME' ) !== false, 'SEO title from the static site' );
+check( strpos( apply_filters( 'wpseo_title', 'Yoast default' ), 'Knime' ) !== false, 'SEO title from the static site' );
 $Q = array( 'id' => 104 );
 check( 'Yoast default' === apply_filters( 'wpseo_title', 'Yoast default' ), 'a page\'s own Yoast title wins' );
 
