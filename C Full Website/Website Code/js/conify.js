@@ -685,4 +685,30 @@
     });
     host.addEventListener('pointerleave', function () { ticket.style.removeProperty('--ry'); ticket.style.removeProperty('--rx'); });
   })();
+
+  /* Event page: English / Dutch switch. English is written in the markup; the Dutch text sits in data-nl
+     (and data-nl-aria-label / data-nl-title for attributes). ?lang=nl or a saved choice opens it in Dutch. */
+  (function eventLang() {
+    var main = $('#main.ev');
+    var btns = $$('.ev-lang [data-lang]');
+    if (!main || !btns.length) return;
+    var ATTRS = ['aria-label', 'title'];
+    var items = $$('[data-nl]', main);
+    var attrItems = [];
+    ATTRS.forEach(function (a) { $$('[data-nl-' + a + ']', main).forEach(function (el) { attrItems.push([el, a]); }); });
+    items.forEach(function (el) { el.setAttribute('data-en', el.innerHTML); });
+    attrItems.forEach(function (x) { x[0].setAttribute('data-en-' + x[1], x[0].getAttribute(x[1])); });
+    function set(lang, save) {
+      var nl = lang === 'nl';
+      items.forEach(function (el) { el.innerHTML = nl ? el.getAttribute('data-nl') : el.getAttribute('data-en'); });
+      attrItems.forEach(function (x) { x[0].setAttribute(x[1], x[0].getAttribute(nl ? 'data-nl-' + x[1] : 'data-en-' + x[1])); });
+      main.lang = nl ? 'nl' : 'en';
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+      if (save) { try { localStorage.setItem('conify-event-lang', lang); } catch (e) { /* ignore */ } }
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-lang'), true); }); });
+    var want = (/[?&]lang=(nl|en)/.exec(location.search) || [])[1];
+    if (!want) { try { want = localStorage.getItem('conify-event-lang'); } catch (e) { /* ignore */ } }
+    if (want === 'nl') set('nl', false);
+  })();
 })();
