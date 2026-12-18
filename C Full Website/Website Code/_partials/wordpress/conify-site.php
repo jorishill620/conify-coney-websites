@@ -18,6 +18,18 @@ define( 'CONIFY_SITE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CONIFY_SITE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once CONIFY_SITE_DIR . 'includes/data.php';
+/* Shared tools: updates from GitHub, the notice bar, noindex on staging.
+   Source: _shared/wordpress/site-tools.php in the repository. */
+require_once __DIR__ . '/shared/site-tools.php';
+Site_Tools::boot( array(
+	'file'    => __FILE__,
+	'slug'    => 'conify-site',
+	'name'    => 'Conify Site',
+	'menu'    => 'conify-site',
+	'channel' => '/^1\\.3\\./',
+	'version' => '{{VERSION}}',
+) );
+
 if ( is_admin() ) {
 	require_once CONIFY_SITE_DIR . 'includes/admin.php';
 }
