@@ -63,6 +63,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 | 1.3.20261221.1026 | 21 Dec 2026 | Conify | Knime page updated to the new brand and product line: Gravity replaces Business Hub, new figures, three customer results, deployment options; Knime tile, lineup and featured text to match | not yet uploaded |
 | 1.3.20261221.1120 | 21 Dec 2026 | Conify | Knime page trimmed: carousel, role tabs, start steps and deployment cards replaced by shorter blocks; reseller statement; K-AI permission line | not yet uploaded |
 | 1.3.20261221.1128 | 21 Dec 2026 | Conify | Knime page: old desktop K-AI demo replaced by a new Knime AI Assistant demo in Dutch | not yet uploaded |
+| 1.3.20261221.1142 | 21 Dec 2026 | Conify | Knime platform drawing (hero, tiles, cards) redrawn as Knime Gravity; old desktop screens in the product tabs replaced | not yet uploaded |
 
 Versions before these were uploaded by Claude during the build phase and are not
 listed individually; the plugin version in WordPress shows which one is running.

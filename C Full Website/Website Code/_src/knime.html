@@ -157,14 +157,8 @@ crumbs: Technologie=technologie.html > Knime
                 <a class="btn" href="maak-een-afspraak.html">Bespreek Knime Gravity</a>
               </div>
             </div>
-            <div class="card theme-dark" style="justify-content:flex-end;min-height:340px;padding-bottom:0;background:var(--night)">
-              <div class="miniui" aria-hidden="true" style="width:100%">
-                <div class="miniui__head"><b>Workflows</b><span>Team Finance</span></div>
-                <div class="miniui__row"><i></i><span>Forecast omzet per regio</span><small>v12</small></div>
-                <div class="miniui__row"><i></i><span>Reconciliatie grootboek</span><small>v7</small></div>
-                <div class="miniui__row"><i></i><span>Data-app: margeanalyse</span><small>v3</small></div>
-                <div class="miniui__row"><i class="idle"></i><span>Crediteurencontrole</span><small>concept</small></div>
-              </div>
+            <div class="card" style="padding:0;overflow:hidden;background:#101012;justify-content:center;min-height:340px">
+              <!--#include renders/knime.html-->
             </div>
           </div>
         </div>
@@ -181,8 +175,18 @@ crumbs: Technologie=technologie.html > Knime
                 <a class="more more--ext" href="https://www.knime.com/downloads" target="_blank" rel="noopener">Download Knime Analytics Platform</a>
               </div>
             </div>
-            <div class="card" style="padding:0;overflow:hidden;min-height:340px;position:relative;background:var(--card)">
-              <div class="zoomcrop zoomcrop--flat" style="--zw:150%;--zx:-12%;--zy:-14%"><!--#include renders/knime.html--></div>
+            <div class="card theme-dark" style="justify-content:center;min-height:340px;background:var(--night)">
+              <div class="morph" aria-hidden="true" style="width:100%">
+                <div class="morph__col">
+                  <span class="morph__item"><svg class="glyph"><use href="#g-file"/></svg>Excel Reader</span>
+                  <span class="morph__item"><svg class="glyph"><use href="#g-database"/></svg>DB Reader</span>
+                </div>
+                <span class="morph__arrow"></span>
+                <div class="morph__col">
+                  <span class="morph__item morph__item--on"><svg class="glyph"><use href="#g-merge"/></svg>Joiner</span>
+                  <span class="morph__item morph__item--on"><svg class="glyph"><use href="#g-chart"/></svg>Table View</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
