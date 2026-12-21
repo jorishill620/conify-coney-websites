@@ -861,6 +861,11 @@ strong,b{font-weight:600}
 .hline{display:block;text-wrap:balance}
 .sechead:has(.hline){max-width:none}
 
+/* Knime page: the desktop window gets no card around it (a 16:9 window in a
+   taller card leaves bands) and the wider column, so it reads at a larger size */
+.split__window{align-self:center;width:100%;min-width:0}
+@media (min-width:1069px){.split.split--window{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+
 /* Knime page: sector grid and tech-stack rows */
 .ksectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
 .ksectors .card{padding:24px 22px}
