@@ -59,9 +59,6 @@ a switch:
 
 - **"We reageren binnen één werkdag"** on the contact page — keep only if the
   team can guarantee it.
-- **KNIME reseller status** — the site says you can buy KNIME through Conify.
-  The Analytics Platform is free; only Business Hub is sold, and Conify is not
-  in KNIME's public partner directory.
 - **A Dutch customer quote on the ACL Analytics page** — the English Diligent
   quote was removed on review. A real quote needs text, name, role and
   organisation, and the customer's permission before it goes up. Until then the
