@@ -355,7 +355,9 @@ strong,b{font-weight:600}
 .ln.is-dark .ln__toggle{color:#fff}
 .ln-spacer{height:var(--ln-h)}
 
-@media (max-width:833px){
+/* Up to the width where the rail takes over: a row of links does not fit next
+   to the longer product names, so they sit behind the toggle. */
+@media (max-width:1099px){
   .ln__toggle{display:block;order:2}
   .ln__title{order:1}
   .ln__cta{order:3}
