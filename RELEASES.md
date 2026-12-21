@@ -68,6 +68,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 | 1.3.20261221.1150 | 21 Dec 2026 | Conify | Knime page: audience section rewritten to four audiences | not yet uploaded |
 | 1.3.20261221.1154 | 21 Dec 2026 | Conify | Knime page: two-sentence heading now one sentence per line | not yet uploaded |
 | 1.3.20261221.1214 | 21 Dec 2026 | Conify | Headings of several sentences now show one sentence per line (product pages) | not yet uploaded |
+| 1.3.20261221.1215 | 21 Dec 2026 | Conify | Knime page: sector blocks all the same size | not yet uploaded |
 
 Versions before these were uploaded by Claude during the build phase and are not
 listed individually; the plugin version in WordPress shows which one is running.
