@@ -71,6 +71,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 | 1.3.20261221.1215 | 21 Dec 2026 | Conify | Knime page: sector blocks all the same size | not yet uploaded |
 | 1.3.20261221.1230 | 21 Dec 2026 | Conify | Knime page review: search text, sovereignty, deployment terms, focused sectors and use cases, Conify higher up, training card; page menu no longer overlaps | not yet uploaded |
 | 1.3.20261221.1233 | 21 Dec 2026 | Conify | Knime page: "Voer het uit." in yellow | not yet uploaded |
+| 1.3.20261221.1236 | 21 Dec 2026 | Conify | Knime page: Analytics Platform tab shows the desktop window from the live page again | not yet uploaded |
 
 Versions before these were uploaded by Claude during the build phase and are not
 listed individually; the plugin version in WordPress shows which one is running.
