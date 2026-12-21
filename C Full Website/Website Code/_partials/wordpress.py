@@ -327,9 +327,7 @@ def main():
     for js in ("conify.js", "viz.js"):
         shutil.copy(os.path.join(SITE, "js", js), os.path.join(OUT, "assets", "js", js))
     for sub in ("logos", "icons", "viz", "fonts", "renders", "video"):
-        # git keeps no empty folders, so a folder with nothing left in it is skipped
-        if os.path.isdir(os.path.join(SITE, "assets", sub)):
-            shutil.copytree(os.path.join(SITE, "assets", sub), os.path.join(OUT, "assets", sub))
+        shutil.copytree(os.path.join(SITE, "assets", sub), os.path.join(OUT, "assets", sub))
 
     zpath = os.path.join(OUT_ROOT, PLUGIN + ".zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:

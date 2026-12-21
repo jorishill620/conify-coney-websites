@@ -23,12 +23,6 @@ Each window is drawn at a fixed pixel size and scaled to its container by
 `--cf-s`. The scaler ships with every delivery; on the site it lives once, in
 section 07a of `js/conify.js`, because a page shows up to eight windows.
 
-`KNIME.html` is history since December 2026: `_partials/renders/knime.html` is
-now Conify's own drawing of the Knime Gravity platform (one inline SVG, after
-knime.com/platform), so do not paste the old delivery back over it.
-The delivery lives on as `_partials/renders/knime-desktop.html` (scoped to
-`.cf-kd`), shown in the Analytics Platform tab on the Knime page.
-
 ## What was changed on the way in
 
 Each partial's header lists its own changes. In short:

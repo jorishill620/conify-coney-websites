@@ -355,9 +355,7 @@ strong,b{font-weight:600}
 .ln.is-dark .ln__toggle{color:#fff}
 .ln-spacer{height:var(--ln-h)}
 
-/* Up to the width where the rail takes over: a row of links does not fit next
-   to the longer product names, so they sit behind the toggle. */
-@media (max-width:1099px){
+@media (max-width:833px){
   .ln__toggle{display:block;order:2}
   .ln__title{order:1}
   .ln__cta{order:3}
@@ -856,28 +854,6 @@ strong,b{font-weight:600}
 /* 16 STATS --------------------------------------------------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px 40px}
 .stat__num{font-family:var(--font-head);font-size:clamp(3.4rem,7vw,5.5rem);line-height:1;font-weight:600;letter-spacing:-.035em}
-.stat__num--long{font-size:clamp(3rem,5.4vw,4.4rem)}
-/* A heading of two sentences, one per line; .sechead must not squeeze them */
-.hline{display:block;text-wrap:balance}
-.sechead:has(.hline){max-width:none}
-
-/* Knime page: the desktop window gets no card around it (a 16:9 window in a
-   taller card leaves bands) and the wider column, so it reads at a larger size */
-.split__window{align-self:center;width:100%;min-width:0}
-@media (min-width:1069px){.split.split--window{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
-
-/* Knime page: sector grid and tech-stack rows */
-.ksectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
-.ksectors .card{padding:24px 22px}
-.ksectors .card h3{font-size:1.1875rem}
-.kstack .chip{background:none;box-shadow:inset 0 0 0 1px rgba(33,44,86,.18)}
-.ksectors__cta .more{margin-top:auto}
-.kstack__row{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start;padding:22px 0;border-top:1px solid rgba(33,44,86,.12)}
-.kstack__row h3{display:flex;align-items:center;gap:10px;font-size:1.0625rem}
-.kstack__row h3 .glyph{width:22px;height:22px;color:var(--p)}
-.kstack__row ul{display:flex;flex-wrap:wrap;gap:8px}
-@media (max-width:1068px){.ksectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:734px){.ksectors{grid-template-columns:minmax(0,1fr)}.kstack__row{grid-template-columns:1fr;gap:12px}}
 .stat__label{margin-top:.8rem;font-size:var(--fs-intro);line-height:1.35;color:var(--fg-2);max-width:18em}
 .stat__label strong{color:var(--fg)}
 .stat__note{margin-top:.5rem;font-size:var(--fs-micro);color:var(--fg-3)}
