@@ -282,5 +282,13 @@ if ( function_exists( 'conify_site_seo_apply' ) ) {
 conify_site_setup_apply();
 check( 'publish' === get_post_status( get_option( 'conify_site_pages' )['3rdrisk'] ), 'connecting again republishes the created page' );
 
+/* 11. The all-digit event address survives WordPress's "-2" */
+$f = 'conify_site_numeric_slug';
+$ev = get_page_by_path( '270317' )->ID;
+check( '270317' === $f( '270317-2', $ev, 'publish', 'page', 0, '270317' ), 'numeric event slug kept' );
+check( 'knime-2' === $f( 'knime-2', 9001, 'publish', 'page', 0, 'knime' ), 'ordinary duplicates still suffixed' );
+check( '999-2' === $f( '999-2', 9001, 'publish', 'page', 0, '999' ), 'other numbers left to WordPress' );
+check( '270317-2' === $f( '270317-2', 9001, 'publish', 'page', 0, '270317' ), 'a second page at that address is suffixed' );
+
 echo "$ok passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

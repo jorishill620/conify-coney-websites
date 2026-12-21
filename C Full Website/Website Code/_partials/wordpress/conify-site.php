@@ -94,6 +94,20 @@ function conify_site_page_id( $key ) {
 	return 0;
 }
 
+/**
+ * WordPress refuses an all-digit page address (it could be read as a page number) and turns
+ * 270317 into 270317-2. Give our own numeric slugs back, unless another page really has it.
+ */
+function conify_site_numeric_slug( $slug, $id, $status, $type, $parent, $original ) {
+	if ( 'page' !== $type || $parent || $slug === $original || ! ctype_digit( (string) $original )
+		|| ! in_array( (string) $original, array_column( conify_site( 'pages' ), 'slug' ), true ) ) {
+		return $slug;
+	}
+	$other = get_page_by_path( $original );
+	return $other && (int) $other->ID !== (int) $id ? $slug : $original;
+}
+add_filter( 'wp_unique_post_slug', 'conify_site_numeric_slug', 10, 6 );
+
 /** Link to a page of the static site, in the visitor's language. Falls back to contact, then home. */
 function conify_site_url( $key ) {
 	static $cache = array();
