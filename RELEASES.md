@@ -76,6 +76,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 | 1.3.20261221.1602 | 21 Dec 2026 | Conify | Event page: colleague's edits (room 1.9, welcome team, sign-up deadline, new Diligent logo); page address /event → /270317 (existing page needs its permalink changed by hand) | not yet uploaded |
 | 1.3.20261221.1634 | 21 Dec 2026 | Conify | Plugin lets the all-digit event address 270317 be saved (WordPress added -2) | not yet uploaded |
 | 1.3.20261221.1641 | 21 Dec 2026 | Conify | Event page: tip to reserve a ParkBee space beforehand (EN/NL) | not yet uploaded |
+| 1.3.20261221.1708 | 21 Dec 2026 | Conify | For live: current event page, Knime pages as on 18 Dec (today's Knime draft left out). Built from branch release/event-without-knime-draft | not yet uploaded |
 
 Versions before these were uploaded by Claude during the build phase and are not
 listed individually; the plugin version in WordPress shows which one is running.
