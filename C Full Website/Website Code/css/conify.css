@@ -855,6 +855,10 @@ strong,b{font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:48px 40px}
 .stat__num{font-family:var(--font-head);font-size:clamp(3.4rem,7vw,5.5rem);line-height:1;font-weight:600;letter-spacing:-.035em}
 .stat__num--long{font-size:clamp(3rem,5.4vw,4.4rem)}
+/* A heading of two sentences, one per line; .sechead must not squeeze them */
+.hline{display:block;text-wrap:balance}
+.sechead:has(.hline){max-width:none}
+
 /* Knime page: sector grid and tech-stack rows */
 .ksectors{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .ksectors .card{padding:clamp(24px,2.4vw,32px)}
