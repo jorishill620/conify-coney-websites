@@ -53,7 +53,7 @@ PAGES = {
     "contact": ("Conify – Contact", "contact", "Contact", [], []),
     "vind-een-match": ("Conify – Vind een match", "vind-een-match", "Vind een match voor mij", [], []),
     "maak-een-afspraak": ("Conify – Maak een afspraak", "maak-een-afspraak", "Maak een afspraak", [], []),
-    "event": ("Conify – Event", "event", "Event", [], []),
+    "event": ("Conify – Event", "270317", "Event", [], []),
 }
 
 # Pages that are reachable by address only: no links anywhere, noindex, and kept out of the

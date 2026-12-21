@@ -76,3 +76,4 @@ Newest first. The version number is also the plugin version shown in WordPress.
 
 Versions before these were uploaded by Claude during the build phase and are not
 listed individually; the plugin version in WordPress shows which one is running.
+| 1.3.20261221.1602 | 21 Dec 2026 | Conify | Event page: colleague's edits (room 1.9, welcome team, sign-up deadline, new Diligent logo); page address /event → /270317 (existing page needs its permalink changed by hand) | not yet uploaded |

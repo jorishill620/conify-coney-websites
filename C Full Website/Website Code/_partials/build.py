@@ -277,7 +277,7 @@ def build():
             continue
         main = apply_version(main)
         slug = meta.get("slug") or os.path.splitext(name)[0]
-        canonical = SITE + "/" if slug == "index" else "%s/%s" % (SITE, slug)
+        canonical = SITE + "/" if slug == "index" else "%s/%s" % (SITE, meta.get("url") or slug)
 
         notes = ""
         m = NOTES_RE.search(main)

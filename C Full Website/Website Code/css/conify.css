@@ -1897,7 +1897,7 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 .ev-why__card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(33,44,86,.35)}
 .ev-why__n{position:absolute;right:18px;top:6px;font-family:var(--font-head);font-weight:800;font-size:5.5rem;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--line)}
 .ev-why__card .glyph{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--navy);color:var(--yellow);stroke-width:2}
-.ev-why__card h3{margin-top:1.4rem}
+.ev-why__card h3{margin-top:1.4rem;color:var(--ink-2)}
 .ev-why__card p{margin-top:.6rem;color:var(--ink-2)}
 
 /* Programme */
@@ -1976,6 +1976,33 @@ a.chip:hover{box-shadow:inset 0 0 0 1px var(--line-c)}
 @media (prefers-reduced-motion:reduce){
   .ev :is(.ev-hero__sky i,.ev-hero__floor,.ev-ticket,.ev-ticket__shine,.ev-marquee__track,.ev-signup__glow,.ev-map__pin),.ev-count__note::before{animation:none}
 }
+/* Event page: room chip, Cupola link and welcome at the DeliCafé */
+.ev-room{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 14px;border-radius:40px;background:var(--navy);color:#fff;font-weight:500;font-size:1rem}
+.ev-room b{color:var(--yellow);font-weight:700}
+.ev-room .glyph{width:20px;height:20px;color:var(--yellow)}
+.ev-welcome{margin-top:clamp(40px,5vw,64px);padding:clamp(24px,3vw,40px);border-radius:var(--radius);background:var(--grey)}
+.ev-welcome__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:1.2rem}
+.ev-welcome__steps li{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:var(--radius-sm);background:#fff}
+.ev-welcome__n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--night);font-family:var(--font-head);font-weight:800}
+.ev-welcome h4{font-family:var(--font-head);font-weight:700;font-size:1.05rem;color:var(--navy)}
+.ev-welcome__steps p{margin-top:.3rem;color:var(--ink-2);font-size:.9375rem}
+.ev-welcome__who{margin-top:clamp(22px,2.6vw,32px);font-size:var(--fs-micro);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.ev-welcome > h3{text-align:center}
+.ev-host{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px;margin:1.2rem auto 0}
+.ev-host li{padding:12px 12px 18px}
+.ev-host .ev-spk__face{font-size:clamp(1.8rem,3vw,2.6rem)}
+.ev-host h3{margin-top:14px;font-size:1.05rem}
+.ev-host p{font-size:.875rem;color:rgba(255,255,255,.7)}
+@media (max-width:900px){.ev-welcome__steps{grid-template-columns:1fr}}
+@media (max-width:560px){.ev-host{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ev-host li{padding:8px 8px 14px}.ev-host h3{font-size:.95rem}.ev-host p{font-size:.75rem}}
+/* Event page: sponsor chip in the 09:00 card, sign-up deadline */
+.ev-prog__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ev-prog .ev-sponsor--sm{flex:none;padding:5px 12px 5px 11px;gap:9px;font-size:.6875rem;box-shadow:inset 0 0 0 1px #e3e6ef}
+.ev-prog .ev-sponsor--sm img{height:16px}
+@media (max-width:560px){.ev-prog .ev-sponsor--sm{padding:4px 9px 4px 8px;gap:6px;font-size:.5625rem;letter-spacing:.02em}.ev-prog .ev-sponsor--sm img{height:13px}.ev-deadline{font-size:.875rem}}
+.ev-deadline{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 14px;border-radius:40px;background:var(--yellow);color:var(--night);font-weight:500}
+.ev-deadline b{font-weight:700}
+.ev-deadline .glyph{width:18px;height:18px}
 /* Event page: language switch (English is the default, Dutch via data-nl) */
 .ev-lang{display:inline-flex;padding:4px;margin-bottom:1.1rem;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .ev-lang button{appearance:none;border:0;background:none;cursor:pointer;min-height:34px;padding:0 16px;border-radius:30px;font:600 .875rem var(--font-body);color:rgba(255,255,255,.8);transition:background .2s,color .2s}
