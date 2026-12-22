@@ -18,8 +18,8 @@ skill is the current word where the two disagree.
 These come from Joris and hold in every session.
 
 1. **Never log in to WordPress.** No wp-admin, not on staging, not on live. You
-   build and test the `.zip`; Joris uploads it. Reading public staging pages is
-   fine.
+   open a pull request; after review GitHub publishes the release and a person
+   installs it. Reading public staging pages is fine.
 2. **Never enter credentials or submit a form on his behalf.** Ask him.
 3. **Never click "Verbinding verbreken"** on the plugin's setup screen.
 4. **Do not switch on the 190 old-address redirects** until Joris approves
@@ -147,21 +147,27 @@ Harness quirks that will waste your time otherwise:
 
 ## Delivering
 
-1. Build the plugin, confirm the smoke test passes.
-2. Commit with a message that says what changed and why, ending with:
-   `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`
-3. Push to `main` (remote `jorishill620/conify-coney-websites`).
-4. `SendUserFile` the zip with the version in the caption.
-5. Tell Joris **what to check** on staging, and whether he needs
-   **"Verbind alle pagina's opnieuw"** — he does only when a page was added or
-   removed. A plugin upload alone does not connect a new page, and the symptom
-   is the new page still showing the old Beaver Builder design or appearing to
-   redirect.
-6. Add a row to `RELEASES.md` and tag the version (`conify-<version>`). This has
-   not been kept up since September 2026; catch it up when you touch it.
+Since November 2026 several colleagues ask for changes, and releases come from
+GitHub. You never upload, and you no longer hand over a `.zip` unless asked.
+
+1. Work on a branch (`git checkout -b <short-name>`), never on `main`.
+2. Build the plugin, confirm the smoke test passes. If you touched
+   `_shared/wordpress/`, also build the Coney plugins and run
+   `bash _shared/tests/run-wordpress-test.sh`.
+3. Commit with a message that says what changed and why, then push the branch.
+4. Open a pull request (the template asks for it): what changed, which staging
+   pages to check, and whether a page was added or removed (then **"Verbind alle
+   pagina's opnieuw"** is needed after the update).
+5. Tell the person who asked: the pull request link, what to check, and that a
+   reviewer (Michael or Joris) has to approve and merge it. After the merge GitHub
+   publishes a release; staging installs it by itself within about 12 hours, or at
+   once via Plugins → *Controleer op updates* → **Nu bijwerken**.
+
+The person asking may not be Joris and may not know this project. Ask before
+touching positioning, prices, claims or anything in `BACKLOG.md`'s open decisions.
 
 Then report honestly: what you changed, what you verified and how, what you
-changed that he did not ask for, and what you deliberately left alone.
+changed that was not asked for, and what you deliberately left alone.
 
 ## Traps that have already cost time
 

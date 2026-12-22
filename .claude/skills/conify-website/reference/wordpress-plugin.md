@@ -107,22 +107,23 @@ being literals.
 
 ## Releases and rollback
 
-`RELEASES.md` at the repo root holds the upload steps, the log and how to roll
-back. Version format `1.3.YYYYMMDD.HHMM`, stamped automatically. Every upload
-should get a commit, a tag (`conify-<version>`) and a row in the log — the log
-has not been kept up since September 2026.
+Since November 2026: merging a pull request into `main` makes GitHub build, test and
+publish a release per changed site (`.github/workflows/sites.yml`,
+`_shared/ci/release.py`). The plugin's shared tools (`_shared/wordpress/site-tools.php`)
+let WordPress see that release as an update, once `SITE_UPDATES_GITHUB_TOKEN` is set in
+`wp-config.php`. Staging (`stage*.` hosts) installs it by itself; live is one click
+under Plugins.
 
-Rollback: take the zip from the git history for the version Joris names and
-hand it back; he uploads it the same way. The Undo button on the setup screen
-is the other escape hatch.
+Version format `<range>.YYYYMMDD.HHMM`, stamped automatically: Conify `1.3`, Coney live
+`1.0`, Coney rebrand draft `1.1`. Each plugin only takes releases in its own range, so
+keep the ranges.
 
-Upload steps, for the handover message:
+The same shared tools add a **Melding en updates** screen under the plugin's menu: a
+notice bar above every page (text, link, end date) for urgent messages, and the update
+status. Staging hosts always send `noindex`.
 
-1. Plugins → Plugin toevoegen → Plugin uploaden
-2. Choose `C Full Website/WordPress/conify-site.zip`
-3. Nu installeren → Huidige vervangen door de geüploade
-4. Open the page that changed and check it
-5. Only when a page was added or removed: Conify Site → Verbind alle pagina's
-   opnieuw
+Rollback: download the previous release's `.zip` from GitHub Releases and upload it
+(Plugins → Plugin uploaden → Huidige vervangen). The Undo button on the setup screen is
+the other escape hatch.
 
-Staging first, always.
+Staging first, always. Team guide: `HOW-TO-CHANGE-THE-WEBSITE.md`.

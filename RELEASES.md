@@ -1,36 +1,54 @@
-# Releases — what was uploaded, and when
+# Releases — what is live, and how a new version gets there
 
-Claude no longer uploads anything to WordPress. Claude builds and tests, then
-hands over a `.zip`; **you do the upload**. Every upload is recorded here and
-saved in the version history, so any version can be put back.
+**From 19 Nov 2026 releases come from GitHub.** A change is made in a pull request,
+approved by a second person and merged; GitHub then builds and tests the plugin and
+publishes a release for each site that changed:
+<https://github.com/jorishill620/conify-coney-websites/releases>. The release notes
+say what changed and whether a page was added or removed. WordPress shows the release
+as a normal plugin update (once the token is set, see `HOW-TO-CHANGE-THE-WEBSITE.md`).
 
-## Uploading a new version
+| Site | Version range | Plugin | Staging | Live |
+|---|---|---|---|---|
+| Conify | `1.3.*` | conify-site | stage2.conify.nl | www.conify.nl |
+| Coney Solutions (live content) | `1.0.*` | coney-site | | www.coneysolutions.nl |
+| Coney Solutions (rebrand draft) | `1.1.*` | coney-site | stage1.coneysolutions.nl | (replaces the live one when approved) |
+| processmining.nu | — | pm-site | | processmining.nu (source not yet in this repository) |
 
-1. **Plugins → Plugin toevoegen → Plugin uploaden** in wp-admin.
-2. Choose the `.zip`:
-   - Conify: `C Full Website/WordPress/conify-site.zip`
-   - Coney: `CS Full Website/WordPress/coney-site.zip`
-3. **Nu installeren** → **Huidige vervangen door de geüploade**.
-4. Open the page that changed and check it. Claude says per release what to look at.
+GitHub Releases is now the log of what was built. This file keeps the history
+before that, and the table below says what was **seen running** on each site.
 
-Only when a release says *new page*: admin menu → **Conify Site** (or **Coney
-Site**) → **Verbind alle pagina's opnieuw**.
+## Installing a new version
 
-Staging first, always. Live is the same steps, done by you when staging is approved.
+1. wp-admin → **Plugins** → *Controleer op updates* under the plugin → **Nu bijwerken**.
+   Staging installs updates by itself, within about 12 hours; click to get it now.
+2. Open the page that changed and check it.
+3. Only when the release notes say pages were added or removed: admin menu →
+   **Conify Site** (or **Coney Site**) → **Verbind alle pagina's opnieuw**.
+
+Staging first, always. Live only after staging is checked.
+
+Fallback, if updates from GitHub do not work: download the `.zip` from the release
+page, then **Plugins → Plugin toevoegen → Plugin uploaden → Huidige vervangen door de
+geüploade**.
 
 ## Going back to an earlier version
 
-Ask Claude for the version you want ("put back the version from before the team
-removal"). Claude takes that `.zip` from the version history and hands it to you;
-you upload it the same way. The Undo button on the setup screen stays available
-as well: it puts every page back on the old Beaver Builder design.
+Download the `.zip` of the earlier release from the releases page and upload it as in
+the fallback above. The Undo button on the setup screen stays available as well: it
+puts every page back on the old Beaver Builder design.
 
-## Where the versions are kept
+## Seen running (checked in the page source)
 
-In the git history in this folder, and since 23 Sep 2026 also in the private
-GitHub repository `jorishill620/conify-coney-websites`. Every upload gets a save
-point plus a tag (`conify-<version>` / `coney-<version>`), so any earlier `.zip`
-can be handed back to you.
+| Site | Version | Checked |
+|---|---|---|
+| www.conify.nl | 1.3.20261106.1440 | 19 Nov 2026 |
+| stage2.conify.nl | 1.3.20261113.1535 | 19 Nov 2026 |
+| www.coneysolutions.nl | 1.0.20261030.1607 | 19 Nov 2026 |
+| stage1.coneysolutions.nl | 1.0.20261109.1144 (rebrand draft; newer drafts are 1.1.*) | 19 Nov 2026 |
+| processmining.nu | pm-site 1.0.20261019.1040 | 19 Nov 2026 |
+
+The "Uploaded to" column in the log below was not kept up after September 2026;
+the table above is the correction.
 
 ## Log
 
@@ -40,7 +58,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 |---|---|---|---|---|
 | 1.0.20261106.1351 | 6 Nov 2026 | Coney | Rebrand draft: hero logo stream uses white, background-free logos in equal-sized boxes | not yet uploaded |
 | 1.0.20261109.1113 | 9 Nov 2026 | Coney | Rebrand draft: Conify band only on Diensten and Over ons; removed from Advies, Training and three use-case pages | not yet uploaded |
-| 1.0.20261109.1144 | 9 Nov 2026 | Coney | Rebrand draft: new Use cases page (18 use cases, filter), homepage and service-page use-case sections; six old use-case pages replaced by one. Needs "Verbind alle pagina's opnieuw" | not yet uploaded |
+| 1.0.20261109.1144 | 9 Nov 2026 | Coney | Rebrand draft: new Use cases page (18 use cases, filter), homepage and service-page use-case sections; six old use-case pages replaced by one. Needs "Verbind alle pagina's opnieuw" | stage1 (seen 19 Nov) |
 | 1.0.20261109.1441 | 9 Nov 2026 | Coney | Rebrand draft: less white space under the Shurgard story and processmining.nu band on the homepage (no new pages) | not yet uploaded |
 | 1.0.20261211.1422 | 11 Dec 2026 | Coney | Rebrand draft: homepage tiles Advies / Realisatie / Training get a glow behind the screen, the screen running off the bottom edge, two floating labels each and a pill eyebrow (option A; no new pages) | not yet uploaded |
 | 1.0.20261211.1424 | 11 Dec 2026 | Coney | Rebrand draft: homepage client logos back to the live site's still row on a white strip under the hero (sliding banner removed; no new pages) | not yet uploaded |
@@ -50,7 +68,7 @@ Newest first. The version number is also the plugin version shown in WordPress.
 | 1.0.20261211.1633 | 11 Dec 2026 | Coney | Rebrand draft: use-cases hero illustration, the disc outlines now move with their discs instead of drifting apart (no new pages) | not yet uploaded |
 | 1.0.20261106.1329 | 6 Nov 2026 | Coney | Rebrand draft, homepage: client logos as a moving stream inside the hero, stat band directly under the hero, new "Onze belofte" title, use cases ("Welke problemen lossen wij op?") moved under the Training tile, Conify band removed from the homepage | not yet uploaded |
 | 1.0.20261104.1634 | 4 Nov 2026 | Coney | **Rebrand draft** (built on the live-content site): Diensten = Advies, Realisatie, Training, processmining.nu; software and Implementatie pages removed, old addresses redirect to conify.nl; illustrated heroes, per-page accents, coloured cards, stat band. Needs "Verbind alle pagina's opnieuw". Placeholders (.todo) still on the homepage | not yet uploaded |
-| 1.0.20261030.1607 | 30 Oct 2026 | Coney | Control & Risk Monitoring visual: date counts in whole days | not yet uploaded |
+| 1.0.20261030.1607 | 30 Oct 2026 | Coney | Control & Risk Monitoring visual: date counts in whole days | live (seen 19 Nov) |
 | 1.0.20261030.1546 | 30 Oct 2026 | Coney | Homepage subtitle reworded; one accent on the three homepage panels; Conify named as sister company (no more "new brand"); no strip above the hero | not yet uploaded |
 | 1.0.20261029.1849 | 29 Oct 2026 | Coney | Homepage tagline set like Conify's: lower case, middots — "transformeren · analyseren · overdragen" | not yet uploaded |
 | 1.0.20261023.1515 | 23 Oct 2026 | Coney | **Fixes images 404'ing on WordPress**: assets/img was never packaged. The live site's stock photos are dropped altogether and replaced by the site's own renders; Services, Academy, Hoe wij werken and Contact lose their hero visual; Contact leads with the agenda | not yet uploaded |

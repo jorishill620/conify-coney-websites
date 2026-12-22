@@ -238,7 +238,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
 
-    version = time.strftime("1.0.%Y%m%d.%H%M")
+    version = time.strftime("1.1.%Y%m%d.%H%M")
     templates, viz, form_templates, seo = {}, [], {}, {}
     for lang, folder in LANGUAGES.items():
         seo[lang] = {}
@@ -290,6 +290,9 @@ def main():
             if not name.startswith("."):
                 src = os.path.join(root, name)
                 write(os.path.join(OUT, os.path.relpath(src, SOURCES)), read(src).replace("{{VERSION}}", version))
+    # Shared tools (updates from GitHub, notice bar, staging noindex): _shared/wordpress/ at the repo root.
+    shared_src = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "_shared", "wordpress")
+    shutil.copytree(shared_src, os.path.join(OUT, "shared"), ignore=shutil.ignore_patterns(".*", "README.md"))
     for sub in ["", "includes", "templates"] + ["templates/" + lang for lang in LANGUAGES]:
         write(os.path.join(OUT, sub, "index.php"), "<?php\n// Silence is golden.\n")
 
@@ -331,6 +334,8 @@ def main():
                     full = os.path.join(root, name)
                     z.write(full, os.path.relpath(full, OUT_ROOT))
     tested = "not tested (PHP not installed)"
+    if os.environ.get("REQUIRE_PHP") and not os.path.exists(PHP):
+        raise SystemExit("REQUIRE_PHP is set but PHP was not found: the plugin would ship untested.")
     if os.path.exists(PHP):
         r = subprocess.run([PHP, os.path.join(HERE, "wordpress-tests", "smoke.php"), OUT], capture_output=True, text=True)
         if r.returncode != 0:
